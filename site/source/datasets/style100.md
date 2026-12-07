@@ -7,7 +7,7 @@
  "@type": "Dataset",
  "name": "100STYLE: one actor, 100 locomotion styles (BVH)",
  "description": "100STYLE: one actor, 100 locomotion styles (BVH). MoveAtlas pose family. 1 subjects. licence CC BY 4.0.",
- "identifier": "https://doi.org/10.5281/zenodo.8127870",
+ "identifier": "https://zenodo.org/records/8127870",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "sdPublisher": {
   "@type": "Organization",
@@ -18,7 +18,7 @@
   "C1 Normal adult movement",
   "M1 Pose / video"
  ],
- "url": "https://doi.org/10.5281/zenodo.8127870",
+ "url": "https://zenodo.org/records/8127870",
  "isAccessibleForFree": true,
  "measurementTechnique": "pose",
  "includedInDataCatalog": {
@@ -55,7 +55,7 @@ ds.info   # recipe: get_data() explains the route
 - **License**: CC BY 4.0 (Zenodo 8127870, read at fetch 2026-11-12)
 - **Redistribution**: yes
 - **Access route**: direct_download (fetch_open_mocap.py fetch --only style100)
-- **Source**: <https://doi.org/10.5281/zenodo.8127870>
+- **Source**: <https://zenodo.org/records/8127870>
 
 ## Data card
 
@@ -69,5 +69,5 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **signal**: BVH skeletal motion, 60 fps (Frame Time 0.016667 s), 23 joints, no fingers
 - **license**: CC BY 4.0 (Zenodo 8127870, read at fetch 2026-11-12); redistribution: yes
 - **access**: direct_download (fetch_open_mocap.py fetch --only style100)
-- **link**: https://doi.org/10.5281/zenodo.8127870
+- **link**: https://zenodo.org/records/8127870
 - **citation**: 100STYLE Dataset (Zenodo 8127870); article doi 10.1145/3522618

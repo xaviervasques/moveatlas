@@ -11,7 +11,7 @@
 - license: CC BY 4.0 (Zenodo 8127870, read at fetch 2026-11-12) ; redistribution: yes
 - tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
 - access: direct_download (fetch_open_mocap.py fetch --only style100)
-- link: https://doi.org/10.5281/zenodo.8127870
+- link: https://zenodo.org/records/8127870
 - DOI: 10.1145/3522618
 - citation: 100STYLE Dataset (Zenodo 8127870); article doi 10.1145/3522618
 - status (2026-11-12): DOWNLOADED 2026-11-12 (fetch_open_mocap.py, MoveAtlas 3994070): 1 files; CANONICAL 2026-11-12 (ingest_open_mocap.py, joint map open_style100_bvh): 810 3D pose records / 1 subjects / 22.13 h at native rates (59.9988 Hz x 810); measured body axis +y x 810; 0 calibration or static trials skipped, 0 refused or unreadable, 0 with a joint unresolved in that file; no fold: 1 subject(s), fewer than the 5 folds of moveatlas.evaluations.splits (no fold: 1 subjects cannot fill 5 patient-level folds)

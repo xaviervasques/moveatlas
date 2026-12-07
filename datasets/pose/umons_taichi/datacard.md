@@ -11,7 +11,7 @@
 - license: CC BY 4.0 (Zenodo 2784581, read at fetch 2026-11-12) ; redistribution: yes
 - tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
 - access: direct_download (fetch_open_mocap.py fetch --only umons_taichi)
-- link: https://doi.org/10.5281/zenodo.2784581
+- link: https://zenodo.org/records/2784581
 - DOI: 10.1016/j.dib.2018.05.088
 - citation: UMONS-TAICHI: A multimodal motion capture dataset of expertise in Taijiquan gestures (Zenodo 2784581); article doi 10.1016/j.dib.2018.05.088
 - status (2026-11-12): DOWNLOADED 2026-11-12 (fetch_open_mocap.py, MoveAtlas 3994070): 2 files; CANONICAL 2026-11-12 (ingest_open_mocap.py, joint map open_isb_umons): 131 3D pose records / 12 subjects / 7.78 h at native rates (179 Hz x 131); measured body axis +z x 131; 0 calibration or static trials skipped, 0 refused or unreadable, 0 with a joint unresolved in that file; 5 subject-level folds (cross_patient_folds, seed 0; datasets/_subject_folds_open_mocap.csv), subjects per fold 3 / 3 / 2 / 2 / 2; no subject in two folds

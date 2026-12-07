@@ -10,8 +10,15 @@ needs. This tree starts with a single authored commit.
 
 | area | files |
 |---|---|
-| (root) | 694 |
-| docs | 1 |
+| (root) | 12 |
+| .github | 1 |
+| configs | 14 |
+| datasets | 234 |
+| docs | 35 |
+| moveatlas | 31 |
+| site | 281 |
+| tests | 19 |
+| tools | 68 |
 | **total** | **695** |
 
 ## Deliberately excluded
