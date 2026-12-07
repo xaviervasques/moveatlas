@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks &#8212; MoveAtlas</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/moveatlas.css?v=0760cefd" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+
+    <script src="../_static/documentation_options.js?v=965fac30"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=4ea706d9"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datasets/ceti_age_kinematics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="CHOP infant GMA pipeline release (feature tables + weights)" href="chop_gma_features.html" />
+    <link rel="prev" title="CARE-PD (9-cohort PD gait, canonicalized SMPL)" href="care_pd.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_light.svg" class="logo__image only-light" alt="MoveAtlas"/>
+    <img src="../_static/logo_dark.svg" class="logo__image only-dark pst-js-only" alt="MoveAtlas"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../statistics.html">
+    Corpus statistics
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../dataset_summary.html">
+    Datasets
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modalities.html">
+    Modalities
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../taxonomy.html">
+    Taxonomy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../movement_gallery.html">
+    Movement gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Dataset pages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting started
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../troubleshooting.html">
+    Troubleshooting
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../submit_dataset.html">
+    Submit a new dataset
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../cite.html">
+    Citation
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../statistics.html">
+    Corpus statistics
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../dataset_summary.html">
+    Datasets
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../modalities.html">
+    Modalities
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../taxonomy.html">
+    Taxonomy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../movement_gallery.html">
+    Movement gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Dataset pages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../troubleshooting.html">
+    Troubleshooting
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../submit_dataset.html">
+    Submit a new dataset
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cite.html">
+    Citation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="alphasyn_catwalk.html">Alpha-synuclein transgenic mouse CatWalk gait (Data in Brief)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calms21.html">CalMS21 mouse social behavior pose corpus (Caltech)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chu_pd_moseq.html">6-OHDA and MitoPark mouse open-field locomotion (Keypoint-MoSeq)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebrains_rat_lfp_atlas.html">High-resolution rat LFP atlas incl. hemiparkinsonian + levodopa states (EBRAINS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gin_pd_rat_dbs.html">Longitudinal PD-rat electrophysiology under closed-loop DBS (GIN; Sci Data 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kumar_stride_gait.html">JAX stride-level mouse gait (62 strains + SOD1 ALS, Rett, Ts65Dn)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="locomouse_ataxia.html">LocoMouse ataxic locomotion (reeler, pcd) stride kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="moseq_pharmacobehavior.html">MoSeq pharmacobehavioral space (~700 dosed mice, Wiltschko 2020)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nlb_mc_maze.html">Neural Latents MC_Maze: macaque reaching with hand kinematics (DANDI 000128)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rat7m.html">Rat 7M: 3D rat motion capture (Dunn/Olveczky)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="striatal_gait_6ohda.html">Striatal D1/D2 MSN encoding of gait in 6-OHDA mice (Zenodo 8303087)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdystonia.html">cdystonia (TWSTRS trial scores, hbiostat)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clinical_scales.html">NINDS Common Data Elements, motor scales (machine-readable)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dbsmatchmaker.html">DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dystonia_alcohol_bfm.html">Alcohol responsiveness in isolated dystonia (Dryad)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="enroll_hd_family.html">Enroll-HD / TRACK-HD / PREDICT-HD (CHDI application family)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="haspa_spasticity.html">HASPA: kinematics and kinetics of spastic patients (Recherche Data Gouv)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ilg_ataxia_tables.html">Real-life gait in degenerative cerebellar ataxia (Ilg, aggregate tables)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kaggle_spiral.html">NIATS spiral + wave drawings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meei_voice_db.html">MEEI / KayPENTAX disordered voice database (Model 4337)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nbia_tircon.html">TIRCON international NBIA/PKAN registry (LMU Munich)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="newhandpd.html">NewHandPD / HandPD: smart-pen signals + spiral/meander images (UNESP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nqmitcsxpd.html">neuroQWERTY MIT-CSXPD (keystroke)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pahaw.html">PaHaW: PD handwriting online dynamics (Brno; Wacom x/y/pressure/altitude/azimuth)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="psp_msa_vowels.html">Synthetic vowels of PD and parkinsonism speakers (Hlavnicka/Rusz)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svd_spasmodic_dysphonia.html">Saarbruecken Voice Database - spasmodic dysphonia subset (voice + EGG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tappy_keystroke.html">Tappy keystroke (PhysioNet)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uci_parkinson_voix.html">UCI Parkinson’s voice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uci_spiral_isenkul.html">UCI Parkinson spiral drawings on digitized tablet (Isenkul)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uncommonvoice.html">UncommonVoice: crowdsourced spasmodic-dysphonia speech corpus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aihub_pd_imaging.html">AIHub multimodal Parkinson diagnosis imaging (Korea)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="allen_cell_types.html">Allen Cell Types Database (patch-clamp ephys + morphology)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="allen_human_brain.html">Allen Human Brain Atlas (microarray + ISH histology)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="camcan.html">Cam-CAN (healthy aging 18-88, MRI + MEG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cellxgene_pd_multiregion.html">Multi-region PD single-nucleus atlas (2.1M nuclei)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chorea_acanthocytosis_mri.html">Chorea-acanthocytosis Swedish cohort imaging (Dryad)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clinvar.html">ClinVar bulk (movement-disorder gene subset)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dandi_m1_mptp_units.html">M1 pyramidal-tract and corticostriatal recordings in MPTP macaques (DANDI 001636)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dandi_patchseq_000020.html">Patch-seq mouse visual cortex, 1,040 cells (DANDI 000020, Allen)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dandi_pd_macaque_units.html">Reach-related single units in parkinsonian macaque (DANDI 000947)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dystonia_mri_ds006395.html">Upper-limb and cervical dystonia MRI (OpenNeuro ds006395)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="foxinsight.html">Fox Insight / Fox DEN (PD mega-cohort)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ixi_mri.html">IXI (healthy adult/aging brain MRI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kamath_snpc_geo.html">Kamath 2022 human SNpc snRNA-seq (GEO GSE178265)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mdsgene.html">MDSGene (genotype-phenotype knowledge base)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neuromorpho_bg.html">NeuroMorpho.Org basal-ganglia neuron morphologies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="open_dbs_pd.html">open-DBS: precision imaging during DBS (ScienceDB)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="openneuro_cd_ctbs_174.html">ds008174: cTBS lesion-network fMRI RCT in cervical dystonia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pallidal_units_dystonia.html">Genetic dystonia pallidal single-unit features (Zenodo 13269430)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="panelapp.html">Genomics England PanelApp movement panels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pdbp.html">NINDS PDBP Data Management Resource</a></li>
+<li class="toctree-l1"><a class="reference internal" href="piet_essential_tremor.html">PIET: Precision Imaging Essential Tremor (ScienceDB)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="beijing_sleep_lfp.html">Beijing basal-ganglia sleep LFP (121 patients, NOT public)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cap_sleep.html">CAP Sleep Database (PhysioNet)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dabi_movement_ephys.html">DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dryad_stn_kinematics.html">Human STN population code for movement kinematics (Dryad)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dryad_vim_et_intraop.html">Intraoperative VIM thalamus recordings during peripheral nerve stimulation in ET (Dryad)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lancaster_prehd.html">Huntington’s disease and controls physiological dataset (Lancaster; incl. premanifest group)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lance_adams_myoclonus.html">Lance-Adams posthypoxic myoclonus EEG-EMG case (Zenodo 7620808)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mass_sleep.html">MASS: Montreal Archive of Sleep Studies (PSG incl. chin EMG; RBD-detection literature)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mrc_lfp_dystonia.html">Subthalamic/thalamic LFP + neck EMG + accelerometry in cervical dystonia (Wiest; MRC BNDU Oxford)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="natmeg_pd.html">NatMEG-PD: Swedish national MEG PD dataset (EBRAINS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nsrr_plm_psg.html">NSRR PLM-scored PSG family (MrOS Visit1/2 + Wisconsin Sleep Cohort)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="openneuro_pd_rest_eeg_768.html">ds008768: resting EEG in PD and controls (312 subjects)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="osf_fmd_eeg.html">FMD perception-action hyperbinding EEG (OSF 7ke6r)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="oxford_dystonia_lfp.html">Oxford BNDU cervical dystonia STN/thalamic LFP + EEG + neck EMG + ACC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="oxford_stn_onoff_dbs.html">Oxford STN LFP at rest: levodopa ON/OFF and 130 Hz DBS (MRC BNDU)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pd_meg_stn_lfp_ds004998.html">MEG + STN-LFP + EMG in Parkinson’s (OpenNeuro ds004998)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pd_rest_eeg_ds004584.html">PD rest EEG, 149 subjects (OpenNeuro ds004584)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pd_rest_eeg_onoff_ds002778.html">UCSD resting-state EEG, PD ON and OFF medication (OpenNeuro ds002778)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pd_walking_eeg_ds007526.html">PD-EEG rest + treadmill walking (OpenNeuro ds007526)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="physionet_multimodal_gait.html">PhysioNet multimodal gait: EEG+EMG+kinematics+GRF (healthy young adults)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="seizeit2.html">SeizeIT2 (focal epilepsy wearables, OpenNeuro ds005873)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sensefog.html">SenseFOG: STN sensing + EMG during gait and FOG (Mendeley)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tuh_eeg.html">TUH EEG Corpus (Temple University)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gait120.html">Gait120 (mocap + sEMG, Sci Data 2025)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ninapro.html">Ninapro (hand/forearm sEMG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nordic_walking_pd.html">Nordic Walking parkinsonian gait: mocap + force plates + 16-ch sEMG (Sci Data 2025)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opensim_wrist_tremor.html">OpenSim closed-loop wrist tremor model dataset (IEEE DataPort)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="physionet_semg_walking.html">Long-term surface EMG during walking (PhysioNet semg 1.0.1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="accel_fluctuations.html">MJFF Levodopa Response Study (motor-fluctuation accelerometry)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aihub_path_gait.html">AIHub normal and pathological gait fusion data (Korea)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alameda_tremor.html">ALAMEDA wrist tremor features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ankle_fog_4tu.html">Ankle-sensor FoG semi-free-living (4TU.ResearchData)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="capture24.html">Capture-24 (free-living wrist accel)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cervical_motion_multiplanar.html">Multi-planar cervical motion (IMU + goniometer, Sci Data 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cis_pd.html">CIS-PD: smartwatch + symptom reports (BEAT-PD DREAM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clinical_gait_multipatho.html">Clinical gait, multi-pathology 9-axis wearables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clinical_gait_signals_2025.html">Clinical gait signals with wearables (2025; healthy/neuro/orthopedic)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="daphnet.html">Daphnet Freezing of Gait</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dataversenl_pd_ema.html">Free-living wearable + EMA monitoring in PD (DataverseNL)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drummer_tremor_model.html">Expert drummers replicate physiological tremor signatures (Recherche Data Gouv)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dryad_irbd_smartphone.html">Smartphone motor testing iRBD vs controls vs PD (Dryad)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dryad_pd_5imu_adl.html">Five-sensor IMU PD + controls during activities of daily living (Dryad)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fog_star.html">FoG-STAR (Zenodo 17838806)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gaitdb.html">PhysioNet gait in aging and disease</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gaitndd.html">PhysioNet gait in neurodegenerative disease</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gaitrec.html">GaitRec (bilateral GRF, 75k trials)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="goodwin_smm.html">Goodwin stereotypical motor movements accelerometry (UbiComp 2014)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hd_accel_jnet.html">Huntington wrist accelerometry (J-Net)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iceberg_icm.html">ICEBERG cohort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imu_inthewild_iprognosis.html">i-PROGNOSIS in-the-wild smartphone IMU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kaggle_fog.html">Kaggle tlVMC Freezing of Gait</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ltmm.html">Long-Term Movement Monitoring (PhysioNet)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mendeley_et_accel.html">Activity-based accelerometry in essential tremor (Mendeley)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mobilityapp_atypical.html">MobilityAPP: daily-life mobility in atypical parkinsonism (PSP+MSA+PD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="monipar.html">MoniPAR smartwatch PD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mpower.html">mPower v1: smartphone PD study (Sage/Synapse)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_fog.html">Multimodal FoG (EEG + EMG + IMU, Mendeley r8gmbtv7w2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ncer_pd_gait.html">Luxembourg Parkinson’s Study wearable gait (NCER-PD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nhanes_accel.html">NHANES accelerometry (CDC, cycle G 2011-2012)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nonan_gaitprint.html">NONAN GaitPrint (older adults, 16 IMU)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nonan_gaitprint_young.html">NONAN GaitPrint young adults (16 IMU)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="obf_psychiatric.html">OBF-Psychiatric motor-activity actigraphy (incl. antipsychotic-treated schizophrenia)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opdc_discovery.html">Oxford OPDC Discovery cohort wearable/smartphone substudies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="osdb.html">OpenSeizureDatabase (smartwatch seizure movement)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="osf_fmd_kinematics.html">FMD sensorimotor limb-movement kinematics (OSF 78xun; ETUDE MSCA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="osf_tremor_amplitude.html">Resting and postural tremor amplitude classification (OSF)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pads.html">PADS: Parkinson’s Disease Smartwatch dataset (PhysioNet)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pd_biostamprc21.html">PD-BioStampRC21 (5-sensor IMU)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pearl_pd.html">PEARL-PD: personalized gait rehabilitation in PD (DANS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="physionet_gaitpdb.html">PhysioNet gaitpdb (Hausdorff)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppmi_sensors.html">PPMI digital-sensor substudies (Verily watch + Roche app + Axivity)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ppp_radboud.html">Personalized Parkinson Project (Radboud; Verily watch 2-3 y)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_pd.html">REAL-PD / Parkinson@Home (BEAT-PD DREAM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rempark_staton.html">REMPARK home FOG accelerometry (UPC Barcelona / STAT-ON lineage)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sixmwt_lifespan.html">6-minute walk test across the adult lifespan (single lower-back IMU)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stil_orthosis_tremor.html">STIL Orthosis essential tremor suppression accelerometry (DANS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tremordb.html">Effect of DBS on parkinsonian tremor (PhysioNet; laser Doppler velocity)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ukb_accelerometry.html">UK Biobank 7-day wrist accelerometry (PD cases within)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="watch_pd.html">WATCH-PD (Apple Watch + iPhone + APDM in early PD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weargait_pd.html">WearGait-PD (FDA/CDRH, Synapse syn52540892)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hpo.html">Human Phenotype Ontology (movement pivot)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asdpose.html">ASDPose stereotypy skeletons (Dinstein lab; JAMA Netw Open 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ataxie_kinect_dib.html">Ataxia gait Kinect (Summa 2020)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="babypose.html">babyPose (preterm infants, NICU depth video)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="care_pd.html">CARE-PD (9-cohort PD gait, canonicalized SMPL)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chop_gma_features.html">CHOP infant GMA pipeline release (feature tables + weights)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmu_mocap.html">CMU Graphics Lab Motion Capture Database (C3D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cody_1.html">CODY-1 (in-house adult hyperkinetic cohort)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cody_2.html">CODY-2 (in-house pediatric inference split)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cody_3.html">CODY-3 (in-house canonical superset + SAM3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deepdance.html">DeepDance: motion capture of improvised dance (Qualisys TSV)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fog_turning_filho.html">FoG turning-in-place (Filho 2022)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gavd.html">GAVD (gait abnormality video annotations)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="horst_gait_fullbody.html">Horst et al.: overground walking, full-body kinematics and kinetics of healthy adults (C3D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hubu_fis_fingertap.html">HUBU-FIS finger tapping (video + UPDRS ratings)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infant_pose_chambers.html">Chambers infant pose estimates + normative video metadata</a></li>
+<li class="toctree-l1"><a class="reference internal" href="koa_pd_nm.html">KOA-PD-NM (gait video -&gt; SAM3 silhouettes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lencioni_gait_stairs.html">Lencioni et al.: kinematic, kinetic and EMG data of walking variants and stairs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="leuven_cp_gait.html">Leuven/Pellenberg 3D gait of children with CP (figshare)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lex3d.html">3D-LEX v1.0: ASL and NGT sign lexicons, Vicon markers and FBX animation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="li_taati.html">Parkinson’s pose estimation dataset (Li/Taati)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mini_rgbd.html">MINI-RGBD (synthetic infants, TUM SMIL)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mmasd.html">MMASD (ASD therapy movement derivatives)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mobile_gaitlab.html">mobile-gaitlab: video-derived gait keypoints of 1026 CP patients (Stanford/Gillette)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modys_video.html">MODYS-video (dyskinetic cerebral palsy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="moore_perturbed_gait.html">Moore et al.: treadmill gait and the effect of mechanical perturbations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notredame_noncyclic.html">Notre Dame: whole-body optical marker and ground reaction force data of non-cyclic activities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="osf_tic_video_46vxm.html">Automated video-based tic detection (OSF 46vxm)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="oulp_age.html">OU-ISIR OULP-Age (silhouette gait, ages 2-90)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="park_fingertap.html">PARK finger tapping (ROC-HCI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="push_recovery_perturbations.html">Push recovery: full-body motion capture after external perturbations from five directions (C3D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="remap_open.html">REMAP open subset (Bristol)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="s3_semiology.html">Seizure-Semiology-Suite (S3, UCLA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schreiber_moissenet_gait.html">Schreiber and Moissenet: gait at five walking speeds in injury-free adults (C3D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shanghai_child_gait3d.html">3D gait of typically developing children 3-13 y (Shanghai)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shida_pd_gait.html">Shida et al.: overground walking full-body kinematics and kinetics in Parkinson’s disease, ON and OFF medication (C3D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sign_language_mocap_archive.html">Sign Language Mocap Archive (Studio Galt): catalogue snapshot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssbd.html">SSBD (Self-Stimulatory Behaviour Dataset)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stroke_gait_vancriekinge.html">Full-body mocap gait: 50 stroke + 138 able-bodied (Van Criekinge)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style100.html">100STYLE: one actor, 100 locomotion styles (BVH)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syrip.html">SyRIP (synthetic + real infant pose)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tim_tremor.html">TIM-TREMOR (multi-etiology tremor video+depth)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toronto_neuroface.html">Toronto NeuroFace (orofacial)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umons_taichi.html">UMONS-TAICHI: motion capture of Taijiquan gestures across expertise levels (C3D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vanderzee_walking.html">Van der Zee et al.: healthy walking at 33 speed, step length and step width conditions (level 1 C3D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amass.html">AMASS (healthy mocap base)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="motion_x.html">Motion-X++ (healthy motion base)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ntu_rgbd.html">NTU RGB+D 120 (3D skeletons)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vidimu.html">VIDIMU (daily activities: video pose + IMU)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dystonia_coalition.html">Dystonia Coalition natural-history video + clinical repository (Emory/NIH RDCRN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mindts_tourette.html">MindTS-MMD: pediatric Tourette multimodal corpus (Mendeley)</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Dataset pages</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ceti-age-kinematics-full-body-inertial-motion-of-older-and-younger-adults-in-daily-tasks">
+<h1>CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks<a class="headerlink" href="#ceti-age-kinematics-full-body-inertial-motion-of-older-and-younger-adults-in-daily-tasks" title="Link to this heading">#</a></h1>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks",
+ "description": "CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks. MoveAtlas pose family. 32 subjects. licence CC BY 4.0.",
+ "identifier": "https://doi.org/10.6084/m9.figshare.26983645.v2",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "sdPublisher": {
+  "@type": "Organization",
+  "name": "MoveAtlas"
+ },
+ "keywords": [
+  "pose",
+  "C1 Normal adult movement",
+  "C3 Aging",
+  "M1 Pose / video",
+  "M2 Inertial (IMU)"
+ ],
+ "url": "https://doi.org/10.6084/m9.figshare.26983645.v2",
+ "isAccessibleForFree": true,
+ "measurementTechnique": "pose",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "MoveAtlas"
+ }
+}
+</script><p><span class="ma-fam ma-pose">pose</span>  <span class="ma-badge ma-harmonized">harmonized</span>  <span class="ma-badge ma-recipe">recipe</span>  <code>ceti_age_kinematics</code></p>
+<p><span class="ma-tag">Normal adult movement</span><span class="ma-tag">Aging</span><span class="ma-tag">Pose / video</span><span class="ma-tag">Inertial (IMU)</span></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Taxonomy cells</strong></p></td>
+<td><p>C1, C3 (older adults); M1, M2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Subjects</strong></p></td>
+<td><p>32</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ages</strong></p></td>
+<td><p>19-28 y and 66-75 y</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Status</strong></p></td>
+<td><p>acquired (2026-11-12)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>License</strong></p></td>
+<td><p>CC BY 4.0 (figshare 10.6084/m9.figshare.26983645.v2, read at fetch 2026-11-12)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cell codes are defined on the <a class="reference internal" href="../taxonomy.html"><span class="doc">taxonomy page</span></a>.</p>
+<section id="how-to-load">
+<h2>How to load<a class="headerlink" href="#how-to-load" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"ceti_age_kinematics"</span><span class="p">)</span>
+<span class="n">ds</span><span class="o">.</span><span class="n">info</span>   <span class="c1"># recipe: get_data() explains the route</span>
+</pre></div>
+</div>
+</section>
+<section id="license-and-access">
+<h2>License and access<a class="headerlink" href="#license-and-access" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>License</strong>: CC BY 4.0 (figshare 10.6084/m9.figshare.26983645.v2, read at fetch 2026-11-12)</p></li>
+<li><p><strong>Redistribution</strong>: yes</p></li>
+<li><p><strong>Access route</strong>: direct_download (fetch_open_mocap.py fetch –only ceti_age_kinematics)</p></li>
+<li><p><strong>Source</strong>: <a class="reference external" href="https://doi.org/10.6084/m9.figshare.26983645.v2">https://doi.org/10.6084/m9.figshare.26983645.v2</a></p></li>
+</ul>
+</section>
+<section id="data-card">
+<h2>Data card<a class="headerlink" href="#data-card" title="Link to this heading">#</a></h2>
+<p>The dataset’s card, factual lines; the full card with its verification dates, download journal and processing notes is in the repository.</p>
+<ul class="simple">
+<li><p><strong>dataset</strong>: ceti_age_kinematics</p></li>
+<li><p><strong>family</strong>: pose</p></li>
+<li><p><strong>MoveAtlas cells</strong>: C1, C3 (older adults); M1, M2</p></li>
+<li><p><strong>population</strong>: 32 adults: 20 older (OA, 66-75 y) and 12 younger (YA, 19-28 y) (participants.tsv participant_group; ages as the README states)</p></li>
+<li><p><strong>n_subjects</strong>: 32</p></li>
+<li><p><strong>age</strong>: 19-28 y and 66-75 y</p></li>
+<li><p><strong>signal</strong>: full-body inertial suit and gloves (Rokoko Smartsuit Pro, 19 suit IMUs, 7 per glove), exported as BVH skeletons (100 Hz) and per-segment TSV</p></li>
+<li><p><strong>license</strong>: CC BY 4.0 (figshare 10.6084/m9.figshare.26983645.v2, read at fetch 2026-11-12); redistribution: yes</p></li>
+<li><p><strong>access</strong>: direct_download (fetch_open_mocap.py fetch –only ceti_age_kinematics)</p></li>
+<li><p><strong>link</strong>: https://doi.org/10.6084/m9.figshare.26983645.v2</p></li>
+<li><p><strong>citation</strong>: The CeTI-Age-Kinematics dataset: A Full-Body IMU-Based Motion Dataset of Daily Tasks by Older and Younger Adults (figshare, 2025), doi 10.6084/m9.figshare.26983645.v2</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="care_pd.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">CARE-PD (9-cohort PD gait, canonicalized SMPL)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="chop_gma_features.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">CHOP infant GMA pipeline release (feature tables + weights)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-load">How to load</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license-and-access">License and access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-card">Data card</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/datasets/ceti_age_kinematics.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, MoveAtlas contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
