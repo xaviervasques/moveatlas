@@ -32,7 +32,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>lencioni_gait_stairs</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>lencioni_gait_stairs</code>
 
 <span class="ma-tag">Normal adult movement</span><span class="ma-tag">Infant development</span><span class="ma-tag">Pose / video</span><span class="ma-tag">Plantar force</span><span class="ma-tag">EMG</span>
 
@@ -43,6 +43,7 @@
 | **Ages** | 6-72 y |
 | **Status** | acquired (2026-11-12) |
 | **License** | CC BY 4.0 applied: every figshare item of collection 10.6084/m9.figshare.c.4494755 states CC0, the data paper states CC BY 4.0 (read at fetch 2026-11-12); the stricter, attribution-requiring CC BY 4.0 is applied |
+| **MoveAtlas record** | [10.5281/zenodo.25087243](https://doi.org/10.5281/zenodo.25087243) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -51,7 +52,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("lencioni_gait_stairs")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

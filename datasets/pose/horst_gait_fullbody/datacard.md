@@ -9,7 +9,7 @@
 - conditions: healthy; overground walking at self-selected speed
 - marker set: 54 markers: head, trunk and arm landmarks, thigh and shank clusters (4 each), heel and forefoot
 - license: CC BY 4.0 (Mendeley Data svx74xcrjr v3, DataCite, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087174 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only horst_gait_fullbody)
 - link: https://doi.org/10.17632/svx74xcrjr.3
 - DOI: 10.17632/svx74xcrjr.3

@@ -33,7 +33,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>shida_pd_gait</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>shida_pd_gait</code>
 
 <span class="ma-tag">Bradykinesia</span><span class="ma-tag">Hypokinesia</span><span class="ma-tag">Freezing of gait</span><span class="ma-tag">Pose / video</span><span class="ma-tag">Plantar force</span><span class="ma-tag">Clinical scales</span>
 
@@ -44,6 +44,7 @@
 | **Ages** | 44-81 y |
 | **Status** | acquired (2026-11-12) |
 | **License** | CC BY 4.0 (figshare 14896881 v4, read at fetch 2026-11-12) |
+| **MoveAtlas record** | [10.5281/zenodo.25087488](https://doi.org/10.5281/zenodo.25087488) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -52,7 +53,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("shida_pd_gait")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

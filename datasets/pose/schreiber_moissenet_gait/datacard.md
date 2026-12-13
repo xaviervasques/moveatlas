@@ -10,7 +10,7 @@
 - conditions: healthy; overground walking at five speed conditions C1 to C5, very slow included (field condition)
 - marker set: 52 landmarks (ISB / Van Sint Jan codes: IAS, IPS, FTC, FLE, FME, FAL, TAM, SAE, HLE, HME, RSP, UHE...), no head marker
 - license: CC BY 4.0 (figshare 7734767 v8, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087441 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only schreiber_moissenet_gait)
 - link: https://doi.org/10.6084/m9.figshare.7734767.v8
 - DOI: 10.6084/m9.figshare.7734767.v8

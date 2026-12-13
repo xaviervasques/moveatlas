@@ -6,7 +6,7 @@
  "@context": "https://schema.org",
  "@type": "Dataset",
  "name": "CMU Graphics Lab Motion Capture Database (C3D)",
- "description": "CMU Graphics Lab Motion Capture Database (C3D). MoveAtlas pose family. 109 subjects. licence CMU Graphics Lab Motion Capture Database terms.",
+ "description": "CMU Graphics Lab Motion Capture Database (C3D). MoveAtlas pose family. 96 subjects. licence CMU Graphics Lab Motion Capture Database terms.",
  "identifier": "http://mocap.cs.cmu.edu/",
  "license": "CMU Graphics Lab Motion Capture Database terms (mocap.cs.cmu.edu, read at fetch 2026-11-12): free for all uses; may be c",
  "sdPublisher": {
@@ -29,16 +29,17 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>cmu_mocap</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>cmu_mocap</code>
 
 <span class="ma-tag">Normal adult movement</span><span class="ma-tag">Pose / video</span>
 
 | | |
 |---|---|
 | **Taxonomy cells** | C1; M1 |
-| **Subjects** | 109 |
+| **Subjects** | 96 |
 | **Status** | acquired (2026-11-12) |
 | **License** | CMU Graphics Lab Motion Capture Database terms (mocap.cs.cmu.edu, read at fetch 2026-11-12): free for all uses; may be copied, modified or redistributed without permission (FAQ); may not be resold directly, even in converted form (home page). Not a Creative Commons licence. No NC condition (commercial use is allowed; only resale of the data itself is excluded) and no ND condition (modification and... |
+| **MoveAtlas record** | [10.5281/zenodo.25086758](https://doi.org/10.5281/zenodo.25086758) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -47,7 +48,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("cmu_mocap")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

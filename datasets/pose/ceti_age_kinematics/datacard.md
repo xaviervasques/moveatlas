@@ -10,7 +10,7 @@
 - conditions: healthy older and younger adults; 30 daily tasks in task groups c (calibration pose), e, g and h (object placement), o, r, s (sit-to-stand), u and w; two sessions per subject
 - marker set: no markers: the suit's BVH skeleton (Character1_* joints, no head joint; the neck chain's End Site stands for the head)
 - license: CC BY 4.0 (figshare 10.6084/m9.figshare.26983645.v2, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25086650 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only ceti_age_kinematics)
 - link: https://doi.org/10.6084/m9.figshare.26983645.v2
 - DOI: 10.6084/m9.figshare.26983645.v2

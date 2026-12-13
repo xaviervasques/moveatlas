@@ -9,7 +9,7 @@
 - conditions: healthy; Taijiquan forms (take T<t>C<c>)
 - marker set: 68 markers: ISB lower-limb landmarks and clusters, Plug-in Gait head and trunk, arm landmarks
 - license: CC BY 4.0 (Zenodo 2784581, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087636 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only umons_taichi)
 - link: https://zenodo.org/records/2784581
 - DOI: 10.1016/j.dib.2018.05.088

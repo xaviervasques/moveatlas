@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Stage the MoveAtlas corpus record: one Zenodo record, with its own DOI,
-that stands for the whole harmonized release and points at its 54
-dataset records.
+that stands for the whole harmonized release and points at its
+dataset records (54 in release 1, 68 in release 2).
 
 Why (owner decision 2026-09-17): the descriptor cited each of the 54
 records in its reference list, a third of the bibliography saying what
@@ -47,6 +47,9 @@ import urllib.request
 REPO = os.path.dirname(os.path.abspath(__file__))
 STAGING = os.path.join(REPO, "export", "zenodo_staging")
 CORPUS_ID = "moveatlas_corpus"
+# release 1 (2026-09-17): 54 dataset records; release 2 (2026-12-13): 68,
+# with the 13 open motion-capture datasets and SeizeIT2
+RELEASE = 2
 OUT = os.path.join(STAGING, CORPUS_ID)
 INDEX = os.path.join("docs", "zenodo_corpus_index.csv")
 SITE = "https://xaviervasques.github.io/moveatlas-site/"
@@ -122,13 +125,13 @@ def main():
         "import moveatlas\n"
         "records, meta = moveatlas.dataset(&quot;daphnet&quot;).get_data()</pre>")
     meta = {"metadata": {
-        "title": "MoveAtlas harmonized corpus, release 1",
+        "title": f"MoveAtlas harmonized corpus, release {RELEASE}",
         "upload_type": "dataset",
         "description": desc,
         "creators": [{"name": "Vasques, Xavier"}],
         "keywords": ["MoveAtlas", "movement disorders", "harmonized corpus",
                      "wearable sensors", "pose estimation", "EEG", "EMG"],
-        "version": "1.0",
+        "version": f"{RELEASE}.0",
         "license": "cc-by-4.0",
         "related_identifiers": (
             [{"identifier": r[3], "relation": "hasPart", "scheme": "doi"}

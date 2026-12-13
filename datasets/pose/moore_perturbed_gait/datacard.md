@@ -10,7 +10,7 @@
 - conditions: healthy; instrumented treadmill walking at nominal speeds, with longitudinal belt perturbations and, in some trials, lateral sway (field condition, nominal_speed_m_s)
 - marker set: 'full' set of 47 markers (head, trunk, arms, pelvis, legs) or 'lower' set of 27; D-Flow names (LASIS, LGTRO, LLEK, LSHO, LLEE, LMEE, LLW, LMW...; the lateral malleolus markers are read as LMALL and RMALL)
 - license: CC0 1.0 (Zenodo 13030, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087304 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only moore_perturbed_gait)
 - link: https://doi.org/10.5281/zenodo.13030
 - DOI: 10.5281/zenodo.13030

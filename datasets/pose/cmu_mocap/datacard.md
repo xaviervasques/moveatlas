@@ -9,7 +9,7 @@
 - conditions: healthy; everyday actions, locomotion, sport, dance, two-person interaction
 - marker set: 41-marker Vicon full body (LFHD..RTOE, Plug-in Gait names), labels prefixed by an actor name
 - license: CMU Graphics Lab Motion Capture Database terms (mocap.cs.cmu.edu, read at fetch 2026-11-12): free for all uses; may be copied, modified or redistributed without permission (FAQ); may not be resold directly, even in converted form (home page). Not a Creative Commons licence. No NC condition (commercial use is allowed; only resale of the data itself is excluded) and no ND condition (modification and conversion are allowed): open under the program's definition, with the no-resale sentence carried into any release ; redistribution: yes (no direct resale of the data, even converted; the no-resale sentence travels with any copy)
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25086758 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only cmu_mocap; C3D zips only)
 - link: http://mocap.cs.cmu.edu/
 - DOI: none (the host issues none)

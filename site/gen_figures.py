@@ -641,9 +641,14 @@ def write_stats_table():
         rows.append(f"<tr><td><b>{fam}</b></td><td>{s['datasets']}</td>"
                     f"<td>{s['subjects']:,}</td><td>{s['records']:,}</td>"
                     f"<td>{s['hours']:,.0f}</td></tr>")
-        for k in tot:
+        for k in ("records", "hours"):
             tot[k] += s[k]
-    rows.append(f"<tr><td><b>total</b></td><td>{tot['datasets']}</td>"
+    # a multimodal dataset or subject feeds several families: the totals of
+    # datasets and subjects are distinct counts over all families, not sums
+    # (the subject total equals the descriptor's subject identifiers)
+    tot["datasets"] = len({r["source"] for f in fams for r in FAMILIES[f]})
+    tot["subjects"] = len({r["subject_ns"] for f in fams for r in FAMILIES[f]})
+    rows.append(f"<tr><td><b>total (distinct)</b></td><td>{tot['datasets']}</td>"
                 f"<td>{tot['subjects']:,}</td><td>{tot['records']:,}</td>"
                 f"<td>{tot['hours']:,.0f}</td></tr>")
     rows.append("</tbody></table>")
@@ -658,7 +663,7 @@ def write_hero_stats(tot):
     tiles = [
         (f"{len(REGISTRY)}", "catalogued datasets"),
         (f"{tot['records']:,}", "harmonized records"),
-        (f"{tot['subjects']:,}", "subjects"),
+        (f"{tot['subjects']:,}", "subject identifiers"),
         (f"{tot['hours']:,.0f}", "hours of signal"),
     ]
     cells = "\n".join(

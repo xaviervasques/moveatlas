@@ -181,12 +181,20 @@ def bundle_is_current(did):
     zips = sorted(n for n in os.listdir(outdir) if n.endswith(".zip"))
     if not zips:
         return False
-    try:
-        with zipfile.ZipFile(os.path.join(outdir, zips[0])) as z:
-            have = key(csv.DictReader(
-                io.StringIO(z.read("files.csv").decode("utf-8"))))
-    except (KeyError, zipfile.BadZipFile, OSError):
-        return False
+    # the bundler writes files.csv into the LAST part only (it is complete
+    # only once every file is placed), so search the parts from the end;
+    # reading the first part failed every dataset with two or more parts
+    # (SeizeIT2, 2026-12-11)
+    have = None
+    for zname in reversed(zips):
+        try:
+            with zipfile.ZipFile(os.path.join(outdir, zname)) as z:
+                if "files.csv" in z.namelist():
+                    have = key(csv.DictReader(
+                        io.StringIO(z.read("files.csv").decode("utf-8"))))
+                    break
+        except (zipfile.BadZipFile, OSError):
+            return False
     return have == want
 
 

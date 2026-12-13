@@ -31,7 +31,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>ceti_age_kinematics</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>ceti_age_kinematics</code>
 
 <span class="ma-tag">Normal adult movement</span><span class="ma-tag">Aging</span><span class="ma-tag">Pose / video</span><span class="ma-tag">Inertial (IMU)</span>
 
@@ -42,6 +42,7 @@
 | **Ages** | 19-28 y and 66-75 y |
 | **Status** | acquired (2026-11-12) |
 | **License** | CC BY 4.0 (figshare 10.6084/m9.figshare.26983645.v2, read at fetch 2026-11-12) |
+| **MoveAtlas record** | [10.5281/zenodo.25086650](https://doi.org/10.5281/zenodo.25086650) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -50,7 +51,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("ceti_age_kinematics")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

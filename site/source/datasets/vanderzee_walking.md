@@ -29,7 +29,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>vanderzee_walking</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>vanderzee_walking</code>
 
 <span class="ma-tag">Normal adult movement</span><span class="ma-tag">Pose / video</span>
 
@@ -39,6 +39,7 @@
 | **Subjects** | 10 |
 | **Status** | acquired (2026-11-12) |
 | **License** | CC0 1.0 (figshare collection 10.6084/m9.figshare.c.5897423, read at fetch 2026-11-12) |
+| **MoveAtlas record** | [10.5281/zenodo.25087696](https://doi.org/10.5281/zenodo.25087696) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -47,7 +48,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("vanderzee_walking")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

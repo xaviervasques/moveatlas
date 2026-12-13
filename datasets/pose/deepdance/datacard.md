@@ -9,7 +9,7 @@
 - conditions: healthy dancers; improvised dance to music
 - marker set: DD_* markers: head (4), shoulders, elbows, wrists, hands, waist (4), thighs, knees, shins, ankles, feet; one rigid-body point RID
 - license: CC BY 4.0 (Zenodo 7950401, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25086919 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only deepdance)
 - link: https://doi.org/10.5281/zenodo.7950401
 - DOI: 10.5281/zenodo.7950401

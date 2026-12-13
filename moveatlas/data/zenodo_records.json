@@ -23,6 +23,10 @@
   "doi": "10.5281/zenodo.22310376",
   "record": 22310376
  },
+ "ceti_age_kinematics": {
+  "doi": "10.5281/zenodo.25086650",
+  "record": 25086650
+ },
  "chop_gma_features": {
   "doi": "10.5281/zenodo.22313491",
   "record": 22313491
@@ -34,6 +38,10 @@
  "clinical_gait_multipatho": {
   "doi": "10.5281/zenodo.22806989",
   "record": 22806989
+ },
+ "cmu_mocap": {
+  "doi": "10.5281/zenodo.25086758",
+  "record": 25086758
  },
  "cody_1": {
   "doi": "10.5281/zenodo.22313505",
@@ -50,6 +58,10 @@
  "daphnet": {
   "doi": "10.5281/zenodo.22806975",
   "record": 22806975
+ },
+ "deepdance": {
+  "doi": "10.5281/zenodo.25086919",
+  "record": 25086919
  },
  "drummer_tremor_model": {
   "doi": "10.5281/zenodo.22358617",
@@ -87,6 +99,10 @@
   "doi": "10.5281/zenodo.22806887",
   "record": 22806887
  },
+ "horst_gait_fullbody": {
+  "doi": "10.5281/zenodo.25087174",
+  "record": 25087174
+ },
  "hpo": {
   "doi": "10.5281/zenodo.22313503",
   "record": 22313503
@@ -107,6 +123,10 @@
   "doi": "10.5281/zenodo.22313522",
   "record": 22313522
  },
+ "lencioni_gait_stairs": {
+  "doi": "10.5281/zenodo.25087243",
+  "record": 25087243
+ },
  "li_taati": {
   "doi": "10.5281/zenodo.24274984",
   "record": 24274984
@@ -123,6 +143,10 @@
   "doi": "10.5281/zenodo.22806980",
   "record": 22806980
  },
+ "moore_perturbed_gait": {
+  "doi": "10.5281/zenodo.25087304",
+  "record": 25087304
+ },
  "multimodal_fog": {
   "doi": "10.5281/zenodo.22310616",
   "record": 22310616
@@ -138,6 +162,10 @@
  "nonan_gaitprint_young": {
   "doi": "10.5281/zenodo.22312827",
   "record": 22312827
+ },
+ "notredame_noncyclic": {
+  "doi": "10.5281/zenodo.25087372",
+  "record": 25087372
  },
  "nqmitcsxpd": {
   "doi": "10.5281/zenodo.22300189",
@@ -179,13 +207,29 @@
   "doi": "10.5281/zenodo.22310311",
   "record": 22310311
  },
+ "push_recovery_perturbations": {
+  "doi": "10.5281/zenodo.25087387",
+  "record": 25087387
+ },
  "remap_open": {
   "doi": "10.5281/zenodo.24274857",
   "record": 24274857
  },
+ "schreiber_moissenet_gait": {
+  "doi": "10.5281/zenodo.25087441",
+  "record": 25087441
+ },
+ "seizeit2": {
+  "doi": "10.5281/zenodo.25093252",
+  "record": 25093252
+ },
  "sensefog": {
   "doi": "10.5281/zenodo.22663103",
   "record": 22663103
+ },
+ "shida_pd_gait": {
+  "doi": "10.5281/zenodo.25087488",
+  "record": 25087488
  },
  "sixmwt_lifespan": {
   "doi": "10.5281/zenodo.22310797",
@@ -194,6 +238,10 @@
  "stroke_gait_vancriekinge": {
   "doi": "10.5281/zenodo.22313489",
   "record": 22313489
+ },
+ "style100": {
+  "doi": "10.5281/zenodo.25087514",
+  "record": 25087514
  },
  "tappy_keystroke": {
   "doi": "10.5281/zenodo.22300193",
@@ -206,6 +254,14 @@
  "uci_parkinson_voix": {
   "doi": "10.5281/zenodo.22300217",
   "record": 22300217
+ },
+ "umons_taichi": {
+  "doi": "10.5281/zenodo.25087636",
+  "record": 25087636
+ },
+ "vanderzee_walking": {
+  "doi": "10.5281/zenodo.25087696",
+  "record": 25087696
  },
  "vidimu": {
   "doi": "10.5281/zenodo.22313495",

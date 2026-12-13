@@ -9,7 +9,7 @@
 - conditions: healthy; 14 activities, 11 of them from the Berg Balance Scale (sit to stand, stand to sit, reach forward, object pickup, turn, look behind, foot on chair, feet together, tandem feet, one leg, eyes closed, squat, shoe lace, stride) (field activity)
 - marker set: ISB landmark codes (LIAS, LIPS, LFTC, LFLE, LFAL, LCAJ, LHLE, LRSP, LUSP, LAH, LPH...), lateral landmarks only at elbow, knee and ankle
 - license: CC BY 4.0 (CurateND 10.7274/28689221.v1, read at fetch 2026-11-12; the article is CC BY-NC-ND and covers the article only, not the data) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087372 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only notredame_noncyclic; the 10 participant zips)
 - link: https://doi.org/10.7274/28689221.v1
 - DOI: 10.7274/28689221.v1

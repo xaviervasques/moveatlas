@@ -30,7 +30,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>notredame_noncyclic</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>notredame_noncyclic</code>
 
 <span class="ma-tag">Normal adult movement</span><span class="ma-tag">Pose / video</span><span class="ma-tag">Plantar force</span>
 
@@ -40,6 +40,7 @@
 | **Subjects** | 10 |
 | **Status** | acquired (2026-11-12) |
 | **License** | CC BY 4.0 (CurateND 10.7274/28689221.v1, read at fetch 2026-11-12; the article is CC BY-NC-ND and covers the article only, not the data) |
+| **MoveAtlas record** | [10.5281/zenodo.25087372](https://doi.org/10.5281/zenodo.25087372) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -48,7 +49,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("notredame_noncyclic")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

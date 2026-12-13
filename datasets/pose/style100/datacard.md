@@ -9,7 +9,7 @@
 - conditions: healthy; 100 styles x 8 locomotion types (BR, BW, FR, FW, ID, SR, SW, TR: backward, forward and sideways run and walk, idle, transitions) (fields activity, locomotion_type)
 - marker set: no markers: BVH joints (Hips, Chest..Chest4, Neck, Head, collars, shoulders, elbows, wrists, hips, knees, ankles, toes)
 - license: CC BY 4.0 (Zenodo 8127870, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087514 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only style100)
 - link: https://zenodo.org/records/8127870
 - DOI: 10.1145/3522618

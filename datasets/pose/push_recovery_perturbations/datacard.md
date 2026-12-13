@@ -10,7 +10,7 @@
 - conditions: healthy; standing balance after a push at shoulder height, 5 angles x 3 intensities x 2 repetitions, in two blocks: NI (no impairment) and SI (noise-cancelling headset and limited peripheral vision) (fields condition, perturbation)
 - marker set: Plug-in Gait style names (LFHD, LSHO, LHUM, LRAD, LWRA, LKNE, LKNI, LANE, LANI...), P1-P3 on the pole (dropped)
 - license: CC BY 4.0 (Zenodo 10512652, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087387 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only push_recovery_perturbations)
 - link: https://doi.org/10.5281/zenodo.10512652
 - DOI: 10.5281/zenodo.10512652

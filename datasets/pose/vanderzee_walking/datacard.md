@@ -9,7 +9,7 @@
 - conditions: healthy; treadmill walking at 33 conditions of speed, step length and step width (trial_look_up.xlsx maps trial numbers to conditions)
 - marker set: 35 markers: pelvis (ASIS, sacrum), trochanters, thigh and shank clusters, lateral and medial epicondyles and malleoli, foot, acromion, elbow and wrist; no head
 - license: CC0 1.0 (figshare collection 10.6084/m9.figshare.c.5897423, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087696 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only vanderzee_walking; level 1 C3D only)
 - link: https://doi.org/10.6084/m9.figshare.c.5897423.v1
 - DOI: 10.6084/m9.figshare.c.5897423.v1

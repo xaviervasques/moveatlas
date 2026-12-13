@@ -10,7 +10,7 @@
 - conditions: healthy; level walking, toe walking, heel walking, step up and step down (stairs)
 - marker set: 29 markers (s.MarkerVarName: cheeks, C7, shoulders, elbows, wrists, PSIS, ASIS, thighs, lateral condyles, fibular heads, shanks, lateral malleoli, heels, toes, fifth metatarsals)
 - license: CC BY 4.0 applied: every figshare item of collection 10.6084/m9.figshare.c.4494755 states CC0, the data paper states CC BY 4.0 (read at fetch 2026-11-12); the stricter, attribution-requiring CC BY 4.0 is applied ; redistribution: yes (with attribution, CC BY 4.0 applied)
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087243 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only lencioni_gait_stairs)
 - link: https://doi.org/10.6084/m9.figshare.c.4494755.v1
 - DOI: 10.6084/m9.figshare.c.4494755.v1

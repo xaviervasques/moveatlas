@@ -29,7 +29,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>push_recovery_perturbations</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>push_recovery_perturbations</code>
 
 <span class="ma-tag">Normal adult movement</span><span class="ma-tag">Pose / video</span>
 
@@ -40,6 +40,7 @@
 | **Ages** | 20-38 y |
 | **Status** | acquired (2026-11-12) |
 | **License** | CC BY 4.0 (Zenodo 10512652, read at fetch 2026-11-12) |
+| **MoveAtlas record** | [10.5281/zenodo.25087387](https://doi.org/10.5281/zenodo.25087387) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -48,7 +49,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("push_recovery_perturbations")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

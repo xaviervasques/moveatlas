@@ -10,7 +10,7 @@
 - conditions: Parkinson's disease, overground walking, OFF and ON medication (eval-only fields group 'pd' and medication 'on'/'off'); one patient's OFF and ON records share one subject_ns, so they always sit in one fold
 - marker set: 44 markers (CLAV, STRN, C7, T10, LSHO/RSHO, elbow and wrist pairs, ASIS, PSIS, GTR, lateral and medial knee and ankle, heel, MT1, MT2, MT5) and 27 virtual points V_* that are empty in the walking trials
 - license: CC BY 4.0 (figshare 14896881 v4, read at fetch 2026-11-12) ; redistribution: yes
-- tier: host_copy_ok_with_attribution (portal tier 1); access case recipe until a MoveAtlas record is published
+- tier: host_copy_ok_with_attribution (portal tier 1); access case hosted: MoveAtlas record 10.5281/zenodo.25087488 (published December 2026)
 - access: direct_download (fetch_open_mocap.py fetch --only shida_pd_gait)
 - link: https://doi.org/10.6084/m9.figshare.14896881.v4
 - DOI: 10.6084/m9.figshare.14896881.v4

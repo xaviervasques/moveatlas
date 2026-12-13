@@ -30,6 +30,12 @@ import moveatlas
 REPO = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(REPO, "export", "zenodo_staging")
 ZENODO_CAP = 50e9
+# Records above the default 50 GB per record that still go to Zenodo: the
+# account's additional storage allowance (up to 150 GB, distributed across
+# drafts through "Manage storage" in the draft's Files section;
+# help.zenodo.org/docs/deposit/manage-quota/, read 2026-12-11) covers them.
+# The owner raises the draft's quota to this size before its files upload.
+ZENODO_EXTENDED = {"seizeit2": 80e9}
 
 # Zenodo licence ids, every one checked against
 # https://zenodo.org/api/vocabularies/licenses on 2026-09-09.
@@ -77,7 +83,19 @@ LICENSE_IDS = [
     ("open supplementary", "other-open"),
     ("free-use with attribution", "other-open"),
     ("free (", "other-open"),
+    # Program terms without a licence instrument, open under the release
+    # rules (docs/license_matrix.csv): the condition they carry is written
+    # into the record description by LICENCE_CONDITIONS below.
+    ("cmu graphics lab motion capture database terms", "other-open"),
 ]
+
+# Conditions of a source's terms that must travel with every copy, written
+# into the public description of the record (2026-12-11).
+LICENCE_CONDITIONS = {
+    "cmu_mocap": "The source terms allow copying, modification and "
+                 "redistribution, and forbid resale of the data, even in "
+                 "converted form; that condition applies to this record.",
+}
 
 
 def license_id(text):
@@ -306,7 +324,7 @@ def main():
             print(f"  {r['id']:28s} SKIP   raw-only and "
                   f"{size/1e9:.2f} GB > fallback cap (ingest first)")
             continue
-        target = "zenodo" if size <= ZENODO_CAP else "hf"
+        target = "zenodo" if size <= ZENODO_EXTENDED.get(r["id"], ZENODO_CAP) else "hf"
         d = os.path.join(OUT, r["id"])
         os.makedirs(d, exist_ok=True)
         # a hand-written provenance paragraph (recipe, unit caveats,
@@ -357,7 +375,9 @@ def main():
             f"<p>MoveAtlas harmonized release: <b>{html.escape(name, quote=False)}</b> "
             f"(dataset id: {r['id']}, family: {r['family']}).</p>"
             + body +
-            f"<p>Source licence: {lic_public}. Taxonomy cells: "
+            f"<p>Source licence: {lic_public}. "
+            + (LICENCE_CONDITIONS[r["id"]] + " " if r["id"] in LICENCE_CONDITIONS else "")
+            + f"Taxonomy cells: "
             f"{r['moveatlas_cells']}.{subj_txt}</p>"
             + issues_html +
             f"<p>Load it with the MoveAtlas package:</p>"
