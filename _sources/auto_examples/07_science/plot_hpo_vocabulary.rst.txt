@@ -133,17 +133,17 @@ ingestion), and how many descendants each cell inherits.
 
  .. code-block:: none
 
-        hpo_id                name moamb_cells
-    HP:0001332            Dystonia          A4
-    HP:0001304    Torsion dystonia          A4
-    HP:0001336           Myoclonus          A2
-    HP:0001337              Tremor          A1
-    HP:0002072              Chorea          A7
-    HP:0002268 Paroxysmal dystonia          A4
-    HP:0002304            Akinesia          B4
-    HP:0002305           Athetosis          A6
-    HP:0002375         Hypokinesia          B3
-    HP:0002451       Limb dystonia          A4
+        hpo_id                name moveatlas_cells
+    HP:0001332            Dystonia              A4
+    HP:0001304    Torsion dystonia              A4
+    HP:0001336           Myoclonus              A2
+    HP:0001337              Tremor              A1
+    HP:0002072              Chorea              A7
+    HP:0002268 Paroxysmal dystonia              A4
+    HP:0002304            Akinesia              B4
+    HP:0002305           Athetosis              A6
+    HP:0002375         Hypokinesia              B3
+    HP:0002451       Limb dystonia              A4
 
 
 
@@ -151,7 +151,7 @@ ingestion), and how many descendants each cell inherits.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.089 seconds)
+   **Total running time of the script:** (0 minutes 0.095 seconds)
 
 
 .. _sphx_glr_download_auto_examples_07_science_plot_hpo_vocabulary.py:

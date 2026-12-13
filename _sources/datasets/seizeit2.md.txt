@@ -82,7 +82,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-eeg">eeg</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>seizeit2</code>
+<span class="ma-fam ma-eeg">eeg</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>seizeit2</code>
 
 <span class="ma-tag">Epilepsy</span><span class="ma-tag">Myoclonus</span><span class="ma-tag">Inertial (IMU)</span><span class="ma-tag">EMG</span><span class="ma-tag">EEG</span>
 
@@ -92,6 +92,7 @@
 | **Subjects** | 125 |
 | **Status** | harmonized (2026-08-24) |
 | **License** | CC0 (verified in dataset_description.json) |
+| **MoveAtlas record** | [10.5281/zenodo.25093252](https://doi.org/10.5281/zenodo.25093252) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -100,7 +101,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("seizeit2")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

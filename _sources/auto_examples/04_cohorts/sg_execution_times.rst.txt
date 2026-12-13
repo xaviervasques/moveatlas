@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:01.042** total execution time for 2 files **from auto_examples/04_cohorts**:
+**00:01.034** total execution time for 2 files **from auto_examples/04_cohorts**:
 
 .. container::
 
@@ -33,8 +33,8 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_04_cohorts_plot_single_subject.py` (``plot_single_subject.py``)
-     - 00:00.589
+     - 00:00.569
      - 0.0
    * - :ref:`sphx_glr_auto_examples_04_cohorts_plot_patients_vs_controls.py` (``plot_patients_vs_controls.py``)
-     - 00:00.453
+     - 00:00.466
      - 0.0

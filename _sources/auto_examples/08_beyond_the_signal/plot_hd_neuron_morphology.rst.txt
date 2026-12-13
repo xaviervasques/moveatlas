@@ -219,7 +219,7 @@ descriptive measurement over every reconstruction of both groups
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.568 seconds)
+   **Total running time of the script:** (0 minutes 3.710 seconds)
 
 
 .. _sphx_glr_download_auto_examples_08_beyond_the_signal_plot_hd_neuron_morphology.py:

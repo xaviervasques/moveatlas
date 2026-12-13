@@ -50,12 +50,12 @@ table a paper's Table 1 starts from, and two honest descriptive views.
 
  .. code-block:: none
 
-                        dataset                    subject_ns  ...    fps        group
-    0  stroke_gait_vancriekinge  stroke_gait:able_bodied:S001  ...  100.0  able_bodied
-    1  stroke_gait_vancriekinge  stroke_gait:able_bodied:S001  ...  100.0  able_bodied
-    2  stroke_gait_vancriekinge  stroke_gait:able_bodied:S001  ...  100.0  able_bodied
-    3  stroke_gait_vancriekinge  stroke_gait:able_bodied:S001  ...  100.0  able_bodied
-    4  stroke_gait_vancriekinge  stroke_gait:able_bodied:S002  ...  100.0  able_bodied
+                        dataset  ...        group
+    0  stroke_gait_vancriekinge  ...  able_bodied
+    1  stroke_gait_vancriekinge  ...  able_bodied
+    2  stroke_gait_vancriekinge  ...  able_bodied
+    3  stroke_gait_vancriekinge  ...  able_bodied
+    4  stroke_gait_vancriekinge  ...  able_bodied
 
     [5 rows x 7 columns]
 
@@ -186,7 +186,7 @@ subjects is why MoveAtlas scores with balanced accuracy by default.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.453 seconds)
+   **Total running time of the script:** (0 minutes 0.466 seconds)
 
 
 .. _sphx_glr_download_auto_examples_04_cohorts_plot_patients_vs_controls.py:

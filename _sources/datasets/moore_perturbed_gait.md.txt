@@ -31,7 +31,7 @@
 </script>
 ```
 
-<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-recipe">recipe</span>&nbsp; <code>moore_perturbed_gait</code>
+<span class="ma-fam ma-pose">pose</span>&nbsp; <span class="ma-badge ma-harmonized">harmonized</span>&nbsp; <span class="ma-badge ma-hosted">hosted</span>&nbsp; <code>moore_perturbed_gait</code>
 
 <span class="ma-tag">Normal adult movement</span><span class="ma-tag">Pose / video</span><span class="ma-tag">Plantar force</span><span class="ma-tag">EMG</span>
 
@@ -42,6 +42,7 @@
 | **Ages** | 19-32 y |
 | **Status** | acquired (2026-11-12) |
 | **License** | CC0 1.0 (Zenodo 13030, read at fetch 2026-11-12) |
+| **MoveAtlas record** | [10.5281/zenodo.25087304](https://doi.org/10.5281/zenodo.25087304) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 
@@ -50,7 +51,7 @@ Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
 ```python
 import moveatlas
 ds = moveatlas.dataset("moore_perturbed_gait")
-ds.info   # recipe: get_data() explains the route
+records, meta = ds.get_data()
 ```
 
 ## License and access

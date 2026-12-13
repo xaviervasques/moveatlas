@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -27,23 +26,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="_static/documentation_options.js?v=965fac30"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +50,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'statistics';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -59,6 +58,7 @@
     <link rel="next" title="Datasets" href="dataset_summary.html" />
     <link rel="prev" title="MoveAtlas" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -108,7 +108,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -149,7 +149,7 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Corpus statistics
   </a>
 </li>
@@ -266,7 +266,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -277,15 +277,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -296,7 +296,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -305,7 +305,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -319,7 +319,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -336,7 +336,7 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Corpus statistics
   </a>
 </li>
@@ -445,15 +445,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -493,7 +493,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Corpus statistics</span></li>
@@ -524,13 +524,13 @@ Regenerate with <code class="docutils literal notranslate"><span class="pre">pyt
 <section id="the-harmonized-corpus-at-a-glance">
 <h2>The harmonized corpus at a glance<a class="headerlink" href="#the-harmonized-corpus-at-a-glance" title="Link to this heading">#</a></h2>
 <table class="table"><thead><tr><th>Family</th><th>Datasets ingested</th><th>Subjects</th><th>Records</th><th>Hours</th></tr></thead><tbody>
-<tr><td><b>pose</b></td><td>12</td><td>27,702</td><td>178,455</td><td>204</td></tr>
+<tr><td><b>pose</b></td><td>25</td><td>28,111</td><td>190,409</td><td>293</td></tr>
 <tr><td><b>imu</b></td><td>20</td><td>1,695</td><td>33,703</td><td>16,747</td></tr>
 <tr><td><b>emg</b></td><td>11</td><td>622</td><td>8,251</td><td>11,382</td></tr>
 <tr><td><b>eeg</b></td><td>8</td><td>566</td><td>3,634</td><td>11,996</td></tr>
 <tr><td><b>force</b></td><td>6</td><td>2,943</td><td>78,194</td><td>55</td></tr>
 <tr><td><b>silhouette</b></td><td>2</td><td>130</td><td>226</td><td>5</td></tr>
-<tr><td><b>total</b></td><td>59</td><td>33,658</td><td>302,463</td><td>40,389</td></tr>
+<tr><td><b>total (distinct)</b></td><td>59</td><td>33,077</td><td>314,417</td><td>40,478</td></tr>
 </tbody></table><a class="only-light reference internal image-reference" href="_images/corpus_overview.png"><img alt="Hours and records per family" class="only-light" src="_images/corpus_overview.png" style="width: 100%;" />
 </a>
 <a class="only-dark reference internal image-reference" href="_images/corpus_overview_dark.png"><img alt="Hours and records per family" class="only-dark" src="_images/corpus_overview_dark.png" style="width: 100%;" />
@@ -557,8 +557,8 @@ each family it feeds, so the per-family dataset counts sum higher).
 The full catalogue holds 184: the remainder splits into
 pointer-tier sets used through their original access routes, aux
 tables, and documented barriers; see <a class="reference internal" href="dataset_summary.html"><span class="doc">Datasets</span></a>.</p></li>
-<li><p><strong>What is downloadable</strong>: 122,303 of the 314,417 records
-(36 datasets) are served from the 54
+<li><p><strong>What is downloadable</strong>: 139,911 of the 314,417 records
+(50 datasets) are served from the 68
 published MoveAtlas records; 174,506 (9
 datasets, chiefly the large healthy 3D pose bases and the licence-held
 clinical sets) are harmonized on the ingestion machine only and are
@@ -627,11 +627,11 @@ these cells.</p>
 <tr><td><b>A6 Athetosis</b></td><td><b>2</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td></tr>
 <tr><td><b>A7 Chorea</b></td><td><b>3</b> <span class="ma-count-note">(2)</span></td><td><b>3</b> <span class="ma-count-note">(1)</span></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td><b>1</b></td><td></td><td></td><td>10</td></tr>
 <tr><td><b>A8 Ballismus</b></td><td><b>3</b></td><td></td><td></td><td></td><td></td><td><b>1</b></td><td></td><td></td><td><b>1</b></td><td></td><td></td><td></td><td>4</td></tr>
-<tr><td><b>B1 Rigidity</b></td><td><b>1</b></td><td><b>13</b> <span class="ma-count-note">(5)</span></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td><b>5</b> <span class="ma-count-note">(3)</span></td><td></td><td></td><td><b>6</b></td><td><b>5</b> <span class="ma-count-note">(2)</span></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>1</b></td><td></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td>24</td></tr>
-<tr><td><b>B2 Bradykinesia</b></td><td><b>7</b></td><td><b>13</b> <span class="ma-count-note">(10)</span></td><td><b>3</b></td><td><b>5</b></td><td><b>4</b></td><td><b>1</b></td><td><b>5</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>2</b> <span class="ma-count-note">(0)</span></td><td></td><td><b>7</b> <span class="ma-count-note">(6)</span></td><td><b>2</b> <span class="ma-count-note">(0)</span></td><td>38</td></tr>
-<tr><td><b>B3 Hypokinesia</b></td><td><b>2</b></td><td><b>9</b> <span class="ma-count-note">(7)</span></td><td></td><td></td><td><b>2</b></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td></td><td>14</td></tr>
-<tr><td><b>B4 Akinesia</b></td><td></td><td><b>8</b> <span class="ma-count-note">(1)</span></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>3</b> <span class="ma-count-note">(1)</span></td><td></td><td></td><td></td><td><b>3</b> <span class="ma-count-note">(1)</span></td><td></td><td></td><td></td><td></td><td>12</td></tr>
-<tr><td><b>B5 Freezing of gait</b></td><td><b>1</b></td><td><b>8</b> <span class="ma-count-note">(7)</span></td><td><b>1</b></td><td><b>3</b></td><td></td><td></td><td><b>2</b></td><td></td><td></td><td></td><td></td><td></td><td>11</td></tr>
+<tr><td><b>B1 Rigidity</b></td><td><b>1</b></td><td><b>14</b> <span class="ma-count-note">(6)</span></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td><b>5</b> <span class="ma-count-note">(3)</span></td><td></td><td></td><td><b>6</b></td><td><b>5</b> <span class="ma-count-note">(2)</span></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td>25</td></tr>
+<tr><td><b>B2 Bradykinesia</b></td><td><b>8</b></td><td><b>13</b> <span class="ma-count-note">(10)</span></td><td><b>3</b></td><td><b>5</b></td><td><b>5</b></td><td><b>1</b></td><td><b>5</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>2</b> <span class="ma-count-note">(0)</span></td><td></td><td><b>8</b> <span class="ma-count-note">(7)</span></td><td><b>3</b> <span class="ma-count-note">(1)</span></td><td>40</td></tr>
+<tr><td><b>B3 Hypokinesia</b></td><td><b>3</b></td><td><b>9</b> <span class="ma-count-note">(7)</span></td><td></td><td></td><td><b>3</b></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td>15</td></tr>
+<tr><td><b>B4 Akinesia</b></td><td></td><td><b>9</b> <span class="ma-count-note">(2)</span></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>3</b> <span class="ma-count-note">(1)</span></td><td></td><td></td><td></td><td><b>3</b> <span class="ma-count-note">(1)</span></td><td></td><td></td><td><b>1</b></td><td></td><td>13</td></tr>
+<tr><td><b>B5 Freezing of gait</b></td><td><b>2</b></td><td><b>8</b> <span class="ma-count-note">(7)</span></td><td><b>1</b></td><td><b>3</b></td><td><b>1</b></td><td></td><td><b>2</b></td><td></td><td></td><td></td><td></td><td><b>1</b></td><td>12</td></tr>
 </tbody></table></div></section>
 <section id="modalities-by-healthy-context-and-comorbidity">
 <h2>Modalities by healthy context and comorbidity<a class="headerlink" href="#modalities-by-healthy-context-and-comorbidity" title="Link to this heading">#</a></h2>
@@ -648,24 +648,25 @@ neurological and systemic comorbidity axes (D, E).</p>
 <th>Silhouette</th>
 <th>LFP / ECoG (invasive)</th>
 <th>MRI & imaging</th>
+<th>Voice, writing & typing</th>
 <th>any lane</th></tr></thead><tbody>
-<tr><td><b>C1 Normal adult movement</b></td><td><b>6</b></td><td><b>11</b> <span class="ma-count-note">(9)</span></td><td><b>5</b></td><td><b>1</b></td><td><b>3</b></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td>23</td></tr>
-<tr><td><b>C2 Infant development</b></td><td><b>6</b> <span class="ma-count-note">(4)</span></td><td></td><td></td><td></td><td></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td></td><td>7</td></tr>
-<tr><td><b>C3 Aging</b></td><td></td><td><b>8</b> <span class="ma-count-note">(7)</span></td><td></td><td></td><td></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td>11</td></tr>
-<tr><td><b>D1 Epilepsy</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td><b>1</b></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td></td><td></td><td></td><td>5</td></tr>
-<tr><td><b>D2 Ataxia</b></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td></tr>
-<tr><td><b>D3 Pyramidal syndromes</b></td><td><b>5</b> <span class="ma-count-note">(4)</span></td><td><b>4</b></td><td><b>1</b></td><td></td><td><b>4</b></td><td></td><td></td><td></td><td>10</td></tr>
-<tr><td><b>D4 Neuropathies</b></td><td></td><td><b>2</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td></tr>
-<tr><td><b>D5 Neurodevelopmental</b></td><td><b>1</b></td><td></td><td></td><td></td><td></td><td><b>1</b></td><td></td><td></td><td>1</td></tr>
-<tr><td><b>D6 Sleep disorders</b></td><td></td><td></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td>2</td></tr>
-<tr><td><b>D7 Functional movement disorders</b></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td></td><td></td><td></td><td>2</td></tr>
-<tr><td><b>E1 Endocrine</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
-<tr><td><b>E2 Metabolic</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
-<tr><td><b>E3 Diabetes-related</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
-<tr><td><b>E4 Musculoskeletal</b></td><td></td><td><b>2</b></td><td></td><td></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td>4</td></tr>
-<tr><td><b>E5 Dermatologic</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
-<tr><td><b>E6 Iatrogenic</b></td><td><b>1</b></td><td><b>2</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td></tr>
-<tr><td><b>E7 Psychiatric</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td><b>C1 Normal adult movement</b></td><td><b>20</b></td><td><b>13</b> <span class="ma-count-note">(11)</span></td><td><b>7</b></td><td><b>1</b></td><td><b>7</b></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td><b>1</b></td><td>38</td></tr>
+<tr><td><b>C2 Infant development</b></td><td><b>7</b> <span class="ma-count-note">(5)</span></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td></td><td></td><td>8</td></tr>
+<tr><td><b>C3 Aging</b></td><td><b>1</b></td><td><b>9</b> <span class="ma-count-note">(8)</span></td><td></td><td></td><td></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td>12</td></tr>
+<tr><td><b>D1 Epilepsy</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td><b>1</b></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td></td><td></td><td></td><td></td><td>5</td></tr>
+<tr><td><b>D2 Ataxia</b></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td></tr>
+<tr><td><b>D3 Pyramidal syndromes</b></td><td><b>5</b> <span class="ma-count-note">(4)</span></td><td><b>4</b></td><td><b>1</b></td><td></td><td><b>4</b></td><td></td><td></td><td></td><td></td><td>10</td></tr>
+<tr><td><b>D4 Neuropathies</b></td><td></td><td><b>2</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td></tr>
+<tr><td><b>D5 Neurodevelopmental</b></td><td><b>1</b></td><td></td><td></td><td></td><td></td><td><b>1</b></td><td></td><td></td><td></td><td>1</td></tr>
+<tr><td><b>D6 Sleep disorders</b></td><td></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td><b>1</b></td><td>3</td></tr>
+<tr><td><b>D7 Functional movement disorders</b></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td></td><td></td><td></td><td></td><td>2</td></tr>
+<tr><td><b>E1 Endocrine</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td><b>E2 Metabolic</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td><b>E3 Diabetes-related</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td><b>E4 Musculoskeletal</b></td><td></td><td><b>2</b></td><td></td><td></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td></td><td>4</td></tr>
+<tr><td><b>E5 Dermatologic</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td><b>E6 Iatrogenic</b></td><td><b>1</b></td><td><b>2</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td></tr>
+<tr><td><b>E7 Psychiatric</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td></tr>
 </tbody></table></div></section>
 <section id="subjects-with-several-modalities">
 <h2>Subjects with several modalities<a class="headerlink" href="#subjects-with-several-modalities" title="Link to this heading">#</a></h2>
@@ -804,28 +805,34 @@ exhaustively with <code class="docutils literal notranslate"><span class="pre">p
 </tbody></table></div></section>
 <section id="demographics-coverage">
 <h2>Demographics coverage<a class="headerlink" href="#demographics-coverage" title="Link to this heading">#</a></h2>
-<p class="ma-count-note">23 of 169 catalogued datasets document ages in the registry (verbatim below); per-record demographics (sex, anthropometrics, clinical scores) ride inside the records where the source provides them.</p>
+<p class="ma-count-note">29 of 184 catalogued datasets document ages in the registry (verbatim below); per-record demographics (sex, anthropometrics, clinical scores) ride inside the records where the source provides them.</p>
 <table class="table"><thead><tr><th>Dataset</th><th>Status</th><th>Ages (verbatim)</th></tr></thead><tbody>
 <tr><td><b>aihub_path_gait</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>elderly</td></tr>
 <tr><td><b>asdpose</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>children (ASD assessments)</td></tr>
 <tr><td><b>babypose</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>preterm neonates</td></tr>
 <tr><td><b>camcan</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>18-88 y</td></tr>
 <tr><td><b>cervical_motion_multiplanar</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>38 +/- 13 y</td></tr>
+<tr><td><b>ceti_age_kinematics</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>19-28 y and 66-75 y</td></tr>
 <tr><td><b>chop_gma_features</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>10-20 weeks post-term</td></tr>
 <tr><td><b>gait120</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>20-59 y (35.4 +/- 12.8)</td></tr>
 <tr><td><b>haspa_spasticity</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>adults</td></tr>
 <tr><td><b>ixi_mri</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>20-86 y</td></tr>
+<tr><td><b>lencioni_gait_stairs</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>6-72 y</td></tr>
 <tr><td><b>ltmm</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>65-87 y (mean 78.4)</td></tr>
 <tr><td><b>mindts_tourette</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>6-12 y</td></tr>
 <tr><td><b>mini_rgbd</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>synthetic infants</td></tr>
 <tr><td><b>mmasd</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>school-age children</td></tr>
 <tr><td><b>mobile_gaitlab</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>children (1994-2015 visits)</td></tr>
+<tr><td><b>moore_perturbed_gait</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>19-32 y</td></tr>
 <tr><td><b>nonan_gaitprint</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>56+ y (64.7 +/- 7.5)</td></tr>
 <tr><td><b>nonan_gaitprint_young</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>young adults (exact range: read the descriptor at ingestion)</td></tr>
 <tr><td><b>nordic_walking_pd</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>H&Y 1-3</td></tr>
 <tr><td><b>oulp_age</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>2-90 y</td></tr>
 <tr><td><b>physionet_multimodal_gait</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>24 +/- 5 y</td></tr>
+<tr><td><b>push_recovery_perturbations</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>20-38 y</td></tr>
+<tr><td><b>schreiber_moissenet_gait</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>19-67 y</td></tr>
 <tr><td><b>shanghai_child_gait3d</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>3-13 y</td></tr>
+<tr><td><b>shida_pd_gait</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>44-81 y</td></tr>
 <tr><td><b>sixmwt_lifespan</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>21-75 y, decade bins</td></tr>
 <tr><td><b>stroke_gait_vancriekinge</b></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td>19-85 y</td></tr>
 <tr><td><b>syrip</b></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td>infants</td></tr>
@@ -924,7 +931,7 @@ the datasets that ship a per-subject table, which the last column names.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -973,8 +980,8 @@ the datasets that ship a per-subject table, which the last column names.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1000,7 +1007,7 @@ the datasets that ship a per-subject table, which the last column names.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

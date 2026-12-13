@@ -53,7 +53,7 @@ gate). Detection masks say honestly when the walker was not found.
 
  .. code-block:: none
 
-    koa_KOA_EL_001 knee_osteoarthritis early (428, 64, 2) 49.99999999999996 fps detected 100%
+    koa_pd_nm:KOA_EL_001 knee_osteoarthritis early (428, 64, 2) 49.99999999999996 fps detected 100%
 
 
 
@@ -93,7 +93,7 @@ Eight mid-sequence contours, walking left to right.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.367 seconds)
+   **Total running time of the script:** (0 minutes 0.348 seconds)
 
 
 .. _sphx_glr_download_auto_examples_02_first_look_plot_silhouette_contours.py:

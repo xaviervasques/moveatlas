@@ -1,6 +1,17 @@
 Release notes
 =============
 
+In development (2026-12-13)
+---------------------------
+
+- Fourteen new MoveAtlas records on Zenodo: the 13 open motion-capture datasets harmonized in November
+  (ceti_age_kinematics, cmu_mocap, deepdance, horst_gait_fullbody, lencioni_gait_stairs, moore_perturbed_gait,
+  notredame_noncyclic, push_recovery_perturbations, schreiber_moissenet_gait, shida_pd_gait, style100, umons_taichi,
+  vanderzee_walking) and SeizeIT2 (72.3 GB, in two zip parts). They are now hosted: one call downloads them, and their
+  dataset pages give the record DOI. The release counts |n_published_records| records.
+- The corpus record moves to release 2 (10.5281/zenodo.25151547), which links to every dataset record; the
+  :doc:`cite` page gives its BibTeX.
+
 In development (2026-11-15)
 ---------------------------
 

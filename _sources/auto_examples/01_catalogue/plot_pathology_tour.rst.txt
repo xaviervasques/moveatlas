@@ -55,13 +55,13 @@ from two different modalities of the same disease.
 
  .. code-block:: none
 
-    36 Parkinson-cell datasets:
+    40 Parkinson-cell datasets:
                             id  family  access     subjects
-                 kaggle_spiral auxdata  recipe 408 images (
+                 kaggle_spiral auxdata  recipe 204 images, 
                     nqmitcsxpd auxdata  hosted ~85 publishe
                tappy_keystroke auxdata  hosted    227 users
             uci_parkinson_voix auxdata  hosted 31 (195 reco
-       pd_meg_stn_lfp_ds004998     eeg  hosted           20
+       pd_meg_stn_lfp_ds004998     eeg  recipe           20
        pd_walking_eeg_ds007526     eeg  hosted          144
           pd_rest_eeg_ds004584     eeg  hosted          149
       clinical_gait_multipatho     imu  hosted unresolved f
@@ -74,7 +74,7 @@ from two different modalities of the same disease.
              physionet_gaitpdb     imu  hosted          165
                    weargait_pd     imu  hosted          185
                        care_pd    pose  recipe          362
-            hubu_fis_fingertap    pose  hosted not stated (
+            hubu_fis_fingertap    pose  recipe not stated (
                      koa_pd_nm    pose  recipe           96
                       li_taati    pose  hosted         ~135
                 park_fingertap    pose  hosted      unknown
@@ -82,9 +82,9 @@ from two different modalities of the same disease.
                     foxinsight     bio barrier      >50,000
                           pdbp     bio barrier       ~4,298
             accel_fluctuations     imu barrier      unknown
-          oxford_stn_onoff_dbs     eeg  hosted          ~16
-        dandi_pd_macaque_units     bio  hosted   2 macaques
-           dandi_m1_mptp_units     bio  hosted   2 macaques
+          oxford_stn_onoff_dbs     eeg  recipe          ~16
+        dandi_pd_macaque_units     bio  recipe   2 macaques
+           dandi_m1_mptp_units     bio  recipe   2 macaques
     pd_rest_eeg_onoff_ds002778     eeg  hosted          ~32
                aihub_path_gait     imu barrier          500
                       pearl_pd     imu  recipe             
@@ -93,6 +93,10 @@ from two different modalities of the same disease.
                      newhandpd auxdata  recipe           92
                          pahaw auxdata barrier           75
             uci_spiral_isenkul auxdata  recipe           77
+          opensim_wrist_tremor     emg  recipe            5
+                psp_msa_vowels auxdata  recipe             
+          dryad_stn_kinematics     eeg  recipe             
+                 shida_pd_gait    pose  hosted           26
 
 
 
@@ -117,7 +121,7 @@ fetch from their original home; barriers document why not.
 
  .. code-block:: none
 
-    {'hosted': 22, 'recipe': 8, 'barrier': 6}
+    {'hosted': 18, 'recipe': 16, 'barrier': 6}
 
 
 
@@ -205,7 +209,7 @@ cell filter is the whole query language.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.852 seconds)
+   **Total running time of the script:** (0 minutes 1.330 seconds)
 
 
 .. _sphx_glr_download_auto_examples_01_catalogue_plot_pathology_tour.py:

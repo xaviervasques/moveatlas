@@ -50,7 +50,7 @@ like when a dataset cannot be downloaded.
 
  .. code-block:: none
 
-    170 datasets
+    184 datasets
 
 
 
@@ -77,7 +77,7 @@ private tier.
 
  .. code-block:: none
 
-    {'hosted': 77, 'recipe': 59, 'barrier': 34}
+    {'hosted': 68, 'recipe': 82, 'barrier': 34}
 
 
 
@@ -142,8 +142,8 @@ Filter helpers: one family at a time.
     gait120                      hosted     C1; M1, M5
     ninapro                      recipe     C1; M5
     physionet_semg_walking       hosted     C1; M5
-    nordic_walking_pd            recipe     B2; M2 M3 M4
-    opensim_wrist_tremor         recipe     A2 B1; M2 M4
+    nordic_walking_pd            recipe     B2; M1 M3 M5
+    opensim_wrist_tremor         recipe     A1; B2 context; M2 M5
 
 
 
@@ -216,8 +216,8 @@ Pathological vs healthy-only datasets, at a glance.
 
  .. code-block:: none
 
-    118 datasets carry at least one pathology cell;
-    43 are healthy/modality-only (the pretraining socle and lifespan references)
+    124 datasets carry at least one pathology cell;
+    52 are healthy/modality-only (the pretraining socle and lifespan references)
 
 
 

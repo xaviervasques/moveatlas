@@ -153,7 +153,7 @@ precisely to keep that honest.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.470 seconds)
+   **Total running time of the script:** (0 minutes 4.361 seconds)
 
 
 .. _sphx_glr_download_auto_examples_07_science_plot_multi_cohort_cadence.py:
