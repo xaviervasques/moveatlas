@@ -128,3 +128,15 @@ style100,"CC BY 4.0 (Zenodo 8127870, read at fetch 2026-11-12)",yes,host_copy_ok
 sign_language_mocap_archive,"CC BY 4.0 applied: the Zenodo snapshot 24149408 states CC BY 4.0, the GitHub repository states CC0-1.0 (read at fetch 2026-11-12); the stricter, attribution-requiring CC BY 4.0 is applied","yes (with attribution, CC BY 4.0 applied)",host_copy_ok_with_attribution
 vanderzee_walking,"CC0 1.0 (figshare collection 10.6084/m9.figshare.c.5897423, read at fetch 2026-11-12)",yes,host_copy_ok_with_attribution
 anny_body_model,"code Apache-2.0 and model data CC0 1.0 (the MakeHuman assets it ships); Anny 0.6.2, NAVER LABS Europe, read at its release 2026-10-26: the body model of the MD_FM synthetic patient and of the movement gallery, not a dataset of the atlas; the gallery's movements are generated (no motion-capture take, no SMPL family model) and ship as joint positions under CC BY 4.0","yes (the gallery ships joint positions only: no mesh, shape coefficient or model array)",host_copy_ok_with_attribution
+glut1ds_gait,"CC BY 4.0 (Zenodo 13885693 metadata, read 2026-12-14); files restricted, access by request",no (files restricted),pointer_only
+cerebral_vasoreg_diabetes,"CC BY 4.0 (PhysioNet, read 2026-12-14; re-verify at fetch)",unknown (re-verify at fetch),VERIFY_BEFORE_PORTAL
+cerebral_perfusion_diabetes,"CC BY 4.0 (PhysioNet, read 2026-12-14; re-verify at fetch)",unknown (re-verify at fetch),VERIFY_BEFORE_PORTAL
+sacco_dn_gait_kinematics,"none stated (figshare 1574147, read 2026-12-14)",unknown (no licence stated),VERIFY_BEFORE_PORTAL
+manchester_plantar_stress,"CC BY 4.0 (Mendeley Data nxfswyw7zz, read 2026-12-14; re-verify at fetch)",unknown (re-verify at fetch),VERIFY_BEFORE_PORTAL
+ieee_dpn_gait_ecg,"CC BY (IEEE DataPort, read 2026-12-14); subscription required, features only",no (subscription; raw signals by request),pointer_only
+psorcast_inclinic,"none stated (Synapse syn26840742 and NYU Data Catalog 10718, read 2026-12-14)",unknown (no licence stated),VERIFY_BEFORE_PORTAL
+hrv_acc_psychosis,"CC BY 4.0 (Zenodo 21886112, read 2026-12-14; re-verify at fetch)",unknown (re-verify at fetch),VERIFY_BEFORE_PORTAL
+diapason_ssd_actigraphy,"none stated (Zenodo 6651539 and 8186103, read 2026-12-14); restricted, by application",no (restricted),pointer_only
+androids_depression_corpus,"no licence; terms: academic non-commercial use, no further distribution (read 2026-12-14)",no (terms forbid redistribution),pointer_only
+modma_audio,UK Data Service End User Licence for the speech archive (read 2026-12-14),no (end user licence),pointer_only
+bridge2ai_voice,"Bridge2AI Voice Registered Access License (PhysioNet, read 2026-12-14)",no (registered access),pointer_only

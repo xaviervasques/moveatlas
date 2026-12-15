@@ -623,8 +623,8 @@ def fig_taxonomy(T):
         ax.set_axisbelow(True)
         despine(ax, left=True)
         ax.tick_params(labelbottom=False, bottom=False)
-    fig.suptitle("Taxonomy coverage: datasets per cell, across the 83 "
-                 "catalogued datasets", fontsize=11, color=T["INK"],
+    fig.suptitle("Taxonomy coverage: datasets per cell, across the "
+                 f"{len(REGISTRY)} catalogued datasets", fontsize=11, color=T["INK"],
                  x=0.02, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     save(fig, "taxonomy_coverage", T)

@@ -154,7 +154,7 @@ uncommonvoice,auxdata,A4,M11,laryngeal dystonia,HP:0001332,n_subjects_nonnumeric
 meei_voice_db,auxdata,A4,M11,context (laryngeal disorders),HP:0001332,cell_without_keyword:A4|n_subjects_approx|license_no_spdx_token
 osf_fmd_eeg,eeg,D7,M6,functional,,license_no_spdx_token
 osf_fmd_kinematics,imu,D7,M2,functional,,n_subjects_empty|license_no_spdx_token
-obf_psychiatric,imu,E6,M2,drug-exposed context,,keyword_without_cell:E7(psychiatric)|license_token:CC-BY-4.0
+obf_psychiatric,imu,E7|E6,M2,"major depression, bipolar disorder, schizophrenia, ADHD|drug-exposed context",,license_token:CC-BY-4.0
 mobile_gaitlab,pose,D3|C1,M1,cerebral palsy,,license_token:CC-BY-NC|license_multiple_tokens:CC-BY-NC/Apache-2.0
 leuven_cp_gait,pose,D3,M1|M3,cerebral palsy,,license_token:CC0-1.0
 nbia_tircon,auxdata,A4,M9,genetic context,HP:0001332,n_subjects_approx|license_no_spdx_token
@@ -184,3 +184,15 @@ notredame_noncyclic,pose,C1,M1|M3,,,license_token:CC-BY-4.0|license_multiple_tok
 style100,pose,C1,M1,,,license_token:CC-BY-4.0
 sign_language_mocap_archive,pose,C1,M1,catalogue only,,license_token:CC-BY-4.0|license_multiple_tokens:CC-BY-4.0/CC0-1.0
 vanderzee_walking,pose,C1,M1,,,license_token:CC0-1.0
+glut1ds_gait,imu,E2|C1,M2,"GLUT1 deficiency syndrome, an inborn error of brain glucose transport|healthy controls",,n_subjects_nonnumeric|license_token:CC-BY-4.0
+cerebral_vasoreg_diabetes,imu,E3|C3,M3,"type 2 diabetes, 37|controls aged 55-75, 49",,n_subjects_nonnumeric|license_token:CC-BY-4.0
+cerebral_perfusion_diabetes,imu,E3|C3,M3,"type 2 diabetes, 70|controls aged 50-85, 70",,keyword_without_cell:D4(neuropathy)|n_subjects_nonnumeric|license_token:CC-BY-4.0
+sacco_dn_gait_kinematics,pose,E3|D4|C1,M1,"diabetes with and without neuropathy, 47|diabetic neuropathy, mild and severe|controls, 13",,n_subjects_nonnumeric|license_no_spdx_token
+manchester_plantar_stress,imu,E3|C1,M3,"diabetes without ulcer history, 10|healthy, 10",,n_subjects_nonnumeric|license_token:CC-BY-4.0
+ieee_dpn_gait_ecg,imu,E3|D4|C1,M2|M3,diabetic peripheral and cardiac autonomic neuropathy|diabetic peripheral neuropathy|participants without neuropathy,,n_subjects_nonnumeric|license_token:CC-BY
+psorcast_inclinic,imu,E5|E4|C1,M2,"psoriatic arthritis, 79; psoriasis, 16|context (inflammatory arthritis)|healthy controls, 9",,n_subjects_nonnumeric|license_no_spdx_token
+hrv_acc_psychosis,imu,E7|C1,M2,"schizophrenia or bipolar disorder, psychiatric ward inpatients, 30|healthy, 30",,n_subjects_nonnumeric|license_token:CC-BY-4.0
+diapason_ssd_actigraphy,imu,E7|E6|C1,M2,"schizophrenia spectrum disorders, residential and outpatient|context (antipsychotic exposure recorded)|matched healthy controls",,keyword_without_cell:D6(sleep)|n_subjects_nonnumeric|license_no_spdx_token
+androids_depression_corpus,auxdata,E7|C1,M11,"depression, diagnosed patients|controls",,n_subjects_nonnumeric|license_no_spdx_token
+modma_audio,auxdata,E7|C1,M11,"major depressive disorder, outpatients, 23|controls, 29",,n_subjects_nonnumeric|license_token:CC-BY-4.0
+bridge2ai_voice,auxdata,E7,M11,mood and psychiatric disorder cohort,,n_subjects_nonnumeric|license_no_spdx_token

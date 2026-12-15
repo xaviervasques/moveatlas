@@ -143,7 +143,7 @@ DOCS = [
     # the hunts, as the search trail behind the absences ledger
     "HUNT_2026-09-01.md", "HUNT_ANIMAL_2026-09-01.md",
     "HUNT_CLOSING_2026-09-04.md", "HUNT_DEEPDIVE_2026-09-05.md",
-    "HUNT_EUROMOV_2026-09-02.md",
+    "HUNT_EUROMOV_2026-09-02.md", "HUNT_COMORBIDITY_2026-12-14.md",
     # generated indexes and machine-readable tables
     "datasets_index.csv", "license_matrix.csv", "taxonomy_map.csv",
     "hpo_movement_terms.csv", "mask_statistics.csv", "registry_cells.csv",
@@ -1103,6 +1103,7 @@ def write_gitignore(out):
 def write_report(out, shipped):
     by_area = {}
     for p in shipped:
+        p = p.replace("\\", "/")  # Windows paths: count by top-level folder there too
         area = p.split("/")[0] if "/" in p else "(root)"
         by_area[area] = by_area.get(area, 0) + 1
     lines = [

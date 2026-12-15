@@ -157,3 +157,30 @@ tier) - the A1 desert has one oasis.
   EXACTLY ONE place on earth (DABI 1UH3NS119844, gated); invasive
   movement-disorder ephys lives in DABI and Dryad, NOT in OpenNeuro/
   EBRAINS/GIN.
+
+## Comorbidity pass of 2026-12-14 (the last pass before the freeze of 2026-12-14)
+
+Full report: docs/HUNT_COMORBIDITY_2026-12-14.md. Revisions of the absences above:
+- E1 endocrine: absence CONFIRMED (thyroid tremor, hyperthyroidism, hypothyroidism,
+  acromegaly).
+- E2 metabolic: Wilson disease absence CONFIRMED; REVISED for the cell: GLUT1
+  deficiency syndrome inertial gait (Zenodo 10.5281/zenodo.13885693, restricted files).
+- E3 diabetes-related: absence for diabetic neuropathy gait WITHDRAWN: PhysioNet
+  in-shoe pressure and balance databases of type 2 diabetes, the Sacco figshare
+  kinematics record and two Mendeley in-shoe stress records exist; three predate the
+  August search. DFN-DS still unreleased: WATCH LIST.
+- E5 dermatological: first searched; Psorcast In-Clinic Validation (Synapse
+  syn26840742) is eligible; nocturnal scratching, systemic sclerosis, epidermolysis
+  bullosa and burn contracture stay absent.
+- E7 psychiatric: catatonia absence CONFIRMED; REVISED for the cell: DEPRESJON,
+  PSYKOSE, HYPERAKTIV, OBF-Psychiatric, HRV-ACC (open actigraphy) and gated voice or
+  video-feature corpora.
+Catalogued on 2026-12-14 at the owner's decision (12 registry rows): glut1ds_gait (E2);
+cerebral_vasoreg_diabetes, cerebral_perfusion_diabetes, sacco_dn_gait_kinematics,
+manchester_plantar_stress, ieee_dpn_gait_ecg (E3); psorcast_inclinic (E5); hrv_acc_psychosis,
+diapason_ssd_actigraphy, androids_depression_corpus, modma_audio, bridge2ai_voice (E7).
+obf_psychiatric, already catalogued, gains E7; DEPRESJON, PSYKOSE and HYPERAKTIV are its sources
+and are not catalogued separately. Left out: Mendeley 9xjbd9xnph (same study as nxfswyw7zz, content
+and n not stated on the record), the Multimodal Depression Dataset (Zenodo 14052750, population not
+described), DAIC-WOZ (labelled by a depression questionnaire, not a diagnosis, as GLOBEM).
+Only E1 endocrine stays without a catalogued dataset.

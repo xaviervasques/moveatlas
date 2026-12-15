@@ -6,7 +6,7 @@ API. MoveAtlas answers a practical question: which movement data actually
 exist for a given phenotype and modality, which of it can a stranger obtain,
 and in what shape.
 
-- **184 catalogued datasets** (173 human, 11 animal), one
+- **196 catalogued datasets** (185 human, 11 animal), one
   data card each, licence verified at acquisition time with its date.
 - **59 of them harmonized** into pose, inertial, force, surface EMG,
   EEG and silhouette records: **314,417 records** measured exhaustively.
