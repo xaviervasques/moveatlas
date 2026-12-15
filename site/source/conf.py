@@ -458,7 +458,8 @@ def _gen_taxonomy():
                      f"<td>catalogued only behind an access barrier ({covered[c]} dataset"
                      f"{'s' if covered[c] > 1 else ''})</td></tr>")
     parts.append("</tbody></table>")
-    parts.append(f"<p class=\"ma-count-note\">{len(absent)} cells with no dataset and "
+    parts.append(f"<p class=\"ma-count-note\">{len(absent)} "
+                 f"{'cell' if len(absent) == 1 else 'cells'} with no dataset and "
                  f"{len(barrier_only)} reachable only through a barrier, over "
                  f"{len(_tax.CELLS_VALID)} cells; human datasets only.</p>")
     with open(os.path.join(out_dir, "absences.html"), "w",
