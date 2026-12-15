@@ -16,6 +16,8 @@ moseq_pharmacobehavior
 nlb_mc_maze
 rat7m
 striatal_gait_6ohda
+androids_depression_corpus
+bridge2ai_voice
 cdystonia
 clinical_scales
 dbsmatchmaker
@@ -25,6 +27,7 @@ haspa_spasticity
 ilg_ataxia_tables
 kaggle_spiral
 meei_voice_db
+modma_audio
 nbia_tircon
 newhandpd
 nqmitcsxpd
@@ -90,12 +93,15 @@ aihub_path_gait
 alameda_tremor
 ankle_fog_4tu
 capture24
+cerebral_perfusion_diabetes
+cerebral_vasoreg_diabetes
 cervical_motion_multiplanar
 cis_pd
 clinical_gait_multipatho
 clinical_gait_signals_2025
 daphnet
 dataversenl_pd_ema
+diapason_ssd_actigraphy
 drummer_tremor_model
 dryad_irbd_smartphone
 dryad_pd_5imu_adl
@@ -103,12 +109,16 @@ fog_star
 gaitdb
 gaitndd
 gaitrec
+glut1ds_gait
 goodwin_smm
 hd_accel_jnet
+hrv_acc_psychosis
 iceberg_icm
+ieee_dpn_gait_ecg
 imu_inthewild_iprognosis
 kaggle_fog
 ltmm
+manchester_plantar_stress
 mendeley_et_accel
 mobilityapp_atypical
 monipar
@@ -129,6 +139,7 @@ pearl_pd
 physionet_gaitpdb
 ppmi_sensors
 ppp_radboud
+psorcast_inclinic
 real_pd
 rempark_staton
 sixmwt_lifespan
@@ -171,6 +182,7 @@ park_fingertap
 push_recovery_perturbations
 remap_open
 s3_semiology
+sacco_dn_gait_kinematics
 schreiber_moissenet_gait
 shanghai_child_gait3d
 shida_pd_gait

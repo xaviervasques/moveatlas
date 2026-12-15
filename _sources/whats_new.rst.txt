@@ -1,6 +1,17 @@
 Release notes
 =============
 
+In development (2026-12-14)
+---------------------------
+
+- Twelve datasets catalogued from the comorbidity search of 14 December 2026, for the systemic comorbidity cells
+  that had none: GLUT1 deficiency gait (metabolic); two PhysioNet studies of diabetes, diabetic neuropathy gait
+  kinematics, in-shoe plantar stress and an IEEE DataPort gait and ECG set (diabetes-related); Psorcast in-clinic
+  validation (dermatologic); HRV-ACC, the DIAPASON actigraphy, the Androids corpus, MODMA audio and Bridge2AI-Voice
+  (psychiatric). OBF-Psychiatric is now indexed to the psychiatric cell as well. They are catalogued, not
+  harmonized: their dataset pages give the source and its access route. The catalogue counts |n_catalogued|
+  datasets.
+
 In development (2026-12-13)
 ---------------------------
 
