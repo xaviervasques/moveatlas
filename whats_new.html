@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'whats_new';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -514,6 +514,18 @@
                   
   <section id="release-notes">
 <h1>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h1>
+<section id="in-development-2026-12-16">
+<h2>In development (2026-12-16)<a class="headerlink" href="#in-development-2026-12-16" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Streams that were published but not exposed now load: the pose of <code class="docutils literal notranslate"><span class="pre">gait120</span></code>, the EMG and force of
+<code class="docutils literal notranslate"><span class="pre">stroke_gait_vancriekinge</span></code>, the silhouettes of <code class="docutils literal notranslate"><span class="pre">cody_3</span></code> (<code class="docutils literal notranslate"><span class="pre">get_data(modality=...)</span></code>).</p></li>
+<li><p>Asking for a few subjects of <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint</span></code>, <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint_young</span></code> or <code class="docutils literal notranslate"><span class="pre">gait120</span></code> downloads their files
+only. <code class="docutils literal notranslate"><span class="pre">to_frame</span></code> accepts records whose source declares no sampling rate and indexes them by frame.</p></li>
+<li><p>The <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page gives the HPO anchor of each phenomenological cell and lists the cells without open data
+at the primary level; the <a class="reference internal" href="statistics.html"><span class="doc">Corpus statistics</span></a> page gives age and sex for all 59 harmonized datasets.</p></li>
+<li><p>The gallery examples on hosted datasets run from the published records, without a clone of the repository.</p></li>
+</ul>
+</section>
 <section id="in-development-2026-12-14">
 <h2>In development (2026-12-14)<a class="headerlink" href="#in-development-2026-12-14" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -581,7 +593,7 @@ recovered as the only akinesia-cell candidate). taxonomy_map.csv is
 now emitted from the registry: drift is impossible by construction.</p></li>
 <li><p>tremordb clarified: ingested as an AUX velocity asset by design
 (laser-Doppler, outside the acc/gyro contract), not missing.</p></li>
-<li><p>16 new catalogued datasets from a licence-verified gap hunt,
+<li><p>16 new catalogued datasets from a licence-verified gap search,
 including: the only open stereotypy corpora anywhere (SSBD
 annotations; Goodwin SMM accelerometry, internal-only), the first
 open dystonia MRI (OpenNeuro ds006395, CC0), pallidal single-unit
@@ -664,7 +676,7 @@ four enforced access cases (51 hosted / 17 recipe / 12 barrier /
 <li><p>Pilot dataset adapters: <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint</span></code> (41 older adults, 16-IMU),
 <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint_young</span></code> (35 young adults, same protocol),
 <code class="docutils literal notranslate"><span class="pre">gait120</span></code> (multimodal identity, EMG stream, 120 subjects),
-<code class="docutils literal notranslate"><span class="pre">cody_3</span></code> (private tier, labels eval-only).</p></li>
+<code class="docutils literal notranslate"><span class="pre">cody_3</span></code> (labels for evaluation only).</p></li>
 <li><p>Patient-level split primitive <code class="docutils literal notranslate"><span class="pre">cross_patient_folds</span></code> (leak-free by
 construction).</p></li>
 <li><p>This documentation site (pydata-sphinx-theme + sphinx-gallery), built
@@ -727,6 +739,7 @@ mouvement”). Historical documents keep the old name.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-12-16">In development (2026-12-16)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-12-14">In development (2026-12-14)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-12-13">In development (2026-12-13)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-11-15">In development (2026-11-15)</a></li>

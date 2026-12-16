@@ -64,7 +64,7 @@
 
 | | |
 |---|---|
-| **Taxonomy cells** | A7 (HD), B2 (PD), C1 (controls), D3; M3 |
+| **Taxonomy cells** | A7 (HD), B2 (PD), C1 (controls), D3 (ALS is pyramidal, not ataxic; the ataxia code was dropped, adjudication of 1 September 2026); M3 |
 | **Subjects** | 64 |
 | **Status** | harmonized |
 | **License** | ODC-By 1.0 (Open Data Commons Attribution License v1.0, stated on the PhysioNet page, read 2026-09-16) |
@@ -116,7 +116,7 @@ The dataset's card, factual lines; the full card with its verification dates, do
 
 - **dataset**: gaitndd
 - **family**: imu
-- **MoveAtlas cells**: A7 (HD), B2 (PD), C1 (controls), D3; M3
+- **MoveAtlas cells**: A7 (HD), B2 (PD), C1 (controls), D3 (ALS is pyramidal, not ataxic; the ataxia code was dropped, adjudication of 1 September 2026); M3
 - **population**: 16 controls + 15 PD + 20 Huntington + 13 ALS
 - **n_subjects**: 64
 - **signal**: force-sensitive resistor gait series

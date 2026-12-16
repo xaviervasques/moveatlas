@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,13 +51,13 @@
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/02_first_look/plot_eeg_channels';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Every record is a DataFrame away" href="plot_dataframes.html" />
-    <link rel="prev" title="Silhouettes: the privacy-preserving face of clinical video" href="plot_silhouette_contours.html" />
+    <link rel="prev" title="Silhouettes: clinical video without the image" href="plot_silhouette_contours.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -483,7 +483,7 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">First look at the data</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="plot_getting_started.html">Getting started: load a hosted dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_silhouette_contours.html">Silhouettes: the privacy-preserving face of clinical video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">EEG during movement protocols</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_dataframes.html">Every record is a DataFrame away</a></li>
 </ul>
@@ -514,10 +514,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
 </ul>
 </details></li>
@@ -602,40 +602,42 @@ to download the full example code.</p>
 harmonized to the canonical EEG contract: signal in microvolts at the
 native 250 Hz, channel sites from the source headers, bad channels
 carried explicitly.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
-</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas</span><span class="nn">.</span><span class="nn">datasets</span><span class="nn">.</span><span class="nn">base</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-moveatlas-datasets-base sphx-glr-backref-type-py-function reference internal" href="../../api.html#moveatlas.datasets.base.load_record" title="moveatlas.datasets.base.load_record"><span class="n">load_record</span></a><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas</span><span class="nn">.</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="nn">store</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">LocalStore</span></a><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">LocalStore</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">rec</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moveatlas-datasets-base sphx-glr-backref-type-py-function reference internal" href="../../api.html#moveatlas.datasets.base.load_record" title="moveatlas.datasets.base.load_record"><span class="n">load_record</span></a><span class="p">(</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="w">
-</span>    <span class="s2">&quot;</span><span class="s2">datasets/eeg/pd_walking_eeg_ds007526/processed/canonical_eeg/</span><span class="s2">&quot;</span><span class="w">
-</span>    <span class="s2">&quot;</span><span class="s2">pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-001__rest.pkl</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">subject_ns</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">task</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">signal</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span><span class="w">
-</span>      <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">fps</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Hz,</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">first channels:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">channels</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.datasets.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_record</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_store</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">open_store</span><span class="p">()</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="n">load_record</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">path</span><span class="p">(</span>
+    <span class="s2">"datasets/eeg/pd_walking_eeg_ds007526/processed/canonical_eeg/"</span>
+    <span class="s2">"pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-001__rest.pkl"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"subject_ns"</span><span class="p">],</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"task"</span><span class="p">],</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span>
+      <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">],</span> <span class="s2">"Hz,"</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first channels:"</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"channels"</span><span class="p">][:</span><span class="mi">8</span><span class="p">])</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>pd_walking_eeg_ds007526:sub-001 rest (60964, 60) 250.0 Hz, uV
 first channels: [{'site': 'F10', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'AF4', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'F2', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'FCZ', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'FP2', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'FZ', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'FC1', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'AFZ', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}]
 </pre></div>
 </div>
 <p>A ten-second stack of the first eight channels, mean-centered.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fs</span> <span class="o">=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">fps</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
-</span><span class="n">sl</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">fs</span><span class="p">)</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="mi">20</span> <span class="o">*</span> <span class="n">fs</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">signal</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="n">sl</span><span class="p">]</span> <span class="o">/</span> <span class="n">fs</span><span class="w">
-</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="n">v</span> <span class="o">=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">signal</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="n">sl</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">signal</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="n">sl</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">120</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="w">
-</span>    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">120</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">channels</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span><span class="w">
-</span>            <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">time (s)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">8 of 60 channels at rest (offsets 120 uV)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_eeg_channels_001.png" srcset="../../_images/sphx_glr_plot_eeg_channels_001.png" alt="8 of 60 channels at rest (offsets 120 uV)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.163 seconds)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fs</span> <span class="o">=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]</span>
+<span class="n">sl</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">fs</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">20</span> <span class="o">*</span> <span class="n">fs</span><span class="p">))</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="n">sl</span><span class="p">]</span> <span class="o">/</span> <span class="n">fs</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">][</span><span class="n">sl</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">][</span><span class="n">sl</span><span class="p">,</span> <span class="n">k</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">120</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">120</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"channels"</span><span class="p">][</span><span class="n">k</span><span class="p">]),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time (s)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"8 of 60 channels at rest (offsets 120 uV)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+<img src="../../_images/sphx_glr_plot_eeg_channels_001.png" srcset="../../_images/sphx_glr_plot_eeg_channels_001.png" alt="8 of 60 channels at rest (offsets 120 uV)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.177 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-02-first-look-plot-eeg-channels-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/a8486b40e1dd1346198e62ef1b4f8a58/plot_eeg_channels.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_eeg_channels.ipynb</span></code></a></p>
@@ -666,7 +668,7 @@ first channels: [{'site': 'F10', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Silhouettes: the privacy-preserving face of clinical video</p>
+        <p class="prev-next-title">Silhouettes: clinical video without the image</p>
       </div>
     </a>
     <a class="right-next"

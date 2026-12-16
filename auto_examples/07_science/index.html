@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,12 +51,12 @@
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/07_science/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="The label vocabulary: HPO movement terms mapped to the taxonomy" href="plot_hpo_vocabulary.html" />
+    <link rel="next" title="Clinical scales are data too: a botulinum-toxin trial in dystonia" href="plot_clinical_scales.html" />
     <link rel="prev" title="Gait events and stride-time variability: the classic Parkinson marker" href="../06_signal_analysis/plot_gait_events_variability.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -483,7 +483,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../02_first_look/index.html">First look at the data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_getting_started.html">Getting started: load a hosted dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: the privacy-preserving face of clinical video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_eeg_channels.html">EEG during movement protocols</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record is a DataFrame away</a></li>
 </ul>
@@ -514,10 +514,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Ready-to-run science</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
 </ul>
 </details></li>
@@ -591,18 +591,18 @@
   <section id="ready-to-run-science">
 <span id="sphx-glr-auto-examples-07-science"></span><h1>Ready-to-run science<a class="headerlink" href="#ready-to-run-science" title="Link to this heading">#</a></h1>
 <p>Descriptive studies across cohorts, pathologies, scales and vocabularies.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas anchors its labels to the Human Phenotype Ontology: every movement-abnormality term under HP:0100022, with its depth, parents and the taxonomy cells it maps to. This is the vocabulary of rule R2 (weak supervision) and it is data anyone can browse."><img alt="" src="../../_images/sphx_glr_plot_hpo_vocabulary_thumb.png" />
-<p><a class="reference internal" href="plot_hpo_vocabulary.html"><span class="doc">The label vocabulary: HPO movement terms mapped to the taxonomy</span></a></p>
-  <div class="sphx-glr-thumbnail-title">The label vocabulary: HPO movement terms mapped to the taxonomy</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Movement science is not only signals: the auxdata tier carries clinical scale tables. The cdystonia table is a classic randomized trial of botulinum toxin in cervical dystonia (TWSTRS severity scores over 16 weeks, three arms). Longitudinal spaghetti + group means in a few pandas lines."><img alt="" src="../../_images/sphx_glr_plot_clinical_scales_thumb.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Movement science is not only signals: the auxdata tier carries clinical scale tables. The cdystonia table is a classic randomized trial of botulinum toxin in cervical dystonia (TWSTRS severity scores over 16 weeks, three arms). Longitudinal spaghetti + group means in a few pandas lines."><img alt="" src="../../_images/sphx_glr_plot_clinical_scales_thumb.png" />
 <p><a class="reference internal" href="plot_clinical_scales.html"><span class="doc">Clinical scales are data too: a botulinum-toxin trial in dystonia</span></a></p>
   <div class="sphx-glr-thumbnail-title">Clinical scales are data too: a botulinum-toxin trial in dystonia</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas anchors its labels to the Human Phenotype Ontology: every movement-abnormality term under HP:0100022, with its depth, parents and the taxonomy cells it maps to. The table is a file of the repository, read here from a clone or from GitHub."><img alt="" src="../../_images/sphx_glr_plot_hpo_vocabulary_thumb.png" />
+<p><a class="reference internal" href="plot_hpo_vocabulary.html"><span class="doc">The label vocabulary: HPO movement terms mapped to the taxonomy</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The label vocabulary: HPO movement terms mapped to the taxonomy</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas exists because open hyperkinetic data is scarce - and CODY is the project&#x27;s own contribution: the public, dystonia-centred release of adult and pediatric hyperkinetic pose data (CC BY 4.0, concept DOI 10.5281/zenodo.22232609, v1.1.0). This example loads the canonical records of one dystonic patient and one control, compares their right-wrist kinematics, and shows the per-frame expert phenomenology ratings that ride on every patient record (kept for evaluation, never used for pretraining)."><img alt="" src="../../_images/sphx_glr_plot_cody_dystonia_thumb.png" />
+<p><a class="reference internal" href="plot_cody_dystonia.html"><span class="doc">CODY: dystonia in the atlas’s own cohort</span></a></p>
+  <div class="sphx-glr-thumbnail-title">CODY: dystonia in the atlas's own cohort</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Two NONAN GaitPrint cohorts share one protocol (16-IMU overground walking at 200 Hz): 35 young adults and 41 older adults. This example computes each walker&#x27;s dominant step frequency from the lower-back vertical acceleration and compares the cohorts, the kind of one-figure descriptive result a study starts from."><img alt="" src="../../_images/sphx_glr_plot_gait_aging_nonan_thumb.png" />
 <p><a class="reference internal" href="plot_gait_aging_nonan.html"><span class="doc">Descriptive science, ready to run: step frequency across the lifespan</span></a></p>
   <div class="sphx-glr-thumbnail-title">Descriptive science, ready to run: step frequency across the lifespan</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas exists because open hyperkinetic data is scarce - and CODY is the project&#x27;s own contribution: the public, dystonia-centred release of adult and pediatric hyperkinetic pose data (CC BY 4.0, concept DOI 10.5281/zenodo.22232609, v1.1.0). This example loads the canonical records of one dystonic patient and one control, compares their right-wrist kinematics, and shows the per-frame expert phenomenology ratings that ride on every patient record (eval-only by standing rule R1: never pretraining)."><img alt="" src="../../_images/sphx_glr_plot_cody_dystonia_thumb.png" />
-<p><a class="reference internal" href="plot_cody_dystonia.html"><span class="doc">CODY: dystonia in the atlas’s own cohort</span></a></p>
-  <div class="sphx-glr-thumbnail-title">CODY: dystonia in the atlas's own cohort</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="One walking-rate measure computed on four cohorts from THREE datasets and two modalities: young and older healthy adults (NONAN, lower-back accelerometry), Parkinson patients and their controls (gaitpdb, insole forces). The point is methodological as much as clinical: MoveAtlas lets you line cohorts up in minutes, and the caveat at the end is part of the lesson."><img alt="" src="../../_images/sphx_glr_plot_multi_cohort_cadence_thumb.png" />
 <p><a class="reference internal" href="plot_multi_cohort_cadence.html"><span class="doc">Four cohorts, one measure: cadence across health, aging and disease</span></a></p>
   <div class="sphx-glr-thumbnail-title">Four cohorts, one measure: cadence across health, aging and disease</div>
@@ -630,11 +630,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="plot_hpo_vocabulary.html"
+       href="plot_clinical_scales.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The label vocabulary: HPO movement terms mapped to the taxonomy</p>
+        <p class="prev-next-title">Clinical scales are data too: a botulinum-toxin trial in dystonia</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

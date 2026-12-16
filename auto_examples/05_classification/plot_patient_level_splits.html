@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/05_classification/plot_patient_level_splits';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -483,7 +483,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../02_first_look/index.html">First look at the data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_getting_started.html">Getting started: load a hosted dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: the privacy-preserving face of clinical video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_eeg_channels.html">EEG during movement protocols</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record is a DataFrame away</a></li>
 </ul>
@@ -514,10 +514,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
 </ul>
 </details></li>
@@ -600,27 +600,28 @@ to download the full example code.</p>
 <span id="sphx-glr-auto-examples-05-classification-plot-patient-level-splits-py"></span><h1>Patient-level splits: the house rule<a class="headerlink" href="#patient-level-splits-the-house-rule" title="Link to this heading">#</a></h1>
 <p>Evaluation splits in MoveAtlas are patient-level, always: a subject never
 appears on both sides of a split. This example builds 5 cross-patient
-folds over the CODY hyperkinetic cohort (private tier, local records)
-and verifies the folds are leak-free.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
-</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas</span><span class="nn">.</span><span class="nn">evaluations</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_patient_folds</span><span class="w">
-</span><span class="w">
-</span><span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">cody_3</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">)</span><span class="si">}</span><span class="s2"> records, </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'</span><span class="s1">subject_ns</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s2"> subjects</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+folds over the CODY hyperkinetic cohort and verifies the folds are leak-free.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.evaluations</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_patient_folds</span>
+
+<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"cody_3"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">)</span><span class="si">}</span><span class="s2"> records, </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'subject_ns'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> subjects"</span><span class="p">)</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>51 records, 25 subjects
 </pre></div>
 </div>
 <p>Build the folds and check the invariant.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cross_patient_folds</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="n">s_train</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">train</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">subject_ns</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span>    <span class="n">s_test</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">test</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">subject_ns</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span>    <span class="k">assert</span> <span class="ow">not</span> <span class="p">(</span><span class="n">s_train</span> <span class="o">&amp;</span> <span class="n">s_test</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">patient leak!</span><span class="s2">&quot;</span><span class="w">
-</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">fold </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> train subjects, </span><span class="s2">&quot;</span><span class="w">
-</span>          <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s_test</span><span class="p">)</span><span class="si">}</span><span class="s2"> test subjects, leak-free</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cross_patient_folds</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">)):</span>
+    <span class="n">s_train</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">train</span><span class="p">][</span><span class="s2">"subject_ns"</span><span class="p">])</span>
+    <span class="n">s_test</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">test</span><span class="p">][</span><span class="s2">"subject_ns"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="p">(</span><span class="n">s_train</span> <span class="o">&amp;</span> <span class="n">s_test</span><span class="p">),</span> <span class="s2">"patient leak!"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fold </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> train subjects, "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s_test</span><span class="p">)</span><span class="si">}</span><span class="s2"> test subjects, leak-free"</span><span class="p">)</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>fold 0: 20 train subjects, 5 test subjects, leak-free
 fold 1: 20 train subjects, 5 test subjects, leak-free
 fold 2: 20 train subjects, 5 test subjects, leak-free
@@ -628,9 +629,9 @@ fold 3: 20 train subjects, 5 test subjects, leak-free
 fold 4: 20 train subjects, 5 test subjects, leak-free
 </pre></div>
 </div>
-<p>The same primitive backs the CrossPatient evaluation (P2); CrossDataset
-generalization reuses it with dataset-level grouping.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.367 seconds)</p>
+<p>The same primitive backs the CrossPatient evaluation; grouping by dataset
+instead of by subject gives a cross-dataset evaluation.</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.394 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-05-classification-plot-patient-level-splits-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/a22e382f9feb2a7dfa2c0d0a099743c9/plot_patient_level_splits.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_patient_level_splits.ipynb</span></code></a></p>

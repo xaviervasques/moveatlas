@@ -13,12 +13,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pyreadr
 
-from moveatlas.store import LocalStore
+from moveatlas.store import open_store
 
 # access-barrier miniature, worth savoring: hbiostat serves this as
 # '.sav', which suggests SPSS; it is actually a gzip-compressed R save
 # file (RDX2). pyreadr reads it in one line. The data card records this.
-df = pyreadr.read_r(LocalStore().path(
+df = pyreadr.read_r(open_store().path(
     "datasets/auxdata/cdystonia/raw/cdystonia.sav"))["cdystonia"]
 df["patient"] = df["site"].astype(str) + ":" + df["id"].astype(str)
 print(df.head())

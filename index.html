@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -495,19 +495,18 @@
 <p><strong>The open atlas of movement data, human and animal</strong>: one API over the
 movement-disorders corpus. 196 catalogued datasets
 (185 human, 11 animal); 314,417 harmonized records
-from 33,077 subjects and 40,478 hours of signal across six
+from 33,077 subject identifiers and 40,478 hours of signal across six
 canonical families (pose, IMU, EMG, force plates, silhouette, EEG),
 with patient-level evaluation splits. Of those records, 139,911
 from 50 datasets download in one call from MoveAtlas’s
 own 68 Zenodo records; the others are reproducible from
 their original host with the documented recipe, because their licences do
-not allow redistribution or because they exceed a record’s size. Every
+not allow redistribution. Every
 count on this page is computed from the registry at build time.
 MoveAtlas exists because the <strong>hyperkinetic disorders - dystonia,
 tremor, chorea, myoclonus, tics, athetosis, ballismus, stereotypies -</strong>
 are where open data is scarcest: the atlas documents every gap it could
-not fill (the coverage matrix’s empty cells are documented gaps, not
-omissions), and contributes its own: <strong>CODY</strong>, the public
+not fill (an empty cell of the coverage matrix is a documented gap), and contributes its own: <strong>CODY</strong>, the public
 dystonia-centred release of adult and pediatric hyperkinetic pose data
 (<a class="reference external" href="https://doi.org/10.5281/zenodo.22232609">10.5281/zenodo.22232609</a>).
 The catalogue reaches further than the six harmonized families: invasive
@@ -519,16 +518,14 @@ separate from the human clinical axes.</p>
 <div class="ma-chips">
 <span class="ma-chip">v0.1.0.dev0</span>
 <span class="ma-chip">BSD-3-Clause</span>
-<span class="ma-chip">PyPI name reserved</span>
-<span class="ma-chip">pre-release</span>
 <a class="ma-chip" href="whats_new.html"><b>What's new</b></a>
 </div><div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
 <div class="sd-col sd-d-flex-column docutils">
-<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary reference internal" href="dataset_summary.html"><span>Browse the atlas</span></a></span></p>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary reference internal" href="dataset_summary.html"><span class="doc">Browse the atlas</span></a></span></p>
 </div>
 <div class="sd-col sd-d-flex-column docutils">
-<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-secondary reference internal" href="submit_dataset.html"><span>Contribute a dataset</span></a></span></p>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-secondary reference internal" href="submit_dataset.html"><span class="doc">Contribute a dataset</span></a></span></p>
 </div>
 </div>
 </div>
@@ -693,26 +690,24 @@ catalogue draws from the open repositories of the field.</p>
 <section id="core-team">
 <h2>Core team<a class="headerlink" href="#core-team" title="Link to this heading">#</a></h2>
 <p>MoveAtlas is founded and owned by Institut du Neurone. Contributions are
-credited in the release notes and, from the public launch, in the
-versioned software citation.</p>
+credited in the release notes.</p>
 </section>
 <section id="contributors">
 <h2>Contributors<a class="headerlink" href="#contributors" title="Link to this heading">#</a></h2>
-<p>The contributor mosaic appears here at the public launch; until then,
-see the release notes for per-change credit.</p>
+<p>See the <a class="reference internal" href="whats_new.html"><span class="doc">release notes</span></a> and the contributor list of the
+<a class="reference external" href="https://github.com/xaviervasques/moveatlas">repository</a>.</p>
 </section>
 <section id="citation">
 <h2>Citation<a class="headerlink" href="#citation" title="Link to this heading">#</a></h2>
-<p>The MoveAtlas resource paper is in preparation. Until then, cite the
-individual dataset papers listed on each data card; see <a class="reference internal" href="cite.html"><span class="doc">Citation</span></a>.</p>
+<p>Cite the source papers listed on each data card, and the MoveAtlas corpus
+record when you use its harmonized records; see <a class="reference internal" href="cite.html"><span class="doc">Citation</span></a>.</p>
 </section>
 <section id="disclaimer-and-contact">
 <h2>Disclaimer and contact<a class="headerlink" href="#disclaimer-and-contact" title="Link to this heading">#</a></h2>
 <p>MoveAtlas is an open-science project that will evolve with the needs of
 its community. Nothing on this site redistributes data whose licence
 forbids it; access cases are enforced in the package itself. Contact:
-the repository’s issue tracker (public launch) or the Institut du
-Neurone team until then.</p>
+the repository’s <a class="reference external" href="https://github.com/xaviervasques/moveatlas/issues">issue tracker</a>.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>

@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -572,10 +572,8 @@ MoveAtlas records, shipped with the package
 <ul class="simple">
 <li><p>tool: software catalogued for reference, not a dataset (TOOLS).</p></li>
 <li><p>hosted: redistribution allowed, our record store serves it.</p></li>
-<li><p>local_only: private-tier data on disk (empty since 2026-09-01: the
-CODY derived release went public on Zenodo and the cody ids
-classify as hosted; raw patient video stays in-house, outside
-the atlas).</p></li>
+<li><p>local_only: data that only a local path can serve (no dataset is
+in this case today; raw patient video is outside the atlas).</p></li>
 <li><p>barrier: a documented access barrier (no automated route).</p></li>
 <li><p>recipe: everything else (fetch from origin + local ingestion).</p></li>
 </ul>
@@ -672,6 +670,14 @@ is ingested.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="moveatlas.datasets.base.shard_paths">
+<span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.base.</span></span><span class="sig-name descname"><span class="pre">shard_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reldir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wanted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/datasets/base.html#shard_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.base.shard_paths" title="Link to this definition">#</a></dt>
+<dd><p>Paths of the record containers directly under <cite>reldir</cite>, keeping those
+whose file name <cite>wanted(name)</cite> accepts. The names come from a listing, so
+with the published records only the kept files are downloaded.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="moveatlas.datasets.base.load_record">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.base.</span></span><span class="sig-name descname"><span class="pre">load_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/datasets/base.html#load_record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.base.load_record" title="Link to this definition">#</a></dt>
 <dd><p>Read a record container: the moveatlas-record/1 .npz natively; a
@@ -692,7 +698,7 @@ legacy .pkl through the transition reader (DeprecationWarning). The
 different content), which is exactly why they are SEPARATE datasets with
 separate namespaces (<code class="docutils literal notranslate"><span class="pre">nonan_gaitprint:</span></code> vs <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint_young:</span></code>),
 per the 2026-08-28 acquisition decision.</p>
-<p>Records: canonical IMU contract (14-location grid), one pkl per subject
+<p>Records: canonical IMU contract (14-location grid), one container per subject
 holding that subject’s trial records, produced by ingest_nonan.py.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.nonan_gaitprint.NonanGaitprint">
@@ -707,11 +713,9 @@ holding that subject’s trial records, produced by ingest_nonan.py.</p>
 </dd></dl>
 
 <p id="module-moveatlas.datasets.gait120">Gait120 adapter: the multimodal pilot (one dataset, several streams).</p>
-<p>Streams on disk today: EMG (canonical_emg records, 12 named right-leg
-muscles at 2000 Hz, stored in mV). The joint-angle .mot and MotionCapture
-trees await their own ingestion pass; when they land, this adapter gains
-modality ‘pose’ with NO new dataset identity (one dataset, one card, one
-DOI: docs/MoveAtlas_PLATFORM_DESIGN.md section 8).</p>
+<p>Two harmonized streams under one identity (one dataset, one card, one DOI):
+EMG, 12 named right-leg muscles at 2000 Hz in mV, which get_data() returns
+by default, and 3D pose at 100 Hz, which get_data(modality=”pose”) returns.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.gait120.Gait120">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.gait120.</span></span><span class="sig-name descname"><span class="pre">Gait120</span></span><a class="reference internal" href="_modules/moveatlas/datasets/gait120.html#Gait120"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.gait120.Gait120" title="Link to this definition">#</a></dt>
@@ -740,24 +744,26 @@ guessed from the signal).</p>
 15-joint skeleton by measured geometry (configs pig_vancriekinge). Every
 record carries the eval-only cohort label (1 stroke, 0 able-bodied) and
 its group attribute; 737 records / 188 subjects since the 2026-08-28
-prefixed-labels recovery.</p>
+prefixed-labels recovery. get_data() returns the pose records;
+modality=”emg” and modality=”force” return the two other streams.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.stroke_gait.StrokeGaitVanCriekinge">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.stroke_gait.</span></span><span class="sig-name descname"><span class="pre">StrokeGaitVanCriekinge</span></span><a class="reference internal" href="_modules/moveatlas/datasets/stroke_gait.html#StrokeGaitVanCriekinge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.stroke_gait.StrokeGaitVanCriekinge" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p id="module-moveatlas.datasets.cody">CODY adapter: the program’s own hyperkinetic cohort (hosted tier).</p>
-<p>Raw patient video NEVER leaves the machine (owner mandate,
-docs/PRIVACY_GATE.md); what this adapter reads is the canonical 2D-pose
+<p id="module-moveatlas.datasets.cody">CODY adapter: the authors’ own hyperkinetic cohort (hosted tier).</p>
+<p>Raw patient video is not part of MoveAtlas and is never distributed
+(docs/PRIVACY_GATE.md); what this adapter reads is the canonical 2D-pose
 derivative already ingested from cody_3, the canonical source for the
 adult labeled cohort. Labels ride on the records and are EVAL-ONLY
-(standing rule R1: never pretraining).</p>
+(never used for pretraining).</p>
 <p>The publishable derived data is PUBLIC since 2026-09-01: the CODY Zenodo
 deposit (concept DOI 10.5281/zenodo.22232609, CC BY 4.0), fetched and
-md5-verified by fetch_cody_zenodo.py at the repo root. That flipped the
-cody ids from local_only to hosted. This class stays the local,
+md5-verified by tools/fetch/fetch_cody_zenodo.py. This class stays the local,
 full-cohort canonical view; a machine without the local records fetches
 the deposit and runs the ingestion recipe.</p>
+<p>get_data() returns the pose records; modality=”silhouette” returns the
+silhouette records.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.cody.Cody">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.cody.</span></span><span class="sig-name descname"><span class="pre">Cody</span></span><a class="reference internal" href="_modules/moveatlas/datasets/cody.html#Cody"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.cody.Cody" title="Link to this definition">#</a></dt>
@@ -956,7 +962,9 @@ frame, never a silent zero.</p>
 <span class="n">silhouette</span>  <span class="n">the</span> <span class="mi">8</span> <span class="n">per</span><span class="o">-</span><span class="n">frame</span> <span class="n">scalar</span> <span class="n">descriptors</span> <span class="p">(</span><span class="n">undetected</span> <span class="n">frames</span> <span class="n">NaN</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The index is time in seconds at the record’s native rate.</p>
+<p>The index is time in seconds at the record’s native rate. A record whose
+source declares no sampling rate (<code class="docutils literal notranslate"><span class="pre">fps</span></code> is None) is indexed by frame number
+instead, and the index is named <code class="docutils literal notranslate"><span class="pre">frame</span></code>: no rate is assumed.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="moveatlas.frames.to_frame">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.frames.</span></span><span class="sig-name descname"><span class="pre">to_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/frames.html#to_frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.frames.to_frame" title="Link to this definition">#</a></dt>
@@ -1055,7 +1063,7 @@ progress line for large files, and turn “no network” into OfflineError.</p><
 <li><p>HybridStore: local first, remote second, returned by open_store() when
 this machine has a repository AND the release ships a records table; a
 relpath absent locally is fetched from the dataset’s record when one
-exists (docs/MoveAtlas_PLATFORM_DESIGN.md section 8: one click, one pip).</p></li>
+exists.</p></li>
 </ul>
 <p>sha256 discipline: verify_manifest() checks record files against a
 manifest CSV (path,sha256). Manifests are produced at release-assembly
@@ -1259,6 +1267,7 @@ release ships a records table), else the public Zenodo record store
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#moveatlas.datasets.base.GenericDataset.modalities"><code class="docutils literal notranslate"><span class="pre">GenericDataset.modalities</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moveatlas.datasets.base.shard_paths"><code class="docutils literal notranslate"><span class="pre">shard_paths()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moveatlas.datasets.base.load_record"><code class="docutils literal notranslate"><span class="pre">load_record()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moveatlas.datasets.base.load_pickle"><code class="docutils literal notranslate"><span class="pre">load_pickle()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moveatlas.datasets.nonan_gaitprint.NonanGaitprint"><code class="docutils literal notranslate"><span class="pre">NonanGaitprint</span></code></a></li>

@@ -84,7 +84,7 @@ records, meta = ds.get_data()
 
 - **License**: CC0 (all 13 figshare collection items, verified 2026-08-22)
 - **Redistribution**: yes
-- **Access route**: direct_download
+- **Access route**: direct_download (figshare collection; downloaded through a browser)
 - **Source**: <https://doi.org/10.6084/m9.figshare.c.6503791>
 
 ## Publications
@@ -114,7 +114,7 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **age**: 19-85 y
 - **signal**: 3D marker trajectories, joint angles, GRF, joint moments/powers + EMG of 14 back/lower-limb muscles (C3D + MAT/XLSX)
 - **license**: CC0 (all 13 figshare collection items, verified 2026-08-22); redistribution: yes
-- **access**: direct_download
+- **access**: direct_download (figshare collection; downloaded through a browser)
 - **link**: https://doi.org/10.6084/m9.figshare.c.6503791
 - **citation**: Sci Data 2023, doi 10.1038/s41597-023-02767-y
 - **known issues**: 555 of 559 EMG records carry an amplitude flag: the declared volts convert to about 476 mV at the 99th percentile, about 1000 times the surface-EMG range, and are not rescaled; the 4 other records come from a 7-channel acquisition within range

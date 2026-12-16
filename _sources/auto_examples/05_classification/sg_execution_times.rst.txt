@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:28.897** total execution time for 4 files **from auto_examples/05_classification**:
+**00:28.924** total execution time for 4 files **from auto_examples/05_classification**:
 
 .. container::
 
@@ -42,5 +42,5 @@ Computation times
      - 00:00.544
      - 0.0
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_patient_level_splits.py` (``plot_patient_level_splits.py``)
-     - 00:00.367
+     - 00:00.394
      - 0.0

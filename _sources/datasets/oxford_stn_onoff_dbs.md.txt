@@ -57,7 +57,7 @@ ds.info   # recipe: get_data() explains the route
 
 - **License**: CC BY-SA 4.0 (verified on page 2026-09-01)
 - **Redistribution**: yes
-- **Access route**: MRC BNDU data portal: registration + login
+- **Access route**: MRC BNDU data portal: registration + login (registered account; same portal as oxford_dystonia_lfp)
 - **Source**: <https://data.mrc.ox.ac.uk/stn-lfp-on-off-and-dbs>
 
 ## Data card
@@ -71,5 +71,5 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **n_subjects**: ~16
 - **signal**: STN LFP + scalp EEG (Fz/Cz/F3...) + accelerometer at rest, three therapy states
 - **license**: CC BY-SA 4.0 (verified on page 2026-09-01); redistribution: yes
-- **access**: MRC BNDU data portal: registration + login
+- **access**: MRC BNDU data portal: registration + login (registered account; same portal as oxford_dystonia_lfp)
 - **link**: https://data.mrc.ox.ac.uk/stn-lfp-on-off-and-dbs

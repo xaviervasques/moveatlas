@@ -31,11 +31,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -50,7 +50,7 @@
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/moveatlas/datasets/base';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -734,7 +734,7 @@
                 <span class="sa">f</span><span class="s2">"Card: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span><span class="si">}</span><span class="s2">/datacard.md"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">access_case</span> <span class="o">==</span> <span class="s2">"local_only"</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">AccessError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">' is private-tier data; point a dedicated "</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">' is not distributed; point a dedicated "</span>
                 <span class="s2">"adapter at a local copy (LocalStore path), nothing "</span>
                 <span class="s2">"downloads"</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
@@ -745,6 +745,22 @@
             <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">_not_ingested</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">generic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">i</span><span class="p">[</span><span class="s2">"path"</span><span class="p">],</span> <span class="n">subjects</span><span class="p">,</span> <span class="n">modality</span><span class="p">,</span>
                             <span class="n">found</span><span class="o">=</span><span class="n">found</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="shard_paths">
+<a class="viewcode-back" href="../../../api.html#moveatlas.datasets.base.shard_paths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shard_paths</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">reldir</span><span class="p">,</span> <span class="n">wanted</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Paths of the record containers directly under `reldir`, keeping those</span>
+<span class="sd">    whose file name `wanted(name)` accepts. The names come from a listing, so</span>
+<span class="sd">    with the published records only the kept files are downloaded."""</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">store</span><span class="o">.</span><span class="n">list_dir</span><span class="p">(</span><span class="n">reldir</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)]</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".npz"</span><span class="p">)]</span> <span class="ow">or</span> \
+           <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".pkl"</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">keep</span><span class="p">:</span>                     <span class="c1"># absent directory: the store's own error</span>
+        <span class="k">return</span> <span class="n">store</span><span class="o">.</span><span class="n">glob_dir</span><span class="p">(</span><span class="n">reldir</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">store</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">keep</span>
+            <span class="k">if</span> <span class="n">wanted</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">wanted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])]</span></div>
 
 
 

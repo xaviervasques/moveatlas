@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| **Taxonomy cells** | A1, B2, D3; M2 |
+| **Taxonomy cells** | A1, B2, D3 (differential cohorts: ET, atypical parkinsonism, MS; D3 is the nearest cell for the MS arm, adjudication of 1 September 2026); M2 |
 | **Subjects** | 469 |
 | **Status** | harmonized (2026-08-25) |
 | **License** | CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0, stated on the PhysioNet page, read 2026-09-16) |
@@ -80,7 +80,7 @@ The dataset's card, factual lines; the full card with its verification dates, do
 
 - **dataset**: pads
 - **family**: imu
-- **MoveAtlas cells**: A1, B2, D3; M2
+- **MoveAtlas cells**: A1, B2, D3 (differential cohorts: ET, atypical parkinsonism, MS; D3 is the nearest cell for the MS arm, adjudication of 1 September 2026); M2
 - **population**: 469 subjects: 276 PD, 79 healthy, 60 other movement disorders, 28 essential tremor, 15 atypical parkinsonism, 11 MS; NMS questionnaires
 - **n_subjects**: 469
 - **signal**: 2 Apple Watch (both wrists), 100 Hz, 11-task battery (Relaxed, StretchHold, LiftHold, HoldWeight, PointFinger, DrinkGlas, CrossArms, TouchIndex, TouchNose, Entrainment...), ~20.5 s each; channels+units self-described per observation (acc g, gyro rad/s)

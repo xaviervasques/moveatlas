@@ -4,11 +4,14 @@ Where movement-disorder genes live in the brain
 ===============================================
 
 The bio lane holds the Allen Human Brain Atlas microarray survey (six
-donors, all on disk). Here one donor's 946 sampled brain sites answer a
+donors). Here one donor's 946 sampled brain sites answer a
 movement question: where are the canonical movement-disorder genes
 expressed? Every value is streamed from the raw Allen archive; the
 brain map at the bottom uses the donor's own MNI sample coordinates,
 so no MRI is needed to see anatomy.
+
+The archive comes from its origin: ``moveatlas.recipe("allen_human_brain")``
+and ``moveatlas.recipe("panelapp")`` give the steps.
 """
 import io
 import zipfile

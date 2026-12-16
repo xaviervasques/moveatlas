@@ -6,7 +6,7 @@
  "@context": "https://schema.org",
  "@type": "Dataset",
  "name": "Multi-planar cervical motion (IMU + goniometer, Sci Data 2024)",
- "description": "Multi-planar cervical motion (IMU + goniometer, Sci Data 2024). MoveAtlas imu family. 14 subjects. licence CC BY 4.0. DISCREPANCY the CC BY-NC-ND we had recorded is th.",
+ "description": "Multi-planar cervical motion (IMU + goniometer, Sci Data 2024). MoveAtlas imu family. 14 subjects. licence CC BY 4.0. the CC BY-NC-ND first recorded here is the licenc.",
  "identifier": "https://doi.org/10.1038/s41597-024-04351-4",
  "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
  "sdPublisher": {
@@ -62,7 +62,7 @@
 | **Subjects** | 14 |
 | **Ages** | 38 +/- 13 y |
 | **Status** | harmonized (2026-08-22) |
-| **License** | CC BY 4.0. DISCREPANCY the CC BY-NC-ND we had recorded is the licence of the Scientific Data ARTICLE (Nature says "This article is licensed under CC BY-NC-ND"), not of the deposited data. Two different objects, one of which we mislabelled |
+| **License** | CC BY 4.0. the CC BY-NC-ND first recorded here is the licence of the Scientific Data ARTICLE (Nature says "This article is licensed under CC BY-NC-ND"), not of the deposited data. Two different objects; the first reading had confused them |
 | **MoveAtlas record** | [10.5281/zenodo.22310376](https://doi.org/10.5281/zenodo.22310376) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
@@ -77,7 +77,7 @@ records, meta = ds.get_data()
 
 ## License and access
 
-- **License**: CC BY 4.0. DISCREPANCY the CC BY-NC-ND we had recorded is the licence of the Scientific Data ARTICLE (Nature says "This article is licensed under CC BY-NC-ND"), not of the deposited data. Two different objects, one of which we mislabelled
+- **License**: CC BY 4.0. the CC BY-NC-ND first recorded here is the licence of the Scientific Data ARTICLE (Nature says "This article is licensed under CC BY-NC-ND"), not of the deposited data. Two different objects; the first reading had confused them
 - **Redistribution**: yes
 - **Access route**: direct_download (figshare; fetch_p2_lot.py resolve)
 - **Source**: <https://doi.org/10.1038/s41597-024-04351-4>
@@ -108,6 +108,6 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **n_subjects**: 14
 - **age**: 38 +/- 13 y
 - **signal**: 2 Delsys Trigno Avanti IMUs (quaternion CSVs, 74 Hz) + goniometer gold standard
-- **license**: CC BY 4.0. DISCREPANCY the CC BY-NC-ND we had recorded is the licence of the Scientific Data ARTICLE (Nature says "This article is licensed under CC BY-NC-ND"), not of the deposited data. Two different objects, one of which we mislabelled; redistribution: yes
+- **license**: CC BY 4.0. the CC BY-NC-ND first recorded here is the licence of the Scientific Data ARTICLE (Nature says "This article is licensed under CC BY-NC-ND"), not of the deposited data. Two different objects; the first reading had confused them; redistribution: yes
 - **access**: direct_download (figshare; fetch_p2_lot.py resolve)
 - **link**: https://doi.org/10.1038/s41597-024-04351-4

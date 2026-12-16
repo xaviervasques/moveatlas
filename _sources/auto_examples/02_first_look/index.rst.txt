@@ -55,7 +55,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="64-point body contours from the KOA-PD-NM gait dataset. A contour keeps the movement and drops the identity, which is exactly why silhouettes are the publishable form of patient video in MoveAtlas (see the privacy gate). Detection masks say honestly when the walker was not found.">
+    <div class="sphx-glr-thumbcontainer" tooltip="64-point body contours from the KOA-PD-NM gait dataset. A contour keeps the movement without the image of the person, so it can be shared where the video cannot (see the privacy gate). Detection masks mark the frames where the walker was not found.">
 
 .. only:: html
 
@@ -66,7 +66,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Silhouettes: the privacy-preserving face of clinical video</div>
+      <div class="sphx-glr-thumbnail-title">Silhouettes: clinical video without the image</div>
     </div>
 
 

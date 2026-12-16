@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modalities';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -527,9 +527,8 @@ page.</p>
 <section id="pose">
 <h2>Pose<a class="headerlink" href="#pose" title="Link to this heading">#</a></h2>
 <p>3D optical mocap and video-derived 2D keypoints, mapped to a 15-joint
-canonical skeleton with per-frame, per-joint validity masks. 10 datasets
-ingested; the live per-family figures are on the
-<a class="reference internal" href="statistics.html"><span class="doc">Corpus statistics</span></a> page, which is generated from the manifests.</p>
+canonical skeleton with per-frame, per-joint validity masks.
+25 datasets, 190,409 records.</p>
 <a class="only-light reference internal image-reference" href="_images/sample_pose.png"><img alt="Real canonical gait skeletons" class="only-light" src="_images/sample_pose.png" style="width: 100%;" />
 </a>
 <a class="only-dark reference internal image-reference" href="_images/sample_pose_dark.png"><img alt="Real canonical gait skeletons" class="only-dark" src="_images/sample_pose_dark.png" style="width: 100%;" />
@@ -539,7 +538,7 @@ ingested; the live per-family figures are on the
 <h2>IMU<a class="headerlink" href="#imu" title="Link to this heading">#</a></h2>
 <p>Wearable inertial sensing on a 14-location body grid (acc/gyro/mag
 slots, per-channel masks): protocol trials and multi-day free living.
-see the <a class="reference internal" href="statistics.html"><span class="doc">Corpus statistics</span></a> page for the live figures.</p>
+20 datasets, 33,703 records.</p>
 <a class="only-light reference internal image-reference" href="_images/modality_imu.png"><img alt="Real lower-back acceleration during walking" class="only-light" src="_images/modality_imu.png" style="width: 100%;" />
 </a>
 <a class="only-dark reference internal image-reference" href="_images/modality_imu_dark.png"><img alt="Real lower-back acceleration during walking" class="only-dark" src="_images/modality_imu_dark.png" style="width: 100%;" />
@@ -549,7 +548,8 @@ see the <a class="reference internal" href="statistics.html"><span class="doc">C
 <h2>EMG<a class="headerlink" href="#emg" title="Link to this heading">#</a></h2>
 <p>Surface electromyography with a variable channel table naming each
 muscle and side (identity resolved or explicitly unknown, never
-guessed). 7 datasets; raw 2 kHz recordings like this one:</p>
+guessed). 11 datasets, 8,251 records; a raw 2 kHz
+recording:</p>
 <a class="only-light reference internal image-reference" href="_images/modality_emg.png"><img alt="Real tibialis anterior EMG during walking" class="only-light" src="_images/modality_emg.png" style="width: 100%;" />
 </a>
 <a class="only-dark reference internal image-reference" href="_images/modality_emg_dark.png"><img alt="Real tibialis anterior EMG during walking" class="only-dark" src="_images/modality_emg_dark.png" style="width: 100%;" />
@@ -558,7 +558,8 @@ guessed). 7 datasets; raw 2 kHz recordings like this one:</p>
 <section id="eeg">
 <h2>EEG<a class="headerlink" href="#eeg" title="Link to this heading">#</a></h2>
 <p>Scalp EEG during movement protocols and sleep, harmonized with channel
-sites and units from the source headers. 5 datasets ingested.</p>
+sites and units from the source headers. 8 datasets,
+3,634 records.</p>
 <a class="only-light reference internal image-reference" href="_images/modality_eeg.png"><img alt="Real scalp EEG channels" class="only-light" src="_images/modality_eeg.png" style="width: 100%;" />
 </a>
 <a class="only-dark reference internal image-reference" href="_images/modality_eeg_dark.png"><img alt="Real scalp EEG channels" class="only-dark" src="_images/modality_eeg_dark.png" style="width: 100%;" />
@@ -567,7 +568,8 @@ sites and units from the source headers. 5 datasets ingested.</p>
 <section id="force">
 <h2>Force<a class="headerlink" href="#force" title="Link to this heading">#</a></h2>
 <p>Ground-reaction forces: instrumented insoles (8 sensors + total per
-foot) and lab force plates. 4 datasets, 77,464 records.</p>
+foot) and lab force plates. 6 datasets,
+78,194 records.</p>
 <a class="only-light reference internal image-reference" href="_images/modality_force.png"><img alt="Real vertical ground-reaction forces, both feet" class="only-light" src="_images/modality_force.png" style="width: 100%;" />
 </a>
 <a class="only-dark reference internal image-reference" href="_images/modality_force_dark.png"><img alt="Real vertical ground-reaction forces, both feet" class="only-dark" src="_images/modality_force_dark.png" style="width: 100%;" />
@@ -576,7 +578,8 @@ foot) and lab force plates. 4 datasets, 77,464 records.</p>
 <section id="silhouette">
 <h2>Silhouette<a class="headerlink" href="#silhouette" title="Link to this heading">#</a></h2>
 <p>Privacy-preserving body contours (64 boundary points per frame) with
-per-frame detection masks: the publishable face of clinical video.</p>
+per-frame detection masks, a form of clinical video that can be shared.
+2 datasets, 226 records.</p>
 <a class="only-light reference internal image-reference" href="_images/modality_silhouette.png"><img alt="Real walking silhouette contours" class="only-light" src="_images/modality_silhouette.png" style="width: 100%;" />
 </a>
 <a class="only-dark reference internal image-reference" href="_images/modality_silhouette_dark.png"><img alt="Real walking silhouette contours" class="only-dark" src="_images/modality_silhouette_dark.png" style="width: 100%;" />
@@ -594,14 +597,13 @@ STN-LFP during a grip-force task, movement-gene expression across the
 brain, and the PanelApp genetic landscape.</p>
 <section id="invasive-electrophysiology-lfp-ecog">
 <h3>Invasive electrophysiology (LFP / ECoG)<a class="headerlink" href="#invasive-electrophysiology-lfp-ecog" title="Link to this heading">#</a></h3>
-<p>Real and partly on disk, not yet harmonized: deep-brain LFP from
-dystonia patients (<a class="reference internal" href="datasets/oxford_dystonia_lfp.html"><span class="doc">Oxford BNDU cervical dystonia STN/thalamic LFP + EEG + neck EMG + ACC</span></a>, the only open
-dystonia LFP in existence, 14.7 GB held), subthalamic LFP with MEG in
-Parkinson (<a class="reference internal" href="datasets/pd_meg_stn_lfp_ds004998.html"><span class="doc">MEG + STN-LFP + EMG in Parkinson’s (OpenNeuro ds004998)</span></a>, 162 GB held), and
+<p>Catalogued, not harmonized: deep-brain LFP from dystonia patients
+(<a class="reference internal" href="datasets/oxford_dystonia_lfp.html"><span class="doc">Oxford BNDU cervical dystonia STN/thalamic LFP + EEG + neck EMG + ACC</span></a>, 14.7 GB, the only open dystonia LFP
+our search found), subthalamic LFP with MEG in
+Parkinson (<a class="reference internal" href="datasets/pd_meg_stn_lfp_ds004998.html"><span class="doc">MEG + STN-LFP + EMG in Parkinson’s (OpenNeuro ds004998)</span></a>, 162 GB), and
 polysomnography with pallidal/thalamic LFP across five sleep disorders
 (<a class="reference internal" href="datasets/beijing_sleep_lfp.html"><span class="doc">Beijing basal-ganglia sleep LFP (121 patients, NOT public)</span></a>, application-gated). The Merk and
-Neumann ECoG+LFP decoding testbed completes the lane as tooling. Each
-enters the EEG family’s contract at its own ingestion pass.</p>
+Neumann ECoG+LFP decoding testbed completes the lane as tooling.</p>
 </section>
 <section id="mri-and-imaging">
 <h3>MRI and imaging<a class="headerlink" href="#mri-and-imaging" title="Link to this heading">#</a></h3>
@@ -616,7 +618,7 @@ barrier).</p>
 <p>Movement-disorder gene panels and genotype-phenotype references:
 <a class="reference internal" href="datasets/panelapp.html"><span class="doc">Genomics England PanelApp movement panels</span></a> (two signed-off panels, 207 + 986 genes),
 <a class="reference internal" href="datasets/clinvar.html"><span class="doc">ClinVar bulk (movement-disorder gene subset)</span></a> (variant summaries for movement genes),
-<a class="reference internal" href="datasets/hpo.html"><span class="doc">Human Phenotype Ontology (movement pivot)</span></a> (the phenotype ontology, on disk and verified),
+<a class="reference internal" href="datasets/hpo.html"><span class="doc">Human Phenotype Ontology (movement pivot)</span></a> (the Human Phenotype Ontology),
 <a class="reference internal" href="datasets/mdsgene.html"><span class="doc">MDSGene (genotype-phenotype knowledge base)</span></a> (reference only) and the questionnaire+genetics
 cohort <a class="reference internal" href="datasets/foxinsight.html"><span class="doc">Fox Insight / Fox DEN (PD mega-cohort)</span></a> (documented barrier).</p>
 </section>
@@ -624,8 +626,8 @@ cohort <a class="reference internal" href="datasets/foxinsight.html"><span class
 <h3>Histology and transcriptomics<a class="headerlink" href="#histology-and-transcriptomics" title="Link to this heading">#</a></h3>
 <p>The cellular substrate of movement disorders:
 <a class="reference internal" href="datasets/allen_human_brain.html"><span class="doc">Allen Human Brain Atlas (microarray + ISH histology)</span></a> (six-donor microarray + histology,
-1.65 GB on disk), <a class="reference internal" href="datasets/kamath_snpc_geo.html"><span class="doc">Kamath 2022 human SNpc snRNA-seq (GEO GSE178265)</span></a> (single-nucleus
-substantia nigra, PD vs controls, 5.1 GB on disk) and
+1.65 GB), <a class="reference internal" href="datasets/kamath_snpc_geo.html"><span class="doc">Kamath 2022 human SNpc snRNA-seq (GEO GSE178265)</span></a> (single-nucleus
+substantia nigra, PD vs controls, 5.1 GB) and
 <a class="reference internal" href="datasets/cellxgene_pd_multiregion.html"><span class="doc">Multi-region PD single-nucleus atlas (2.1M nuclei)</span></a> (2.1M-nucleus PD atlas).</p>
 </section>
 <section id="digital-proxies-voice-writing-typing">

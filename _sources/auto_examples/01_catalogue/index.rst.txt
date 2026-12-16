@@ -39,7 +39,7 @@ access case; the live count sits on the registry, never in this text.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The registry catalogues the movement datasets. This example shows every way to slice it without downloading a byte: by modality family, by access case, by clinical taxonomy cell (pathological axes A/B/D/E against the healthy lifespan axis C), and what an honest failure looks like when a dataset cannot be downloaded.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The registry catalogues the movement datasets. This example shows every way to slice it without downloading a byte: by modality family, by access case, by clinical taxonomy cell (pathological axes A/B/D/E against the healthy lifespan axis C), and what happens when a dataset cannot be downloaded.">
 
 .. only:: html
 

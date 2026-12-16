@@ -31,11 +31,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -50,7 +50,7 @@
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/moveatlas/recipes';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -583,6 +583,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">fetch_cmd</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ingest_cmd</span> <span class="o">=</span> <span class="n">fetch_cmd</span><span class="p">,</span> <span class="n">ingest_cmd</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notes</span> <span class="o">=</span> <span class="n">notes</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">kind</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">"library"</span> <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fetch_fn</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ingest_fn</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"script"</span>
@@ -875,7 +878,7 @@
         <span class="n">fetch_cmd</span><span class="o">=</span><span class="s2">"ROSE Lab portal (application): skeletons into "</span>
                   <span class="s2">"datasets/socle/ntu_rgbd/raw"</span><span class="p">,</span>
         <span class="n">ingest_cmd</span><span class="o">=</span><span class="s2">"python tools/canonical/build_canonical_ntu.py"</span><span class="p">,</span>
-        <span class="n">notes</span><span class="o">=</span><span class="s2">"application at the source; approved for this project 2026-07-12"</span><span class="p">),</span>
+        <span class="n">notes</span><span class="o">=</span><span class="s2">"application at the source"</span><span class="p">),</span>
     <span class="s2">"care_pd"</span><span class="p">:</span> <span class="n">Recipe</span><span class="p">(</span>
         <span class="s2">"care_pd"</span><span class="p">,</span>
         <span class="n">fetch_cmd</span><span class="o">=</span><span class="s2">"Hugging Face vida-adl/CARE-PD download into "</span>
@@ -896,7 +899,7 @@
                   <span class="s2">"datasets/pose/koa_pd_nm/raw"</span><span class="p">,</span>
         <span class="n">ingest_cmd</span><span class="o">=</span><span class="s2">"SAM3 segmentation, then "</span>
                    <span class="s2">"python tools/canonical/build_canonical_silhouette.py"</span><span class="p">,</span>
-        <span class="n">notes</span><span class="o">=</span><span class="s2">"patient video: silhouettes are derived in-house and never "</span>
+        <span class="n">notes</span><span class="o">=</span><span class="s2">"patient video: silhouettes are derived locally and never "</span>
               <span class="s2">"redistributed"</span><span class="p">),</span>
 <span class="p">}</span>
 
@@ -947,7 +950,7 @@
                        <span class="sa">f</span><span class="s2">"Route on record: </span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'access'</span><span class="p">]</span><span class="si">}</span><span class="s2">. Card: "</span>
                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span><span class="si">}</span><span class="s2">/datacard.md"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">case</span> <span class="o">==</span> <span class="s2">"local_only"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">NoRecipe</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">id</span><span class="si">!r}</span><span class="s2"> is private-tier data; nothing downloads"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">NoRecipe</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">id</span><span class="si">!r}</span><span class="s2"> is not distributed; nothing downloads"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">case</span> <span class="o">==</span> <span class="s2">"tool"</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">NoRecipe</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">id</span><span class="si">!r}</span><span class="s2"> is software catalogued for reference, not a "</span>
                        <span class="sa">f</span><span class="s2">"dataset; its code is at </span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'link'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>

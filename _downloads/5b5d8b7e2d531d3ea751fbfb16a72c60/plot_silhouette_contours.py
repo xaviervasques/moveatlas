@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-Silhouettes: the privacy-preserving face of clinical video
-==========================================================
+Silhouettes: clinical video without the image
+=============================================
 
 64-point body contours from the KOA-PD-NM gait dataset. A contour keeps
-the movement and drops the identity, which is exactly why silhouettes
-are the publishable form of patient video in MoveAtlas (see the privacy
-gate). Detection masks say honestly when the walker was not found.
+the movement without the image of the person, so it can be shared where
+the video cannot (see the privacy gate). Detection masks mark the frames
+where the walker was not found.
+
+This dataset is a recipe, not a download: fetch the source videos and
+build the contours first (``moveatlas.recipe("koa_pd_nm")`` gives the
+steps). The silhouettes of ``cody_3``, which is hosted, load in one call:
+``moveatlas.dataset("cody_3").get_data(modality="silhouette")``.
 """
 
 import matplotlib.pyplot as plt

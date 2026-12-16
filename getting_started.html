@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -537,18 +537,17 @@ three lines you have canonical records of a real dataset in memory; the
 rest of this page is what those lines did and where the data went.</p>
 <section id="install">
 <h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
-<p>MoveAtlas targets Python 3.9+ and depends on numpy and pandas only.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>moveatlas<span class="w">            </span><span class="c1"># from PyPI, at the public launch</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'moveatlas[bench]'</span><span class="w">   </span><span class="c1"># adds scikit-learn and scipy for the baselines</span>
-</pre></div>
-</div>
-<p>Until the launch, install from the repository:</p>
+<p>MoveAtlas targets Python 3.9+ and depends on numpy and pandas only.
+Install the current version from the repository:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/xaviervasques/moveatlas.git
+
+<span class="c1"># with scikit-learn and scipy, for the baselines</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'moveatlas[bench] @ git+https://github.com/xaviervasques/moveatlas.git'</span>
 </pre></div>
 </div>
 <p>Check the install and see the catalogue:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>moveatlas<span class="w"> </span>--version
-moveatlas<span class="w"> </span>list<span class="w">                   </span><span class="c1"># 170 datasets, one access case each</span>
+moveatlas<span class="w"> </span>list<span class="w">                   </span><span class="c1"># every dataset, one access case each</span>
 moveatlas<span class="w"> </span>info<span class="w"> </span>modys_video<span class="w">       </span><span class="c1"># one dataset: licence, route, record, recipe</span>
 </pre></div>
 </div>
@@ -571,7 +570,7 @@ container. The second call reads the cache.</p>
 modality, frames, sampling rate). Every record is self-describing:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">r</span><span class="p">[</span><span class="s2">"subject_ns"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"n_frames"</span><span class="p">]</span>              <span class="c1"># 'modys_video:...', 501</span>
-<span class="n">r</span><span class="p">[</span><span class="s2">"coords"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>                           <span class="c1"># (501, 15, 3): frames, joints, x/y/conf</span>
+<span class="n">r</span><span class="p">[</span><span class="s2">"coords"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>                           <span class="c1"># (501, 15, 3): frames, joints, x/y/z (z is 0 in 2D)</span>
 <span class="n">r</span><span class="p">[</span><span class="s2">"modality"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"dim"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"scale"</span><span class="p">]</span>         <span class="c1"># '2d_pixel', 2, the pixel scale</span>
 <span class="n">r</span><span class="p">[</span><span class="s2">"joint_mask"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"coord_mask"</span><span class="p">]</span>            <span class="c1"># what is present, per joint / sample</span>
 </pre></div>
@@ -621,8 +620,7 @@ record</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">moveatlas.dataset(id).get_data()</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>recipe</p></td>
-<td><p>the licence does not allow redistribution, or the record is not
-published yet; the origin host serves the raw data and MoveAtlas
+<td><p>the licence does not allow redistribution; the origin host serves the raw data and MoveAtlas
 harmonizes it locally</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">moveatlas.fetch(id)</span></code>, <code class="docutils literal notranslate"><span class="pre">moveatlas.ingest(id)</span></code>, then
 <code class="docutils literal notranslate"><span class="pre">get_data()</span></code></p></td>

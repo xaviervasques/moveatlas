@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/02_first_look/plot_getting_started';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -483,7 +483,7 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">First look at the data</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Getting started: load a hosted dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_silhouette_contours.html">Silhouettes: the privacy-preserving face of clinical video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_eeg_channels.html">EEG during movement protocols</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_dataframes.html">Every record is a DataFrame away</a></li>
 </ul>
@@ -514,10 +514,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
 </ul>
 </details></li>
@@ -602,17 +602,18 @@ to download the full example code.</p>
 surface EMG of 12 named right-leg muscles at 2000 Hz) and look at one
 level-walking trial. Gait120 is a <em>hosted</em> dataset: one call returns
 canonical records.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
-</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-moveatlas-datasets sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.datasets.gait120.Gait120" title="moveatlas.datasets.Gait120"><span class="n">ds</span></a> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">gait120</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-moveatlas-datasets sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.datasets.gait120.Gait120" title="moveatlas.datasets.Gait120"><span class="n">ds</span></a><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moveatlas-datasets sphx-glr-backref-type-py-method reference internal" href="../../api.html#moveatlas.datasets.base.BaseDataset.get_data" title="moveatlas.datasets.BaseDataset.get_data"><span class="n">ds</span><span class="o">.</span><span class="n">get_data</span></a><span class="p">(</span><span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">gait120:S001</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+
+<span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"gait120"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
+
+<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">"gait120:S001"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Gait120 'gait120' [hosted] 'Gait120 (mocap + sEMG, Sci Data 2025)'&gt;
    dataset    subject_ns                   task modality  n_frames     fps
 0  gait120  gait120:S001  level_walking_trial01      emg      5540  2000.0
@@ -624,19 +625,20 @@ canonical records.</p>
 </div>
 <p>Each record is a canonical EMG record: signal (T, C) in mV at the native
 2000 Hz, and a channel table naming every muscle.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rec</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">task</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">level_walking_trial01</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">sig</span> <span class="o">=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">signal</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
-</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">muscle</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">channels</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
-</span><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">sig</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">fps</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
-</span><span class="w">
-</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
-</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">sig</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span><span class="w">
-</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">time (s)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Gait120 S001, level walking, first 4 of 12 muscles</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">rec</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"task"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"level_walking_trial01"</span><span class="p">)</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">]</span>
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"muscle"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"channels"</span><span class="p">]]</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">sig</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">sig</span><span class="p">[:,</span> <span class="n">k</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time (s)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Gait120 S001, level walking, first 4 of 12 muscles"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
 <img src="../../_images/sphx_glr_plot_getting_started_001.png" srcset="../../_images/sphx_glr_plot_getting_started_001.png" alt="Gait120 S001, level walking, first 4 of 12 muscles" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.291 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-02-first-look-plot-getting-started-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">

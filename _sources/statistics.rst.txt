@@ -49,7 +49,7 @@ How to read these numbers
   (|n_served_datasets| datasets) are served from the |n_published_records|
   published MoveAtlas records; |n_recipe_records| (|n_recipe_datasets|
   datasets, chiefly the large healthy 3D pose bases and the licence-held
-  clinical sets) are harmonized on the ingestion machine only and are
+  clinical sets) are not redistributed and are
   reproducible from the original host with ``moveatlas.fetch`` and
   ``moveatlas.ingest`` where the origin allows.
 - Every number on this page is HUMAN data. The animal lane (|n_animal|
@@ -106,10 +106,13 @@ Modalities by symptom
 Which modality lanes carry data for each target symptom cell of the
 taxonomy (hyperkinetic A1-A8, hypokinetic B1-B5; every code is defined
 on the :doc:`taxonomy` page). A dataset counts in
-every cell and lane it covers; the parenthesized number is the
-open-access subset. An empty row means no open data exists there
-today. Human datasets only; animal models never enter
-these cells.
+every cell and lane it covers, at any level: a cohort recruited for the
+sign, or one where the sign only follows from the diagnosis or serves as
+context. The parenthesized number is the open-access subset. A count here
+therefore does not mean that the sign itself was recorded: no open dataset
+records akinesia as its primary target, for instance. The
+:doc:`taxonomy` page lists the cells without open data at the primary
+level. Human datasets only; animal models never enter these cells.
 
 .. raw:: html
    :file: _generated/matrix_symptoms.html
@@ -161,15 +164,14 @@ Taxonomy coverage
 The rich cells (pose/video and wearable IMU among modalities,
 bradykinesia and normal adult movement among the clinical axes) and the
 sparse ones (tics, stereotypies, athetosis) are both visible at a
-glance; the sparse cells are precisely where the CODY cohorts are the
-only data in existence, which is why their derived release matters
-(shipped: Zenodo, CC BY 4.0, 2026-09-01).
+glance. In the harmonized corpus, myoclonus, tics and ballismus are
+represented only by the CODY cohorts (Zenodo, CC BY 4.0).
 
 Signal usability (validity masks)
 ---------------------------------
 
 How much of each record is USABLE signal, measured through each
-family's own honesty mechanism: per-frame/per-joint validity masks
+family's own validity information: per-frame/per-joint validity masks
 (pose), detection masks (silhouette), sample-validity and channel
 masks (IMU), sensor masks (force), declared-bad channels and finite
 fractions (EEG), finite fractions (EMG, a family without masks by

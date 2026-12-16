@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/02_first_look/plot_dataframes';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -483,7 +483,7 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">First look at the data</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="plot_getting_started.html">Getting started: load a hosted dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_silhouette_contours.html">Silhouettes: the privacy-preserving face of clinical video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_eeg_channels.html">EEG during movement protocols</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Every record is a DataFrame away</a></li>
 </ul>
@@ -514,10 +514,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
 </ul>
 </details></li>
@@ -602,15 +602,17 @@ to download the full example code.</p>
 time-indexed pandas DataFrame with named columns, and the masks become
 NaN (never silent zeros). From there the whole pandas toolbox applies:
 <cite>.head()</cite>, <cite>.describe()</cite>, resampling, rolling statistics, joins.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+</pre></div>
+</div>
 <p>EMG: columns are muscles (name_side), index is seconds at 2000 Hz.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">gait120</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">gait120:S001</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="n">df</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">recs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"gait120"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">"gait120:S001"</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">recs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>channel  vastus_lateralis_R  ...  peroneus_brevis_R
 time_s                       ...
 0.0000            -0.012096  ...           0.005283
@@ -623,8 +625,9 @@ time_s                       ...
 </pre></div>
 </div>
 <p><cite>.describe()</cite> is an instant per-muscle amplitude report (mV):</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">mean</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">std</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">min</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">max</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">[[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                       mean     std     min     max
 channel
 vastus_lateralis_R  -0.0188  0.0232 -0.2124  0.1326
@@ -636,11 +639,12 @@ semitendinosus_R    -0.0105  0.0190 -0.2363  0.0976
 </pre></div>
 </div>
 <p>Force: a two-level column index (foot, sensor).</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">physionet_gaitpdb</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="w">
-</span>    <span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">gaitpdb:GaCo01</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="n">fdf</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">recs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">fdf</span><span class="p">[</span><span class="p">[</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">left</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">total</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">total</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"physionet_gaitpdb"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span>
+    <span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">"gaitpdb:GaCo01"</span><span class="p">])</span>
+<span class="n">fdf</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">recs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fdf</span><span class="p">[[(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"right"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">)]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>foot          left       right
 sensor       total       total
 time_s
@@ -653,20 +657,22 @@ time_s
 </div>
 <p>Pandas machinery for free: a 1-second rolling mean of the total load,
 plotted straight from the frame.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">ax</span> <span class="o">=</span> <span class="p">(</span><span class="n">fdf</span><span class="p">[</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">left</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">total</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span>      <span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">20</span><span class="p">:</span><span class="mi">40</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">)</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">left-foot load (N), 1 s rolling mean</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="p">(</span><span class="n">fdf</span><span class="p">[(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">)]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+      <span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">20</span><span class="p">:</span><span class="mi">40</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">),</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"left-foot load (N), 1 s rolling mean"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
 <img src="../../_images/sphx_glr_plot_dataframes_001.png" srcset="../../_images/sphx_glr_plot_dataframes_001.png" alt="plot dataframes" class = "sphx-glr-single-img"/><p>Pose: (joint, axis) columns, and the mask discipline travels with the
 frame: the stroke subject whose head marker is missing has NaN there,
 so pandas statistics are honest by construction.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">stroke_gait_vancriekinge</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">rec</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">recs</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">valid_mask</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="n">pdf</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">pdf</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">joint</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="w">
-</span>    <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">fraction NaN</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"stroke_gait_vancriekinge"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">recs</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">r</span><span class="p">[</span><span class="s2">"valid_mask"</span><span class="p">]</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+<span class="n">pdf</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pdf</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"joint"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
+    <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"fraction NaN"</span><span class="p">))</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>joint
 r_elbow    0.028037
 r_wrist    0.028037
@@ -676,11 +682,12 @@ Name: fraction NaN, dtype: float64
 </pre></div>
 </div>
 <p>IMU: (location, channel) columns for instrumented slots only.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">nonan_gaitprint</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="w">
-</span>    <span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">nonan_gaitprint:S102</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="n">idf</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">recs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="n">idf</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">recs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"nonan_gaitprint"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span>
+    <span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">"nonan_gaitprint:S102"</span><span class="p">])</span>
+<span class="n">idf</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">recs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">idf</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>location      head                      ...     trunk
 channel      acc_x     acc_y     acc_z  ...     acc_x     acc_y     acc_z
 time_s                                  ...

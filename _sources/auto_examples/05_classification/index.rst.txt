@@ -21,7 +21,7 @@ Standardized pipelines under leak-free patient-level evaluation.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Evaluation splits in MoveAtlas are patient-level, always: a subject never appears on both sides of a split. This example builds 5 cross-patient folds over the CODY hyperkinetic cohort (private tier, local records) and verifies the folds are leak-free.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Evaluation splits in MoveAtlas are patient-level, always: a subject never appears on both sides of a split. This example builds 5 cross-patient folds over the CODY hyperkinetic cohort and verifies the folds are leak-free.">
 
 .. only:: html
 

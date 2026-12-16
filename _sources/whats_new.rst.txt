@@ -1,6 +1,17 @@
 Release notes
 =============
 
+In development (2026-12-16)
+---------------------------
+
+- Streams that were published but not exposed now load: the pose of ``gait120``, the EMG and force of
+  ``stroke_gait_vancriekinge``, the silhouettes of ``cody_3`` (``get_data(modality=...)``).
+- Asking for a few subjects of ``nonan_gaitprint``, ``nonan_gaitprint_young`` or ``gait120`` downloads their files
+  only. ``to_frame`` accepts records whose source declares no sampling rate and indexes them by frame.
+- The :doc:`taxonomy` page gives the HPO anchor of each phenomenological cell and lists the cells without open data
+  at the primary level; the :doc:`statistics` page gives age and sex for all |n_harmonized| harmonized datasets.
+- The gallery examples on hosted datasets run from the published records, without a clone of the repository.
+
 In development (2026-12-14)
 ---------------------------
 
@@ -65,7 +76,7 @@ truth:
   now emitted from the registry: drift is impossible by construction.
 - tremordb clarified: ingested as an AUX velocity asset by design
   (laser-Doppler, outside the acc/gyro contract), not missing.
-- 16 new catalogued datasets from a licence-verified gap hunt,
+- 16 new catalogued datasets from a licence-verified gap search,
   including: the only open stereotypy corpora anywhere (SSBD
   annotations; Goodwin SMM accelerometry, internal-only), the first
   open dystonia MRI (OpenNeuro ds006395, CC0), pallidal single-unit
@@ -149,7 +160,7 @@ Enhancements
 - Pilot dataset adapters: ``nonan_gaitprint`` (41 older adults, 16-IMU),
   ``nonan_gaitprint_young`` (35 young adults, same protocol),
   ``gait120`` (multimodal identity, EMG stream, 120 subjects),
-  ``cody_3`` (private tier, labels eval-only).
+  ``cody_3`` (labels for evaluation only).
 - Patient-level split primitive ``cross_patient_folds`` (leak-free by
   construction).
 - This documentation site (pydata-sphinx-theme + sphinx-gallery), built

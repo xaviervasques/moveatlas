@@ -7,8 +7,9 @@ Beyond the signal
 
 The catalogue's other lanes on real data: invasive ECoG and deep-brain
 LFP, gene expression across the brain, and the genetics of movement
-disorders. No MRI appears here because none is on disk yet; everything
-shown is measured.
+disorders. No MRI appears here: the MRI cohorts are catalogued
+only. These examples read source files that MoveAtlas does not
+redistribute; each page says where they come from.
 
 
 .. raw:: html
@@ -24,7 +25,7 @@ shown is measured.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The invasive lane is real and on disk: the Merk and Neumann decoding testbed holds 73 BIDS iEEG recordings of Parkinson patients performing a grip-force task, with sensorimotor ECoG strips AND subthalamic LFP recorded together, plus the measured force trace. This is the signal a movement foundation model eventually meets at the electrode end of the loop. Nothing here is harmonized yet (rule R1 keeps invasive data out of the movement-pretraining contracts); the lane enters the EEG family&#x27;s contract at its own ingestion pass.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The Merk and Neumann decoding testbed holds 73 BIDS iEEG recordings of Parkinson patients performing a grip-force task, with sensorimotor ECoG strips AND subthalamic LFP recorded together, plus the measured force trace. This is the signal a movement foundation model eventually meets at the electrode end of the loop. Invasive recordings are not harmonized in MoveAtlas.">
 
 .. only:: html
 
@@ -41,7 +42,7 @@ shown is measured.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The bio lane holds the Allen Human Brain Atlas microarray survey (six donors, all on disk). Here one donor&#x27;s 946 sampled brain sites answer a movement question: where are the canonical movement-disorder genes expressed? Every value is streamed from the raw Allen archive; the brain map at the bottom uses the donor&#x27;s own MNI sample coordinates, so no MRI is needed to see anatomy.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The bio lane holds the Allen Human Brain Atlas microarray survey (six donors). Here one donor&#x27;s 946 sampled brain sites answer a movement question: where are the canonical movement-disorder genes expressed? Every value is streamed from the raw Allen archive; the brain map at the bottom uses the donor&#x27;s own MNI sample coordinates, so no MRI is needed to see anatomy.">
 
 .. only:: html
 
@@ -75,7 +76,7 @@ shown is measured.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The atlas&#x27;s animal lane holds 7,567 striatal neuron reconstructions bulk-fetched from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) contains a method-matched comparison: medium spiny neurons from control mice and from the Q175 Huntington&#x27;s-disease knock-in model, reconstructed by the same lab. Chorea&#x27;s cellular substrate, drawn from real morphology files - with the honest caveat that the symptom link is via the ANIMAL MODEL, not measured movement.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The atlas&#x27;s animal lane holds 7,567 striatal neuron reconstructions bulk-fetched from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) contains a method-matched comparison: medium spiny neurons from control mice and from the Q175 Huntington&#x27;s-disease knock-in model, reconstructed by the same lab. Chorea&#x27;s cellular substrate, drawn from real morphology files. The link to the symptom is through the animal model: no movement was measured.">
 
 .. only:: html
 

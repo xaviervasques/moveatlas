@@ -31,11 +31,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -50,7 +50,7 @@
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/moveatlas/datasets/gait120';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -515,33 +515,33 @@
 <span></span><span class="c1"># -*- coding: utf-8 -*-</span>
 <span class="sd">"""Gait120 adapter: the multimodal pilot (one dataset, several streams).</span>
 
-<span class="sd">Streams on disk today: EMG (canonical_emg records, 12 named right-leg</span>
-<span class="sd">muscles at 2000 Hz, stored in mV). The joint-angle .mot and MotionCapture</span>
-<span class="sd">trees await their own ingestion pass; when they land, this adapter gains</span>
-<span class="sd">modality 'pose' with NO new dataset identity (one dataset, one card, one</span>
-<span class="sd">DOI: docs/MoveAtlas_PLATFORM_DESIGN.md section 8).</span>
+<span class="sd">Two harmonized streams under one identity (one dataset, one card, one DOI):</span>
+<span class="sd">EMG, 12 named right-leg muscles at 2000 Hz in mV, which get_data() returns</span>
+<span class="sd">by default, and 3D pose at 100 Hz, which get_data(modality="pose") returns.</span>
 <span class="sd">"""</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.datasets.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span><span class="p">,</span> <span class="n">load_pickle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">generic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.datasets.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span><span class="p">,</span> <span class="n">load_pickle</span><span class="p">,</span> <span class="n">shard_paths</span>
 
 
 <div class="viewcode-block" id="Gait120">
 <a class="viewcode-back" href="../../../api.html#moveatlas.datasets.gait120.Gait120">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Gait120</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
     <span class="n">code</span> <span class="o">=</span> <span class="s2">"gait120"</span>
-    <span class="n">modalities</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"emg"</span><span class="p">,)</span>
+    <span class="n">modalities</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"emg"</span><span class="p">,</span> <span class="s2">"pose"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">store</span><span class="p">,</span> <span class="n">subjects</span><span class="p">,</span> <span class="n">modality</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">modality</span> <span class="o">==</span> <span class="s2">"pose"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">generic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="s2">"datasets/emg/gait120"</span><span class="p">,</span>
+                                <span class="n">subjects</span><span class="p">,</span> <span class="n">modality</span><span class="p">)</span>
         <span class="c1"># record ids embed the subject; a subjects filter skips whole files</span>
         <span class="n">wanted</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">subjects</span><span class="p">:</span>
             <span class="n">wanted</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">subjects</span><span class="p">}</span>
         <span class="n">records</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">store</span><span class="o">.</span><span class="n">glob_dir</span><span class="p">(</span><span class="s2">"datasets/emg/gait120/processed/canonical_emg"</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">wanted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-                <span class="n">stem</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-                <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gait120_</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">__"</span> <span class="ow">in</span> <span class="n">stem</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wanted</span><span class="p">):</span>
-                    <span class="k">continue</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">wanted</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="nb">any</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gait120_</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">__"</span> <span class="ow">in</span> <span class="n">name</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wanted</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">shard_paths</span><span class="p">(</span>
+                <span class="n">store</span><span class="p">,</span> <span class="s2">"datasets/emg/gait120/processed/canonical_emg"</span><span class="p">,</span> <span class="n">keep</span><span class="p">):</span>
             <span class="n">r</span> <span class="o">=</span> <span class="n">load_pickle</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">subjects</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"subject_ns"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">subjects</span><span class="p">:</span>
                 <span class="k">continue</span>

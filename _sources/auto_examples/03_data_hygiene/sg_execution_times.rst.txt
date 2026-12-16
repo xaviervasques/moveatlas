@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.742** total execution time for 2 files **from auto_examples/03_data_hygiene**:
+**00:00.741** total execution time for 2 files **from auto_examples/03_data_hygiene**:
 
 .. container::
 
@@ -36,5 +36,5 @@ Computation times
      - 00:00.740
      - 0.0
    * - :ref:`sphx_glr_auto_examples_03_data_hygiene_plot_data_management.py` (``plot_data_management.py``)
-     - 00:00.002
+     - 00:00.001
      - 0.0

@@ -9,24 +9,21 @@ Install
 -------
 
 MoveAtlas targets Python 3.9+ and depends on numpy and pandas only.
-
-.. code-block:: bash
-
-   pip install moveatlas            # from PyPI, at the public launch
-   pip install 'moveatlas[bench]'   # adds scikit-learn and scipy for the baselines
-
-Until the launch, install from the repository:
+Install the current version from the repository:
 
 .. code-block:: bash
 
    pip install git+https://github.com/xaviervasques/moveatlas.git
+
+   # with scikit-learn and scipy, for the baselines
+   pip install 'moveatlas[bench] @ git+https://github.com/xaviervasques/moveatlas.git'
 
 Check the install and see the catalogue:
 
 .. code-block:: bash
 
    moveatlas --version
-   moveatlas list                   # 170 datasets, one access case each
+   moveatlas list                   # every dataset, one access case each
    moveatlas info modys_video       # one dataset: licence, route, record, recipe
 
 First dataset, three lines
@@ -53,7 +50,7 @@ modality, frames, sampling rate). Every record is self-describing:
 
    r = records[0]
    r["subject_ns"], r["n_frames"]              # 'modys_video:...', 501
-   r["coords"].shape                           # (501, 15, 3): frames, joints, x/y/conf
+   r["coords"].shape                           # (501, 15, 3): frames, joints, x/y/z (z is 0 in 2D)
    r["modality"], r["dim"], r["scale"]         # '2d_pixel', 2, the pixel scale
    r["joint_mask"], r["coord_mask"]            # what is present, per joint / sample
 
@@ -99,8 +96,7 @@ says which case applies and the package enforces it; the
        record
      - ``moveatlas.dataset(id).get_data()``
    * - recipe
-     - the licence does not allow redistribution, or the record is not
-       published yet; the origin host serves the raw data and MoveAtlas
+     - the licence does not allow redistribution; the origin host serves the raw data and MoveAtlas
        harmonizes it locally
      - ``moveatlas.fetch(id)``, ``moveatlas.ingest(id)``, then
        ``get_data()``

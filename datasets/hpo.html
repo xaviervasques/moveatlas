@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'datasets/hpo';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -799,7 +799,7 @@
 <ul class="simple">
 <li><p><strong>License</strong>: HPO free-use with attribution (hpo.jax.org/license, read 2026-09-16: cite the HPO, show the file version when displayed, do not alter the content)</p></li>
 <li><p><strong>Redistribution</strong>: yes</p></li>
-<li><p><strong>Access route</strong>: refresh lane in fetch_p2_lot.py</p></li>
+<li><p><strong>Access route</strong>: obtained VIA PyPI (pyhpo 4.0.0 bundles the release) because GitHub release assets are not reachable from the download host; refresh lane in fetch_p2_lot.py</p></li>
 <li><p><strong>Source</strong>: <a class="reference external" href="https://hpo.jax.org/">https://hpo.jax.org/</a></p></li>
 </ul>
 </section>
@@ -825,11 +825,11 @@
 <li><p><strong>dataset</strong>: hpo</p></li>
 <li><p><strong>family</strong>: ontology</p></li>
 <li><p><strong>MoveAtlas cells</strong>: semantic pivot for stage C; M9, M12</p></li>
-<li><p><strong>population</strong>: knowledge base: 19,034 active terms; movement subtree HP:0100022 = 197 terms, 68 inside the 13 MoveAtlas anchor subtrees</p></li>
+<li><p><strong>population</strong>: knowledge base: 19,034 active terms; movement subtree HP:0100022 = 197 terms, 68 inside the 13 MoveAtlas anchor subtrees (verified 2026-08-22)</p></li>
 <li><p><strong>n_subjects</strong>: n/a</p></li>
 <li><p><strong>signal</strong>: hp.obo (10 MB) + genes_to_phenotype.txt (19.7 MB) + phenotype.hpoa.gz + phenotype_to_genes.txt.gz; release hp/2025-01-16</p></li>
 <li><p><strong>license</strong>: HPO free-use with attribution (hpo.jax.org/license, read 2026-09-16: cite the HPO, show the file version when displayed, do not alter the content); redistribution: yes</p></li>
-<li><p><strong>access</strong>: refresh lane in fetch_p2_lot.py</p></li>
+<li><p><strong>access</strong>: obtained VIA PyPI (pyhpo 4.0.0 bundles the release) because GitHub release assets are not reachable from the download host; refresh lane in fetch_p2_lot.py</p></li>
 <li><p><strong>link</strong>: https://hpo.jax.org/</p></li>
 <li><p><strong>citation</strong>: This service uses the Human Phenotype Ontology (release 2025-01-16). Find out more at https://hpo.jax.org/; cite Gargano et al., Nucleic Acids Research 2024, doi 10.1093/nar/gkad1005</p></li>
 <li><p><strong>ingestion</strong>: build_hpo_movement_map.py -&gt; docs/hpo_movement_terms.csv (id, name, depth, parents, MoveAtlas cells, HPO release); the HPO files are redistributed unmodified and the subset keeps ids, names and parents as released</p></li>

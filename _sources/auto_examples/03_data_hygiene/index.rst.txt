@@ -21,7 +21,7 @@ Masks, channel tables, native rates, stores: consume records correctly.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Where does the data come from? The hosted tier is served by the MoveAtlas record store. Today that store is LOCAL (nothing is published yet); after the public launch the same interface fronts MoveAtlas&#x27;s Zenodo records and Hugging Face datasets, and this example will not change.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Where does the data come from? get_data() looks in the local store first, then in the dataset&#x27;s published Zenodo record, which it downloads once, verifies against the record&#x27;s sha256 manifest and caches. This example looks at the local side.">
 
 .. only:: html
 

@@ -81,7 +81,7 @@ records, meta = ds.get_data()
 
 - **License**: CC0 (all 23 figshare collection items, verified 2026-08-22)
 - **Redistribution**: yes
-- **Access route**: direct_download
+- **Access route**: direct_download (figshare collection; downloaded through a browser, the only client figshare's defenses accept)
 - **Source**: <https://doi.org/10.6084/m9.figshare.c.4788012>
 
 ## Publications
@@ -110,6 +110,6 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **n_subjects**: 2,295
 - **signal**: bilateral 3-component GRF + CoP, raw 250 Hz + stance-normalized (CSV)
 - **license**: CC0 (all 23 figshare collection items, verified 2026-08-22); redistribution: yes
-- **access**: direct_download
+- **access**: direct_download (figshare collection; downloaded through a browser, the only client figshare's defenses accept)
 - **link**: https://doi.org/10.6084/m9.figshare.c.4788012
 - **citation**: Sci Data 2020, doi 10.1038/s41597-020-0481-z

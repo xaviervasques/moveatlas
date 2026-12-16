@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'dataset_summary';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -528,15 +528,9 @@ into the human clinical taxonomy cells.</p>
 <section id="access-cases">
 <h2>Access cases<a class="headerlink" href="#access-cases" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>hosted</strong>: served from MoveAtlas’s own verified records; one call
-downloads. (Today: the local record store; MoveAtlas’s public Zenodo /
-Hugging Face records open with the public launch.)</p></li>
+<li><p><strong>hosted</strong>: served from MoveAtlas’s own verified Zenodo records; one
+call downloads.</p></li>
 <li><p><strong>recipe</strong>: fetched from the original host by the documented recipe.</p></li>
-<li><p><strong>local_only</strong>: private-tier data; nothing downloads, a local path
-is required. Empty since 2026-09-01: the CODY derived release is
-public on Zenodo (CC BY 4.0, 10.5281/zenodo.22232609) and the CODY
-entries sit in the hosted tier; raw patient video stays in-house,
-outside the atlas.</p></li>
 <li><p><strong>barrier</strong>: a documented access barrier; the package raises the
 documented route instead of a download.</p></li>
 </ul>
@@ -700,7 +694,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <tr><td><b><a href="datasets/capture24.html">capture24</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>C1, C3; M2</td><td>151</td><td>CC BY 4.0 (ORA record licence, verified 2026-08-23)</td><td><a href="https://ora.ox.ac.uk/objects/uuid:99d7c092-d865-4a19-b096-cc16440cd001">source</a></td></tr>
 <tr><td><b><a href="datasets/cerebral_perfusion_diabetes.html">cerebral_perfusion_diabetes</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>E3 (type 2 diabetes, 70); C3 (controls aged 50-85, 70); M3</td><td>140 (70 type 2 diabetes, 70 controls)</td><td>CC BY 4.0 (PhysioNet page, read 2026-12-14; re-verify at fet</td><td><a href="https://doi.org/10.13026/whjz-e968">source</a></td></tr>
 <tr><td><b><a href="datasets/cerebral_vasoreg_diabetes.html">cerebral_vasoreg_diabetes</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>E3 (type 2 diabetes, 37); C3 (controls aged 55-75, 49); M3</td><td>86 (37 type 2 diabetes, 49 controls; Pedar data for 26)</td><td>CC BY 4.0 (PhysioNet page, read 2026-12-14; re-verify at fet</td><td><a href="https://doi.org/10.13026/m40k-4758">source</a></td></tr>
-<tr><td><b><a href="datasets/cervical_motion_multiplanar.html">cervical_motion_multiplanar</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>A4 normative, C1; M2</td><td>14</td><td>CC BY 4.0. DISCREPANCY RESOLVED 2026-08-23 and it was ours: </td><td><a href="https://doi.org/10.1038/s41597-024-04351-4">source</a></td></tr>
+<tr><td><b><a href="datasets/cervical_motion_multiplanar.html">cervical_motion_multiplanar</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>A4 normative, C1; M2</td><td>14</td><td>CC BY 4.0. CORRECTED 2026-08-23: the CC BY-NC-ND first recor</td><td><a href="https://doi.org/10.1038/s41597-024-04351-4">source</a></td></tr>
 <tr><td><b><a href="datasets/cis_pd.html">cis_pd</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-barrier">barrier</span></td><td>B1-B4 A7 dyskinesia labels; M2</td><td>16</td><td>gated: Synapse registration + data-use terms (BEAT-PD challe</td><td><a href="https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000208">source</a></td></tr>
 <tr><td><b><a href="datasets/clinical_gait_multipatho.html">clinical_gait_multipatho</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>B2, B3, D3, D4, E4; M2</td><td>unresolved from zip (needs extraction count)</td><td>CC BY 4.0 (figshare item licence, read via api.figshare.com </td><td><a href="https://doi.org/10.6084/m9.figshare.28806086">source</a></td></tr>
 <tr><td><b><a href="datasets/clinical_gait_signals_2025.html">clinical_gait_signals_2025</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>D3 (stroke), D4+E6 (chemo-induced neuropathy), E4; M2</td><td>260</td><td>CC BY 4.0. DISCREPANCY RESOLVED 2026-08-23, same cause as ce</td><td><a href="https://doi.org/10.6084/m9.figshare.28806086">source</a></td></tr>
@@ -712,7 +706,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <tr><td><b><a href="datasets/dryad_pd_5imu_adl.html">dryad_pd_5imu_adl</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>B1-B3; M2</td><td></td><td>CC0 (Dryad, re-verify at fetch)</td><td><a href="https://doi.org/10.5061/dryad.fbg79cp1d">source</a></td></tr>
 <tr><td><b><a href="datasets/fog_star.html">fog_star</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>B5; M2</td><td>22</td><td>CC BY 4.0</td><td><a href="https://zenodo.org/records/17838806">source</a></td></tr>
 <tr><td><b><a href="datasets/gaitdb.html">gaitdb</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>B2, B3, C3; M2 (derived)</td><td>15</td><td>ODC-By 1.0 (Open Data Commons Attribution License v1.0, stat</td><td><a href="https://physionet.org/content/gaitdb/">source</a></td></tr>
-<tr><td><b><a href="datasets/gaitndd.html">gaitndd</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>A7 (HD), B2 (PD), C1 (controls), D3 (ALS is pyramidal, not ataxic; the ataxia code was dropped, owner ruling 2026-09-01); M3</td><td>64</td><td>ODC-By 1.0 (Open Data Commons Attribution License v1.0, stat</td><td><a href="https://physionet.org/content/gaitndd/">source</a></td></tr>
+<tr><td><b><a href="datasets/gaitndd.html">gaitndd</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>A7 (HD), B2 (PD), C1 (controls), D3 (ALS is pyramidal, not ataxic; the ataxia code was dropped, adjudication of 1 September 2026); M3</td><td>64</td><td>ODC-By 1.0 (Open Data Commons Attribution License v1.0, stat</td><td><a href="https://physionet.org/content/gaitndd/">source</a></td></tr>
 <tr><td><b><a href="datasets/gaitrec.html">gaitrec</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>E4; M3</td><td>2,295</td><td>CC0 (all 23 figshare collection items, verified 2026-08-22)</td><td><a href="https://doi.org/10.6084/m9.figshare.c.4788012">source</a></td></tr>
 <tr><td><b><a href="datasets/glut1ds_gait.html">glut1ds_gait</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-barrier">barrier</span></td><td>E2 (GLUT1 deficiency syndrome, an inborn error of brain glucose transport); C1 (healthy controls); M2</td><td>64 (32 GLUT1DS, 32 matched healthy controls per the related trial NCT05887739)</td><td>CC BY 4.0 (Zenodo record metadata, read 2026-12-14); files r</td><td><a href="https://doi.org/10.5281/zenodo.13885693">source</a></td></tr>
 <tr><td><b><a href="datasets/goodwin_smm.html">goodwin_smm</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>A5; M2</td><td>6</td><td>NO data licence exists (verified 2026-09-01: the repository&#x27;</td><td><a href="https://bitbucket.org/mhealthresearchgroup/stereotypypublicdataset-sourcecodes">source</a></td></tr>
@@ -738,7 +732,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <tr><td><b><a href="datasets/osdb.html">osdb</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-barrier">barrier</span></td><td>D1; M2</td><td>not stated</td><td>custom CC-Share-Alike variant + publish-back obligation</td><td><a href="https://github.com/OpenSeizureDetector/OpenSeizureDatabase">source</a></td></tr>
 <tr><td><b><a href="datasets/osf_fmd_kinematics.html">osf_fmd_kinematics</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>D7 (functional); M2</td><td></td><td>NO EXPLICIT LICENCE on the OSF project (same adjudication ga</td><td><a href="https://osf.io/78xun">source</a></td></tr>
 <tr><td><b><a href="datasets/osf_tremor_amplitude.html">osf_tremor_amplitude</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>A1; M2</td><td></td><td>CC BY-NC-SA 4.0 (VERIFIED 2026-09-05 from the fetched licens</td><td><a href="https://osf.io/mp5ha/">source</a></td></tr>
-<tr><td><b><a href="datasets/pads.html">pads</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>A1, B2, D3 (differential cohorts: ET, atypical parkinsonism, MS; D3 is the nearest cell for the MS arm, owner ruling 2026-09-01); M2</td><td>469</td><td>CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-</td><td><a href="https://physionet.org/content/parkinsons-disease-smartwatch/1.0.0/">source</a></td></tr>
+<tr><td><b><a href="datasets/pads.html">pads</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>A1, B2, D3 (differential cohorts: ET, atypical parkinsonism, MS; D3 is the nearest cell for the MS arm, adjudication of 1 September 2026); M2</td><td>469</td><td>CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-</td><td><a href="https://physionet.org/content/parkinsons-disease-smartwatch/1.0.0/">source</a></td></tr>
 <tr><td><b><a href="datasets/pd_biostamprc21.html">pd_biostamprc21</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>B2, B3; M2</td><td>34</td><td>IEEE DataPort open access (no explicit reuse licence shown o</td><td><a href="https://dx.doi.org/10.21227/g2g8-1503">source</a></td></tr>
 <tr><td><b><a href="datasets/pearl_pd.html">pearl_pd</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-catalogued">catalogued</span></td><td><span class="ma-badge ma-recipe">recipe</span></td><td>B2 B3; M2</td><td></td><td>gated: DANS registration/request (licence at grant)</td><td><a href="https://doi.org/10.17026/DANS-X94-WDK6">source</a></td></tr>
 <tr><td><b><a href="datasets/physionet_gaitpdb.html">physionet_gaitpdb</a></b></td><td><span class="ma-fam ma-imu">imu</span></td><td><span class="ma-badge ma-harmonized">harmonized</span></td><td><span class="ma-badge ma-hosted">hosted</span></td><td>B2, B3; M3</td><td>165</td><td>ODC-By 1.0 (Open Data Commons Attribution License v1.0, stat</td><td><a href="https://physionet.org/content/gaitpdb/">source</a></td></tr>
@@ -1049,7 +1043,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="submit-a-new-dataset">
 <h2>Submit a new dataset<a class="headerlink" href="#submit-a-new-dataset" title="Link to this heading">#</a></h2>
 <p>See <a class="reference internal" href="submit_dataset.html"><span class="doc">Submit a new dataset</span></a> for the full flow. In one line: signal your
-dataset on the pinned wishlist issue, host it openly (Zenodo / Hugging
+dataset with an issue on the repository, host it openly (Zenodo / Hugging
 Face / Kaggle) if you own it, write the adapter, and pass the two
 MoveAtlas gates (license triage and the privacy gate) before merge.</p>
 </section>

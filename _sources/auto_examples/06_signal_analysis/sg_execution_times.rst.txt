@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:05.110** total execution time for 5 files **from auto_examples/06_signal_analysis**:
+**00:04.233** total execution time for 5 files **from auto_examples/06_signal_analysis**:
 
 .. container::
 
@@ -35,9 +35,6 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_emg_task_heatmap.py` (``plot_emg_task_heatmap.py``)
      - 00:01.715
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_eeg_spectrogram.py` (``plot_eeg_spectrogram.py``)
-     - 00:01.404
-     - 0.0
    * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_gait_events_variability.py` (``plot_gait_events_variability.py``)
      - 00:00.743
      - 0.0
@@ -46,4 +43,7 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_knee_angle.py` (``plot_knee_angle.py``)
      - 00:00.595
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_eeg_spectrogram.py` (``plot_eeg_spectrogram.py``)
+     - 00:00.527
      - 0.0

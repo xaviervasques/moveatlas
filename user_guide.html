@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -559,9 +559,10 @@ paper named on the data card, and the record when you redistribute
 derived work.</p>
 <section id="records-that-hold-tables-not-records">
 <h3>Records that hold tables, not records<a class="headerlink" href="#records-that-hold-tables-not-records" title="Link to this heading">#</a></h3>
-<p>Nineteen of the 53 published records carry what their dataset is: a
-clinical table, a feature CSV, an archive, polygraphy PDFs, an ontology.
-There is no canonical record to return, and <code class="docutils literal notranslate"><span class="pre">get_data()</span></code> says so and
+<p>Nineteen of the 68 published records hold no canonical
+container. Seventeen carry what their dataset is: a clinical table, a
+feature CSV, an archive, an ontology; two (<code class="docutils literal notranslate"><span class="pre">cody_1</span></code> and <code class="docutils literal notranslate"><span class="pre">cody_2</span></code>) hold
+a manifest and point to the CODY deposit. There is no canonical record to return, and <code class="docutils literal notranslate"><span class="pre">get_data()</span></code> says so and
 lists the files. Every dataset exposes its files:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"alameda_tremor"</span><span class="p">)</span>
 <span class="n">ds</span><span class="o">.</span><span class="n">files</span><span class="p">()</span>                                   <span class="c1"># ['datasets/imu/alameda_tremor/raw/ALAMEDA_PD_tremor_dataset.csv']</span>

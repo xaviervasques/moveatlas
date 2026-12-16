@@ -54,7 +54,7 @@ ds.info   # barrier: get_data() explains the route
 
 - **License**: no open release: 'available under reasonable request' from CETpD-UPC; the STAT-ON commercial training DB is proprietary (Sense4Care)
 - **Redistribution**: no
-- **Access route**: CETpD-UPC
+- **Access route**: CETpD-UPC (on request to the data holder)
 - **Source**: <https://pubmed.ncbi.nlm.nih.gov/35720090/>
 
 ## Data card

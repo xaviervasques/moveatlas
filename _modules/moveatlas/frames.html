@@ -31,11 +31,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -50,7 +50,7 @@
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/moveatlas/frames';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -529,7 +529,9 @@
 <span class="sd">  force       MultiIndex (foot['left','right'], sensor['s1'..'s8','total'])</span>
 <span class="sd">  silhouette  the 8 per-frame scalar descriptors (undetected frames NaN)</span>
 
-<span class="sd">The index is time in seconds at the record's native rate.</span>
+<span class="sd">The index is time in seconds at the record's native rate. A record whose</span>
+<span class="sd">source declares no sampling rate (``fps`` is None) is indexed by frame number</span>
+<span class="sd">instead, and the index is named ``frame``: no rate is assumed.</span>
 <span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -547,6 +549,8 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_time_index</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">fps</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">fps</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">fps</span><span class="p">):</span>        <span class="c1"># no declared rate: frame numbers</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"frame"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">fps</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"time_s"</span><span class="p">)</span>
 
 
@@ -563,7 +567,7 @@
         <span class="n">cols</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_product</span><span class="p">([</span><span class="n">POSE_JOINTS</span><span class="p">,</span> <span class="n">axes</span><span class="p">],</span>
                                           <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"joint"</span><span class="p">,</span> <span class="s2">"axis"</span><span class="p">])</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">vals</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">,</span>
-                          <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]))</span>
+                          <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">rec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fps"</span><span class="p">)))</span>
         <span class="k">if</span> <span class="n">n_ax</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="s2">"z"</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>                      <span class="c1"># padded 2D</span>
             <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"z"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"axis"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">df</span>
@@ -585,7 +589,7 @@
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">],</span> <span class="nb">float</span><span class="p">),</span>
                             <span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"channel"</span><span class="p">),</span>
                             <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                                              <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]))</span>
+                                              <span class="n">rec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fps"</span><span class="p">)))</span>
     <span class="k">if</span> <span class="s2">"location_ids"</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">:</span>                              <span class="c1"># imu</span>
         <span class="n">sig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span>
         <span class="n">T</span> <span class="o">=</span> <span class="n">sig</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -601,7 +605,7 @@
         <span class="n">cols</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_tuples</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"location"</span><span class="p">,</span>
                                                         <span class="s2">"channel"</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">frames</span><span class="o">.</span><span class="n">values</span><span class="p">())),</span>
-                            <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]))</span>
+                            <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">rec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fps"</span><span class="p">)))</span>
     <span class="k">if</span> <span class="s2">"force"</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">:</span>                                     <span class="c1"># force</span>
         <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"force"</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">T</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -613,13 +617,13 @@
         <span class="n">cols</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_product</span><span class="p">([[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">],</span> <span class="n">sensors</span><span class="p">],</span>
                                           <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"foot"</span><span class="p">,</span> <span class="s2">"sensor"</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">,</span>
-                            <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]))</span>
+                            <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">rec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fps"</span><span class="p">)))</span>
     <span class="k">if</span> <span class="s2">"contour"</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">:</span>                                   <span class="c1"># silhouette</span>
         <span class="n">sc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"scalars"</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">sc</span><span class="p">[</span><span class="o">~</span><span class="n">rec</span><span class="p">[</span><span class="s2">"detect_mask"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
         <span class="n">names</span> <span class="o">=</span> <span class="n">SIL_SCALARS</span><span class="p">[:</span><span class="n">sc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"scalar"</span><span class="p">),</span>
-                            <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">sc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]))</span>
+                            <span class="n">index</span><span class="o">=</span><span class="n">_time_index</span><span class="p">(</span><span class="n">sc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fps"</span><span class="p">)))</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unrecognized canonical record layout"</span><span class="p">)</span></div>
 
 </pre></div>

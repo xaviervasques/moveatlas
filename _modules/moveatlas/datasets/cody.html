@@ -31,11 +31,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -50,7 +50,7 @@
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/moveatlas/datasets/cody';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -513,21 +513,24 @@
                   
   <h1>Source code for moveatlas.datasets.cody</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">"""CODY adapter: the program's own hyperkinetic cohort (hosted tier).</span>
+<span class="sd">"""CODY adapter: the authors' own hyperkinetic cohort (hosted tier).</span>
 
-<span class="sd">Raw patient video NEVER leaves the machine (owner mandate,</span>
-<span class="sd">docs/PRIVACY_GATE.md); what this adapter reads is the canonical 2D-pose</span>
+<span class="sd">Raw patient video is not part of MoveAtlas and is never distributed</span>
+<span class="sd">(docs/PRIVACY_GATE.md); what this adapter reads is the canonical 2D-pose</span>
 <span class="sd">derivative already ingested from cody_3, the canonical source for the</span>
 <span class="sd">adult labeled cohort. Labels ride on the records and are EVAL-ONLY</span>
-<span class="sd">(standing rule R1: never pretraining).</span>
+<span class="sd">(never used for pretraining).</span>
 
 <span class="sd">The publishable derived data is PUBLIC since 2026-09-01: the CODY Zenodo</span>
 <span class="sd">deposit (concept DOI 10.5281/zenodo.22232609, CC BY 4.0), fetched and</span>
-<span class="sd">md5-verified by fetch_cody_zenodo.py at the repo root. That flipped the</span>
-<span class="sd">cody ids from local_only to hosted. This class stays the local,</span>
+<span class="sd">md5-verified by tools/fetch/fetch_cody_zenodo.py. This class stays the local,</span>
 <span class="sd">full-cohort canonical view; a machine without the local records fetches</span>
 <span class="sd">the deposit and runs the ingestion recipe.</span>
+
+<span class="sd">get_data() returns the pose records; modality="silhouette" returns the</span>
+<span class="sd">silhouette records.</span>
 <span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">generic</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.datasets.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span><span class="p">,</span> <span class="n">load_pickle</span>
 
 
@@ -535,9 +538,12 @@
 <a class="viewcode-back" href="../../../api.html#moveatlas.datasets.cody.Cody">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Cody</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
     <span class="n">code</span> <span class="o">=</span> <span class="s2">"cody_3"</span>
-    <span class="n">modalities</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"pose"</span><span class="p">,)</span>
+    <span class="n">modalities</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"pose"</span><span class="p">,</span> <span class="s2">"silhouette"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">store</span><span class="p">,</span> <span class="n">subjects</span><span class="p">,</span> <span class="n">modality</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">modality</span> <span class="o">==</span> <span class="s2">"silhouette"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">generic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="s2">"datasets/pose/cody_3"</span><span class="p">,</span>
+                                <span class="n">subjects</span><span class="p">,</span> <span class="n">modality</span><span class="p">)</span>
         <span class="n">recs</span> <span class="o">=</span> <span class="n">load_pickle</span><span class="p">(</span>
             <span class="n">store</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"datasets/pose/cody_3/processed/canonical.pkl"</span><span class="p">))</span>
         <span class="n">records</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>

@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
   
   <!-- So that users can add custom icons -->
@@ -51,7 +51,7 @@
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=4ea706d9"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'submit_dataset';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -516,13 +516,12 @@
   <section id="submit-a-new-dataset">
 <h1>Submit a new dataset<a class="headerlink" href="#submit-a-new-dataset" title="Link to this heading">#</a></h1>
 <p>MoveAtlas grows the way MOABB grew: the unit of contribution is one small
-adapter file, and a contributed dataset instantly gains a data card, a
-place in every applicable table, and (from P2) benchmark coverage.</p>
+adapter file, and a contributed dataset instantly gains a data card
+and a place in every applicable table.</p>
 <section id="the-flow">
 <h2>The flow<a class="headerlink" href="#the-flow" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p><strong>Signal the dataset</strong> on the pinned wishlist issue of the repository
-(one line: name, link, licence if known). We are open to any
+<li><p><strong>Signal the dataset</strong> with an <a class="reference external" href="https://github.com/xaviervasques/moveatlas/issues">issue on the repository</a> (one line: name, link, licence if known). We are open to any
 suggestion.</p></li>
 <li><p><strong>Host the data openly.</strong> If you own the data, deposit it on Zenodo,
 Hugging Face or Kaggle first, under an explicit licence (CC0 or
@@ -532,7 +531,7 @@ and becomes one-click; anything else enters as a recipe or a pointer.</p></li>
 declare the metadata (subjects, modalities, licence, citation, DOI,
 taxonomy cells) and implement <code class="docutils literal notranslate"><span class="pre">_load</span></code> mapping your format to the
 canonical contract of its family (<code class="docutils literal notranslate"><span class="pre">configs/canonical_*.yaml</span></code>).
-The four pilot adapters in <code class="docutils literal notranslate"><span class="pre">moveatlas/datasets/</span></code> are the templates.</p></li>
+The adapters in <code class="docutils literal notranslate"><span class="pre">moveatlas/datasets/</span></code> are the templates.</p></li>
 <li><p><strong>Open the pull request</strong> with the adapter, the data card, and a
 passing smoke test.</p></li>
 </ol>

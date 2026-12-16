@@ -3,10 +3,10 @@
 Data management: the record store
 =================================
 
-Where does the data come from? The hosted tier is served by the MoveAtlas
-record store. Today that store is LOCAL (nothing is published yet); after
-the public launch the same interface fronts MoveAtlas's Zenodo records
-and Hugging Face datasets, and this example will not change.
+Where does the data come from? ``get_data()`` looks in the local store
+first, then in the dataset's published Zenodo record, which it downloads
+once, verifies against the record's sha256 manifest and caches. This
+example looks at the local side.
 """
 import os
 
