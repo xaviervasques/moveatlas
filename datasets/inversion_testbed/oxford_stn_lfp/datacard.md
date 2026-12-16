@@ -39,6 +39,6 @@ TARGET, never pretraining.
 
 Figure source data : URLs located (elife-19089-fig1..7-data1-v2.mat/.xlsx) but the eLife
 download CDN returns HTTP 406 to automated clients (bot protection). Download them by hand
-from https://elifesciences.org/articles/19089/figures (owner, a few small files).
+from https://elifesciences.org/articles/19089/figures (a few small files).
 Raw (full LFP + force time series) : request from huiling.tan@ndcn.ox.ac.uk / check the
 MRC BNDU data-sharing platform (data.mrc.ox.ac.uk). Not an automated fetch.

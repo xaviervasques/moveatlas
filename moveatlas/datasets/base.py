@@ -200,7 +200,7 @@ class GenericDataset(BaseDataset):
                 f"Card: {i['path']}/datacard.md")
         if self.access_case == "local_only":
             raise AccessError(
-                f"'{self.code}' is private-tier data; point a dedicated "
+                f"'{self.code}' is not distributed; point a dedicated "
                 "adapter at a local copy (LocalStore path), nothing "
                 "downloads")
         try:
@@ -211,6 +211,19 @@ class GenericDataset(BaseDataset):
             raise self._not_ingested()
         return generic.load(store, self.code, i["path"], subjects, modality,
                             found=found)
+
+
+def shard_paths(store, reldir, wanted=None):
+    """Paths of the record containers directly under `reldir`, keeping those
+    whose file name `wanted(name)` accepts. The names come from a listing, so
+    with the published records only the kept files are downloaded."""
+    names = [p for p in store.list_dir(reldir) if not p.endswith("/")]
+    keep = [p for p in names if p.endswith(".npz")] or \
+           [p for p in names if p.endswith(".pkl")]
+    if not keep:                     # absent directory: the store's own error
+        return store.glob_dir(reldir)
+    return [store.path(p) for p in keep
+            if wanted is None or wanted(p.rsplit("/", 1)[-1])]
 
 
 def load_record(path):

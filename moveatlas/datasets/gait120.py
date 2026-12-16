@@ -1,31 +1,31 @@
 # -*- coding: utf-8 -*-
 """Gait120 adapter: the multimodal pilot (one dataset, several streams).
 
-Streams on disk today: EMG (canonical_emg records, 12 named right-leg
-muscles at 2000 Hz, stored in mV). The joint-angle .mot and MotionCapture
-trees await their own ingestion pass; when they land, this adapter gains
-modality 'pose' with NO new dataset identity (one dataset, one card, one
-DOI: docs/MoveAtlas_PLATFORM_DESIGN.md section 8).
+Two harmonized streams under one identity (one dataset, one card, one DOI):
+EMG, 12 named right-leg muscles at 2000 Hz in mV, which get_data() returns
+by default, and 3D pose at 100 Hz, which get_data(modality="pose") returns.
 """
-from moveatlas.datasets.base import BaseDataset, load_pickle
+from moveatlas.datasets import generic
+from moveatlas.datasets.base import BaseDataset, load_pickle, shard_paths
 
 
 class Gait120(BaseDataset):
     code = "gait120"
-    modalities = ("emg",)
+    modalities = ("emg", "pose")
 
     def _load(self, store, subjects, modality):
+        if modality == "pose":
+            return generic.load(store, self.code, "datasets/emg/gait120",
+                                subjects, modality)
         # record ids embed the subject; a subjects filter skips whole files
         wanted = None
         if subjects:
             wanted = {s.split(":", 1)[-1] for s in subjects}
         records, rows = [], []
-        for p in store.glob_dir("datasets/emg/gait120/processed/canonical_emg"):
-            if wanted is not None:
-                import os
-                stem = os.path.basename(p)
-                if not any(f"gait120_{w}__" in stem for w in wanted):
-                    continue
+        keep = None if wanted is None else (
+            lambda name: any(f"gait120_{w}__" in name for w in wanted))
+        for p in shard_paths(
+                store, "datasets/emg/gait120/processed/canonical_emg", keep):
             r = load_pickle(p)
             if subjects and r["subject_ns"] not in subjects:
                 continue

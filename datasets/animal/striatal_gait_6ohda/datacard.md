@@ -8,5 +8,5 @@
 - signal: open-field gait/movement measures + striatal single-unit ephys
 - license: CC BY 4.0 (DataCite record; Zenodo page 50x-ing at verification) ; redistribution: yes
 - access: Zenodo direct download
-- status (2026-08-22): DOWNLOADED 2026-09-01 (animal hunt): data.zip 2.21 GB, cc-by-4.0 confirmed via the API on the retry (Zenodo had been 50x-ing earlier the same day), sha256 journaled
+- status (2026-08-22): DOWNLOADED 2026-09-01: data.zip 2.21 GB, cc-by-4.0 confirmed via the API on the retry (Zenodo had been 50x-ing earlier the same day), sha256 journaled
 - link: https://zenodo.org/records/8303087

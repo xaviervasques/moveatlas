@@ -6,8 +6,8 @@ Explore the catalogue: families, pathologies, healthy cohorts, access
 The registry catalogues the movement datasets. This example shows every
 way to slice it without downloading a byte: by modality family, by
 access case, by clinical taxonomy cell (pathological axes A/B/D/E
-against the healthy lifespan axis C), and what an honest failure looks
-like when a dataset cannot be downloaded.
+against the healthy lifespan axis C), and what happens
+when a dataset cannot be downloaded.
 """
 import collections
 import re
@@ -22,8 +22,7 @@ print(f"{len(cat)} datasets")
 
 # %%
 # By access case: hosted downloads in one call; recipe fetches from the
-# original host; barrier raises its documented route; local_only is the
-# private tier.
+# original host; barrier raises its documented route.
 
 counts = collections.Counter(r["access_case"] for r in cat)
 print(dict(counts))
@@ -32,7 +31,7 @@ print(dict(counts))
 # By modality family, crossed with access case.
 
 fams = sorted({r["family"] for r in cat})
-cases = ["hosted", "recipe", "barrier", "local_only"]
+cases = ["hosted", "recipe", "barrier"]
 table = {f: collections.Counter(r["access_case"] for r in cat
                                 if r["family"] == f) for f in fams}
 fig, ax = plt.subplots(figsize=(8, 3.4))
@@ -42,7 +41,7 @@ for case in cases:
     ax.bar(fams, vals, bottom=bottom, label=case, width=0.6)
     bottom += vals
 ax.set_ylabel("datasets")
-ax.legend(frameon=False, ncol=4, fontsize=8)
+ax.legend(frameon=False, ncol=3, fontsize=8)
 ax.set_title("The catalogue by family and access case")
 plt.setp(ax.get_xticklabels(), rotation=30, ha="right", fontsize=8)
 fig.tight_layout()
@@ -55,8 +54,8 @@ for r in moveatlas.list_datasets(family="emg"):
 
 # %%
 # Clinical slicing by taxonomy cell. Axes A (hyperkinetic), B
-# (hypokinetic/parkinsonian), D (other clinical) and E (musculoskeletal)
-# are pathology; axis C is the healthy lifespan; M axes are modalities.
+# (hypokinetic), D (neurological comorbidities) and E (systemic
+# comorbidities) are pathology; axis C is the healthy lifespan; M axes are modalities.
 
 
 def cells_of(r):
@@ -83,12 +82,11 @@ healthy_only = [r for r in cat
                 if cells_of(r) and
                 all(c[0] in "CM" for c in cells_of(r))]
 print(f"{len(patho)} datasets carry at least one pathology cell;")
-print(f"{len(healthy_only)} are healthy/modality-only (the pretraining "
-      "socle and lifespan references)")
+print(f"{len(healthy_only)} are healthy/modality-only (the normal "
+      "references across the lifespan)")
 
 # %%
-# Honesty check: a retracted dataset refuses politely, carrying its
-# evidence, instead of failing obscurely.
+# A retracted dataset raises an error that carries its evidence.
 
 try:
     moveatlas.dataset("tim_tremor").get_data()

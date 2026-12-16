@@ -4,7 +4,7 @@
 Input: datasets/ontology/hpo/raw/hp.obo (HPO release bundled with pyhpo 4.0.0,
 data-version hp/releases/2025-01-16, obtained 2026-08-22 through PyPI because the
 GitHub release assets are not reachable from the session network; refresh from
-https://github.com/obophenotype/human-phenotype-ontology/releases when the tower
+https://github.com/obophenotype/human-phenotype-ontology/releases when the machine
 has network).
 
 Outputs:

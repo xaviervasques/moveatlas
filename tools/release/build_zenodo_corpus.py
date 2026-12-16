@@ -4,7 +4,7 @@
 that stands for the whole harmonized release and points at its
 dataset records (54 in release 1, 68 in release 2).
 
-Why (owner decision 2026-09-17): the descriptor cited each of the 54
+Why (maintainer decision 2026-09-17): the descriptor cited each of the 54
 records in its reference list, a third of the bibliography saying what
 Supplementary Table 4 already lists. A single corpus DOI is cited once;
 the table keeps the per-record DOIs.
@@ -23,7 +23,7 @@ What it writes, and nothing is sent anywhere:
   export/zenodo_staging/_plan.csv
                                  a row for moveatlas_corpus (target zenodo)
 
-Then, in the owner's terminal with ZENODO_TOKEN, the usual road:
+Then, in the maintainer's terminal with ZENODO_TOKEN, the usual road:
   python upload_zenodo.py --only moveatlas_corpus       (draft)
   python fix_zenodo_drafts.py --only moveatlas_corpus   (DOI, date)
   python verify_zenodo_drafts.py

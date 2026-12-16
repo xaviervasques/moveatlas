@@ -8,6 +8,6 @@
 - signal: wrist 3-axis accelerometer (+HR) JSON event snippets, ~25 Hz
 - license: custom CC-Share-Alike variant + publish-back obligation ; redistribution: no
 - access: application: email osdb@openseizuredetector.org.uk (data in private repo)
-- status (2026-08-22): DOCUMENTED BARRIER (owner, 2026-08-28): the email-gated access stays closed under the standing no-emails decision; not reopened
+- status (2026-08-22): DOCUMENTED BARRIER (2026-08-28): access is by email request only; no request was made
 - link: https://github.com/OpenSeizureDetector/OpenSeizureDatabase
 - notes: toolkit code public (GPL-3); only real-world wearable seizure corpus found

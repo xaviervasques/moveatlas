@@ -15,7 +15,9 @@ Column layout per family::
   force       MultiIndex (foot['left','right'], sensor['s1'..'s8','total'])
   silhouette  the 8 per-frame scalar descriptors (undetected frames NaN)
 
-The index is time in seconds at the record's native rate.
+The index is time in seconds at the record's native rate. A record whose
+source declares no sampling rate (``fps`` is None) is indexed by frame number
+instead, and the index is named ``frame``: no rate is assumed.
 """
 import numpy as np
 import pandas as pd
@@ -33,6 +35,8 @@ SIL_SCALARS = ["area", "height", "width", "cx", "cy", "aspect",
 
 
 def _time_index(n, fps):
+    if not fps or not np.isfinite(fps):        # no declared rate: frame numbers
+        return pd.RangeIndex(n, name="frame")
     return pd.Index(np.arange(n) / float(fps), name="time_s")
 
 
@@ -47,7 +51,7 @@ def to_frame(rec):
         cols = pd.MultiIndex.from_product([POSE_JOINTS, axes],
                                           names=["joint", "axis"])
         df = pd.DataFrame(vals.reshape(T, -1), columns=cols,
-                          index=_time_index(T, rec["fps"]))
+                          index=_time_index(T, rec.get("fps")))
         if n_ax == 2 and "z" in axes:                      # padded 2D
             df = df.drop(columns="z", level="axis")
         return df
@@ -69,7 +73,7 @@ def to_frame(rec):
         return pd.DataFrame(np.asarray(rec["signal"], float),
                             columns=pd.Index(names, name="channel"),
                             index=_time_index(rec["signal"].shape[0],
-                                              rec["fps"]))
+                                              rec.get("fps")))
     if "location_ids" in rec:                              # imu
         sig = np.asarray(rec["signal"], float)
         T = sig.shape[0]
@@ -85,7 +89,7 @@ def to_frame(rec):
         cols = pd.MultiIndex.from_tuples(frames, names=["location",
                                                         "channel"])
         return pd.DataFrame(np.column_stack(list(frames.values())),
-                            columns=cols, index=_time_index(T, rec["fps"]))
+                            columns=cols, index=_time_index(T, rec.get("fps")))
     if "force" in rec:                                     # force
         f = np.asarray(rec["force"], float).copy()
         T = f.shape[0]
@@ -97,11 +101,11 @@ def to_frame(rec):
         cols = pd.MultiIndex.from_product([["left", "right"], sensors],
                                           names=["foot", "sensor"])
         return pd.DataFrame(f.reshape(T, -1), columns=cols,
-                            index=_time_index(T, rec["fps"]))
+                            index=_time_index(T, rec.get("fps")))
     if "contour" in rec:                                   # silhouette
         sc = np.asarray(rec["scalars"], float).copy()
         sc[~rec["detect_mask"]] = np.nan
         names = SIL_SCALARS[:sc.shape[1]]
         return pd.DataFrame(sc, columns=pd.Index(names, name="scalar"),
-                            index=_time_index(sc.shape[0], rec["fps"]))
+                            index=_time_index(sc.shape[0], rec.get("fps")))
     raise ValueError("unrecognized canonical record layout")

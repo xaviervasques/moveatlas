@@ -6,7 +6,7 @@ qualifiers ("A2 context", "B5-adjacent", "B2 proxy", "M6 socle",
 "animal: healthy mouse pose/behavior socle"). This tool parses every string
 into structured parts and flags what a human should look at. It repairs
 NOTHING: docs/datasets_index.csv is never written, label changes are the
-owner's adjudication.
+maintainer's adjudication.
 
 Source of truth for the vocabulary: build_taxonomy_map.py (CELLS_VALID,
 MODS_VALID). Labels are read from build_portal.py (CELLS, MODS) and
@@ -573,7 +573,7 @@ def main():
 
     if not args.quiet:
         print()
-        print("proposals (soft evidence, owner adjudicates):")
+        print("proposals (soft evidence, maintainer adjudicates):")
         interest = ("keyword_without_cell", "cell_without_keyword", "C2_without_infant_evidence",
                     "C2_but_adult", "modality_family_mismatch", "modality_keyword_without_code",
                     "class_only")

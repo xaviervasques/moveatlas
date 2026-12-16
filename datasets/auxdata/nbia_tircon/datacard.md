@@ -9,7 +9,7 @@
 - MoveAtlas cells: A4 genetic context; M9
 
 ## Retrieval notes
-RE-VERIFY at fetch. No-emails policy for application tiers.
+RE-VERIFY at fetch. No request was made for gated tiers.
 
 ## Processing
 None. Catalogue-tier.

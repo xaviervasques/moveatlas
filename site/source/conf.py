@@ -2,8 +2,7 @@
 """Sphinx configuration for the MoveAtlas documentation site.
 
 Stack deliberately mirrors MOABB's (pydata-sphinx-theme + sphinx-gallery
-+ sphinx-design): docs/MOVEATLAS_PLATFORM_DESIGN.md section 3. Built locally
-for now (owner decision 2026-08-28: no domain yet, migrate later).
++ sphinx-design). Built locally and served on GitHub Pages.
 """
 import os
 import sys
@@ -132,6 +131,12 @@ def _registry_counts():
     # the records table and the exhaustive mask pass, never typed
     from moveatlas.registry import records_table as _records_table
     served = _records_table()
+    fam = {}
+    for r in mask:
+        if r.get("source"):
+            f_ = fam.setdefault(r["family"], [set(), 0])
+            f_[0].add(r["source"])
+            f_[1] += int(r["n_records_seen"] or 0)
     per = {}
     for r in mask:
         if r.get("source"):
@@ -144,7 +149,12 @@ def _registry_counts():
                "unstaged" if red.startswith("yes") else "recipe")
         split[key][0] += 1
         split[key][1] += k
+    by_family = {}
+    for k, (ids_, n_) in fam.items():
+        by_family[f"n_{k}_datasets"] = f"{len(ids_):,}"
+        by_family[f"n_{k}_records"] = f"{n_:,}"
     return {
+        **by_family,
         "n_served_datasets": f"{split['served'][0]:,}",
         "n_served_records": f"{split['served'][1]:,}",
         "n_recipe_datasets": f"{split['recipe'][0]:,}",
@@ -362,6 +372,7 @@ def _gen_taxonomy():
     import csv as _csv
     import html as _html
     import re as _re
+    import build_hpo_movement_map as _hpomap
     import build_portal as _portal
     import build_taxonomy_map as _tax
     out_dir = os.path.join(os.path.dirname(__file__), "_generated")
@@ -391,10 +402,27 @@ def _gen_taxonomy():
     def hpo_cell(code):
         terms = sorted(hpo.get(code, []))
         if not terms:
-            return "<span class=\"ma-count-note\">no HPO term mapped</span>"
+            return ("<span class=\"ma-count-note\">none in the HP:0100022 "
+                    "subtree</span>" if code[0] in "AB" else
+                    "<span class=\"ma-count-note\">defined by population</span>")
         return ", ".join(
             f"<a href=\"https://hpo.jax.org/app/browse/term/{_html.escape(i)}\">"
             f"{_html.escape(i)}</a> {_html.escape(n)}" for i, n in terms)
+
+    # the 13 anchors (one per phenomenological cell). Four of them sit
+    # outside the HP:0100022 subtree, so their names are given here
+    anchor_of = {c: i for i, c in _hpomap.ANCHORS.items()}
+    anchor_name = {"HP:0100033": "Tics", "HP:0000733": "Motor stereotypy",
+                   "HP:0002063": "Rigidity", "HP:0002067": "Bradykinesia"}
+    for terms_ in hpo.values():
+        anchor_name.update(dict(terms_))
+
+    def anchor_cell(code):
+        i = anchor_of.get(code)
+        if not i:
+            return ""
+        return (f"<a href=\"https://hpo.jax.org/app/browse/term/{i}\">{i}</a> "
+                f"{_html.escape(anchor_name[i])}")
 
     parts = []
     for letter, cname in _portal.CLASSES:
@@ -402,10 +430,13 @@ def _gen_taxonomy():
         parts += [f"<h3>Class {letter}: {_html.escape(cname)} "
                   f"<span class=\"ma-count-note\">{len(codes)} cells</span></h3>",
                   "<table class=\"table\"><thead><tr><th>Cell</th><th>Name</th>"
-                  "<th>HPO terms mapped to this cell</th></tr></thead><tbody>"]
+                  "<th>HPO anchor</th>"
+                  "<th>HPO movement terms mapped to this cell</th>"
+                  "</tr></thead><tbody>"]
         for c in codes:
             parts.append(f"<tr><td><code>{c}</code></td>"
                          f"<td>{_html.escape(_portal.CELLS[c])}</td>"
+                         f"<td>{anchor_cell(c)}</td>"
                          f"<td>{hpo_cell(c)}</td></tr>")
         parts.append("</tbody></table>")
     parts += ["<h3>Modality codes "
@@ -419,8 +450,10 @@ def _gen_taxonomy():
     parts.append("</tbody></table>")
     n_terms = sum(len(v) for v in hpo.values())
     parts.append(f"<p class=\"ma-count-note\">{n_terms} HPO term-to-cell "
-                 f"links over {len(hpo)} cells, from docs/hpo_movement_terms.csv."
-                 "</p>")
+                 f"links over {len(hpo)} cells, from docs/hpo_movement_terms.csv "
+                 "(the subtree of HP:0100022, Abnormality of movement). The "
+                 "anchors of A3, A5, B1 and B2 belong to other branches of "
+                 "the ontology.</p>")
     # attribution the HPO licence asks for, with the release shown
     parts.append("<p class=\"ma-count-note\">This service uses the Human "
                  "Phenotype Ontology (release "
@@ -430,38 +463,41 @@ def _gen_taxonomy():
               encoding="utf-8", newline="\n") as f:
         f.write("\n".join(parts) + "\n")
 
-    # confirmed absences: the cells no catalogued human dataset covers, and
-    # the cells covered only by datasets behind a barrier, computed from
-    # the registry at build time (the dated search reports and the ledger
-    # stay in the repository: they are working documents, not pages)
-    from moveatlas.registry import list_datasets as _ld
-    rows = [r for r in _ld() if r["family"] != "animal"]
-    covered, open_ = {}, {}
-    for r in rows:
-        cells = [c.strip() for c in (r.get("moveatlas_cells") or "").replace(";", ",").split(",")]
-        for c in cells:
-            code = c.split()[0] if c else ""
-            if code in _tax.CELLS_VALID:
-                covered[code] = covered.get(code, 0) + 1
-                if r["access_case"] in ("hosted", "recipe"):
-                    open_[code] = open_.get(code, 0) + 1
-    absent = [c for c in _tax.CELLS_VALID if covered.get(c, 0) == 0]
-    barrier_only = [c for c in _tax.CELLS_VALID
-                    if covered.get(c, 0) and not open_.get(c, 0)]
+    # cells without open data, read from docs/phenotype_index.csv: the index
+    # published with the data descriptor, where each dataset has a level in
+    # each cell (primary, cohort or context). Human datasets only
+    with open(os.path.join(_REPO, "docs", "phenotype_index.csv"),
+              newline="", encoding="utf-8") as f:
+        index = [r for r in _csv.DictReader(f)
+                 if r["animal"] == "False" and r["cell"]]
+    primary, open_, secondary = {}, {}, {}
+    for r in index:
+        if r["level"] == "primary":
+            primary.setdefault(r["cell"], set()).add(r["dataset"])
+            if r["access_case"] in ("hosted", "recipe"):
+                open_.setdefault(r["cell"], set()).add(r["dataset"])
+        else:
+            secondary.setdefault(r["cell"], set()).add(r["dataset"])
+
+    def _n(k):
+        return f"{k} dataset" + ("" if k == 1 else "s")
+
     parts = ["<table class=\"table\"><thead><tr><th>Cell</th><th>Name</th>"
-             "<th>Status at build time</th></tr></thead><tbody>"]
-    for c in absent:
+             "<th>Primary level</th><th>Cohort or context level</th>"
+             "</tr></thead><tbody>"]
+    n_cells = 0
+    for c in _tax.CELLS_VALID:
+        if open_.get(c):
+            continue
+        n_cells += 1
+        k, s_ = len(primary.get(c, ())), len(secondary.get(c, ()))
+        prim = f"{_n(k)}, all behind an access barrier" if k else "none"
         parts.append(f"<tr><td><code>{c}</code></td><td>{_html.escape(_portal.CELLS[c])}</td>"
-                     "<td>no open dataset found</td></tr>")
-    for c in barrier_only:
-        parts.append(f"<tr><td><code>{c}</code></td><td>{_html.escape(_portal.CELLS[c])}</td>"
-                     f"<td>catalogued only behind an access barrier ({covered[c]} dataset"
-                     f"{'s' if covered[c] > 1 else ''})</td></tr>")
+                     f"<td>{prim}</td><td>{_n(s_) if s_ else 'none'}</td></tr>")
     parts.append("</tbody></table>")
-    parts.append(f"<p class=\"ma-count-note\">{len(absent)} "
-                 f"{'cell' if len(absent) == 1 else 'cells'} with no dataset and "
-                 f"{len(barrier_only)} reachable only through a barrier, over "
-                 f"{len(_tax.CELLS_VALID)} cells; human datasets only.</p>")
+    parts.append(f"<p class=\"ma-count-note\">{n_cells} of {len(_tax.CELLS_VALID)} "
+                 "cells have no hosted or recipe dataset at the primary level; "
+                 "human datasets only.</p>")
     with open(os.path.join(out_dir, "absences.html"), "w",
               encoding="utf-8", newline="\n") as f:
         f.write("\n".join(parts) + "\n")
@@ -487,42 +523,38 @@ def _gen_taxonomy():
               encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
-    # age and sex per harmonized dataset: docs/demographics.csv, the same
-    # table the descriptor's Supplementary Table 3 is built from
-    # (paper/build_demographics.py writes both), so the site and the paper
-    # quote the same statements and the same counts
-    dp = os.path.join(_REPO, "docs", "demographics.csv")
-    demo = []
-    if os.path.exists(dp):
-        with open(dp, newline="", encoding="utf-8") as f:
-            demo = list(_csv.DictReader(f))
-    NR = '<span class="ma-count-note">not reported by source</span>'
+    # age and sex per harmonized dataset: docs/demographics_summary.csv is the
+    # table published as Supplementary Table 2 of the data descriptor; the
+    # quotes it rests on are in docs/demographics.csv
+    with open(os.path.join(_REPO, "docs", "demographics_summary.csv"),
+              newline="", encoding="utf-8") as f:
+        demo = list(_csv.DictReader(f))
+    with open(os.path.join(_REPO, "docs", "demographics.csv"),
+              newline="", encoding="utf-8") as f:
+        detail = {r["dataset_id"]: r for r in _csv.DictReader(f)}
     parts = ["<table class=\"table datatable\"><thead><tr><th>Dataset</th>"
-             "<th>Subjects (canonical)</th><th>Age</th><th>Sex</th><th>Read from</th>"
+             "<th>Subject identifiers</th><th>Age</th><th>Sex</th><th>Read from</th>"
              "<th>Per-subject table</th></tr></thead><tbody>"]
-    n_age = n_sex = 0
     for r in demo:
-        age = "" if r["age_source"] == "not_reported" else r["age_statement"]
-        sex = "" if r["sex_source"] == "not_reported" else r["sex_statement"]
-        n_age += bool(age)
-        n_sex += bool(sex)
-        src = {"source_paper": "source publication or record", "registry": "registry",
-               "card": "data card"}.get(r["age_source"] if age else r["sex_source"], "")
-        url = (r.get("demographics_url") or "").split(";")[0].strip()
-        link = (f"<a href=\"{_html.escape(url)}\">{_html.escape(src)}</a>"
-                if url and src == "source publication or record" else _html.escape(src))
-        table = r.get("subject_table_card") or ""
+        url = (r["Source of statements"] or "").split(";")[0].strip()
+        link = (f"<a href=\"{_html.escape(url)}\">source publication or record</a>"
+                if url.startswith("http") else "registry or data card")
+        table = detail.get(r["Dataset"], {}).get("subject_table_card") or ""
         table = "" if table.startswith("not reported") else table
-        parts.append(f"<tr><td><code>{_html.escape(r['dataset_id'])}</code></td>"
-                     f"<td>{_html.escape(r['n_subjects_canonical'])}</td>"
-                     f"<td>{_html.escape(age) if age else NR}</td>"
-                     f"<td>{_html.escape(sex) if sex else NR}</td>"
+
+        def _say(v):
+            return (f'<span class="ma-count-note">{_html.escape(v)}</span>'
+                    if v.startswith(("not reported", "no value")) else _html.escape(v))
+        parts.append(f"<tr><td><code>{_html.escape(r['Dataset'])}</code></td>"
+                     f"<td>{_html.escape(r['Namespaced identifiers'])}</td>"
+                     f"<td>{_say(r['Age statement (source)'])}</td>"
+                     f"<td>{_say(r['Sex statement (source)'])}</td>"
                      f"<td>{link}</td><td>{_html.escape(table)[:80]}</td></tr>")
     parts.append("</tbody></table>")
-    parts.append(f"<p class=\"ma-count-note\">Age stated for {n_age} and sex for "
-                 f"{n_sex} of {len(demo)} harmonized datasets; the statements are "
-                 "quoted from the source publication or record (read 2026-09-15), "
-                 "the registry or the data card, in that order.</p>")
+    n_age = sum(r["Age (classified)"] == "value reported" for r in demo)
+    n_sex = sum(r["Sex (classified)"] == "value reported" for r in demo)
+    parts.append(f"<p class=\"ma-count-note\">An age value is reported for {n_age} and "
+                 f"a sex value for {n_sex} of {len(demo)} harmonized datasets.</p>")
     with open(os.path.join(out_dir, "demographics_sources.html"), "w",
               encoding="utf-8", newline="\n") as f:
         f.write("\n".join(parts) + "\n")

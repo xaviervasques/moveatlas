@@ -8,5 +8,5 @@
 - signal: HRNet pose model + training annotations + stride-level gait summary tables (raw videos not deposited)
 - license: CC BY-NC-ND 4.0 (the deposit's own LICENSE file, read verbatim on disk 2026-09-01; Zenodo API said only other-nc) ; redistribution: no (ND: care_pd precedent applies - internal, eval-only, excluded from releases and from training that publishes weights)
 - access: Zenodo direct download (10.5281/zenodo.5636430)
-- status (2026-08-22): DOWNLOADED 2026-09-01 (animal hunt): 9 files including the stride-summary CSV, pose annotations (428 MB) and the HRNet weights; the 3.6 GB container image skipped by filter. Record 5708437 is an empty stub (0 files), 6380163 is the real deposit
+- status (2026-08-22): DOWNLOADED 2026-09-01: 9 files including the stride-summary CSV, pose annotations (428 MB) and the HRNet weights; the 3.6 GB container image skipped by filter. Record 5708437 is an empty stub (0 files), 6380163 is the real deposit
 - link: https://doi.org/10.5281/zenodo.5636430

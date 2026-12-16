@@ -8,7 +8,7 @@
 - MoveAtlas cells: B1-B4; M5 M6 M8
 
 ## Retrieval notes
-RE-VERIFY at fetch/request; no-emails policy for gated tiers.
+RE-VERIFY at fetch/request. Gated tiers are documented; no request was made.
 
 ## Processing
 None. Catalogue-tier.

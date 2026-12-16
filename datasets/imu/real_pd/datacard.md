@@ -12,8 +12,8 @@
 ## Retrieval notes
 Found by the 2026-09-05 deep-dive sweep. RE-VERIFY licence and access
 at fetch (this sweep's fetch-time reads corrected half the previous
-sweep's guesses). No-emails policy: request-tier routes are
-documented, not exercised, unless the owner decides.
+sweep's guesses). Request-tier routes are
+documented; no request was made.
 
 ## Processing
 None. Catalogue-tier.

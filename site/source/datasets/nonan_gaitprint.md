@@ -106,7 +106,7 @@ records, meta = ds.get_data()
 
 - **License**: CC BY 4.0 (figshare item metadata, verified 2026-08-22)
 - **Redistribution**: yes
-- **Access route**: direct_download
+- **Access route**: direct_download (figshare; downloaded through a browser)
 - **Source**: <https://doi.org/10.6084/m9.figshare.27815034>
 
 ## Publications
@@ -131,10 +131,10 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **dataset**: nonan_gaitprint
 - **family**: imu
 - **MoveAtlas cells**: C3; M2
-- **population**: healthy older adults, 18 x 4-min overground trials over 2 days; SIBLING HUNT there are NO sibling articles, article 27815034 carries ALL 41 subjects (44 files, 57.8 GB); COMPLETE AND RE-INGESTED 2026-08-28: 719 canonical IMU records / 41 subjects / 47.7 h. The true sibling is the separate YOUNG-adults collection (nonan_gaitprint_young, own card)
+- **population**: healthy older adults, 18 x 4-min overground trials over 2 days; SIBLING HUNT there are NO sibling articles, article 27815034 carries ALL 41 subjects (44 files, 57.8 GB); the first pass had fetched 10, and the figshare anti-bot penalty box forced the completion through a browser (Download-all bundle, every published md5 verified at extraction). COMPLETE AND RE-INGESTED 2026-08-28: 719 canonical IMU records / 41 subjects / 47.7 h. The true sibling is the separate YOUNG-adults collection (nonan_gaitprint_young, own card)
 - **n_subjects**: 41 (complete)
 - **age**: 56+ y (64.7 +/- 7.5)
 - **signal**: full-body 16-IMU at 200 Hz, raw kinematics + spatiotemporal variables
 - **license**: CC BY 4.0 (figshare item metadata, verified 2026-08-22); redistribution: yes
-- **access**: direct_download
+- **access**: direct_download (figshare; downloaded through a browser)
 - **link**: https://doi.org/10.6084/m9.figshare.27815034

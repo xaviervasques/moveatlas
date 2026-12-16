@@ -7,7 +7,7 @@
 - n_subjects: very large
 - signal: clinical EEG, many montages (EDF)
 - license: free with signed usage agreement ; redistribution: no (redistribution prohibited)
-- access: registration + signed form, then tower download (plan TB-scale storage)
-- status (2026-08-22): HUMAN QUEUE: registration filed; awaiting approval
+- access: registration + signed form, then download (TB-scale storage)
+- status (2026-08-22): DOCUMENTED BARRIER (application): registration filed, approval pending
 - link: https://isip.piconepress.com/projects/nedc/
 - notes: stage A EEG pretraining socle (spec section 5); referential-montage parser ready

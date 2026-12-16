@@ -229,7 +229,7 @@ _REPO_ROOT = os.environ.get(
 def license_url(r):
     """A licence URL when the registry's prose names a known instrument.
     The registry column is an evidence trail ("CC BY 4.0, SETTLED
-    2026-08-25 by the owner after ..."), which is not a licence for a
+    2026-08-25 by the maintainer after ..."), which is not a licence for a
     machine; emitting the prose as schema.org license was wrong."""
     lic = (r.get("license") or "").lower()
     for token, url in _LICENSE_URLS:

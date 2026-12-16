@@ -94,4 +94,4 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **license**: research only, non-commercial; redistribution: no (video)
 - **access**: direct download (research use)
 - **link**: https://data.mendeley.com/datasets/44pfnysy89
-- **ingestion**: patient key koa_<COHORT>_<SEV>_<num>; sequences 01/02 = same subject, never split
+- **ingestion**: SAM3 -> build_canonical_silhouette.py; patient key koa_<COHORT>_<SEV>_<num>; sequences 01/02 = same subject, never split

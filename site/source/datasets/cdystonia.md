@@ -55,7 +55,7 @@ records, meta = ds.get_data()
 
 - **License**: free (hbiostat teaching repo)
 - **Redistribution**: yes
-- **Access route**: direct_download
+- **Access route**: direct_download (fetch_p2_lot.py --only cdystonia)
 - **Source**: <https://hbiostat.org/data/repo/cdystonia.html>
 
 ## Publications
@@ -83,5 +83,5 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **n_subjects**: 109
 - **signal**: longitudinal TWSTRS score table (CSV)
 - **license**: free (hbiostat teaching repo); redistribution: yes
-- **access**: direct_download
+- **access**: direct_download (fetch_p2_lot.py --only cdystonia)
 - **link**: https://hbiostat.org/data/repo/cdystonia.html

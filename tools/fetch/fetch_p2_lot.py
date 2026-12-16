@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Download queue for MoveAtlas open datasets (no-application lot) -> datasets/.
 
-RUN ON THE TOWER (or any machine with real network) from the repo root:
+Run on a machine with an open network, from the repo root:
     python fetch_p2_lot.py --list
     python fetch_p2_lot.py                        # everything with a direct URL
     python fetch_p2_lot.py --only semg_walking,remap_open
@@ -12,7 +12,7 @@ open sets + biology/ontology lane), English throughout, multi-URL entries, and a
 'tool' status for repositories that need a dedicated client (OpenNeuro S3).
 Session-network reality (tested 2026-08-22): only raw/media.githubusercontent.com
 and PyPI are reachable from the working environments; EVERYTHING here is
-therefore tower work. Stdlib only (urllib), resume via Range, sha256 at end of
+therefore run on the ingestion machine. Stdlib only (urllib), resume via Range, sha256 at end of
 file, journal in datasets/_download_log_p2.csv. 'resolve' entries have no stable
 direct URL: the script shows the source page; paste the direct URL once and it is
 remembered in datasets/_fetch_urls.json.
@@ -142,7 +142,7 @@ REGISTRY = [
     dict(name="nonan_gaitprint_young", status="resolve",
          dest="imu/nonan_gaitprint_young/raw",
          source="https://doi.org/10.6084/m9.figshare.c.6415061",
-         note="the true NONAN sibling (owner go 2026-08-28): 35 healthy young "
+         note="the true NONAN sibling (approved 2026-08-28): 35 healthy young "
               "adults, same 16-IMU 200 Hz protocol, one figshare article per "
               "subject, CC0 verified per article. SEPARATE DIRECTORY on "
               "purpose: subject IDs collide with the older cohort (S009/S013/"

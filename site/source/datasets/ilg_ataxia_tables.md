@@ -85,7 +85,7 @@ records, meta = ds.get_data()
 
 - **License**: CC0 (Dryad)
 - **Redistribution**: yes
-- **Access route**: direct_download
+- **Access route**: direct_download (Dryad)
 - **Source**: <https://datadryad.org/dataset/doi:10.5061/dryad.4tmpg4f62>
 
 ## Publications
@@ -114,5 +114,5 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **n_subjects**: 78
 - **signal**: aggregate step-variability/smoothness tables + SARA (172 KB, Word docs)
 - **license**: CC0 (Dryad); redistribution: yes
-- **access**: direct_download
+- **access**: direct_download (Dryad)
 - **link**: https://datadryad.org/dataset/doi:10.5061/dryad.4tmpg4f62

@@ -10,14 +10,12 @@
 - MoveAtlas cells: A1 context; M8
 
 - ACCESS VERDICT 2026-09-05 (browser check): the page banner reads
-  "PUBLIC Dataset, CC0" - self-serve confirmed. FETCH DEFERRED until
-  the 000947 pull completes (30.6 GB on the shared link; owner
-  sequencing: current transfers first).
+  "PUBLIC Dataset, CC0" - self-serve confirmed. FETCH DEFERRED (30.6 GB).
 
 ## Retrieval notes
 Found by the 2026-09-04 closing sweep. Every licence/access statement
 above is a catalogue-time reading of the record page or the DataCite
-index - RE-VERIFY AT FETCH TIME per house rule (verification dates go
+index - RE-VERIFY AT FETCH TIME (verification dates go
 in this card).
 
 ## Processing

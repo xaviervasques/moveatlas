@@ -1,8 +1,8 @@
-# KineFM canonical EMG contract (surface electromyography and co-recorded aux channels).
+# MoveAtlas canonical EMG contract (surface electromyography and co-recorded aux channels).
 # NEW FAMILY (WBS 1.3), additive: nothing in the v1 contracts (pose / imu / force /
 # silhouette) changes. Designed from the real sources inventoried on 2026-08-22
 # (datacards under datasets/emg/ and datasets/eeg/, docs/multimodal_fog_mapping.md).
-# Owner rules honored: native fps per record, no silent unit guess, labels eval-only,
+# Rules applied: native fps per record, no silent unit guess, labels eval-only,
 # patient-level namespaced subjects, better unknown than wrong (unresolved is a status,
 # not an excuse to invent identities).
 version: 2
@@ -105,7 +105,7 @@ sources:
     channels: "10 leg muscles + footswitch + electrogoniometer; sig_name from .hea
                mapped by the alias table in build_canonical_emg.py; non-muscle
                channels -> kind aux"
-    reader: wfdb package (pip install wfdb on the tower env); NOT hand-rolled
+    reader: wfdb package (pip install wfdb in the ingestion environment); NOT hand-rolled
     status: awaiting download (fetch_p2_lot.py --only semg_walking)
 
   gait120:                       # IMPLEMENTED 2026-08-28 (MCOS unlocked by mat-io)
@@ -135,7 +135,7 @@ sources:
     fps: to_read; unit: to_read
     channels: "circumferential forearm arrays -> muscle forearm_array, placement
                array_<k>; kinematic gloves are NOT emg (route to pose family later)"
-    status: human queue (account creation, _pending_human.csv)
+    status: not yet downloaded (an account is needed)
 
   cap_sleep_chin:                # cross-family: PSG EDF lives in datasets/eeg/cap_sleep
     input: same EDF files as canonical_eeg; chin EMG channel(s) routed HERE

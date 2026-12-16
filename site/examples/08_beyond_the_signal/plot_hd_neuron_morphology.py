@@ -8,8 +8,12 @@ bulk-fetched from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke)
 contains a method-matched comparison: medium spiny neurons from
 control mice and from the Q175 Huntington's-disease knock-in model,
 reconstructed by the same lab. Chorea's cellular substrate, drawn from
-real morphology files - with the honest caveat that the symptom link
-is via the ANIMAL MODEL, not measured movement.
+real morphology files. The link to the symptom is through the animal
+model: no movement was measured.
+
+The reconstructions come from NeuroMorpho.Org, fetched with
+``tools/fetch/fetch_neuromorpho.py`` from a clone of the repository; the
+MoveAtlas record holds the table of conditions only.
 """
 import json
 import os

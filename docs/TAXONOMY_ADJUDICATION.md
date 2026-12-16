@@ -5,25 +5,25 @@ and `docs/taxonomy_map.csv` disagree on the clinical cells of 20
 datasets. The registry is the operational truth (the site and package
 read it); the map carries some clinical distinctions the registry
 lost. This sheet gives the evidence and a recommendation per dataset so
-the owner can rule quickly. After ruling: apply to the REGISTRY, mark
+the maintainer can rule quickly. After ruling: apply to the REGISTRY, mark
 `docs/taxonomy_map.csv` as superseded (or regenerate it from the
 registry), and add a consistency lint to `release_lint.py` so two
 truths can never drift again.
 
 Recommendation legend: UNION = keep both sources' cells; REGISTRY /
-MAP = one side is right; OWNER = genuine clinical call.
+MAP = one side is right; MAINTAINER = genuine clinical call.
 
 | # | Dataset | Map | Registry | Recommendation | Rationale |
 |---|---------|-----|----------|----------------|-----------|
 | 1 | li_taati | B2, E6 | A4, A7, B2, E6 | **REGISTRY** | L-DOPA dyskinesias are choreiform (A7) with dystonic features (A4); the registry entry is the later refinement. |
 | 2 | care_pd | B3 | B2 | **UNION B2+B3** | PD gait carries both slowness (B2) and reduced amplitude (B3); the B2-vs-B3 split below repeats across all gait sets and deserves ONE standing rule. |
 | 3 | visionmd | B2 | (none) | **REGISTRY** | Ruled a TOOL, excluded from the catalogue; remove it from the map. |
-| 4 | toronto_neuroface | D3 | A4, D3 | **OWNER** | Orofacial impairment in ALS/stroke is weakness, not dystonia; A4 reads as an over-reach ("A4 orofacial-adjacent"). Suggest dropping A4 unless the OFA tasks include dystonic patients. |
+| 4 | toronto_neuroface | D3 | A4, D3 | **MAINTAINER** | Orofacial impairment in ALS/stroke is weakness, not dystonia; A4 reads as an over-reach ("A4 orofacial-adjacent"). Suggest dropping A4 unless the OFA tasks include dystonic patients. |
 | 5 | modys_video | A4, A6, A7, D3 | A4, A7 | **UNION (add A6, D3)** | Dyskinetic CP is choreoATHETOSIS; the paper's DIS scale scores athetosis explicitly. HIGH STAKES: this is the only OPEN harmonized dataset that would cover A6, which is otherwise CODY-only. D3 covers the CP spasticity component. |
 | 6 | koa_pd_nm | B2, B3, C1, E4 | B2, C1, E4 | **UNION (add B3)** | Same B2/B3 rule as #2. |
 | 7 | gavd | B3, D3 | (none) | **REGISTRY** | Ruled a label/reference source, not a signal corpus; remove from the map. |
 | 8 | weargait_pd | B2, B3, C1 | B2, B3 | **UNION (add C1)** | The cohort has healthy controls (HC subject ids in the manifests). |
-| 9 | pads | A1, B2, D3 | A1, B2 | **OWNER** | The differential cohorts include multiple sclerosis; D3 (pyramidal) is the nearest cell but MS is not purely pyramidal. Suggest adding D3 with a "differential cohorts" note, or leaving as-is deliberately. |
+| 9 | pads | A1, B2, D3 | A1, B2 | **MAINTAINER** | The differential cohorts include multiple sclerosis; D3 (pyramidal) is the nearest cell but MS is not purely pyramidal. Suggest adding D3 with a "differential cohorts" note, or leaving as-is deliberately. |
 | 10 | pd_biostamprc21 | B2, B3 | B2 | **UNION (add B3)** | Same B2/B3 rule. |
 | 11 | physionet_gaitpdb | B2, B3 | B2 | **UNION (add B3)** | Same B2/B3 rule. |
 | 12 | gaitndd | A7, C1, D3 | A7, B2, D2 | **UNION with FIX: A7, B2, C1, D3; DROP D2** | ALS is a motor-neuron/pyramidal disease (D3), not ataxia (D2): the registry's D2 looks like an error ("D2-adjacent"). The cohort has 16 healthy controls (C1) and a PD arm (B2). |

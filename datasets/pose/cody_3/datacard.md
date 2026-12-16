@@ -2,7 +2,7 @@
 
 - Modality: pose (COCO-17 keypoints 2D + per-frame labels) AND SAM3 dense silhouette
   timeseries ; plus raw external video
-- Source / URL: non-public in-house data (owner). NOT a public dataset.
+- Source / URL: non-public in-house data. NOT a public dataset.
 - License: private, not shareable in current form (identifiable source video)
 - Access: local only; raw video (100 GB) never leaves the machine (sovereignty)
 - Version / retrieval date: provided 2026-07-10
@@ -27,7 +27,7 @@
   pipelines: the YOLOv8 COCO-17 keypoints in labels_raw were
   described as "labels" only and SAM3 was not credited for the dense
   extraction; its description/MD5SUMS also listed a models.zip that
-  was never uploaded - owner ruling 2026-09-03: models are not
+  was never uploaded; models are not
   deposited, the listing is removed). Renames: dataset_0_labels_raw ->
   dataset_0_labels_raw_cody_1_2_yolo.zip (373 MB);
   dataset_0_merged_by_patient/video -> *_cody_3_sam3.zip (5.03/5.01
@@ -61,14 +61,12 @@
     A duplicate copy exists at 05_external_videos/dataset_inference.xlsx (identical).
 
 ## Retrieval notes
-Provided directly by the owner. Not downloaded. See
+In-house data, not downloaded. See
 `datasets/pose/cody_3/processed/manifest.csv`.
 
 ## Processing
 Inventoried by `build_cody_manifest.py` (2026-07-10). Both modalities kept in parallel
-(owner decision): COCO-17 keypoints -> canonical skeleton, and SAM3 silhouette as a
+: COCO-17 keypoints -> canonical skeleton, and SAM3 silhouette as a
 separate modality stream. Adult labels from dataset_consensus; external labels at
 subject level from dataset_inference.xlsx. Raw video stays local; only derived
-timeseries enter processed/. Splits at PATIENT level on namespaced ids. Owner still to
-provide the calibration/test patient lists from the published CODY papers for leakage
-tracing.
+timeseries enter processed/. Splits at PATIENT level on namespaced ids.

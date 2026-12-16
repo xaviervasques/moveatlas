@@ -36,7 +36,7 @@
 |---|---|
 | **Taxonomy cells** | M10 |
 | **Subjects** | 100 |
-| **Status** | documented access barrier (2026-08-22) |
+| **Status** | catalogued (2026-08-22) |
 | **License** | CELLxGENE policy CC BY 4.0 (confirm on collection page) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.

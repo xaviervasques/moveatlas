@@ -58,6 +58,9 @@ class Recipe:
         self.fetch_cmd, self.ingest_cmd = fetch_cmd, ingest_cmd
         self.notes = notes
 
+    def __repr__(self):
+        return self.describe()
+
     @property
     def kind(self):
         return "library" if (self.fetch_fn and self.ingest_fn) else "script"
@@ -349,7 +352,7 @@ _SCRIPTS = {
         fetch_cmd="ROSE Lab portal (application): skeletons into "
                   "datasets/socle/ntu_rgbd/raw",
         ingest_cmd="python tools/canonical/build_canonical_ntu.py",
-        notes="application at the source; approved for this project 2026-07-12"),
+        notes="application at the source"),
     "care_pd": Recipe(
         "care_pd",
         fetch_cmd="Hugging Face vida-adl/CARE-PD download into "
@@ -370,7 +373,7 @@ _SCRIPTS = {
                   "datasets/pose/koa_pd_nm/raw",
         ingest_cmd="SAM3 segmentation, then "
                    "python tools/canonical/build_canonical_silhouette.py",
-        notes="patient video: silhouettes are derived in-house and never "
+        notes="patient video: silhouettes are derived locally and never "
               "redistributed"),
 }
 
@@ -419,7 +422,7 @@ def recipe(id):
                        f"Route on record: {info['access']}. Card: "
                        f"{info['path']}/datacard.md")
     if case == "local_only":
-        raise NoRecipe(f"{id!r} is private-tier data; nothing downloads")
+        raise NoRecipe(f"{id!r} is not distributed; nothing downloads")
     if case == "tool":
         raise NoRecipe(f"{id!r} is software catalogued for reference, not a "
                        f"dataset; its code is at {info['link']}")

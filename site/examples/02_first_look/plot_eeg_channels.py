@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from moveatlas.datasets.base import load_record
-from moveatlas.store import LocalStore
+from moveatlas.store import open_store
 
-store = LocalStore()
+store = open_store()
 rec = load_record(store.path(
     "datasets/eeg/pd_walking_eeg_ds007526/processed/canonical_eeg/"
     "pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-001__rest.pkl"))

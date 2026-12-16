@@ -26,7 +26,7 @@ print(f"{len(b2)} Parkinson-cell datasets:")
 print(tour.to_string(index=False))
 
 # %%
-# The access column is the honest map: hosted ones load now; recipe ones
+# The access column is the map: hosted ones load now; recipe ones
 # fetch from their original home; barriers document why not.
 
 print(tour.access.value_counts().to_dict())
@@ -59,9 +59,9 @@ fig.tight_layout()
 # via the one-liner plotter.
 
 from moveatlas.datasets.base import load_record
-from moveatlas.store import LocalStore
+from moveatlas.store import open_store
 
-rec = load_record(LocalStore().path(
+rec = load_record(open_store().path(
     "datasets/eeg/pd_rest_eeg_ds004584/processed/canonical_eeg/"
     "pd_rest_eeg_ds004584__pd_rest_eeg_ds004584_sub-040__Rest.pkl"))
 ax = moveatlas.viz.plot_trace(rec, n_channels=6, t_start=10, t_stop=20)
@@ -71,5 +71,5 @@ plt.tight_layout()
 
 # %%
 # The same pattern works for any cell: tremor is A1, dystonia A4,
-# freezing of gait B5, stroke D3; `moveatlas.list_datasets()` plus a
+# freezing of gait B5, pyramidal syndromes (stroke included) D3; `moveatlas.list_datasets()` plus a
 # cell filter is the whole query language.

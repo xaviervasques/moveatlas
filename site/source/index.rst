@@ -4,19 +4,18 @@ MoveAtlas
 **The open atlas of movement data, human and animal**: one API over the
 movement-disorders corpus. |n_catalogued| catalogued datasets
 (|n_human| human, |n_animal| animal); |n_records| harmonized records
-from |n_subjects| subjects and |n_hours| hours of signal across six
+from |n_subjects| subject identifiers and |n_hours| hours of signal across six
 canonical families (pose, IMU, EMG, force plates, silhouette, EEG),
 with patient-level evaluation splits. Of those records, |n_served_records|
 from |n_served_datasets| datasets download in one call from MoveAtlas's
 own |n_published_records| Zenodo records; the others are reproducible from
 their original host with the documented recipe, because their licences do
-not allow redistribution or because they exceed a record's size. Every
+not allow redistribution. Every
 count on this page is computed from the registry at build time.
 MoveAtlas exists because the **hyperkinetic disorders - dystonia,
 tremor, chorea, myoclonus, tics, athetosis, ballismus, stereotypies -**
 are where open data is scarcest: the atlas documents every gap it could
-not fill (the coverage matrix's empty cells are documented gaps, not
-omissions), and contributes its own: **CODY**, the public
+not fill (an empty cell of the coverage matrix is a documented gap), and contributes its own: **CODY**, the public
 dystonia-centred release of adult and pediatric hyperkinetic pose data
 (`10.5281/zenodo.22232609 <https://doi.org/10.5281/zenodo.22232609>`_).
 The catalogue reaches further than the six harmonized families: invasive
@@ -31,8 +30,6 @@ separate from the human clinical axes.
    <div class="ma-chips">
    <span class="ma-chip">v0.1.0.dev0</span>
    <span class="ma-chip">BSD-3-Clause</span>
-   <span class="ma-chip">PyPI name reserved</span>
-   <span class="ma-chip">pre-release</span>
    <a class="ma-chip" href="whats_new.html"><b>What's new</b></a>
    </div>
 
@@ -178,20 +175,19 @@ Core team
 ---------
 
 MoveAtlas is founded and owned by Institut du Neurone. Contributions are
-credited in the release notes and, from the public launch, in the
-versioned software citation.
+credited in the release notes.
 
 Contributors
 ------------
 
-The contributor mosaic appears here at the public launch; until then,
-see the release notes for per-change credit.
+See the :doc:`release notes <whats_new>` and the contributor list of the
+`repository <https://github.com/xaviervasques/moveatlas>`_.
 
 Citation
 --------
 
-The MoveAtlas resource paper is in preparation. Until then, cite the
-individual dataset papers listed on each data card; see :doc:`cite`.
+Cite the source papers listed on each data card, and the MoveAtlas corpus
+record when you use its harmonized records; see :doc:`cite`.
 
 Disclaimer and contact
 ----------------------
@@ -199,8 +195,8 @@ Disclaimer and contact
 MoveAtlas is an open-science project that will evolve with the needs of
 its community. Nothing on this site redistributes data whose licence
 forbids it; access cases are enforced in the package itself. Contact:
-the repository's issue tracker (public launch) or the Institut du
-Neurone team until then.
+the repository's `issue tracker
+<https://github.com/xaviervasques/moveatlas/issues>`_.
 
 .. toctree::
    :hidden:

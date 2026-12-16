@@ -7,7 +7,7 @@ type: software
 title: "MoveAtlas: the open atlas of movement data, human and animal"
 abstract: >-
   One Python API (moveatlas) over the movement-disorders corpus: a
-  taxonomy-driven registry of catalogued datasets with four enforced
+  taxonomy-driven registry of catalogued datasets with three enforced
   access cases, canonical contracts per modality family (pose, IMU, EMG,
   force, silhouette, EEG), and patient-level evaluation splits.
 authors:

@@ -30,7 +30,7 @@ What lands in the public tree:
 
 Every file copied is checked afterwards by a leak scan. It refuses to
 finish (BLOCK) on: the name of a software vendor or product of the kind the
-owner's rule of 2026-11-10 keeps out of the tree, a credential-shaped
+maintainer's rule of 2026-11-10 keeps out of the tree, a credential-shaped
 string, French prose in a document we author, or a file of a non-commercial
 body model or derived from one (the body-model rule of 2026-11-12: a body
 model's file, its arrays in a data file, or the statement of an output made
@@ -95,7 +95,7 @@ TOOLS = {
         "ingest_pads.py", "ingest_pd_biostamprc21.py", "ingest_remap_open.py",
         "ingest_sixmwt_lifespan.py", "ingest_stroke_gait.py",
         "ingest_stroke_gait_analogs.py", "ingest_tremordb.py",
-        "ingest_vidimu.py",
+        "ingest_vidimu.py", "extract_care_pd.py",
     ],
     "canonical": [
         "build_canonical.py", "build_canonical_amass.py",
@@ -113,7 +113,7 @@ TOOLS = {
         "ingest_open_mocap.py", "mocap_readers.py",
     ],
     "registry": [
-        "gen_datacards.py", "build_catalogue.py", "build_taxonomy_map.py",
+        "build_catalogue.py", "build_taxonomy_map.py",
         "build_hpo_movement_map.py", "build_citations.py",
         "build_access_log.py", "validate_registry.py",
         "analyze_neuromorpho_conditions.py", "build_cody_manifest.py",
@@ -132,7 +132,7 @@ GATES = ["validate_canonical.py", "release_lint.py", "launch_dryrun.py",
 # Public documents. Everything else under docs/ is working material.
 DOCS = [
     # what the corpus is and how it is built
-    "MOVEATLAS_PLATFORM_DESIGN.md", "OPERATIONS.md", "RECORD_FORMAT.md",
+    "OPERATIONS.md", "RECORD_FORMAT.md",
     "MANIFEST_SCHEMA.md", "DATA_MAP.md", "search_protocol.md",
     "PRIVACY_GATE.md",
     # the scientific artifacts
@@ -145,16 +145,17 @@ DOCS = [
     "HUNT_CLOSING_2026-09-04.md", "HUNT_DEEPDIVE_2026-09-05.md",
     "HUNT_EUROMOV_2026-09-02.md", "HUNT_COMORBIDITY_2026-12-14.md",
     # generated indexes and machine-readable tables
-    "datasets_index.csv", "license_matrix.csv", "taxonomy_map.csv",
+    "datasets_index.csv", "license_matrix.csv",
     "hpo_movement_terms.csv", "mask_statistics.csv", "registry_cells.csv",
     "interventions.csv", "citations.bib", "citations.csv",
     "citation_overrides.csv", "demographics_curated.csv", "demographics.csv",
+    "demographics_summary.csv", "phenotype_index.csv",
     "record_titles.csv", "zenodo_corpus_index.csv",
 ]
 
 # The resource paper does not ship. Until 2026-09-15 the tree carried
 # paper/ in full (the manuscript, its builders, tables and figures); the
-# owner's decision is that a draft does not belong in a public history, and
+# maintainer's decision is that a draft does not belong in a public history, and
 # that the tree will carry the reference once the preprint is on arXiv.
 # The list of what that means is in EXCLUDED_WITH_REASON below.
 
@@ -167,11 +168,11 @@ EXCLUDED_WITH_REASON = [
     ("the root working-note files",
      "working notes, superseded by docs/OPERATIONS.md"),
     ("docs/BACKUP.md",
-     "the owner's backup procedure for a private disk: it describes where "
+     "the maintainer's backup procedure for a private disk: it describes where "
      "one person's copies live and nothing a reader of this resource can "
      "use or verify"),
     ("docs/MACHINES.md",
-     "the owner's two-machine ingestion procedure (mounts, line endings, "
+     "the maintainer's two-machine ingestion procedure (mounts, line endings, "
      "AppleDouble, token hygiene, log locations), split out of "
      "docs/OPERATIONS.md on 2026-09-15 so that what ships is what a reader "
      "needs: the pipeline, the gates, the record format, the access log"),
@@ -183,7 +184,7 @@ EXCLUDED_WITH_REASON = [
     ("docs/DRAFT_EMAILS_2026-08-23.md",
      "unsent correspondence drafted to named third-party laboratories"),
     ("docs/ACCESS_PROCEDURES_OWNER.md",
-     "owner-side application procedures, carries third-party email addresses"),
+     "maintainer-side application procedures, carries third-party email addresses"),
     ("docs/G2_REVIEW_DOSSIER.md, docs/KINEFM_V2_SPEC.md, docs/V2_DIRECTION.md",
      "design material for the model project, not for the data resource"),
     ("docs/RESUME_DONNEES_FR.md, the .xlsx/.docx project files",
@@ -197,7 +198,14 @@ EXCLUDED_WITH_REASON = [
      "on 2026-09-17)"),
     ("RUN1.ps1, RUN_POSE_VICREG.ps1, RUN_ON_RTX.md, LANCEMENT.md",
      "runbooks for a training machine that no longer exists"),
-    ("arbo.py, download_*.py, extract_care_pd.py, fetch_hunt_*.py, "
+    ("gen_datacards.py, docs/taxonomy_map.csv",
+     "the first generator of the data cards and its cell mapping (108 "
+     "datasets, August 2026); the cards and the registry have been edited "
+     "directly since 2026-09-01 and the script refuses to run"),
+    ("docs/MOVEATLAS_PLATFORM_DESIGN.md",
+     "the design note written before the package existed; README.md and "
+     "the documentation site describe what was built"),
+    ("arbo.py, download_*.py, fetch_hunt_*.py, "
      "fetch_animal_*.py, fetch_dandi_000947_sample.py, stop_before_eject.sh",
      "one-shot scaffolding superseded by the generic fetchers"),
     ("_pipeline_log.txt, _paris_logs/, builder_inputs/, build/, dist/",
@@ -348,7 +356,7 @@ TEXT_EXT = {".py", ".md", ".rst", ".txt", ".csv", ".json", ".yaml", ".yml",
             ".cff", ".toml", ".cfg", ".ini", ".html", ".css", ".js", ".bib",
             ".csl", ".sh", ".ps1", ".in", ".gitignore", ".gitattributes"}
 
-# The rule (owner instruction of 2026-11-10): no shipped file names a
+# The rule (maintainer instruction of 2026-11-10): no shipped file names a
 # vendor or a product of the listed kind, nor a model, nor carries a
 # provenance statement about the tools text or code was produced with. That
 # instruction replaced the decision of 2026-09-11 under which the search
@@ -538,7 +546,7 @@ def french_evidence(text):
 # carries none).
 RE_EMDASH = re.compile("\u2014")
 
-# The body-model rule (owner decision of 2026-11-12: the project is fully
+# The body-model rule (maintainer decision of 2026-11-12: the project is fully
 # open source). The SMPL family of body models (SMPL, SMPL+H, SMPL-X, MANO)
 # is licensed by the Max Planck Institute for Intelligent Systems for
 # non-commercial use only, and the MANO/SMPL+H licence forbids making the
@@ -617,7 +625,7 @@ def body_model_file_hits(path, rel, ext):
 # (a data-use-agreement mailbox, a corresponding author). Those addresses are
 # already public in the deposit's own metadata and removing them would remove
 # the access route the barrier tier exists to record. They are allowed here
-# and counted in the build report so the owner can review them.
+# and counted in the build report so the maintainer can review them.
 SCAN_ALLOW = {
     # the fetchers legitimately name the repositories they talk to
     "tools/fetch/fetch_osf.py": {"email"},
@@ -633,12 +641,12 @@ SCAN_ALLOW = {
     "site/source/datasets/park_fingertap.md": {"acronym"},
     "moveatlas/data/datasets_index.csv": {"email", "french"},
     "moveatlas/data/license_matrix.csv": {"email", "french"},
-    "tools/registry/gen_datacards.py": {"email"},
     "tools/registry/build_citations.py": {"email"},
     "docs/datasets_index.csv": {"email", "french"},
     # verbatim quotes of source papers and record pages, with their URLs
     "docs/demographics_curated.csv": {"email", "french", "emdash"},
     "docs/demographics.csv": {"email", "french", "emdash"},
+    "docs/demographics_summary.csv": {"french"},
     "docs/license_matrix.csv": {"email", "french"},
     "docs/registry_cells.csv": {"french"},
 }
@@ -925,7 +933,7 @@ and in what shape.
   data card each, licence verified at acquisition time with its date.
 - **{harmonized} of them harmonized** into pose, inertial, force, surface EMG,
   EEG and silhouette records: **{records:,} records** measured exhaustively.
-- **Access is reported, not assumed**: every dataset carries one of four
+- **Access is reported, not assumed**: every dataset carries one of three
   access cases and the package enforces it at load time.
 
 ## Install
@@ -955,14 +963,13 @@ The same verbs exist on the command line: `moveatlas list | info <id> |
 fetch <id> | ingest <id> | where`. The site's *Getting started* and *User
 guide* walk one complete example per access case.
 
-## The four access cases
+## The three access cases
 
 | case | what happens on `get_data()` |
 |---|---|
 | `hosted` | downloaded from the MoveAtlas record for that dataset, sha256-verified |
 | `recipe` | fetched from the original host by the documented ingestion recipe |
 | `barrier` | raises the documented access route; nothing is downloaded |
-| `local_only` | read from a local path only; nothing is redistributed |
 
 A barrier is a result, not a failure: the access-barrier casebook
 (`docs/ACCESS_BARRIERS_CASES.md`) types thirteen ways open data turns out not
@@ -1013,10 +1020,10 @@ carries the source licence, its verification date and a BibTeX entry
 
 Code is BSD-3-Clause (`LICENSE`). Data is licensed per dataset. Datasets whose
 licence forbids redistribution are never deposited; they are catalogued with
-their access route and used in-house for evaluation only.
+their access route.
 
-Software citation: `CITATION.cff`. The resource paper is in preparation; its
-reference will be added here when the preprint is out.
+Software citation: `CITATION.cff`. The reference of the data descriptor will
+be added here once it is published.
 
 ## Contributing
 

@@ -2,7 +2,7 @@
 
 Human-readable projection of the corpus onto the MoveAtlas taxonomy. One line per
 dataset: `id  [state]  what it brings`. States: INGESTED (canonical records on
-disk or script tested and tower-pending), RAW (on disk, not yet canonical),
+disk or script tested, run pending), RAW (on disk, not yet canonical),
 QUEUED (download registered in fetch_p2_lot.py / OpenNeuro lane), HUMAN
 (registration/application/decision pending, see datasets/PENDING_HUMAN.md).
 Physical paths and full details: the per-set `datacard.md`, indexed in
@@ -101,4 +101,4 @@ docs/datasets_index.csv. Machine view: paper/matrix_taxonomy.csv.
   [ON DISK].
 
 (*) INGESTED* = ingestion script written AND tested on the real data this
-session; the tower run materializes the outputs (docs/TOWER_RUNBOOK.md).
+session; the run on the ingestion machine writes the outputs.

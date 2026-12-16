@@ -5,9 +5,9 @@ Reads export/zenodo_staging/ (one dir per dataset: metadata.json +
 files.csv, built by build_zenodo_staging.py) and, for every _plan.csv row
 with target=zenodo, creates a DRAFT deposition via the Zenodo API, uploads
 the record files, and sets the metadata. It NEVER publishes: drafts stay
-private, each with a pre-reserved DOI, until the owner reviews and clicks
+private, each with a pre-reserved DOI, until the maintainer reviews and clicks
 Publish on zenodo.org (the project's publication gate stays in the
-owner's hands).
+maintainer's hands).
 
     python upload_zenodo.py --dry-run          # validate staging, no network
     python upload_zenodo.py --bundle           # zip the >100-file datasets

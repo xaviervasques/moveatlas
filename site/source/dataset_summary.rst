@@ -15,15 +15,9 @@ into the human clinical taxonomy cells.
 Access cases
 ------------
 
-- **hosted**: served from MoveAtlas's own verified records; one call
-  downloads. (Today: the local record store; MoveAtlas's public Zenodo /
-  Hugging Face records open with the public launch.)
+- **hosted**: served from MoveAtlas's own verified Zenodo records; one
+  call downloads.
 - **recipe**: fetched from the original host by the documented recipe.
-- **local_only**: private-tier data; nothing downloads, a local path
-  is required. Empty since 2026-09-01: the CODY derived release is
-  public on Zenodo (CC BY 4.0, 10.5281/zenodo.22232609) and the CODY
-  entries sit in the hosted tier; raw patient video stays in-house,
-  outside the atlas.
 - **barrier**: a documented access barrier; the package raises the
   documented route instead of a download.
 
@@ -43,6 +37,6 @@ Submit a new dataset
 --------------------
 
 See :doc:`submit_dataset` for the full flow. In one line: signal your
-dataset on the pinned wishlist issue, host it openly (Zenodo / Hugging
+dataset with an issue on the repository, host it openly (Zenodo / Hugging
 Face / Kaggle) if you own it, write the adapter, and pass the two
 MoveAtlas gates (license triage and the privacy gate) before merge.

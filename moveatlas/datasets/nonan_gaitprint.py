@@ -6,12 +6,10 @@ different content), which is exactly why they are SEPARATE datasets with
 separate namespaces (``nonan_gaitprint:`` vs ``nonan_gaitprint_young:``),
 per the 2026-08-28 acquisition decision.
 
-Records: canonical IMU contract (14-location grid), one pkl per subject
+Records: canonical IMU contract (14-location grid), one container per subject
 holding that subject's trial records, produced by ingest_nonan.py.
 """
-import os
-
-from moveatlas.datasets.base import BaseDataset, load_pickle
+from moveatlas.datasets.base import BaseDataset, load_pickle, shard_paths
 
 
 class _NonanBase(BaseDataset):
@@ -20,16 +18,14 @@ class _NonanBase(BaseDataset):
 
     def _load(self, store, subjects, modality):
         # per-subject shards let a subjects filter skip whole files: asking
-        # for 3 subjects reads 3 pkl, not the cohort's ~25 GB
+        # for 3 subjects reads (or downloads) 3 files, not the
+        # cohort's ~20 GB
         wanted = None
         if subjects:
             wanted = {s.split(":", 1)[-1] for s in subjects}
         records, rows = [], []
-        for p in store.glob_dir(self._reldir):
-            import os
-            stem = os.path.basename(p)[:-4]
-            if wanted is not None and stem not in wanted:
-                continue
+        keep = None if wanted is None else (lambda name: name[:-4] in wanted)
+        for p in shard_paths(store, self._reldir, keep):
             recs = load_pickle(p)
             for r in recs:
                 if subjects and r["subject_ns"] not in subjects:

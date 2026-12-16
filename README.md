@@ -10,7 +10,7 @@ and in what shape.
   data card each, licence verified at acquisition time with its date.
 - **59 of them harmonized** into pose, inertial, force, surface EMG,
   EEG and silhouette records: **314,417 records** measured exhaustively.
-- **Access is reported, not assumed**: every dataset carries one of four
+- **Access is reported, not assumed**: every dataset carries one of three
   access cases and the package enforces it at load time.
 
 ## Install
@@ -40,14 +40,13 @@ The same verbs exist on the command line: `moveatlas list | info <id> |
 fetch <id> | ingest <id> | where`. The site's *Getting started* and *User
 guide* walk one complete example per access case.
 
-## The four access cases
+## The three access cases
 
 | case | what happens on `get_data()` |
 |---|---|
 | `hosted` | downloaded from the MoveAtlas record for that dataset, sha256-verified |
 | `recipe` | fetched from the original host by the documented ingestion recipe |
 | `barrier` | raises the documented access route; nothing is downloaded |
-| `local_only` | read from a local path only; nothing is redistributed |
 
 A barrier is a result, not a failure: the access-barrier casebook
 (`docs/ACCESS_BARRIERS_CASES.md`) types thirteen ways open data turns out not
@@ -98,10 +97,10 @@ carries the source licence, its verification date and a BibTeX entry
 
 Code is BSD-3-Clause (`LICENSE`). Data is licensed per dataset. Datasets whose
 licence forbids redistribution are never deposited; they are catalogued with
-their access route and used in-house for evaluation only.
+their access route.
 
-Software citation: `CITATION.cff`. The resource paper is in preparation; its
-reference will be added here when the preprint is out.
+Software citation: `CITATION.cff`. The reference of the data descriptor will
+be added here once it is published.
 
 ## Contributing
 

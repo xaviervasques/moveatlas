@@ -8,5 +8,5 @@
 - signal: curated genotype-phenotype summaries (web only, no bulk export)
 - license: personal/educational/research only; commercial needs MDS permission ; redistribution: NO
 - access: browse only
-- status (2026-08-22): NEW 2026-08-22 (second hunt): reference resource, NOT ingestible; cite and hand-extract at need
+- status (2026-08-22): NEW 2026-08-22: reference resource, NOT ingestible; cite and hand-extract at need
 - link: https://www.mdsgene.org/

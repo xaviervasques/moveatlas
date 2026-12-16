@@ -27,6 +27,7 @@ def test_recipe_kinds():
     assert "moveatlas.fetch('fog_turning_filho')" in r.describe()
     s = recipes.recipe("ninapro")
     assert s.kind == "script" and "build_canonical_emg.py" in s.ingest_cmd
+    assert repr(s) == s.describe()          # a notebook shows the steps
     with pytest.raises(recipes.NoRecipe, match="hosted"):
         recipes.recipe("modys_video")
     with pytest.raises(recipes.NoRecipe, match="barrier"):

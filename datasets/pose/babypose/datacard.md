@@ -9,6 +9,6 @@
 - signal: depth video, 16,000 annotated frames
 - license: on request from the VRAI lab ; redistribution: no (until granted)
 - access: application: email the lab
-- status (2026-08-22): DOCUMENTED BARRIER (owner, 2026-08-28): the email-gated access stays closed under the standing no-emails decision; not reopened
+- status (2026-08-22): DOCUMENTED BARRIER (2026-08-28): access is by email request only; no request was made
 - link: https://vrai.dii.univpm.it/content/babypose-dataset
 - notes: first C2 candidate; will require the infant-skeleton contract (WBS 1.3)

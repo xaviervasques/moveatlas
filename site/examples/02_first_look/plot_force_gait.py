@@ -14,9 +14,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from moveatlas.datasets.base import load_record
-from moveatlas.store import LocalStore
+from moveatlas.store import open_store
 
-store = LocalStore()
+store = open_store()
 recs = load_record(store.path(
     "datasets/imu/physionet_gaitpdb/processed/canonical_force.pkl"))
 print(f"{len(recs)} force records; first subject:",

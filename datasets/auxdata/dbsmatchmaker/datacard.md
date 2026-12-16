@@ -12,8 +12,7 @@
 - Access: the platform itself is freely accessible; the CASES are
   reachable only through the matchmaking workflow - data does not
   move, connections do.
-- Version / retrieval date: catalogued 2026-09-05 (owner request,
-  session web check of the two papers + trial page)
+- Version / retrieval date: catalogued 2026-09-05 (web check of the two papers + trial page)
 - Status (2026-09-05): CATALOGUED, knowledge-lane only. First-year
   figures: 41 clinicians / 39 institutions / 20 countries, 158
   unique cases across 58 monogenic movement disorders (GNAO1,
@@ -23,8 +22,7 @@
   the aux knowledge lane (mdsgene/hpo family: gene -> DBS target ->
   outcome); (b) its MATCHMAKING access model is a distinct entry in
   the barriers/access taxonomy - a living repository that lowers
-  sharing barriers by moving connections instead of bytes. Candidate
-  paragraph for the access-models discussion in the paper.
+  sharing barriers by moving connections instead of bytes.
 
 ## Retrieval notes
 Nothing to retrieve. If aggregate tables are ever published as

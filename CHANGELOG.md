@@ -2,9 +2,38 @@
 
 All notable changes to the MoveAtlas corpus and the `moveatlas` package are
 recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-the project has not yet made a public release, so every section below is
-pre-launch. Dataset counts are the value measured on the date of the entry
+no version number has been released yet, so every section below is dated
+instead. Dataset counts are the value measured on the date of the entry
 (rows of `docs/datasets_index.csv`), not a running total.
+
+## [Unreleased] (2026-12-16)
+
+### Added
+
+- `moveatlas.dataset("gait120").get_data(modality="pose")`,
+  `stroke_gait_vancriekinge` with `modality="emg"` or `"force"`, and
+  `cody_3` with `modality="silhouette"`: these streams were in the
+  published records but the dedicated adapters did not expose them. The
+  default stream of each dataset does not change.
+- `docs/phenotype_index.csv` (dataset by cell, with the level) and
+  `docs/demographics_summary.csv` (age and sex per harmonized dataset).
+
+### Fixed
+
+- `to_frame` failed on records whose source declares no sampling rate; it
+  now indexes them by frame number. Windowing in seconds says why it
+  cannot apply.
+- A subject filter on `nonan_gaitprint`, `nonan_gaitprint_young` and
+  `gait120` downloads the files of those subjects only; it used to fetch
+  the whole published record first.
+- Printing a recipe shows its steps.
+- The gallery examples on hosted datasets read the published records when
+  no local copy exists; the others say where their source files come from.
+- Continuous integration runs on a pinned image that still carries
+  Python 3.9.
+- Documentation: three access cases everywhere, counts read from the
+  registry, the 13 HPO anchors on the taxonomy page, age and sex for the
+  59 harmonized datasets. No record and no access case changed.
 
 ## [Unreleased] (2026-11-10)
 
@@ -157,7 +186,7 @@ pre-launch. Dataset counts are the value measured on the date of the entry
 - `datasets/_catalogue.csv` rebuilt to the registry's 170 rows (it had 80
   since the hunts); the paper tables that read it are re-run at the freeze.
 - `docs/OPERATIONS.md` now holds what a reader needs (pipeline, gates,
-  record format, access log); the owner's two-machine procedure moved to
+  record format, access log); the two-machine procedure moved to
   `docs/MACHINES.md`, which does not ship. `temporary/` (17 GB of
   builder input) is `builder_inputs/`.
 
@@ -228,8 +257,8 @@ pre-launch. Dataset counts are the value measured on the date of the entry
   `.npy` members and a `meta.json` member; `moveatlas/records.py`,
   `docs/RECORD_FORMAT.md`). 21,090 containers converted with a verified
   round trip (558 GB of pickle -> 185 GB of `.npz`); readers, validators,
-  staging and the release lint follow; the superseded pickles await the
-  owner's deletion GO. The staged deposits are rebuilt on the new files
+  staging and the release lint follow; the superseded pickles await
+  deletion. The staged deposits are rebuilt on the new files
   and `upload_zenodo.py` removes the old files from existing drafts.
 - `frames.to_frame` names EEG channel tables by site (they collapsed to
   duplicate `eeg` columns before).
@@ -266,7 +295,7 @@ Catalogue at 99 datasets (from 83).
 
 ### Changed
 
-- Taxonomy adjudication: 21 owner rulings applied (B2/B3 rule for
+- Taxonomy adjudication: 21 rulings applied (B2/B3 rule for
   parkinsonian gait; `modys_video` recognized as choreoathetosis; `gaitndd`
   ALS arm corrected from ataxia to pyramidal; `accel_fluctuations` recovered
   as the akinesia-cell candidate). `taxonomy_map.csv` is now emitted from the
@@ -308,7 +337,7 @@ The founding release, local-only (pre-launch).
   enforced access cases (51 hosted / 17 recipe / 12 barrier / 3
   local_only), BSD-3-Clause.
 - Pilot dataset adapters: `nonan_gaitprint`, `nonan_gaitprint_young`,
-  `gait120`, `cody_3` (private tier, labels eval-only), `physionet_gaitpdb`
+  `gait120`, `cody_3` (labels for evaluation only), `physionet_gaitpdb`
   (VGRF insoles; 93 Parkinson, 72 controls).
 - Patient-level split primitive `cross_patient_folds`.
 - `moveatlas.to_frame`: any canonical record as a tidy time-indexed pandas

@@ -308,7 +308,7 @@ def build_edf_set(repo, setname, audit, manifest, emg_manifest):
         # dimension for ANY channel. Their ranges (+-156.25, 10-bit) look like
         # microvolts and the rest of the same corpus does say uV, but looking like
         # is not saying so: C-EEG-4 forbids inferring a unit, so the whole record
-        # is refused rather than ingested at a guessed scale. If the owner decides
+        # is refused rather than ingested at a guessed scale. If the maintainer decides
         # the scale is certain, add an explicit per-record override here; do not
         # relax the rule globally.
         if not any((sg.get("unit") or "").strip() for sg in sigs):

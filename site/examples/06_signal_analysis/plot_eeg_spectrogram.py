@@ -15,9 +15,9 @@ import numpy as np
 from scipy.signal import spectrogram
 
 from moveatlas.datasets.base import load_record
-from moveatlas.store import LocalStore
+from moveatlas.store import open_store
 
-store = LocalStore()
+store = open_store()
 base = ("datasets/eeg/pd_walking_eeg_ds007526/processed/canonical_eeg/"
         "pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-002__{}.pkl")
 rest = load_record(store.path(base.format("rest")))

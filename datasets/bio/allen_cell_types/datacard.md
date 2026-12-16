@@ -8,5 +8,5 @@
 - signal: patch-clamp traces + .swc morphologies via AllenSDK
 - license: Allen Institute terms: research/noncommercial use; NO commercial redistribution without written permission (verified 2026-09-01) ; redistribution: no
 - access: open download via portal / AllenSDK, no registration
-- status (2026-08-22): NEW 2026-09-01 (gap hunt, owner GO): POINTER/RECIPE TIER ONLY (redistribution restriction); local fetch allowed for internal use
+- status (2026-08-22): CATALOGUED 2026-09-01: POINTER/RECIPE TIER ONLY (redistribution restriction); local fetch allowed for internal use
 - link: https://celltypes.brain-map.org

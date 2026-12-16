@@ -5,7 +5,7 @@
   (Motion-X++, NeurIPS 2023 lineage). Original toolkit/repo also kept (see below).
 - License: non-commercial research (Motion-X license). HuggingFace copy is public /
   non-gated. Mocap subsets (AMASS/GRAB) keep their own MPI licenses.
-- Access: public HuggingFace download (no EULA, no form); owner account VasquesXavier
+- Access: public HuggingFace download (no EULA, no form)
 - Status: raw_downloaded (47 GB motion + 488 MB text + 89 MB video, download clean,
   0 incomplete files, no LFS pointers)
 - Number of subjects: unknown at subject level (dataset is clip/motion-indexed;

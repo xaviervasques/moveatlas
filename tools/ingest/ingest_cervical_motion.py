@@ -45,7 +45,7 @@ Outputs (datasets/imu/cervical_motion_multiplanar/processed/):
   cervical_ingest_audit.csv                   per-file verification
   ../../_canonical_emg_manifest_cervical_motion.csv   manifest rows to merge
 
-Env: /Users/xavi/.venvs/kinefm (numpy). Usage:
+Needs numpy. Usage:
     python ingest_cervical_motion.py [--repo PATH] [--dry]
 """
 import argparse

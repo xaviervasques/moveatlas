@@ -35,9 +35,10 @@ derived work.
 Records that hold tables, not records
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Nineteen of the 53 published records carry what their dataset is: a
-clinical table, a feature CSV, an archive, polygraphy PDFs, an ontology.
-There is no canonical record to return, and ``get_data()`` says so and
+Nineteen of the |n_published_records| published records hold no canonical
+container. Seventeen carry what their dataset is: a clinical table, a
+feature CSV, an archive, an ontology; two (``cody_1`` and ``cody_2``) hold
+a manifest and point to the CODY deposit. There is no canonical record to return, and ``get_data()`` says so and
 lists the files. Every dataset exposes its files:
 
 .. code-block:: python

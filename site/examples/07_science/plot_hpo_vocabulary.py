@@ -5,8 +5,8 @@ The label vocabulary: HPO movement terms mapped to the taxonomy
 
 MoveAtlas anchors its labels to the Human Phenotype Ontology: every
 movement-abnormality term under HP:0100022, with its depth, parents and
-the taxonomy cells it maps to. This is the vocabulary of rule R2 (weak
-supervision) and it is data anyone can browse.
+the taxonomy cells it maps to. The table is a file of the repository,
+read here from a clone or from GitHub.
 """
 import re
 
@@ -15,7 +15,13 @@ import pandas as pd
 
 from moveatlas.store import LocalStore
 
-hpo = pd.read_csv(LocalStore().path("docs/hpo_movement_terms.csv"))
+TABLE = "docs/hpo_movement_terms.csv"
+try:
+    source = LocalStore().path(TABLE)
+except FileNotFoundError:      # installed package, no clone at hand
+    source = ("https://raw.githubusercontent.com/xaviervasques/moveatlas/"
+              "main/" + TABLE)
+hpo = pd.read_csv(source)
 print(f"{len(hpo)} movement terms under HP:0100022")
 print(hpo.head(8)[["hpo_id", "name",
                    "depth_under_HP0100022"]].to_string(index=False))

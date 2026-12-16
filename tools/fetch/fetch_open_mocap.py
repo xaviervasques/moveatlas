@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """The 15 openly licensed motion-capture sets of the 2026-11-12 shortlist into datasets/pose/<id>/raw/.
 
-Approved by the owner on 2026-11-12 (shortlist: MD_FM reports/open_mocap/README.md).
+Shortlist approved on 2026-11-12.
 Exclusions decided with it: CMU's AVI archive (it shows the performers) is never
 listed, only its C3D zips; nothing of ACCAD, TotalCapture, Transitions or any set
 whose persons sit in the AMASS splits; not AddBiomechanics (it repackages several of

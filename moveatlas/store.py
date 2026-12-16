@@ -12,7 +12,7 @@ Three stores, one interface (path / glob_dir / list_dir / verify_manifest):
 - HybridStore: local first, remote second, returned by open_store() when
   this machine has a repository AND the release ships a records table; a
   relpath absent locally is fetched from the dataset's record when one
-  exists (docs/MoveAtlas_PLATFORM_DESIGN.md section 8: one click, one pip).
+  exists.
 
 sha256 discipline: verify_manifest() checks record files against a
 manifest CSV (path,sha256). Manifests are produced at release-assembly

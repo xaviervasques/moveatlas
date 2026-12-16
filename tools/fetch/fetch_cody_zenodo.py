@@ -6,7 +6,7 @@ published 2026-09-01, 15.4 GB) is the publishable derived subset of the
 in-house CODY cohorts: dataset_0 labels + merged kinematics + SAM3
 timeseries (the 25 canonical adults) and datasets_1_2_3 SAM3 timeseries +
 results (the 2 adult, 12 pediatric and 20 real-world eval cohorts). Raw
-patient video is NOT in the deposit and never leaves the owner's machine.
+patient video is NOT in the deposit and never leaves the maintainer's machine.
 
 RUN from the repo root on a machine with network:
     python fetch_cody_zenodo.py --list

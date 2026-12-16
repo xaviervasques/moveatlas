@@ -1,4 +1,4 @@
-# KineFM evaluation protocol
+# MoveAtlas evaluation protocol
 # Linear probes on a FROZEN encoder. Two mandatory probes define, honestly, whether
 # the movement foundation model works (design review 3, section 2.3). Runnable now on a toy
 # encoder so the evaluation plumbing exists BEFORE the model does.

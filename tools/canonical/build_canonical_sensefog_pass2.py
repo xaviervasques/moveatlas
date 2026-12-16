@@ -613,7 +613,7 @@ def task_c(repo, audit):
                "device": (dd.get("DeviceInformation") or {}).get("Initial", {}).get("Neurostimulator"),
                "n_streams": len(streams),
                "note": "aux only, no canonical family (intracranial contract is a "
-                       "post-paper owner decision); not aligned to the EEG - the "
+                       "post-paper maintainer decision); not aligned to the EEG - the "
                        "alignment samples live in the subject files (LFP_signal is on "
                        "the 1000 Hz resampled LFP of 1.3_Import_JSON.m)"}
         path = os.path.join(aux_dir, rid + "_lfp.npz")

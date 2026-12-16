@@ -7,6 +7,6 @@
 - n_subjects: ~16
 - signal: STN LFP + scalp EEG (Fz/Cz/F3...) + accelerometer at rest, three therapy states
 - license: CC BY-SA 4.0 (verified on page 2026-09-01) ; redistribution: yes
-- access: MRC BNDU data portal: registration + login (the owner's existing account; same portal as oxford_dystonia_lfp)
-- status (2026-08-22): NEW 2026-09-01 (gap hunt, owner GO): queued for the owner's next portal session. DISTINCT deposit from the Tan-2016 grip-force testbed card (same portal, different study). Feeds the DBS and medication questions directly
+- access: MRC BNDU data portal: registration + login (registered account; same portal as oxford_dystonia_lfp)
+- status (2026-08-22): CATALOGUED 2026-09-01: not yet downloaded (portal login). DISTINCT deposit from the Tan-2016 grip-force testbed card (same portal, different study). Feeds the DBS and medication questions directly
 - link: https://data.mrc.ox.ac.uk/stn-lfp-on-off-and-dbs

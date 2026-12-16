@@ -17,7 +17,7 @@ import numpy as np
 
 import moveatlas
 from moveatlas.datasets.gaitpdb import cohort_of
-from moveatlas.store import LocalStore
+from moveatlas.store import open_store
 
 N_NONAN = 10
 
@@ -47,7 +47,9 @@ cohorts = {}
 for code, label in (("nonan_gaitprint_young", "healthy young"),
                     ("nonan_gaitprint", "healthy older")):
     ds = moveatlas.dataset(code)
-    shards = LocalStore().glob_dir(ds._reldir)[:N_NONAN]
+    # names only: a subject's file is downloaded when it is read
+    shards = [p for p in open_store().list_dir(ds._reldir)
+              if p.endswith(".npz")][:N_NONAN]
     subs = [f"{code}:{os.path.basename(p)[:-4]}" for p in shards]
     recs, _ = ds.get_data(subjects=subs)
     vals = []

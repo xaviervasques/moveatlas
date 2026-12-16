@@ -12,7 +12,7 @@
 ## Retrieval notes
 Found by the 2026-09-04 closing sweep. Every licence/access statement
 above is a catalogue-time reading of the record page or the DataCite
-index - RE-VERIFY AT FETCH TIME per house rule (verification dates go
+index - RE-VERIFY AT FETCH TIME (verification dates go
 in this card).
 
 ## Processing

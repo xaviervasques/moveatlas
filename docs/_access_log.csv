@@ -1,17 +1,17 @@
 dataset_id,event_date,event,channel,outcome,latency_days,requires_dua,requires_account,identifiable_media,bytes_expected,bytes_received,note,evidence
 accel_fluctuations,2026-07-09,access_denied,synapse,refused,,yes,yes,no,,,SynapseUnmetAccessRestrictions on LDOPA_DATA syn20681036; download token does not bypass ManagedACTAccessRequirement (certified user + validated profile + IDU),
-accel_fluctuations,2026-07-10,dua_accepted,synapse,pending,,yes,yes,no,,,owner submitted access request on syn20681036; ACT review stated ~2 days,
+accel_fluctuations,2026-07-10,dua_accepted,synapse,pending,,yes,yes,no,,,access request submitted on syn20681036; ACT review stated ~2 days,
 aihub_path_gait,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 aihub_pd_imaging,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 alameda_tremor,2026-07-07,download_completed,direct_url,success,,unknown,no,no,,5771741,date from max on-disk mtime (stat); 1 raw files,derived:stat;datasets/_download_log.csv
 allen_cell_types,,discovered,direct_url,pending,,unknown,no,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 allen_human_brain,2026-08-24,download_completed,direct_url,success,,unknown,no,unknown,,,date from max on-disk mtime (stat); 6 raw files,derived:stat
-alphasyn_catwalk,2026-09-02,download_attempted,elsevier_cdn,partial,,no,no,no,,11206,index mmc1.xlsx only: 3 sheets list 120 run filenames but the runs are absent from PMC and the CDN (mmc2-5 probed; ScienceDirect 403s automation); owner browser check pending,docs/ACCESS_BARRIERS_CASES.md case 11
+alphasyn_catwalk,2026-09-02,download_attempted,elsevier_cdn,partial,,no,no,no,,11206,index mmc1.xlsx only: 3 sheets list 120 run filenames but the runs are absent from PMC and the CDN (mmc2-5 probed; ScienceDirect 403s automation); a browser check is pending,docs/ACCESS_BARRIERS_CASES.md case 11
 alphasyn_catwalk,2026-09-02,download_completed,email,success,,unknown,unknown,unknown,,,date from max on-disk mtime (stat); 1 raw files,derived:stat
 amass,2026-07-10,download_completed,google_form,success,,yes,yes,no,,,date from max on-disk mtime (stat); 24 raw files,derived:stat
 ankle_fog_4tu,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 asdpose,2026-09-05,download_completed,email,success,,unknown,unknown,unknown,,,date from max on-disk mtime (stat); 2 raw files,derived:stat
-asdpose,2026-09-07,licence_verified,europepmc_api,success,,no,no,no,,,JAMA Supplement-2 Data Sharing Statement read: deidentified data / for everyone / for any purpose / online via GitHub - permissive scope but no formal data-licence instrument; internal+eval cleared; redistribution = owner decision; PMC direct PDF is behind a secure-cookie interstitial - Europe PMC supplementaryFiles API served the zip cleanly,datasets/pose/asdpose/JAMA_data_sharing_statement_s002.pdf
+asdpose,2026-09-07,licence_verified,europepmc_api,success,,no,no,no,,,JAMA Supplement-2 Data Sharing Statement read: deidentified data / for everyone / for any purpose / online via GitHub - permissive scope but no formal data-licence instrument; internal+eval cleared; redistribution undecided; PMC direct PDF is behind a secure-cookie interstitial - Europe PMC supplementaryFiles API served the zip cleanly,datasets/pose/asdpose/JAMA_data_sharing_statement_s002.pdf
 ataxie_kinect_dib,2026-07-07,download_completed,direct_url,success,,unknown,no,unknown,,24540,date from max on-disk mtime (stat); 1 raw files,derived:stat;datasets/_download_log.csv
 babypose,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 beijing_sleep_lfp,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
@@ -50,7 +50,7 @@ dbsmatchmaker,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not y
 drummer_tremor_model,2026-09-05,download_completed,email,success,,unknown,unknown,unknown,,,date from max on-disk mtime (stat); 136 raw files,derived:stat
 dryad_irbd_smartphone,2026-09-05,download_completed,email,success,,unknown,unknown,unknown,,,date from max on-disk mtime (stat); 1 raw files,derived:stat
 dryad_pd_5imu_adl,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
-dryad_stn_kinematics,2026-09-07,download_blocked,dryad_api,blocked,,no,no,no,6471453733,0,scripted route closed: dataset /download 401 and version /download 405 (large-dataset sync refusal) - one probe each; licence CC0-1.0 read from the API; owner browser route documented,docs/datasets_index.csv
+dryad_stn_kinematics,2026-09-07,download_blocked,dryad_api,blocked,,no,no,no,6471453733,0,scripted route closed: dataset /download 401 and version /download 405 (large-dataset sync refusal) - one probe each; licence CC0-1.0 read from the API; browser download documented,docs/datasets_index.csv
 dryad_vim_et_intraop,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 dystonia_alcohol_bfm,2026-09-01,download_completed,dryad_api,success,,no,no,no,,167488,per-file links 401 anonymously; version-level zip endpoint served (adjacent phenomenon),downloads.sha256
 dystonia_coalition,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
@@ -120,7 +120,7 @@ nsrr_plm_psg,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not ye
 ntu_rgbd,2026-07-13,download_completed,google_form,success,,yes,yes,yes,,,date from max on-disk mtime (stat); 4 raw files,derived:stat
 obf_psychiatric,2026-09-05,download_completed,email,success,,unknown,unknown,unknown,,,date from max on-disk mtime (stat); 1 raw files,derived:stat
 opdc_discovery,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
-open_dbs_pd,2026-09-07,page_verified,scidb_browser,success,,no,yes,no,,,still PUBLIC/CC0 (no withdrawal statement); now V2 updated 2025-12-19 at 571.16 GB / 12413 files; file-list API is login-walled portal-wide (User Not Login to anonymous browser session) so fetch needs a ScienceDB account + the disk size decision - both owner gates,docs/ACCESS_BARRIERS_CASES.md case 13
+open_dbs_pd,2026-09-07,page_verified,scidb_browser,success,,no,yes,no,,,still PUBLIC/CC0 (no withdrawal statement); now V2 updated 2025-12-19 at 571.16 GB / 12413 files; file-list API is login-walled portal-wide (User Not Login to anonymous browser session) so fetch needs a ScienceDB account + the disk size check,docs/ACCESS_BARRIERS_CASES.md case 13
 openneuro_cd_ctbs_174,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 openneuro_pd_rest_eeg_768,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 opensim_wrist_tremor,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
@@ -131,7 +131,7 @@ osf_tic_video_46vxm,,discovered,email,pending,,unknown,unknown,unknown,,,"gated,
 osf_tremor_amplitude,2026-09-05,download_completed,email,success,,unknown,unknown,unknown,,,date from max on-disk mtime (stat); 699 raw files,derived:stat
 oulp_age,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 oxford_dystonia_lfp,2026-08-25,download_completed,google_form,success,,unknown,yes,unknown,,,date from max on-disk mtime (stat); 3 raw files,derived:stat
-oxford_stn_onoff_dbs,2026-09-01,queued,portal_login,pending,,no,yes,no,,,CC BY-SA 4.0 page-verified; awaits the owner MRC login session,docs/HUNT_2026-09-01.md
+oxford_stn_onoff_dbs,2026-09-01,queued,portal_login,pending,,no,yes,no,,,CC BY-SA 4.0 page-verified; awaits a portal login,docs/HUNT_2026-09-01.md
 pads,2026-07-07,download_failed,direct_url,failure,,no,no,no,735000000,61000000,PhysioNet get-zip returned 61MB archive instead of 735MB announced; unzip -t failed,datasets/_pads_redl.log
 pads,2026-07-07,download_completed,direct_url,success,,no,no,no,,12000000000,recovered file-by-file via SHA256SUMS manifest; 12689 files 0 checksum failures,datasets/_pads_mirror2.log
 pahaw,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
@@ -148,7 +148,7 @@ pearl_pd,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet ob
 physionet_gaitpdb,2026-07-07,download_completed,direct_url,success,,unknown,no,no,,302436928,date from max on-disk mtime (stat); 1 raw files,derived:stat;datasets/_download_log.csv
 physionet_multimodal_gait,2026-09-07,download_completed,physionet_files,success,2,no,no,no,6931692266,6931692266,713/713 files verified against the record's own SHA256SUMS.txt (fetch_physionet.py, 4 workers
 physionet_semg_walking,2026-08-22,download_completed,direct_url,success,,unknown,no,unknown,,,date from max on-disk mtime (stat); 67 raw files,derived:stat
-piet_essential_tremor,2026-09-07,download_blocked,scidb_browser,blocked,,no,yes,no,30585040003,0,WITHDRAWN at source: Dataset Withdrawal Statement in the download section (hospital requirements; contact corresponding authors) while PUBLIC/CC0 badges and DataCite metadata still assert openness; had been page-verified PUBLIC/CC0 2026-09-05; 21486 file downloads recorded before closure; author contact = owner decision (no-emails rule),docs/ACCESS_BARRIERS_CASES.md case 13
+piet_essential_tremor,2026-09-07,download_blocked,scidb_browser,blocked,,no,yes,no,30585040003,0,WITHDRAWN at source: Dataset Withdrawal Statement in the download section (hospital requirements; contact corresponding authors) while PUBLIC/CC0 badges and DataCite metadata still assert openness; had been page-verified PUBLIC/CC0 2026-09-05; 21486 file downloads recorded before closure; the authors were not contacted,docs/ACCESS_BARRIERS_CASES.md case 13
 ppmi_sensors,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 ppp_radboud,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue
 psp_msa_vowels,,discovered,email,pending,,unknown,unknown,unknown,,,"gated, not yet obtained; no request date establishable (unknown)",derived:catalogue

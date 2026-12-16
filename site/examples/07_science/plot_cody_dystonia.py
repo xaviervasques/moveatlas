@@ -10,7 +10,7 @@ adult and pediatric hyperkinetic pose data (CC BY 4.0, concept DOI
 v1.1.0). This example loads the canonical records of one dystonic
 patient and one control, compares their right-wrist kinematics, and
 shows the per-frame expert phenomenology ratings that ride on every
-patient record (eval-only by standing rule R1: never pretraining).
+patient record (kept for evaluation, never used for pretraining).
 """
 import matplotlib.pyplot as plt
 import numpy as np

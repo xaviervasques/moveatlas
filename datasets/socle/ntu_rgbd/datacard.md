@@ -11,7 +11,7 @@
 - Contenu present :
   - raw/nturgbd_skeletons_s001_to_s017.zip  (56880 .skeleton, NTU-60 part, ~5.8 GB)
   - raw/nturgbd_skeletons_s018_to_s032.zip  (57600 .skeleton, NTU-120 extra; re-zipped
-    from the owner's extracted download to reclaim disk, verified before deletion)
+    from the extracted download to reclaim disk, verified before deletion)
   - raw/NTU_RGBD_samples_with_missing_skeletons.txt   (302 samples to exclude)
   - raw/NTU_RGBD120_samples_with_missing_skeletons.txt (537 samples to exclude)
   - docs/ : the two reference papers (CVPR2016, TPAMI2020)
@@ -26,7 +26,7 @@
 - known issues (2026-09-17): a screen on 2026-09-16 found 17,073 of 113,945 skeleton records outside the thigh-to-torso length band used for the other pose sources; the Kinect joint definitions differ from those sources
 
 ## Retrieval notes
-Downloaded by the owner via the ROSE portal (3D skeletons category), staged in
+Downloaded via the ROSE portal (3D skeletons category), staged in
 temporary/, filed 2026-07-13. The S018-S032 part arrived extracted (113 GB of text);
 re-compressed to a zip in raw/ to reclaim ~108 GB, after verifying the archive.
 

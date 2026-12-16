@@ -222,7 +222,7 @@ nothing dropped). Not exported: sub-11 sitting JSON (no
 BrainSenseTimeDomain), and the 3 sessions with _lfpalg.mat only (sub-05
 standing, sub-17 sitting, all of sub-10). The LFP is NOT aligned to the
 EEG records: the subject files' LFP_signal samples are on the 1000 Hz
-resampled LFP of 1.3_Import_JSON.m, a post-paper owner decision together
+resampled LFP of 1.3_Import_JSON.m, left for later together
 with the intracranial contract. BrainSenseLfp (2 Hz power) not exported.
 
 Validation 2026-09-08 (validate_canonical --family eeg,emg,imu): 0

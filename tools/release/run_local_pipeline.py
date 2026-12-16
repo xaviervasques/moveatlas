@@ -3,7 +3,7 @@
 
 Run this ON A MACHINE WITH REAL NETWORK AND THE DISK (the iMac Terminal is fine:
     cd <external-volume>/KineFM && python3 run_local_pipeline.py --all
-or on the tower:
+or on Windows:
     cd <backup-drive> && python run_local_pipeline.py --all
 ).
 
@@ -179,7 +179,7 @@ def have_aws():
 def phase_openneuro(dry, big):
     if not have_aws():
         return skip("openneuro", "aws CLI not installed (pip install awscli, "
-                    "or use openneuro-py) - commands are in docs/TOWER_RUNBOOK.md")
+                    "or use openneuro-py)")
     sets = OPENNEURO_SMALL + (OPENNEURO_BIG if big else [])
     if not big:
         log("openneuro: big sets (ds004998 162 GB, ds005873) skipped; re-run "

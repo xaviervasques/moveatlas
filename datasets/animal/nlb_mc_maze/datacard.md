@@ -8,5 +8,5 @@
 - signal: spiking + continuous behavioral kinematics (NWB, 694 MB)
 - license: CC BY 4.0 (DANDI, verified 2026-09-01) ; redistribution: yes
 - access: DANDI open download
-- status (2026-08-22): DOWNLOADED 2026-09-01 (animal hunt): both NWB assets of the published version via the DANDI API, sha256 journaled
+- status (2026-08-22): DOWNLOADED 2026-09-01: both NWB assets of the published version via the DANDI API, sha256 journaled
 - link: https://dandiarchive.org/dandiset/000128

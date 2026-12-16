@@ -2,7 +2,7 @@
 
 - Modality: pose (COCO-17 keypoints 2D) + per-frame labels (training) ;
   keypoints without labels (inference, pediatric)
-- Source / URL: non-public in-house data (owner). NOT a public dataset.
+- Source / URL: non-public in-house data. NOT a public dataset.
 - License: private, not shareable in current form (identifiable source video)
 - Access: local only; raw video never leaves the machine (sovereignty constraint)
 - Version / retrieval date: provided 2026-07-10
@@ -35,7 +35,7 @@
     multi-rater diagnosis is in cody_3/dataset_inference.xlsx (sheet dataset_2).
 
 ## Retrieval notes
-Provided directly by the owner. Not downloaded. See
+In-house data, not downloaded. See
 `datasets/pose/cody_2/processed/manifest.csv`.
 
 ## Processing

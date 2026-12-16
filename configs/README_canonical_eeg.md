@@ -56,9 +56,9 @@ of a preprocessing risk.
 ## Scope guard
 
 LFP / ECoG / DBS electrodes are NOT this contract: invasive electrophysiology stays in
-`inversion_testbed/` under rule R1 (never in movement pretraining) and gets its own
-contract with per-electrode anatomical metadata at phase 2.4. Keeping scalp and
-invasive signals in separate contracts is what lets rule R1 stay auditable.
+`inversion_testbed/` (never in movement pretraining) and gets its own
+contract with per-electrode anatomical metadata if it is harmonized. Keeping scalp and
+invasive signals in separate contracts keeps that rule auditable.
 
 ## What the model side gets
 

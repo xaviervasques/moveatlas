@@ -75,7 +75,7 @@ records, meta = ds.get_data()
 
 - **License**: CC BY 4.0 (figshare item metadata, verified 2026-08-22)
 - **Redistribution**: yes
-- **Access route**: direct_download
+- **Access route**: direct_download (figshare; downloaded through a browser)
 - **Source**: <https://doi.org/10.1038/s41597-025-05391-0>
 
 ## Publications
@@ -105,5 +105,5 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **age**: 20-59 y (35.4 +/- 12.8)
 - **signal**: full-body optical mocap (.trc/.mot) + sEMG of 12 lower-limb muscles (.mat)
 - **license**: CC BY 4.0 (figshare item metadata, verified 2026-08-22); redistribution: yes
-- **access**: direct_download
+- **access**: direct_download (figshare; downloaded through a browser)
 - **link**: https://doi.org/10.1038/s41597-025-05391-0

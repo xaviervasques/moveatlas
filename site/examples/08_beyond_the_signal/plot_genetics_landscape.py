@@ -8,6 +8,9 @@ machine-readable TSVs: dystonia/chorea (adult and childhood onset),
 early-onset dystonia, hereditary ataxia, and adult-onset
 neurodegenerative disease. Together they define the review-grade gene
 vocabulary a movement atlas can anchor genetic labels to.
+
+The panels come from their origin:
+``moveatlas.recipe("panelapp")`` gives the steps.
 """
 import glob
 import os

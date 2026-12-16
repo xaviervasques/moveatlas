@@ -8,5 +8,5 @@
 - signal: single-unit recordings (NWB, 6.4 GB)
 - license: CC BY 4.0 (verified on page 2026-09-01) ; redistribution: yes
 - access: DANDI open download (dandi CLI)
-- status (2026-08-22): DOWNLOADED 2026-09-01 (owner GO): published version 0.260518.1819 COMPLETE, 447/447 assets / 6.4 GB via the DANDI API, sha256 journaled per asset
+- status (2026-08-22): DOWNLOADED 2026-09-01: published version 0.260518.1819 COMPLETE, 447/447 assets / 6.4 GB via the DANDI API, sha256 journaled per asset
 - link: https://dandiarchive.org/dandiset/001636

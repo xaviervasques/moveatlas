@@ -28,7 +28,7 @@ leave-one-patient-out, against a temporal-permutation null. See `eval/inversion_
 
 ## Scope discipline
 
-The LFP/ECoG is the TARGET of a downstream probe. It NEVER enters KineFM pretraining
+The LFP/ECoG is the TARGET of a downstream probe. It NEVER enters model pretraining
 (design review 2, section 2 circularity argument; design review 3, section 3.4). Grip force is a scalar
 motor signal, NOT whole-body kinematics: this validates the inversion METHOD, not the
 dystonia clinical target.

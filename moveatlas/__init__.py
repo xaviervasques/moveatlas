@@ -3,7 +3,7 @@
 
 One API over the movement-disorders corpus. Design credit: MOABB
 (moabb.neurotechx.com), whose Dataset/Paradigm/Evaluation decomposition
-this package transposes to movement data (docs/MoveAtlas_PLATFORM_DESIGN.md).
+this package transposes to movement data.
 
     import moveatlas
     moveatlas.list_datasets()                        # the catalogue

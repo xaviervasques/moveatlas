@@ -5,7 +5,7 @@
 # manifests and were invisible to every central count: 157,058 records, roughly
 # 166 hours, absent from the index that everything else is measured by. Merging
 # them fixed the visibility problem but would have destroyed a distinction the
-# v2 spec depends on, since docs/KINEFM_V2_SPEC.md names "socle-only pretraining"
+# v2 spec depends on, since the model plan names "socle-only pretraining"
 # as a baseline. That distinction lives here instead of in a manifest column,
 # because a column gets dropped the next time a builder rewrites its manifest
 # from a fixed header.

@@ -722,3 +722,46 @@ def test_hybrid_store_glob_and_list_dir_fall_back_per_directory(tmp_path,
     with pytest.raises(FileNotFoundError, match="record directory not in"):
         s.glob_dir("datasets/imu/unlisted/processed/canonical")
     assert s.list_dir("datasets/imu/unlisted/processed") == []
+
+
+# -- a subject filter downloads the files it keeps, no other ---------------------
+
+class _CountingStore:
+    """list_dir answers from a list of names; path() records what is read."""
+
+    def __init__(self, reldir, names):
+        self.reldir, self.names, self.read = reldir, names, []
+
+    def list_dir(self, reldir):
+        return [f"{reldir}/{n}" for n in self.names] if \
+            reldir == self.reldir else []
+
+    def path(self, relpath):
+        self.read.append(relpath)
+        return relpath
+
+    def glob_dir(self, reldir, suffix=None):
+        raise FileNotFoundError(reldir)
+
+
+def test_shard_paths_touches_only_the_wanted_files():
+    from moveatlas.datasets.base import shard_paths
+    s = _CountingStore("datasets/imu/toy/processed/canonical",
+                       ["S1.npz", "S2.npz", "S3.npz", "S1.pkl", "sub/"])
+    got = shard_paths(s, s.reldir, lambda name: name == "S2.npz")
+    assert got == s.read == [s.reldir + "/S2.npz"]
+    s.read.clear()
+    assert len(shard_paths(s, s.reldir)) == 3          # .npz wins over .pkl
+    with pytest.raises(FileNotFoundError):
+        shard_paths(s, "datasets/imu/toy/processed/absent")
+
+
+def test_nonan_subject_filter_reads_one_file(monkeypatch):
+    from moveatlas.datasets import nonan_gaitprint as ng
+    a = ng.NonanGaitprint()
+    s = _CountingStore(a._reldir, [f"S{i:03d}.npz" for i in range(1, 42)])
+    rec = {"subject_ns": "nonan_gaitprint:S009", "task": "walk",
+           "n_frames": 10, "fps": 200.0}
+    monkeypatch.setattr(ng, "load_pickle", lambda p: [rec])
+    recs, rows = a._load(s, ["nonan_gaitprint:S009"], None)
+    assert len(recs) == 1 and s.read == [a._reldir + "/S009.npz"]

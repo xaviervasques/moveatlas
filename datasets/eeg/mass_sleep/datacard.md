@@ -12,9 +12,8 @@
 ## Retrieval notes
 Found/adjudicated by the 2026-09-05 deep-dive sweep (big-cohort
 platforms). Access regimes are a catalogue-time web reading, cross-checked
-where a page answered; RE-VERIFY AT REQUEST TIME. The no-emails house
-policy applies: request-tier routes are documented, not exercised,
-unless the owner decides otherwise.
+where a page answered; RE-VERIFY AT REQUEST TIME. Request-tier
+routes are documented; no request was made.
 
 ## Processing
 None. Catalogue-tier.

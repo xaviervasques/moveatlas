@@ -1,6 +1,6 @@
 # Access-barrier case studies for the resource paper
 
-Written 2026-08-25 at the owner's direction: rather than resolving every
+Written 2026-08-25 at the maintainer's direction: rather than resolving every
 barrier before publication, the paper REPORTS them as findings. Each case
 below is documented with its evidence trail so the paper's barriers section
 can cite specifics, not anecdotes. Machine-readable companions:
@@ -22,7 +22,7 @@ is not discovery but the absence of any deposit; "available on request" is an
 access route whose latency and success rate are unmeasurable in advance (our
 access log records request dates prospectively).
 
-OWNER DECISION 2026-08-25: the request will NOT be sent. The project reports
+MAINTAINER DECISION 2026-08-25: the request will NOT be sent. The project reports
 the barrier as a finding instead of spending its calendar on author
 correspondence; the drafted letter stays in DRAFT_EMAILS_2026-08-23.md as an
 artifact of what the route would cost. Same ruling for the ds007526 scale
@@ -50,7 +50,7 @@ only a written answer from the maintainers settles which governs the data.
 Timeline of the repo's visibility, each step observed first-hand: OPEN in
 July (we downloaded and ingested then), GATED on 2026-08-22 (HTTP 401 to
 anonymous requests), and by 2026-08-25 the old slug 404s even to a logged-in
-account. What LOOKED like a lockdown was a RELOCATION: the owner found the
+account. What LOOKED like a lockdown was a RELOCATION: the maintainer found the
 official NeurIPS 2025 site (neurips2025.care-pd.ca), which points at a new
 public HuggingFace slug (vida-adl/CARE-PD, HTTP 200) and a UofT Borealis
 deposit (doi:10.5683/SP3/TWIKMK, DataCite-registered).
@@ -254,7 +254,7 @@ compromises that the atlas documents rather than blends.
 
 ## Case 10: the animal kingdom repeats the human asymmetry (2026-09-01)
 
-A licence-verified sweep for ANIMAL movement/symptom data (owner
+A licence-verified sweep for ANIMAL movement/symptom data (maintainer
 directive: include it if it exists) found the same lopsidedness as the
 human corpus, in the same direction. The hypokinetic/parkinsonian pole
 is genuinely open: 6-OHDA and MitoPark mouse kinematic syllables
@@ -288,7 +288,7 @@ huWT.KO) are a LIST of 120 per-run spreadsheet FILENAMES
 run files. Probing the CDN for mmc2 through mmc5 across xlsx/zip/docx
 finds nothing, and ScienceDirect serves a 403 challenge to automated
 readers, so the one unverified location is the publisher page rendered
-in a human browser (the owner's one-click check; the CDN normally IS
+in a human browser (the maintainer's one-click check; the CDN normally IS
 what that page serves). Until the runs surface, the entry stays
 index-only on disk.
 
@@ -322,7 +322,7 @@ directory name on Windows, which the fetcher must sanitize.)
 
 Method point: a case-11 verdict reached through an API alone is
 provisional until a human-shaped client has seen the page. The
-2026-09-05 protocol already said so ("one owner-browser check of the
+2026-09-05 protocol already said so ("one maintainer-browser check of the
 JS file tree to finish"); this addendum is that check's result, and
 it moved a dataset from write-off to in-hand in two hours.
 
@@ -345,7 +345,7 @@ preparation"). All corrected in v1.1.0 (10.5281/zenodo.22275553,
 published 2026-09-04): archives renamed to carry study + pipeline
 (*_cody_1_2_yolo, *_cody_3_sam3), the pediatric keypoints deposited
 (dataset_2_timeseries_cody_2_yolo.zip, 48 MB), the models listing
-removed (owner ruling: models are not deposited), description
+removed (maintainer ruling: models are not deposited), description
 corrected; the six carried-over archives are byte-identical to
 v1.0.0 (md5-verified).
 

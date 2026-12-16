@@ -242,3 +242,14 @@ def test_silhouette_frame_scalars_and_detect_mask():
 def test_unrecognized_record_raises():
     with pytest.raises(ValueError, match="unrecognized canonical record"):
         to_frame({"fps": FPS, "subject_ns": "toy:S1"})
+
+
+# -- a source that declares no sampling rate ------------------------------------
+
+@pytest.mark.parametrize("fps", [None, float("nan")])
+def test_missing_rate_indexes_by_frame(fps):
+    rec = _pose_record()
+    rec["fps"] = fps
+    df = to_frame(rec)
+    assert df.index.name == "frame"
+    assert list(df.index[:3]) == [0, 1, 2] and len(df) == N

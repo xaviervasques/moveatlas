@@ -87,10 +87,8 @@ def access_case(row):
     - tool: software catalogued for reference, not a dataset (TOOLS).
 
     - hosted: redistribution allowed, our record store serves it.
-    - local_only: private-tier data on disk (empty since 2026-09-01: the
-      CODY derived release went public on Zenodo and the cody ids
-      classify as hosted; raw patient video stays in-house, outside
-      the atlas).
+    - local_only: data that only a local path can serve (no dataset is
+      in this case today; raw patient video is outside the atlas).
     - barrier: a documented access barrier (no automated route).
     - recipe: everything else (fetch from origin + local ingestion).
     """

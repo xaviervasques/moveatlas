@@ -1,7 +1,7 @@
 # Data card: CODY-1 (adult cohort)
 
 - Modality: pose (COCO-17 keypoints 2D) + per-frame phenomenology labels
-- Source / URL: non-public in-house data (owner). NOT a public dataset.
+- Source / URL: non-public in-house data. NOT a public dataset.
 - License: private, not shareable in current form (identifiable source video)
 - Access: local only; raw video never leaves the machine (sovereignty constraint)
 - Version / retrieval date: provided 2026-07-10
@@ -35,7 +35,7 @@
     cody_1 is a flattened legacy export; do NOT ingest it as independent samples.
 
 ## Retrieval notes
-Provided directly by the owner on the external disk. Not downloaded. See
+In-house data, not downloaded. See
 `build_cody_manifest.py` and `datasets/pose/cody_1/processed/manifest.csv`.
 
 ## Processing

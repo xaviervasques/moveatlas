@@ -1,7 +1,7 @@
-# KineFM canonical EEG contract (scalp EEG; wearable behind-the-ear included).
+# MoveAtlas canonical EEG contract (scalp EEG; wearable behind-the-ear included).
 # NEW FAMILY (WBS 1.4), additive: v1 contracts untouched. LFP/ECoG is NOT this
 # contract (invasive electrophysiology stays in inversion_testbed/ and will get its
-# own contract at phase 2.4; rule R1 keeps it out of movement pretraining anyway).
+# own contract if it is harmonized; it stays out of movement pretraining).
 # Designed from the real sources inventoried 2026-08-22: multimodal_fog (verified
 # signal by signal), CAP Sleep (EDF PSG), TUH EEG (EDF, registration filed),
 # SeizeIT2 (behind-the-ear wearable).
@@ -98,7 +98,7 @@ sources:
       subset lands; hard assertions + audit make the first run the verification
 
   tuh_eeg:                       # M6 socle for the stage A EEG encoder
-    input: EDF under datasets/eeg/tuh_eeg/raw/ (registration filed, human queue)
+    input: EDF under datasets/eeg/tuh_eeg/raw/ (registration required)
     fps: per_edf_header (250-500 typical); unit: from_edf_header
     channels: "referential montages ('EEG FP1-REF' or '-LE'); parser maps suffix
                REF -> REF_COMMON_UNKNOWN, LE -> LE; old temporal names normalized"
@@ -114,7 +114,7 @@ sources:
     status: link resolve pending (fetch_p2_lot.py)
 
 # Deliberately NOT in this contract:
-#   - LFP / ECoG / DBS electrodes (inversion_testbed, future phase 2.4 contract).
+#   - LFP / ECoG / DBS electrodes (inversion_testbed, a future contract).
 #   - Evoked-potential or event-locked epoching: the contract stores continuous
 #     recordings; windows are a tokenization concern.
 #   - Any software re-referencing or interpolation to a virtual montage.

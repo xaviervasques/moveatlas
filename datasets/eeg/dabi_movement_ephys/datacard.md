@@ -8,7 +8,7 @@
 - MoveAtlas cells: B1-B5 A1 A3 A4 context (paediatric archive); M7
 
 ## Retrieval notes
-RE-VERIFY at fetch/request; no-emails policy for gated tiers.
+RE-VERIFY at fetch/request. Gated tiers are documented; no request was made.
 
 ## Processing
 None. Catalogue-tier.

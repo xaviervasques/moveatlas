@@ -45,7 +45,7 @@ Outputs (datasets/imu/sixmwt_lifespan/processed/):
   sixmwt_ingest_audit.csv                      per-subject verification
   ../../_canonical_imu_manifest_sixmwt_lifespan.csv   manifest rows to merge
 
-Env: /Users/xavi/.venvs/kinefm (numpy, scipy). Usage:
+Needs numpy, scipy. Usage:
     python ingest_sixmwt_lifespan.py [--repo PATH] [--dry]
 """
 import argparse

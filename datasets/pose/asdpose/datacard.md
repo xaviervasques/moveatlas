@@ -14,8 +14,7 @@
   via github.com/Dinstein-Lab/ASDMotion. Maximally permissive in
   scope but NOT a formal licence instrument (no CC/SPDX named for the
   DATA; the repo's MIT is the code licence). INTERNAL USE + EVAL
-  clearly covered. Redistribution/derivative-deposit decision:
-  OWNER CALL - "for any purpose, for everyone" arguably covers it,
+  clearly covered. Redistribution is undecided: "for any purpose, for everyone" arguably covers it,
   but house policy (better unknown than wrong) wants an explicit
   instrument or author ack before we redeposit; without it asdpose
   stays internal like the FMD pair.
@@ -27,8 +26,8 @@
   (5.09 GB - a raw pickle protocol-4 file despite the link's framing,
   renamed .pkl), own-sha256 journaled (Drive publishes no hashes).
   2026-09-07: the JAMA Supplement-2 data-sharing terms are READ (see
-  License above) - internal/eval use cleared; redistribution stays an
-  owner decision pending a formal instrument.
+  License above) - internal/eval use cleared; redistribution waits
+  for a formal licence.
   Originally: 319 assessments / 241 children
   with ASD / 7,352 manually annotated stereotypical-motor-movement
   (SMM) segments, ~21 h of SMM inside ~580 h of assessment footage,
@@ -38,8 +37,7 @@
 - Why this card matters: it REFUTES, at the skeleton-data level, the
   corpus's confirmed-absence finding for open stereotypy recordings
   (hunt_confirmed_absences.md A5). The absence claim survives only
-  for raw video. The paper's scarcity section must carry the revised
-  wording.
+  for raw video.
 - Caveats to resolve at fetch time: (a) do the Drive links resolve to
   scripted clients (the figshare case-5 lesson applies: one probe,
   no retry storm; Drive often requires the browser route for large

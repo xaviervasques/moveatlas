@@ -8,5 +8,5 @@
 - signal: CatWalk paw positions/print sizes/intensities at 100 Hz, 90 run files
 - license: CC BY (open-access article statement, verified on PMC) ; redistribution: yes
 - access: article supplementary files (10.1016/j.dib.2017.12.067)
-- status (2026-08-22): INDEX-ONLY 2026-09-02, casebook case 11: the only supplementary that exists (PMC and Elsevier CDN, identical) is mmc1.xlsx 10.9 KB, three sheets listing 120 per-run spreadsheet FILENAMES, not the runs, despite 'The data are with this article'. CDN probed for mmc2-5 (xlsx/zip/docx): nothing; ScienceDirect 403s automation. One manual owner check of the publisher page remains before writing it off; effectively pointer-tier until the runs surface. sha256 journaled
+- status (2026-08-22): INDEX-ONLY 2026-09-02, casebook case 11: the only supplementary that exists (PMC and Elsevier CDN, identical) is mmc1.xlsx 10.9 KB, three sheets listing 120 per-run spreadsheet FILENAMES, not the runs, despite 'The data are with this article'. CDN probed for mmc2-5 (xlsx/zip/docx): nothing; ScienceDirect 403s automation. One manual check of the publisher page remains; effectively pointer-tier until the runs surface. sha256 journaled
 - link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5988224/

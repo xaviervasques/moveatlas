@@ -175,7 +175,7 @@ Full report: docs/HUNT_COMORBIDITY_2026-12-14.md. Revisions of the absences abov
 - E7 psychiatric: catatonia absence CONFIRMED; REVISED for the cell: DEPRESJON,
   PSYKOSE, HYPERAKTIV, OBF-Psychiatric, HRV-ACC (open actigraphy) and gated voice or
   video-feature corpora.
-Catalogued on 2026-12-14 at the owner's decision (12 registry rows): glut1ds_gait (E2);
+Catalogued on 2026-12-14 at the maintainer's decision (12 registry rows): glut1ds_gait (E2);
 cerebral_vasoreg_diabetes, cerebral_perfusion_diabetes, sacco_dn_gait_kinematics,
 manchester_plantar_stress, ieee_dpn_gait_ecg (E3); psorcast_inclinic (E5); hrv_acc_psychosis,
 diapason_ssd_actigraphy, androids_depression_corpus, modma_audio, bridge2ai_voice (E7).

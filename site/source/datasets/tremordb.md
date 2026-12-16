@@ -116,4 +116,4 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **license**: ODC-By 1.0 (Open Data Commons Attribution License v1.0, stated on the PhysioNet page, read 2026-09-16); redistribution: yes
 - **access**: downloaded
 - **link**: https://physionet.org/content/tremordb/
-- **ingestion**: ingest_tremordb.py: processed/tremordb_velocity.pkl + subject table + audit. NOT the 9-channel IMU contract (velocity, not acc/gyro): aux asset for A1 severity dynamics under DBS on/off per target
+- **ingestion**: ingest_tremordb.py (run on the real data): processed/tremordb_velocity.pkl + subject table + audit. NOT the 9-channel IMU contract (velocity, not acc/gyro): aux asset for A1 severity dynamics under DBS on/off per target

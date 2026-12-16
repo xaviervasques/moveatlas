@@ -1,7 +1,7 @@
-# MoveAtlas / KineFM: the pipeline, calling the root scripts IN PLACE.
+# MoveAtlas: the pipeline, calling the root scripts IN PLACE.
 # Order and rules: docs/OPERATIONS.md s4. Script list: INDEX.md.
 #
-#   make PY=<python> validate
+#   make PY=/path/to/python validate
 #
 # PY defaults to whatever "python" resolves to. Nothing here publishes,
 # deletes or needs a token except "upload", which only prints the
@@ -58,19 +58,19 @@ stage:
 bundle:
 	$(PY) upload_zenodo.py --bundle
 
-# 7b. the token session (owner): printed, not run
+# 7b. the upload, with a personal token: printed, not run
 upload:
-	@echo "owner token session - not run by make:"
+	@echo "needs a personal Zenodo token - not run by make:"
 	@echo "  PowerShell:  \$$env:ZENODO_TOKEN = \"...\"   (scopes deposit:write + deposit:actions)"
 	@echo "  bash:        export ZENODO_TOKEN=..."
 	@echo "  then:        $(PY) upload_zenodo.py --dry-run && $(PY) upload_zenodo.py"
-	@echo "  drafts only; the owner publishes from zenodo.org/uploads; rotate the token after the campaign (docs/OPERATIONS.md s9)"
+	@echo "  drafts only; publication is done by hand on zenodo.org/uploads"
 
 # 9. dataset id -> Zenodo record table shipped with the package
 records:
 	$(PY) build_records_table.py
 
-# 11. site regeneration (stdlib part; the Sphinx build is a Mac task)
+# 11. site regeneration (stdlib part; the Sphinx build is run apart)
 # (gen_datacards.py is NOT part of it: the registry and the cards are edited
 # by hand since 2026-09-01, and that script only refuses; 2026-09-17)
 site:

@@ -15,7 +15,7 @@
 - MoveAtlas cells: B1-B4 atypical; M2
 
 ## Retrieval notes
-RE-VERIFY at fetch/request. No-emails policy for request tiers.
+RE-VERIFY at fetch/request. No request was made for gated tiers.
 
 ## Processing
 None. Catalogue-tier.

@@ -28,7 +28,7 @@ the CODY external cohorts, so one contract and one reader
 | `dim` | int | 2 (image plane; no depth) |
 | `subject_ns`, `cohort`, `severity`, `sequence`, `source` | | metadata / labels |
 
-Owner decision (2026-07-16): keep the **64-point contour + 8 shape scalars**. SAM3 also
+Decision (2026-07-16): keep the **64-point contour + 8 shape scalars**. SAM3 also
 emits a 12x8 interior grid; it is dropped (~50% NaN, view/size dependent, redundant with
 the contour).
 

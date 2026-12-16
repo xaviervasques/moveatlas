@@ -15,9 +15,8 @@ Pose
 ----
 
 3D optical mocap and video-derived 2D keypoints, mapped to a 15-joint
-canonical skeleton with per-frame, per-joint validity masks. 10 datasets
-ingested; the live per-family figures are on the
-:doc:`statistics` page, which is generated from the manifests.
+canonical skeleton with per-frame, per-joint validity masks.
+|n_pose_datasets| datasets, |n_pose_records| records.
 
 .. image:: _static/sample_pose.png
    :alt: Real canonical gait skeletons
@@ -34,7 +33,7 @@ IMU
 
 Wearable inertial sensing on a 14-location body grid (acc/gyro/mag
 slots, per-channel masks): protocol trials and multi-day free living.
-see the :doc:`statistics` page for the live figures.
+|n_imu_datasets| datasets, |n_imu_records| records.
 
 .. image:: _static/modality_imu.png
    :alt: Real lower-back acceleration during walking
@@ -51,7 +50,8 @@ EMG
 
 Surface electromyography with a variable channel table naming each
 muscle and side (identity resolved or explicitly unknown, never
-guessed). 7 datasets; raw 2 kHz recordings like this one:
+guessed). |n_emg_datasets| datasets, |n_emg_records| records; a raw 2 kHz
+recording:
 
 .. image:: _static/modality_emg.png
    :alt: Real tibialis anterior EMG during walking
@@ -67,7 +67,8 @@ EEG
 ---
 
 Scalp EEG during movement protocols and sleep, harmonized with channel
-sites and units from the source headers. 5 datasets ingested.
+sites and units from the source headers. |n_eeg_datasets| datasets,
+|n_eeg_records| records.
 
 .. image:: _static/modality_eeg.png
    :alt: Real scalp EEG channels
@@ -83,7 +84,8 @@ Force
 -----
 
 Ground-reaction forces: instrumented insoles (8 sensors + total per
-foot) and lab force plates. 4 datasets, 77,464 records.
+foot) and lab force plates. |n_force_datasets| datasets,
+|n_force_records| records.
 
 .. image:: _static/modality_force.png
    :alt: Real vertical ground-reaction forces, both feet
@@ -99,7 +101,8 @@ Silhouette
 ----------
 
 Privacy-preserving body contours (64 boundary points per frame) with
-per-frame detection masks: the publishable face of clinical video.
+per-frame detection masks, a form of clinical video that can be shared.
+|n_silhouette_datasets| datasets, |n_silhouette_records| records.
 
 .. image:: _static/modality_silhouette.png
    :alt: Real walking silhouette contours
@@ -126,14 +129,13 @@ brain, and the PanelApp genetic landscape.
 Invasive electrophysiology (LFP / ECoG)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Real and partly on disk, not yet harmonized: deep-brain LFP from
-dystonia patients (:doc:`datasets/oxford_dystonia_lfp`, the only open
-dystonia LFP in existence, 14.7 GB held), subthalamic LFP with MEG in
-Parkinson (:doc:`datasets/pd_meg_stn_lfp_ds004998`, 162 GB held), and
+Catalogued, not harmonized: deep-brain LFP from dystonia patients
+(:doc:`datasets/oxford_dystonia_lfp`, 14.7 GB, the only open dystonia LFP
+our search found), subthalamic LFP with MEG in
+Parkinson (:doc:`datasets/pd_meg_stn_lfp_ds004998`, 162 GB), and
 polysomnography with pallidal/thalamic LFP across five sleep disorders
 (:doc:`datasets/beijing_sleep_lfp`, application-gated). The Merk and
-Neumann ECoG+LFP decoding testbed completes the lane as tooling. Each
-enters the EEG family's contract at its own ingestion pass.
+Neumann ECoG+LFP decoding testbed completes the lane as tooling.
 
 MRI and imaging
 ~~~~~~~~~~~~~~~
@@ -150,7 +152,7 @@ Genetics
 Movement-disorder gene panels and genotype-phenotype references:
 :doc:`datasets/panelapp` (two signed-off panels, 207 + 986 genes),
 :doc:`datasets/clinvar` (variant summaries for movement genes),
-:doc:`datasets/hpo` (the phenotype ontology, on disk and verified),
+:doc:`datasets/hpo` (the Human Phenotype Ontology),
 :doc:`datasets/mdsgene` (reference only) and the questionnaire+genetics
 cohort :doc:`datasets/foxinsight` (documented barrier).
 
@@ -159,8 +161,8 @@ Histology and transcriptomics
 
 The cellular substrate of movement disorders:
 :doc:`datasets/allen_human_brain` (six-donor microarray + histology,
-1.65 GB on disk), :doc:`datasets/kamath_snpc_geo` (single-nucleus
-substantia nigra, PD vs controls, 5.1 GB on disk) and
+1.65 GB), :doc:`datasets/kamath_snpc_geo` (single-nucleus
+substantia nigra, PD vs controls, 5.1 GB) and
 :doc:`datasets/cellxgene_pd_multiregion` (2.1M-nucleus PD atlas).
 
 Digital proxies (voice, writing, typing)

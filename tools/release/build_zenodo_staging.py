@@ -9,7 +9,7 @@ For each hosted dataset this writes export/zenodo_staging/<id>/:
                   sha256 filled by --hash, a long pass kept separate)
 plus _plan.csv at the staging root: id, target (zenodo|hf), size, license.
 
-Nothing uploads from here: publishing needs the owner's Zenodo/HF
+Nothing uploads from here: publishing needs the maintainer's Zenodo/HF
 accounts and the publication-gate go (docs/MOVEATLAS_PLATFORM_DESIGN.md
 section 8). This script only makes that day a mechanical one.
 
@@ -34,7 +34,7 @@ ZENODO_CAP = 50e9
 # account's additional storage allowance (up to 150 GB, distributed across
 # drafts through "Manage storage" in the draft's Files section;
 # help.zenodo.org/docs/deposit/manage-quota/, read 2026-12-11) covers them.
-# The owner raises the draft's quota to this size before its files upload.
+# The maintainer raises the draft's quota to this size before its files upload.
 ZENODO_EXTENDED = {"seizeit2": 80e9}
 
 # Zenodo licence ids, every one checked against
@@ -196,7 +196,7 @@ JUNK_DIRS = {".git", ".svn", ".hg", "__pycache__", ".ipynb_checkpoints",
              ".pytest_cache", ".idea", ".vscode", "__MACOSX"}
 JUNK_FILES = {".DS_Store", "Thumbs.db", ".gitignore", ".gitattributes"}
 # Media that shows a patient. A deposit is irreversible, so these are never
-# staged automatically: the privacy gate (docs/PRIVACY_GATE.md) is an owner
+# staged automatically: the privacy gate (docs/PRIVACY_GATE.md) is a maintainer
 # decision even when the source published the file openly. Stage such a file
 # by naming it explicitly in <staging>/<id>/include_media.txt, one relative
 # path per line, which records the decision next to the record it affects.
@@ -227,7 +227,7 @@ def canonical_files(info, staging_dir=None):
     fallback for aux-style entries that are served as-is. Large
     raw-only sets are NOT staged (their source repository already
     serves the raw; the harmonized record joins after ingestion).
-    `held` lists media files withheld pending an owner decision."""
+    `held` lists media files withheld pending a maintainer decision."""
     base = os.path.join(REPO, info["path"], "processed")
     from_raw = not os.path.isdir(base)
     if from_raw:
@@ -304,7 +304,7 @@ def main():
             r, os.path.join(OUT, r["id"]))
         if held:
             print(f"  {r['id']:28s} HELD   {len(held)} media file(s) withheld "
-                  "pending an owner decision (privacy gate):")
+                  "pending a maintainer decision (privacy gate):")
             for h in held:
                 print(f"      {h}")
             print(f"      to include them: list the paths in "
@@ -392,7 +392,7 @@ def main():
             # the record credits the HARMONIZATION (a derived work); the
             # source datasets keep their own authorship through the
             # isDerivedFrom identifier and the citation requirement in
-            # the description (owner decision 2026-09-02)
+            # the description (maintainer decision 2026-09-02)
             "creators": [{"name": "Vasques, Xavier"}],
             "keywords": ["MoveAtlas", "movement disorders", r["family"],
                          "harmonized", r["id"]],

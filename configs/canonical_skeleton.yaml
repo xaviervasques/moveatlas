@@ -1,4 +1,4 @@
-# KineFM canonical skeleton
+# MoveAtlas canonical skeleton
 # Declarative harmonization config for the movement foundation model.
 # Designed from the REAL joint sets of the processed datasets, not assumptions:
 #   - SMPL / CARE-PD  : 24 joints, 3D, meters, y up (datasets/pose/care_pd/processed)

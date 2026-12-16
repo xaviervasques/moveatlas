@@ -1,0 +1,363 @@
+dataset,registry_family,title,access_case,final_outcome,harmonized,namespaced_subjects,animal,cell,level
+cdystonia,auxdata,"cdystonia (TWSTRS trial scores, hbiostat)",hosted,success,False,0,False,A4,primary
+kaggle_spiral,auxdata,NIATS spiral + wave drawings,recipe,success,False,0,False,A1,context
+kaggle_spiral,auxdata,NIATS spiral + wave drawings,recipe,success,False,0,False,B2,context
+nqmitcsxpd,auxdata,neuroQWERTY MIT-CSXPD (keystroke),hosted,success,False,0,False,B2,context
+tappy_keystroke,auxdata,Tappy keystroke (PhysioNet),hosted,success,False,0,False,B2,context
+uci_parkinson_voix,auxdata,UCI Parkinson's voice,hosted,success,False,0,False,B2,context
+ilg_ataxia_tables,auxdata,"Real-life gait in degenerative cerebellar ataxia (Ilg, aggregate tables)",hosted,success,False,0,False,D2,primary
+clinical_scales,auxdata,"NINDS Common Data Elements, motor scales (machine-readable)",recipe,pending,False,0,False,,
+cap_sleep,eeg,CAP Sleep Database (PhysioNet),hosted,success,True,35,False,D6,primary
+seizeit2,eeg,"SeizeIT2 (focal epilepsy wearables, OpenNeuro ds005873)",hosted,success,True,125,False,D1,primary
+seizeit2,eeg,"SeizeIT2 (focal epilepsy wearables, OpenNeuro ds005873)",hosted,success,True,125,False,A2,context
+tuh_eeg,eeg,TUH EEG Corpus (Temple University),barrier,pending,False,0,False,D1,primary
+tuh_eeg,eeg,TUH EEG Corpus (Temple University),barrier,pending,False,0,False,A2,primary
+pd_meg_stn_lfp_ds004998,eeg,MEG + STN-LFP + EMG in Parkinson's (OpenNeuro ds004998),recipe,success,False,0,False,B1,cohort
+pd_meg_stn_lfp_ds004998,eeg,MEG + STN-LFP + EMG in Parkinson's (OpenNeuro ds004998),recipe,success,False,0,False,B2,primary
+pd_meg_stn_lfp_ds004998,eeg,MEG + STN-LFP + EMG in Parkinson's (OpenNeuro ds004998),recipe,success,False,0,False,A1,primary
+pd_walking_eeg_ds007526,eeg,PD-EEG rest + treadmill walking (OpenNeuro ds007526),hosted,success,True,144,False,B2,primary
+pd_walking_eeg_ds007526,eeg,PD-EEG rest + treadmill walking (OpenNeuro ds007526),hosted,success,True,144,False,B5,context
+pd_rest_eeg_ds004584,eeg,"PD rest EEG, 149 subjects (OpenNeuro ds004584)",hosted,success,True,149,False,B2,primary
+oxford_dystonia_lfp,eeg,Oxford BNDU cervical dystonia STN/thalamic LFP + EEG + neck EMG + ACC,recipe,success,False,0,False,A4,primary
+beijing_sleep_lfp,eeg,"Beijing basal-ganglia sleep LFP (121 patients, NOT public)",barrier,pending,False,0,False,D6,primary
+gait120,emg,"Gait120 (mocap + sEMG, Sci Data 2025)",hosted,success,True,120,False,C1,primary
+ninapro,emg,Ninapro (hand/forearm sEMG),recipe,success,True,67,False,C1,primary
+physionet_semg_walking,emg,Long-term surface EMG during walking (PhysioNet semg 1.0.1),hosted,success,True,31,False,C1,primary
+alameda_tremor,imu,ALAMEDA wrist tremor features,hosted,success,False,0,False,A1,primary
+cervical_motion_multiplanar,imu,"Multi-planar cervical motion (IMU + goniometer, Sci Data 2024)",hosted,success,True,15,False,A4,context
+cervical_motion_multiplanar,imu,"Multi-planar cervical motion (IMU + goniometer, Sci Data 2024)",hosted,success,True,15,False,C1,primary
+clinical_gait_multipatho,imu,"Clinical gait, multi-pathology 9-axis wearables",hosted,success,True,260,False,B2,primary
+clinical_gait_multipatho,imu,"Clinical gait, multi-pathology 9-axis wearables",hosted,success,True,260,False,B3,primary
+clinical_gait_multipatho,imu,"Clinical gait, multi-pathology 9-axis wearables",hosted,success,True,260,False,D3,primary
+clinical_gait_multipatho,imu,"Clinical gait, multi-pathology 9-axis wearables",hosted,success,True,260,False,D4,primary
+clinical_gait_multipatho,imu,"Clinical gait, multi-pathology 9-axis wearables",hosted,success,True,260,False,E4,primary
+daphnet,imu,Daphnet Freezing of Gait,hosted,success,True,10,False,B5,primary
+fog_star,imu,FoG-STAR (Zenodo 17838806),hosted,success,True,22,False,B5,primary
+gaitdb,imu,PhysioNet gait in aging and disease,hosted,success,False,0,False,B2,primary
+gaitdb,imu,PhysioNet gait in aging and disease,hosted,success,False,0,False,B3,primary
+gaitdb,imu,PhysioNet gait in aging and disease,hosted,success,False,0,False,C3,primary
+gaitndd,imu,PhysioNet gait in neurodegenerative disease,hosted,success,True,64,False,A7,primary
+gaitndd,imu,PhysioNet gait in neurodegenerative disease,hosted,success,True,64,False,B2,primary
+gaitndd,imu,PhysioNet gait in neurodegenerative disease,hosted,success,True,64,False,C1,primary
+gaitndd,imu,PhysioNet gait in neurodegenerative disease,hosted,success,True,64,False,D3,primary
+hd_accel_jnet,imu,Huntington wrist accelerometry (J-Net),hosted,success,True,35,False,A7,primary
+imu_inthewild_iprognosis,imu,i-PROGNOSIS in-the-wild smartphone IMU,hosted,success,True,45,False,A1,primary
+imu_inthewild_iprognosis,imu,i-PROGNOSIS in-the-wild smartphone IMU,hosted,success,True,45,False,B2,primary
+kaggle_fog,imu,Kaggle tlVMC Freezing of Gait,recipe,success,True,101,False,B5,primary
+ltmm,imu,Long-Term Movement Monitoring (PhysioNet),hosted,success,True,79,False,C3,primary
+monipar,imu,MoniPAR smartwatch PD,hosted,success,True,46,False,A1,primary
+monipar,imu,MoniPAR smartwatch PD,hosted,success,True,46,False,B2,primary
+multimodal_fog,imu,"Multimodal FoG (EEG + EMG + IMU, Mendeley r8gmbtv7w2)",hosted,success,True,12,False,B5,primary
+nhanes_accel,imu,"NHANES accelerometry (CDC, cycle G 2011-2012)",recipe,success,False,0,False,C1,primary
+nhanes_accel,imu,"NHANES accelerometry (CDC, cycle G 2011-2012)",recipe,success,False,0,False,C3,primary
+pads,imu,PADS: Parkinson's Disease Smartwatch dataset (PhysioNet),hosted,success,True,469,False,A1,primary
+pads,imu,PADS: Parkinson's Disease Smartwatch dataset (PhysioNet),hosted,success,True,469,False,B2,primary
+pads,imu,PADS: Parkinson's Disease Smartwatch dataset (PhysioNet),hosted,success,True,469,False,D3,primary
+pd_biostamprc21,imu,PD-BioStampRC21 (5-sensor IMU),recipe,success,True,34,False,B2,primary
+pd_biostamprc21,imu,PD-BioStampRC21 (5-sensor IMU),recipe,success,True,34,False,B3,primary
+physionet_gaitpdb,imu,PhysioNet gaitpdb (Hausdorff),hosted,success,True,165,False,B2,primary
+physionet_gaitpdb,imu,PhysioNet gaitpdb (Hausdorff),hosted,success,True,165,False,B3,primary
+tremordb,imu,Effect of DBS on parkinsonian tremor (PhysioNet; laser Doppler velocity),hosted,success,False,0,False,A1,primary
+weargait_pd,imu,"WearGait-PD (FDA/CDRH, Synapse syn52540892)",hosted,success,True,185,False,B2,primary
+weargait_pd,imu,"WearGait-PD (FDA/CDRH, Synapse syn52540892)",hosted,success,True,185,False,B3,primary
+weargait_pd,imu,"WearGait-PD (FDA/CDRH, Synapse syn52540892)",hosted,success,True,185,False,C1,primary
+sixmwt_lifespan,imu,6-minute walk test across the adult lifespan (single lower-back IMU),hosted,success,True,60,False,C1,primary
+sixmwt_lifespan,imu,6-minute walk test across the adult lifespan (single lower-back IMU),hosted,success,True,60,False,C3,primary
+nonan_gaitprint,imu,"NONAN GaitPrint (older adults, 16 IMU)",hosted,success,True,41,False,C3,primary
+nonan_gaitprint_young,imu,NONAN GaitPrint young adults (16 IMU),hosted,success,True,35,False,C1,primary
+nonan_gaitprint_young,imu,NONAN GaitPrint young adults (16 IMU),hosted,success,True,35,False,C3,primary
+gaitrec,imu,"GaitRec (bilateral GRF, 75k trials)",hosted,success,True,2295,False,E4,primary
+clinical_gait_signals_2025,imu,Clinical gait signals with wearables (2025; healthy/neuro/orthopedic),recipe,success,False,0,False,D3,primary
+clinical_gait_signals_2025,imu,Clinical gait signals with wearables (2025; healthy/neuro/orthopedic),recipe,success,False,0,False,D4,primary
+clinical_gait_signals_2025,imu,Clinical gait signals with wearables (2025; healthy/neuro/orthopedic),recipe,success,False,0,False,E6,primary
+clinical_gait_signals_2025,imu,Clinical gait signals with wearables (2025; healthy/neuro/orthopedic),recipe,success,False,0,False,E4,primary
+osdb,imu,OpenSeizureDatabase (smartwatch seizure movement),barrier,barrier,False,0,False,D1,primary
+ataxie_kinect_dib,pose,Ataxia gait Kinect (Summa 2020),recipe,success,False,0,False,D2,primary
+babypose,pose,"babyPose (preterm infants, NICU depth video)",barrier,barrier,False,0,False,C2,primary
+care_pd,pose,"CARE-PD (9-cohort PD gait, canonicalized SMPL)",recipe,success,True,362,False,B2,primary
+care_pd,pose,"CARE-PD (9-cohort PD gait, canonicalized SMPL)",recipe,success,True,362,False,B3,primary
+fog_turning_filho,pose,FoG turning-in-place (Filho 2022),hosted,success,True,35,False,B5,primary
+gavd,pose,GAVD (gait abnormality video annotations),recipe,success,False,0,False,,
+hubu_fis_fingertap,pose,HUBU-FIS finger tapping (video + UPDRS ratings),recipe,success,False,0,False,B2,primary
+koa_pd_nm,pose,KOA-PD-NM (gait video -> SAM3 silhouettes),recipe,success,True,96,False,B2,primary
+koa_pd_nm,pose,KOA-PD-NM (gait video -> SAM3 silhouettes),recipe,success,True,96,False,B3,primary
+koa_pd_nm,pose,KOA-PD-NM (gait video -> SAM3 silhouettes),recipe,success,True,96,False,C1,primary
+koa_pd_nm,pose,KOA-PD-NM (gait video -> SAM3 silhouettes),recipe,success,True,96,False,E4,primary
+li_taati,pose,Parkinson's pose estimation dataset (Li/Taati),hosted,success,True,258,False,B2,primary
+li_taati,pose,Parkinson's pose estimation dataset (Li/Taati),hosted,success,True,258,False,A7,primary
+li_taati,pose,Parkinson's pose estimation dataset (Li/Taati),hosted,success,True,258,False,A4,primary
+li_taati,pose,Parkinson's pose estimation dataset (Li/Taati),hosted,success,True,258,False,E6,primary
+mini_rgbd,pose,"MINI-RGBD (synthetic infants, TUM SMIL)",recipe,success,False,0,False,C2,primary
+modys_video,pose,MODYS-video (dyskinetic cerebral palsy),hosted,success,True,94,False,A4,primary
+modys_video,pose,MODYS-video (dyskinetic cerebral palsy),hosted,success,True,94,False,A6,primary
+modys_video,pose,MODYS-video (dyskinetic cerebral palsy),hosted,success,True,94,False,A7,primary
+modys_video,pose,MODYS-video (dyskinetic cerebral palsy),hosted,success,True,94,False,D3,primary
+park_fingertap,pose,PARK finger tapping (ROC-HCI),hosted,success,False,0,False,B2,primary
+remap_open,pose,REMAP open subset (Bristol),hosted,success,True,24,False,B2,primary
+remap_open,pose,REMAP open subset (Bristol),hosted,success,True,24,False,B3,primary
+tim_tremor,pose,TIM-TREMOR (multi-etiology tremor video+depth),barrier,silent,False,0,False,A1,primary
+toronto_neuroface,pose,Toronto NeuroFace (orofacial),barrier,barrier,False,0,False,D3,primary
+visionmd,pose,"VisionMD (TOOL, not a dataset)",,,False,0,False,,
+stroke_gait_vancriekinge,pose,Full-body mocap gait: 50 stroke + 138 able-bodied (Van Criekinge),hosted,success,True,188,False,D3,primary
+chop_gma_features,pose,CHOP infant GMA pipeline release (feature tables + weights),hosted,success,False,0,False,C2,primary
+mmasd,pose,MMASD (ASD therapy movement derivatives),recipe,success,False,0,False,A5,context
+mmasd,pose,MMASD (ASD therapy movement derivatives),recipe,success,False,0,False,D5,primary
+syrip,pose,SyRIP (synthetic + real infant pose),barrier,barrier,False,0,False,C2,primary
+oulp_age,pose,"OU-ISIR OULP-Age (silhouette gait, ages 2-90)",barrier,barrier,False,0,False,C1,primary
+oulp_age,pose,"OU-ISIR OULP-Age (silhouette gait, ages 2-90)",barrier,barrier,False,0,False,C2,primary
+oulp_age,pose,"OU-ISIR OULP-Age (silhouette gait, ages 2-90)",barrier,barrier,False,0,False,C3,primary
+s3_semiology,pose,"Seizure-Semiology-Suite (S3, UCLA)",barrier,barrier,False,0,False,D1,primary
+amass,socle,AMASS (healthy mocap base),recipe,success,True,503,False,C1,primary
+capture24,imu,Capture-24 (free-living wrist accel),hosted,success,True,151,False,C1,primary
+capture24,imu,Capture-24 (free-living wrist accel),hosted,success,True,151,False,C3,primary
+motion_x,socle,Motion-X++ (healthy motion base),recipe,success,True,25865,False,C1,primary
+ntu_rgbd,socle,NTU RGB+D 120 (3D skeletons),recipe,success,True,106,False,C1,primary
+vidimu,socle,VIDIMU (daily activities: video pose + IMU),hosted,success,True,53,False,C1,primary
+kamath_snpc_geo,bio,Kamath 2022 human SNpc snRNA-seq (GEO GSE178265),recipe,success,False,0,False,,
+clinvar,bio,ClinVar bulk (movement-disorder gene subset),recipe,success,False,0,False,,
+ixi_mri,bio,IXI (healthy adult/aging brain MRI),recipe,blocked,False,0,False,C1,primary
+ixi_mri,bio,IXI (healthy adult/aging brain MRI),recipe,blocked,False,0,False,C3,primary
+allen_human_brain,bio,Allen Human Brain Atlas (microarray + ISH histology),recipe,success,False,0,False,,
+panelapp,bio,Genomics England PanelApp movement panels,recipe,success,False,0,False,,
+cellxgene_pd_multiregion,bio,Multi-region PD single-nucleus atlas (2.1M nuclei),recipe,pending,False,0,False,,
+mdsgene,bio,MDSGene (genotype-phenotype knowledge base),recipe,not_applicable,False,0,False,,
+camcan,bio,"Cam-CAN (healthy aging 18-88, MRI + MEG)",barrier,barrier,False,0,False,C1,primary
+camcan,bio,"Cam-CAN (healthy aging 18-88, MRI + MEG)",barrier,barrier,False,0,False,C3,primary
+foxinsight,bio,Fox Insight / Fox DEN (PD mega-cohort),barrier,pending,False,0,False,B2,context
+pdbp,bio,NINDS PDBP Data Management Resource,barrier,barrier,False,0,False,B1,cohort
+pdbp,bio,NINDS PDBP Data Management Resource,barrier,barrier,False,0,False,B2,primary
+pdbp,bio,NINDS PDBP Data Management Resource,barrier,barrier,False,0,False,A1,primary
+hpo,ontology,Human Phenotype Ontology (movement pivot),hosted,success,False,0,False,,
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A1,primary
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A2,primary
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A3,primary
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A4,primary
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A5,primary
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A6,primary
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A7,primary
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),hosted,success,True,25,False,A8,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A1,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A2,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A3,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A4,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A5,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A6,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A7,primary
+cody_2,pose,CODY-2 (in-house pediatric inference split),hosted,success,False,0,False,A8,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A1,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A2,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A3,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A4,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A5,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A6,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A7,primary
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),hosted,success,True,34,False,A8,primary
+accel_fluctuations,imu,MJFF Levodopa Response Study (motor-fluctuation accelerometry),barrier,refused,False,0,False,B4,primary
+accel_fluctuations,imu,MJFF Levodopa Response Study (motor-fluctuation accelerometry),barrier,refused,False,0,False,B2,primary
+ssbd,pose,SSBD (Self-Stimulatory Behaviour Dataset),recipe,success,False,0,False,A5,primary
+goodwin_smm,imu,Goodwin stereotypical motor movements accelerometry (UbiComp 2014),recipe,success,True,6,False,A5,primary
+oxford_stn_onoff_dbs,eeg,Oxford STN LFP at rest: levodopa ON/OFF and 130 Hz DBS (MRC BNDU),recipe,pending,False,0,False,B1,cohort
+oxford_stn_onoff_dbs,eeg,Oxford STN LFP at rest: levodopa ON/OFF and 130 Hz DBS (MRC BNDU),recipe,pending,False,0,False,B2,primary
+dystonia_mri_ds006395,bio,Upper-limb and cervical dystonia MRI (OpenNeuro ds006395),recipe,success,False,0,False,A4,primary
+pallidal_units_dystonia,bio,Genetic dystonia pallidal single-unit features (Zenodo 13269430),hosted,success,False,0,False,A4,primary
+dandi_pd_macaque_units,bio,Reach-related single units in parkinsonian macaque (DANDI 000947),recipe,success,False,0,True,,
+dandi_m1_mptp_units,bio,M1 pyramidal-tract and corticostriatal recordings in MPTP macaques (DANDI 001636),recipe,success,False,0,True,,
+neuromorpho_bg,bio,NeuroMorpho.Org basal-ganglia neuron morphologies,hosted,success,False,0,True,,
+allen_cell_types,bio,Allen Cell Types Database (patch-clamp ephys + morphology),recipe,barrier,False,0,False,,
+dandi_patchseq_000020,bio,"Patch-seq mouse visual cortex, 1,040 cells (DANDI 000020, Allen)",recipe,success,False,0,True,,
+lance_adams_myoclonus,eeg,Lance-Adams posthypoxic myoclonus EEG-EMG case (Zenodo 7620808),hosted,success,False,0,False,A2,primary
+dystonia_alcohol_bfm,auxdata,Alcohol responsiveness in isolated dystonia (Dryad),hosted,success,False,0,False,A4,primary
+chorea_acanthocytosis_mri,bio,Chorea-acanthocytosis Swedish cohort imaging (Dryad),hosted,success,False,0,False,A7,primary
+pd_rest_eeg_onoff_ds002778,eeg,"UCSD resting-state EEG, PD ON and OFF medication (OpenNeuro ds002778)",hosted,success,True,31,False,B2,primary
+chu_pd_moseq,animal,6-OHDA and MitoPark mouse open-field locomotion (Keypoint-MoSeq),recipe,success,False,0,True,,
+moseq_pharmacobehavior,animal,"MoSeq pharmacobehavioral space (~700 dosed mice, Wiltschko 2020)",recipe,success,False,0,True,,
+striatal_gait_6ohda,animal,Striatal D1/D2 MSN encoding of gait in 6-OHDA mice (Zenodo 8303087),recipe,success,False,0,True,,
+nlb_mc_maze,animal,Neural Latents MC_Maze: macaque reaching with hand kinematics (DANDI 000128),recipe,success,False,0,True,,
+rat7m,animal,Rat 7M: 3D rat motion capture (Dunn/Olveczky),recipe,success,False,0,True,,
+calms21,animal,CalMS21 mouse social behavior pose corpus (Caltech),recipe,success,False,0,True,,
+kumar_stride_gait,animal,"JAX stride-level mouse gait (62 strains + SOD1 ALS, Rett, Ts65Dn)",recipe,success,False,0,True,,
+alphasyn_catwalk,animal,Alpha-synuclein transgenic mouse CatWalk gait (Data in Brief),hosted,success,False,0,True,,
+locomouse_ataxia,animal,"LocoMouse ataxic locomotion (reeler, pcd) stride kinematics",recipe,pending,False,0,True,,
+infant_pose_chambers,pose,Chambers infant pose estimates + normative video metadata,hosted,success,True,104,False,C2,primary
+asdpose,pose,ASDPose stereotypy skeletons (Dinstein lab; JAMA Netw Open 2024),recipe,success,False,0,False,A5,primary
+piet_essential_tremor,bio,PIET: Precision Imaging Essential Tremor (ScienceDB),recipe,blocked,False,0,False,A1,context
+open_dbs_pd,bio,open-DBS: precision imaging during DBS (ScienceDB),recipe,pending,False,0,False,B1,context
+open_dbs_pd,bio,open-DBS: precision imaging during DBS (ScienceDB),recipe,pending,False,0,False,B2,context
+open_dbs_pd,bio,open-DBS: precision imaging during DBS (ScienceDB),recipe,pending,False,0,False,B3,context
+open_dbs_pd,bio,open-DBS: precision imaging during DBS (ScienceDB),recipe,pending,False,0,False,B4,context
+shanghai_child_gait3d,pose,3D gait of typically developing children 3-13 y (Shanghai),recipe,pending,False,0,False,C2,primary
+aihub_path_gait,imu,AIHub normal and pathological gait fusion data (Korea),barrier,barrier,False,0,False,B2,primary
+aihub_path_gait,imu,AIHub normal and pathological gait fusion data (Korea),barrier,barrier,False,0,False,C1,primary
+aihub_pd_imaging,bio,AIHub multimodal Parkinson diagnosis imaging (Korea),barrier,barrier,False,0,False,B1,context
+aihub_pd_imaging,bio,AIHub multimodal Parkinson diagnosis imaging (Korea),barrier,barrier,False,0,False,B2,context
+aihub_pd_imaging,bio,AIHub multimodal Parkinson diagnosis imaging (Korea),barrier,barrier,False,0,False,B3,context
+aihub_pd_imaging,bio,AIHub multimodal Parkinson diagnosis imaging (Korea),barrier,barrier,False,0,False,B4,context
+pearl_pd,imu,PEARL-PD: personalized gait rehabilitation in PD (DANS),recipe,pending,False,0,False,B2,primary
+pearl_pd,imu,PEARL-PD: personalized gait rehabilitation in PD (DANS),recipe,pending,False,0,False,B3,primary
+stil_orthosis_tremor,imu,STIL Orthosis essential tremor suppression accelerometry (DANS),recipe,pending,False,0,False,A1,primary
+haspa_spasticity,auxdata,HASPA: kinematics and kinetics of spastic patients (Recherche Data Gouv),recipe,success,False,0,False,D3,primary
+drummer_tremor_model,imu,Expert drummers replicate physiological tremor signatures (Recherche Data Gouv),hosted,success,True,18,False,A1,context
+drummer_tremor_model,imu,Expert drummers replicate physiological tremor signatures (Recherche Data Gouv),hosted,success,True,18,False,C1,primary
+mindts_tourette,video,MindTS-MMD: pediatric Tourette multimodal corpus (Mendeley),recipe,pending,False,0,False,A3,primary
+osf_tic_video_46vxm,pose,Automated video-based tic detection (OSF 46vxm),recipe,pending,False,0,False,A3,primary
+dataversenl_pd_ema,imu,Free-living wearable + EMA monitoring in PD (DataverseNL),recipe,pending,False,0,False,B1,cohort
+dataversenl_pd_ema,imu,Free-living wearable + EMA monitoring in PD (DataverseNL),recipe,pending,False,0,False,B2,primary
+dataversenl_pd_ema,imu,Free-living wearable + EMA monitoring in PD (DataverseNL),recipe,pending,False,0,False,B3,cohort
+dataversenl_pd_ema,imu,Free-living wearable + EMA monitoring in PD (DataverseNL),recipe,pending,False,0,False,B4,cohort
+dataversenl_pd_ema,imu,Free-living wearable + EMA monitoring in PD (DataverseNL),recipe,pending,False,0,False,B5,cohort
+sensefog,eeg,SenseFOG: STN sensing + EMG during gait and FOG (Mendeley),hosted,success,True,12,False,B5,primary
+mendeley_et_accel,imu,Activity-based accelerometry in essential tremor (Mendeley),recipe,success,False,0,False,A1,primary
+osf_tremor_amplitude,imu,Resting and postural tremor amplitude classification (OSF),recipe,success,False,0,False,A1,primary
+dbsmatchmaker,auxdata,DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders,recipe,pending,False,0,False,A1,context
+dbsmatchmaker,auxdata,DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders,recipe,pending,False,0,False,A3,context
+dbsmatchmaker,auxdata,DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders,recipe,pending,False,0,False,A4,context
+dbsmatchmaker,auxdata,DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders,recipe,pending,False,0,False,A5,context
+dbsmatchmaker,auxdata,DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders,recipe,pending,False,0,False,A6,context
+dbsmatchmaker,auxdata,DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders,recipe,pending,False,0,False,A7,context
+dbsmatchmaker,auxdata,DBSMatchMaker: clinician-matching registry for DBS in rare monogenic movement disorders,recipe,pending,False,0,False,A8,context
+mpower,imu,mPower v1: smartphone PD study (Sage/Synapse),recipe,pending,False,0,False,B1,cohort
+mpower,imu,mPower v1: smartphone PD study (Sage/Synapse),recipe,pending,False,0,False,B2,primary
+mpower,imu,mPower v1: smartphone PD study (Sage/Synapse),recipe,pending,False,0,False,B3,cohort
+ppmi_sensors,imu,PPMI digital-sensor substudies (Verily watch + Roche app + Axivity),barrier,barrier,False,0,False,B1,cohort
+ppmi_sensors,imu,PPMI digital-sensor substudies (Verily watch + Roche app + Axivity),barrier,barrier,False,0,False,B2,primary
+ppmi_sensors,imu,PPMI digital-sensor substudies (Verily watch + Roche app + Axivity),barrier,barrier,False,0,False,B3,cohort
+ppmi_sensors,imu,PPMI digital-sensor substudies (Verily watch + Roche app + Axivity),barrier,barrier,False,0,False,B4,cohort
+ppp_radboud,imu,Personalized Parkinson Project (Radboud; Verily watch 2-3 y),barrier,barrier,False,0,False,B1,cohort
+ppp_radboud,imu,Personalized Parkinson Project (Radboud; Verily watch 2-3 y),barrier,barrier,False,0,False,B2,primary
+ppp_radboud,imu,Personalized Parkinson Project (Radboud; Verily watch 2-3 y),barrier,barrier,False,0,False,B3,cohort
+ppp_radboud,imu,Personalized Parkinson Project (Radboud; Verily watch 2-3 y),barrier,barrier,False,0,False,B4,cohort
+watch_pd,imu,WATCH-PD (Apple Watch + iPhone + APDM in early PD),barrier,barrier,False,0,False,B1,cohort
+watch_pd,imu,WATCH-PD (Apple Watch + iPhone + APDM in early PD),barrier,barrier,False,0,False,B2,primary
+watch_pd,imu,WATCH-PD (Apple Watch + iPhone + APDM in early PD),barrier,barrier,False,0,False,B3,cohort
+ukb_accelerometry,imu,UK Biobank 7-day wrist accelerometry (PD cases within),barrier,barrier,False,0,False,B1,context
+ukb_accelerometry,imu,UK Biobank 7-day wrist accelerometry (PD cases within),barrier,barrier,False,0,False,B2,context
+ukb_accelerometry,imu,UK Biobank 7-day wrist accelerometry (PD cases within),barrier,barrier,False,0,False,B3,context
+ukb_accelerometry,imu,UK Biobank 7-day wrist accelerometry (PD cases within),barrier,barrier,False,0,False,B4,context
+ukb_accelerometry,imu,UK Biobank 7-day wrist accelerometry (PD cases within),barrier,barrier,False,0,False,C1,primary
+ukb_accelerometry,imu,UK Biobank 7-day wrist accelerometry (PD cases within),barrier,barrier,False,0,False,C3,primary
+rempark_staton,imu,REMPARK home FOG accelerometry (UPC Barcelona / STAT-ON lineage),barrier,barrier,False,0,False,B5,primary
+iceberg_icm,imu,ICEBERG cohort (Paris ICM: PSG + gait + eye movement + speech in early PD/iRBD),barrier,barrier,False,0,False,B1,context
+iceberg_icm,imu,ICEBERG cohort (Paris ICM: PSG + gait + eye movement + speech in early PD/iRBD),barrier,barrier,False,0,False,B2,context
+iceberg_icm,imu,ICEBERG cohort (Paris ICM: PSG + gait + eye movement + speech in early PD/iRBD),barrier,barrier,False,0,False,B3,context
+iceberg_icm,imu,ICEBERG cohort (Paris ICM: PSG + gait + eye movement + speech in early PD/iRBD),barrier,barrier,False,0,False,B4,context
+ncer_pd_gait,imu,Luxembourg Parkinson's Study wearable gait (NCER-PD),barrier,barrier,False,0,False,B2,primary
+opdc_discovery,imu,Oxford OPDC Discovery cohort wearable/smartphone substudies,barrier,barrier,False,0,False,B1,context
+opdc_discovery,imu,Oxford OPDC Discovery cohort wearable/smartphone substudies,barrier,barrier,False,0,False,B2,context
+opdc_discovery,imu,Oxford OPDC Discovery cohort wearable/smartphone substudies,barrier,barrier,False,0,False,B3,context
+mass_sleep,eeg,MASS: Montreal Archive of Sleep Studies (PSG incl. chin EMG; RBD-detection literature),barrier,barrier,False,0,False,,
+nordic_walking_pd,emg,Nordic Walking parkinsonian gait: mocap + force plates + 16-ch sEMG (Sci Data 2025),recipe,pending,False,0,False,B2,primary
+ankle_fog_4tu,imu,Ankle-sensor FoG semi-free-living (4TU.ResearchData),recipe,pending,False,0,False,B5,primary
+newhandpd,auxdata,NewHandPD / HandPD: smart-pen signals + spiral/meander images (UNESP),recipe,pending,False,0,False,B2,context
+pahaw,auxdata,PaHaW: PD handwriting online dynamics (Brno; Wacom x/y/pressure/altitude/azimuth),barrier,barrier,False,0,False,B2,context
+uci_spiral_isenkul,auxdata,UCI Parkinson spiral drawings on digitized tablet (Isenkul),recipe,pending,False,0,False,B2,context
+cis_pd,imu,CIS-PD: smartwatch + symptom reports (BEAT-PD DREAM),barrier,barrier,False,0,False,B1,cohort
+cis_pd,imu,CIS-PD: smartwatch + symptom reports (BEAT-PD DREAM),barrier,barrier,False,0,False,B2,primary
+cis_pd,imu,CIS-PD: smartwatch + symptom reports (BEAT-PD DREAM),barrier,barrier,False,0,False,B3,cohort
+cis_pd,imu,CIS-PD: smartwatch + symptom reports (BEAT-PD DREAM),barrier,barrier,False,0,False,B4,primary
+cis_pd,imu,CIS-PD: smartwatch + symptom reports (BEAT-PD DREAM),barrier,barrier,False,0,False,A7,primary
+real_pd,imu,REAL-PD / Parkinson@Home (BEAT-PD DREAM),barrier,barrier,False,0,False,B1,cohort
+real_pd,imu,REAL-PD / Parkinson@Home (BEAT-PD DREAM),barrier,barrier,False,0,False,B2,primary
+real_pd,imu,REAL-PD / Parkinson@Home (BEAT-PD DREAM),barrier,barrier,False,0,False,B3,cohort
+real_pd,imu,REAL-PD / Parkinson@Home (BEAT-PD DREAM),barrier,barrier,False,0,False,B4,primary
+real_pd,imu,REAL-PD / Parkinson@Home (BEAT-PD DREAM),barrier,barrier,False,0,False,A7,primary
+opensim_wrist_tremor,emg,OpenSim closed-loop wrist tremor model dataset (IEEE DataPort),recipe,pending,False,0,False,A1,primary
+opensim_wrist_tremor,emg,OpenSim closed-loop wrist tremor model dataset (IEEE DataPort),recipe,pending,False,0,False,B2,context
+mrc_lfp_dystonia,eeg,Subthalamic/thalamic LFP + neck EMG + accelerometry in cervical dystonia (Wiest; MRC BNDU Oxford),recipe,pending,False,0,False,A4,primary
+dystonia_coalition,video,Dystonia Coalition natural-history video + clinical repository (Emory/NIH RDCRN),barrier,barrier,False,0,False,A4,primary
+mobilityapp_atypical,imu,MobilityAPP: daily-life mobility in atypical parkinsonism (PSP+MSA+PD),recipe,success,False,0,False,B1,cohort
+mobilityapp_atypical,imu,MobilityAPP: daily-life mobility in atypical parkinsonism (PSP+MSA+PD),recipe,success,False,0,False,B2,primary
+mobilityapp_atypical,imu,MobilityAPP: daily-life mobility in atypical parkinsonism (PSP+MSA+PD),recipe,success,False,0,False,B3,cohort
+mobilityapp_atypical,imu,MobilityAPP: daily-life mobility in atypical parkinsonism (PSP+MSA+PD),recipe,success,False,0,False,B4,cohort
+psp_msa_vowels,auxdata,Synthetic vowels of PD and parkinsonism speakers (Hlavnicka/Rusz),recipe,pending,False,0,False,B2,context
+lancaster_prehd,eeg,Huntington's disease and controls physiological dataset (Lancaster; incl. premanifest group),recipe,pending,False,0,False,A7,context
+enroll_hd_family,auxdata,Enroll-HD / TRACK-HD / PREDICT-HD (CHDI application family),barrier,barrier,False,0,False,A7,primary
+nsrr_plm_psg,eeg,NSRR PLM-scored PSG family (MrOS Visit1/2 + Wisconsin Sleep Cohort),barrier,barrier,False,0,False,,
+svd_spasmodic_dysphonia,auxdata,Saarbruecken Voice Database - spasmodic dysphonia subset (voice + EGG),recipe,success,False,0,False,A4,primary
+uncommonvoice,auxdata,UncommonVoice: crowdsourced spasmodic-dysphonia speech corpus,barrier,barrier,False,0,False,A4,primary
+meei_voice_db,auxdata,MEEI / KayPENTAX disordered voice database (Model 4337),barrier,barrier,False,0,False,A4,context
+osf_fmd_eeg,eeg,FMD perception-action hyperbinding EEG (OSF 7ke6r),recipe,success,False,0,False,D7,primary
+osf_fmd_kinematics,imu,FMD sensorimotor limb-movement kinematics (OSF 78xun; ETUDE MSCA),recipe,success,False,0,False,D7,primary
+obf_psychiatric,imu,OBF-Psychiatric motor-activity actigraphy (incl. antipsychotic-treated schizophrenia),recipe,success,False,0,False,E7,primary
+obf_psychiatric,imu,OBF-Psychiatric motor-activity actigraphy (incl. antipsychotic-treated schizophrenia),recipe,success,False,0,False,E6,context
+mobile_gaitlab,pose,mobile-gaitlab: video-derived gait keypoints of 1026 CP patients (Stanford/Gillette),recipe,success,False,0,False,D3,primary
+mobile_gaitlab,pose,mobile-gaitlab: video-derived gait keypoints of 1026 CP patients (Stanford/Gillette),recipe,success,False,0,False,C1,primary
+leuven_cp_gait,pose,Leuven/Pellenberg 3D gait of children with CP (figshare),recipe,success,False,0,False,D3,primary
+nbia_tircon,auxdata,TIRCON international NBIA/PKAN registry (LMU Munich),barrier,barrier,False,0,False,A4,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,B1,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,B2,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,B3,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,B4,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,B5,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,A1,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,A3,context
+dabi_movement_ephys,eeg,DABI movement-disorder electrophysiology archive (BRAIN Initiative; ~20 projects),recipe,pending,False,0,False,A4,context
+dryad_vim_et_intraop,eeg,Intraoperative VIM thalamus recordings during peripheral nerve stimulation in ET (Dryad),recipe,pending,False,0,False,A1,primary
+dryad_pd_5imu_adl,imu,Five-sensor IMU PD + controls during activities of daily living (Dryad),recipe,blocked,False,0,False,B1,cohort
+dryad_pd_5imu_adl,imu,Five-sensor IMU PD + controls during activities of daily living (Dryad),recipe,blocked,False,0,False,B2,primary
+dryad_pd_5imu_adl,imu,Five-sensor IMU PD + controls during activities of daily living (Dryad),recipe,blocked,False,0,False,B3,cohort
+dryad_stn_kinematics,eeg,Human STN population code for movement kinematics (Dryad),recipe,blocked,False,0,False,B1,cohort
+dryad_stn_kinematics,eeg,Human STN population code for movement kinematics (Dryad),recipe,blocked,False,0,False,B2,primary
+dryad_irbd_smartphone,imu,Smartphone motor testing iRBD vs controls vs PD (Dryad),recipe,success,False,0,False,B1,cohort
+dryad_irbd_smartphone,imu,Smartphone motor testing iRBD vs controls vs PD (Dryad),recipe,success,False,0,False,B2,primary
+dryad_irbd_smartphone,imu,Smartphone motor testing iRBD vs controls vs PD (Dryad),recipe,success,False,0,False,B3,cohort
+dryad_irbd_smartphone,imu,Smartphone motor testing iRBD vs controls vs PD (Dryad),recipe,success,False,0,False,B4,cohort
+dryad_irbd_smartphone,imu,Smartphone motor testing iRBD vs controls vs PD (Dryad),recipe,success,False,0,False,D6,context
+dryad_irbd_smartphone,imu,Smartphone motor testing iRBD vs controls vs PD (Dryad),recipe,success,False,0,False,C1,primary
+natmeg_pd,eeg,NatMEG-PD: Swedish national MEG PD dataset (EBRAINS),barrier,barrier,False,0,False,B1,cohort
+natmeg_pd,eeg,NatMEG-PD: Swedish national MEG PD dataset (EBRAINS),barrier,barrier,False,0,False,B2,primary
+natmeg_pd,eeg,NatMEG-PD: Swedish national MEG PD dataset (EBRAINS),barrier,barrier,False,0,False,B3,cohort
+natmeg_pd,eeg,NatMEG-PD: Swedish national MEG PD dataset (EBRAINS),barrier,barrier,False,0,False,B4,cohort
+ebrains_rat_lfp_atlas,animal,High-resolution rat LFP atlas incl. hemiparkinsonian + levodopa states (EBRAINS),recipe,pending,False,0,True,,
+openneuro_pd_rest_eeg_768,eeg,ds008768: resting EEG in PD and controls (312 subjects),recipe,pending,False,0,False,B1,cohort
+openneuro_pd_rest_eeg_768,eeg,ds008768: resting EEG in PD and controls (312 subjects),recipe,pending,False,0,False,B2,primary
+openneuro_pd_rest_eeg_768,eeg,ds008768: resting EEG in PD and controls (312 subjects),recipe,pending,False,0,False,B3,cohort
+openneuro_pd_rest_eeg_768,eeg,ds008768: resting EEG in PD and controls (312 subjects),recipe,pending,False,0,False,B4,cohort
+openneuro_cd_ctbs_174,bio,ds008174: cTBS lesion-network fMRI RCT in cervical dystonia,recipe,pending,False,0,False,A4,primary
+physionet_multimodal_gait,eeg,PhysioNet multimodal gait: EEG+EMG+kinematics+GRF (healthy young adults),hosted,success,True,59,False,C1,primary
+gin_pd_rat_dbs,animal,Longitudinal PD-rat electrophysiology under closed-loop DBS (GIN; Sci Data 2024),recipe,pending,False,0,True,,
+cmu_mocap,pose,CMU Graphics Lab Motion Capture Database (C3D),hosted,success,True,96,False,C1,primary
+ceti_age_kinematics,pose,CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks,hosted,success,True,32,False,C1,primary
+ceti_age_kinematics,pose,CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks,hosted,success,True,32,False,C3,primary
+lex3d,pose,"3D-LEX v1.0: ASL and NGT sign lexicons, Vicon markers and FBX animation",recipe,success,False,0,False,C1,primary
+horst_gait_fullbody,pose,"Horst et al.: overground walking, full-body kinematics and kinetics of healthy adults (C3D)",hosted,success,True,57,False,C1,primary
+schreiber_moissenet_gait,pose,Schreiber and Moissenet: gait at five walking speeds in injury-free adults (C3D),hosted,success,True,50,False,C1,primary
+lencioni_gait_stairs,pose,"Lencioni et al.: kinematic, kinetic and EMG data of walking variants and stairs",hosted,success,True,50,False,C1,primary
+lencioni_gait_stairs,pose,"Lencioni et al.: kinematic, kinetic and EMG data of walking variants and stairs",hosted,success,True,50,False,C2,primary
+push_recovery_perturbations,pose,Push recovery: full-body motion capture after external perturbations from five directions (C3D),hosted,success,True,21,False,C1,primary
+moore_perturbed_gait,pose,Moore et al.: treadmill gait and the effect of mechanical perturbations,hosted,success,True,14,False,C1,primary
+shida_pd_gait,pose,"Shida et al.: overground walking full-body kinematics and kinetics in Parkinson's disease, ON and OFF medication (C3D)",hosted,success,True,26,False,B2,primary
+shida_pd_gait,pose,"Shida et al.: overground walking full-body kinematics and kinetics in Parkinson's disease, ON and OFF medication (C3D)",hosted,success,True,26,False,B3,primary
+shida_pd_gait,pose,"Shida et al.: overground walking full-body kinematics and kinetics in Parkinson's disease, ON and OFF medication (C3D)",hosted,success,True,26,False,B5,primary
+deepdance,pose,DeepDance: motion capture of improvised dance (Qualisys TSV),hosted,success,True,30,False,C1,primary
+umons_taichi,pose,UMONS-TAICHI: motion capture of Taijiquan gestures across expertise levels (C3D),hosted,success,True,12,False,C1,primary
+notredame_noncyclic,pose,Notre Dame: whole-body optical marker and ground reaction force data of non-cyclic activities,hosted,success,True,10,False,C1,primary
+style100,pose,"100STYLE: one actor, 100 locomotion styles (BVH)",hosted,success,True,1,False,C1,primary
+sign_language_mocap_archive,pose,Sign Language Mocap Archive (Studio Galt): catalogue snapshot,recipe,success,False,0,False,C1,primary
+vanderzee_walking,pose,"Van der Zee et al.: healthy walking at 33 speed, step length and step width conditions (level 1 C3D)",hosted,success,True,10,False,C1,primary
+glut1ds_gait,imu,Clinical and instrumental gait phenotyping in GLUT1 deficiency syndrome (Zenodo 13885693),barrier,barrier,False,0,False,E2,primary
+glut1ds_gait,imu,Clinical and instrumental gait phenotyping in GLUT1 deficiency syndrome (Zenodo 13885693),barrier,barrier,False,0,False,C1,primary
+cerebral_vasoreg_diabetes,imu,Cerebral Vasoregulation in Diabetes (PhysioNet),recipe,pending,False,0,False,E3,primary
+cerebral_vasoreg_diabetes,imu,Cerebral Vasoregulation in Diabetes (PhysioNet),recipe,pending,False,0,False,C3,primary
+cerebral_perfusion_diabetes,imu,Cerebral perfusion and cognitive decline in type 2 diabetes (PhysioNet),recipe,pending,False,0,False,E3,primary
+cerebral_perfusion_diabetes,imu,Cerebral perfusion and cognitive decline in type 2 diabetes (PhysioNet),recipe,pending,False,0,False,C3,primary
+sacco_dn_gait_kinematics,pose,Intralimb coordination in diabetic neuropathy: gait kinematics and continuous relative phase (figshare 1574147),recipe,pending,False,0,False,E3,primary
+sacco_dn_gait_kinematics,pose,Intralimb coordination in diabetic neuropathy: gait kinematics and continuous relative phase (figshare 1574147),recipe,pending,False,0,False,D4,primary
+sacco_dn_gait_kinematics,pose,Intralimb coordination in diabetic neuropathy: gait kinematics and continuous relative phase (figshare 1574147),recipe,pending,False,0,False,C1,primary
+manchester_plantar_stress,imu,"In-shoe plantar temperature, normal and shear stress during gait and rest, with and without diabetes (Mendeley nxfswyw7zz)",recipe,pending,False,0,False,E3,primary
+manchester_plantar_stress,imu,"In-shoe plantar temperature, normal and shear stress during gait and rest, with and without diabetes (Mendeley nxfswyw7zz)",recipe,pending,False,0,False,C1,primary
+ieee_dpn_gait_ecg,imu,"ECG, IMUs and foot plantar pressure signals for gait and health monitoring (IEEE DataPort f4jr-k711)",barrier,barrier,False,0,False,E3,primary
+ieee_dpn_gait_ecg,imu,"ECG, IMUs and foot plantar pressure signals for gait and health monitoring (IEEE DataPort f4jr-k711)",barrier,barrier,False,0,False,D4,primary
+ieee_dpn_gait_ecg,imu,"ECG, IMUs and foot plantar pressure signals for gait and health monitoring (IEEE DataPort f4jr-k711)",barrier,barrier,False,0,False,C1,primary
+psorcast_inclinic,imu,"Psorcast In-Clinic Validation, public release (Synapse syn26840742)",recipe,pending,False,0,False,E5,primary
+psorcast_inclinic,imu,"Psorcast In-Clinic Validation, public release (Synapse syn26840742)",recipe,pending,False,0,False,E4,context
+psorcast_inclinic,imu,"Psorcast In-Clinic Validation, public release (Synapse syn26840742)",recipe,pending,False,0,False,C1,primary
+hrv_acc_psychosis,imu,"HRV-ACC: R-R intervals and accelerometer data in psychotic disorders, Polar H10 (Zenodo 21886112)",recipe,pending,False,0,False,E7,primary
+hrv_acc_psychosis,imu,"HRV-ACC: R-R intervals and accelerometer data in psychotic disorders, Polar H10 (Zenodo 21886112)",recipe,pending,False,0,False,C1,primary
+diapason_ssd_actigraphy,imu,DIAPASON: wrist actigraphy in schizophrenia spectrum disorders (Zenodo 6651539 and 8186103),barrier,barrier,False,0,False,E7,primary
+diapason_ssd_actigraphy,imu,DIAPASON: wrist actigraphy in schizophrenia spectrum disorders (Zenodo 6651539 and 8186103),barrier,barrier,False,0,False,E6,context
+diapason_ssd_actigraphy,imu,DIAPASON: wrist actigraphy in schizophrenia spectrum disorders (Zenodo 6651539 and 8186103),barrier,barrier,False,0,False,C1,primary
+androids_depression_corpus,auxdata,Androids Corpus: read and interview speech in depression,recipe,pending,False,0,False,E7,primary
+androids_depression_corpus,auxdata,Androids Corpus: read and interview speech in depression,recipe,pending,False,0,False,C1,primary
+modma_audio,auxdata,"MODMA multi-modal open dataset for mental-disorder analysis, speech set (UK Data Service ReShare 854301)",recipe,pending,False,0,False,E7,primary
+modma_audio,auxdata,"MODMA multi-modal open dataset for mental-disorder analysis, speech set (UK Data Service ReShare 854301)",recipe,pending,False,0,False,C1,primary
+bridge2ai_voice,auxdata,"Bridge2AI-Voice: voice dataset linked to health information, v4.0.0 (PhysioNet)",barrier,barrier,False,0,False,E7,primary

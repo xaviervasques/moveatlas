@@ -1,7 +1,7 @@
-# KineFM canonical INERTIAL contract (body-worn accel / gyro / magnetometer).
+# MoveAtlas canonical INERTIAL contract (body-worn accel / gyro / magnetometer).
 # Separate from the pose skeleton (these are signals, not joint positions) and from the
 # plantar-force contract (configs/canonical_force.yaml). Designed from the real formats
-# in docs/imu_reconnaissance.md. Owner decisions: 9-channel block + masks, 14-location
+# of the sources. Decisions: 9-channel block + masks, 14-location
 # taxonomy, NATIVE fps per sample (no global resampling).
 version: 1
 date: 2026-07-13
@@ -34,7 +34,7 @@ locations: [head, trunk, lower_back, wrist_L, wrist_R, thigh_L, thigh_R,
 # A channel with no finite sample, or with exact zeros throughout, is an
 # absent sensor (masked; a location left empty is dropped). 2026-09-17.
 sampling:
-  policy: native_per_sample     # owner decision; rates span 64-500 Hz
+  policy: native_per_sample     # rates span 64-500 Hz
   rationale: preserve tremor (100 Hz+) and myoclonus; no global decimation
 tokenization:
   scheme: time_windows          # fixed-duration windows (seconds), fps-aware

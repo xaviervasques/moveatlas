@@ -1,4 +1,4 @@
-# KineFM canonical SILHOUETTE contract (SAM3 dense-segmentation stream).
+# MoveAtlas canonical SILHOUETTE contract (SAM3 dense-segmentation stream).
 # A THIRD pose-family modality, distinct from the 15-joint skeleton
 # (configs/canonical_skeleton.yaml) and from the signal contracts (imu, force).
 # It exists because SAM3 gives a body-mask outline, not joint positions: no reliable
@@ -8,7 +8,7 @@
 # Same SAM3 exporter produces both koa_pd_nm and CODY external cohorts
 # (*_sam3_timeseries.xlsx), so ONE contract serves both.
 #
-# Owner decision (2026-07-16): store the 64-point resampled contour + 8 shape scalars.
+# Decision (2026-07-16): store the 64-point resampled contour + 8 shape scalars.
 # The 12x8 interior grid emitted by SAM3 is dropped (~50% NaN, view/size dependent,
 # redundant with the contour).
 version: 1

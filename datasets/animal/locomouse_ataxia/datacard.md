@@ -8,5 +8,5 @@
 - signal: 3D paw/nose/tail tracking-derived stride data (per-figure source data; raw 400-fps video not deposited)
 - license: CC BY (eLife source data) ; redistribution: yes
 - access: eLife article source data (10.7554/eLife.55356)
-- status (2026-08-22): NEW 2026-09-01 (animal hunt): queued, light
+- status (2026-08-22): NEW 2026-09-01: queued, light
 - link: https://elifesciences.org/articles/55356

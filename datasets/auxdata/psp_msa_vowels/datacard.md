@@ -10,7 +10,7 @@
 - MoveAtlas cells: B2 proxy (synthesized sustained vowels of PD, MSA and PSP speakers); M11
 
 ## Retrieval notes
-RE-VERIFY at fetch/request. No-emails policy for request tiers.
+RE-VERIFY at fetch/request. No request was made for gated tiers.
 
 ## Processing
 None. Catalogue-tier.

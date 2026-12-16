@@ -9,6 +9,6 @@
 - signal: GEIs 88x128 from 30 fps gait video
 - license: Osaka University signed release agreement ; redistribution: no
 - access: application (signed institutional form)
-- status (2026-08-22): DOCUMENTED BARRIER (owner, 2026-08-28): the postal-mail institutional form is declined as not worth the slow lane; written off
+- status (2026-08-22): DOCUMENTED BARRIER (2026-08-28): access needs an institutional form sent by post; no request was made
 - link: http://www.am.sanken.osaka-u.ac.jp/BiometricDB/GaitLPAge.html
 - notes: largest age-conditioned silhouette resource in existence; feeds the silhouette contract's age-normativity at population scale

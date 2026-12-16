@@ -3,7 +3,7 @@
 Date: 2026-08-22. Status: UNBLOCKED (deferred since phase 1 for a risk of mis-mapping).
 Tool: `ingest_multimodal_fog.py` (repository root), validated on real samples.
 Stake: the program's only paired EEG + EMG + IMU dataset (12 PD patients, ~3 h 42); the
-pairing asset for stage B of KineFM v2 (spec section 7) and the first EEG/EMG source of MoveAtlas.
+pairing asset between modalities and the first EEG/EMG source of MoveAtlas.
 
 ## 1. What blocked it in v1
 
@@ -62,7 +62,7 @@ per file instead of trusting a fixed position.
 
 ## 4. Still to do
 
-1. Tower: `python ingest_multimodal_fog.py` on the 56 files (~10-20 min), reread
+1. On the ingestion machine: `python ingest_multimodal_fog.py` on the 56 files (~10-20 min), reread
    patient_grouping_report.csv (check ~11-14 sessions, merge by hand if a group is
    doubtful), then merge the manifest into _canonical_imu_manifest.csv and rerun
    build_catalogue.py. THEN (added 2026-08-22): `python build_canonical_eeg.py --only

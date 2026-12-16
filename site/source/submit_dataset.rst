@@ -2,14 +2,14 @@ Submit a new dataset
 ====================
 
 MoveAtlas grows the way MOABB grew: the unit of contribution is one small
-adapter file, and a contributed dataset instantly gains a data card, a
-place in every applicable table, and (from P2) benchmark coverage.
+adapter file, and a contributed dataset instantly gains a data card
+and a place in every applicable table.
 
 The flow
 --------
 
-1. **Signal the dataset** on the pinned wishlist issue of the repository
-   (one line: name, link, licence if known). We are open to any
+1. **Signal the dataset** with an `issue on the repository
+   <https://github.com/xaviervasques/moveatlas/issues>`_ (one line: name, link, licence if known). We are open to any
    suggestion.
 2. **Host the data openly.** If you own the data, deposit it on Zenodo,
    Hugging Face or Kaggle first, under an explicit licence (CC0 or
@@ -19,7 +19,7 @@ The flow
    declare the metadata (subjects, modalities, licence, citation, DOI,
    taxonomy cells) and implement ``_load`` mapping your format to the
    canonical contract of its family (``configs/canonical_*.yaml``).
-   The four pilot adapters in ``moveatlas/datasets/`` are the templates.
+   The adapters in ``moveatlas/datasets/`` are the templates.
 4. **Open the pull request** with the adapter, the data card, and a
    passing smoke test.
 

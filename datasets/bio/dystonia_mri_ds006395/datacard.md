@@ -8,5 +8,5 @@
 - signal: structural + diffusion + functional MRI (BIDS)
 - license: CC0 (verified via the OpenNeuroDatasets mirror 2026-09-01) ; redistribution: yes
 - access: OpenNeuro / S3 direct download
-- status (2026-08-22): DOWNLOADED 2026-09-01 (owner GO): full S3 sync COMPLETE, 1,368/1,368 files / 61.9 GiB size-verified against the bucket listing (BIDS validation at ingestion). The first truly open MRI for the imaging lane (ixi_mri still 403s)
+- status (2026-08-22): DOWNLOADED 2026-09-01: full S3 sync COMPLETE, 1,368/1,368 files / 61.9 GiB size-verified against the bucket listing (BIDS validation at ingestion). The first truly open MRI for the imaging lane (ixi_mri still 403s)
 - link: https://openneuro.org/datasets/ds006395

@@ -35,9 +35,10 @@ for code, label in (("nonan_gaitprint_young", "young adults"),
     ds = moveatlas.dataset(code)
     # cheap subject discovery: the store's per-subject shard names,
     # so we never load data just to enumerate subjects
-    from moveatlas.store import LocalStore
+    from moveatlas.store import open_store
     import os
-    shards = LocalStore().glob_dir(ds._reldir)
+    shards = [p for p in open_store().list_dir(ds._reldir)
+              if p.endswith(".npz")]
     picks = [f"{code}:{os.path.basename(p)[:-4]}"
              for p in shards[:N_PER_COHORT]]
     records, meta = ds.get_data(subjects=picks)

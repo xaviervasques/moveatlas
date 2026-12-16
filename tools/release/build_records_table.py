@@ -3,7 +3,7 @@
 harmonized Zenodo record. Source of truth: the campaign journal
 (export/zenodo_staging/_uploaded.json, written by upload_zenodo.py) -
 record ids and pre-reserved DOIs are known at draft time and stay
-identical at publication, so this table can be built before the owner
+identical at publication, so this table can be built before the maintainer
 clicks Publish (RemoteStore answers honestly on a 404 until then).
 
 Run after every campaign change; ship the JSON with the package.

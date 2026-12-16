@@ -52,6 +52,10 @@ class FixedIntervalWindows:
         X, y, groups = [], [], []
         for rec in records:
             sig = self._signal_of(rec)
+            if not rec.get("fps"):
+                raise ValueError(
+                    f"{rec.get('subject_ns', 'record')}: the source declares no "
+                    "sampling rate, so a window in seconds is undefined")
             fps = float(rec["fps"])
             w = int(round(self.duration_s * fps))
             s = int(round(self.stride_s * fps))

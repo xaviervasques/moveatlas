@@ -55,7 +55,7 @@ ds.info   # barrier: get_data() explains the route
 
 - **License**: free with signed usage agreement
 - **Redistribution**: no
-- **Access route**: registration + signed form, then download (plan TB-scale storage)
+- **Access route**: registration + signed form, then download (TB-scale storage)
 - **Source**: <https://isip.piconepress.com/projects/nedc/>
 
 ## Publications
@@ -83,5 +83,5 @@ The dataset's card, factual lines; the full card with its verification dates, do
 - **n_subjects**: very large
 - **signal**: clinical EEG, many montages (EDF)
 - **license**: free with signed usage agreement; redistribution: no (redistribution prohibited)
-- **access**: registration + signed form, then download (plan TB-scale storage)
+- **access**: registration + signed form, then download (TB-scale storage)
 - **link**: https://isip.piconepress.com/projects/nedc/

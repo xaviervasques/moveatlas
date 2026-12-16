@@ -41,7 +41,7 @@
 | **Taxonomy cells** | A1-A8 (all eight hyperkinetic cells incl. the publicly-empty A3 tics, A6 athetosis, A8 ballismus); M1 |
 | **Subjects** | 25 |
 | **Status** | harmonized (2026-09-01) |
-| **License** | derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house). CONTROL raw videos are publishable; PATIENT raw videos are NOT, ever |
+| **License** | derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house). PUBLICATION RULE (2026-08-28): all NON-VIDEO files (keypoints, labels, silhouettes) are publishable; CONTROL raw videos are publishable; PATIENT raw videos are NOT, ever |
 | **MoveAtlas record** | [10.5281/zenodo.22313505](https://doi.org/10.5281/zenodo.22313505) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
@@ -56,9 +56,9 @@ records, meta = ds.get_data()
 
 ## License and access
 
-- **License**: derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house). CONTROL raw videos are publishable; PATIENT raw videos are NOT, ever
+- **License**: derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house). PUBLICATION RULE (2026-08-28): all NON-VIDEO files (keypoints, labels, silhouettes) are publishable; CONTROL raw videos are publishable; PATIENT raw videos are NOT, ever
 - **Redistribution**: yes
-- **Access route**: patient raw video stays in-house
+- **Access route**: PUBLIC: the derived data (keypoints + labels) is published on GitHub (github.com/xaviervasques/CODY, MIT, verified 2026-08-28) and, since 2026-09-01, in the CODY Zenodo deposit (10.5281/zenodo.22232609, CC BY 4.0, open access, verified 2026-09-02: the 25 adults are dataset_0 there, labels + merged kinematics + SAM3 timeseries); patient raw video stays in-house
 - **Source**: <https://doi.org/10.5281/zenodo.22232609>
 
 ## Publications

@@ -1,6 +1,6 @@
-# KineFM canonical PLANTAR-FORCE contract (vertical ground reaction force / VGRF).
+# MoveAtlas canonical PLANTAR-FORCE contract (vertical ground reaction force / VGRF).
 # A distinct signal modality from inertial IMU (configs/canonical_imu.yaml). Designed
-# from docs/imu_reconnaissance.md. Native fps per sample (owner decision).
+# from the real source formats. Native fps per sample.
 version: 1
 date: 2026-07-13
 

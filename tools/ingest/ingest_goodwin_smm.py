@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Ingest the Goodwin SMM accelerometry (UbiComp 2014) into the
-canonical IMU contract. INTERNAL-ONLY (no data licence exists; owner GO
+canonical IMU contract. INTERNAL-ONLY (no data licence exists; approved
 2026-09-01 with that standing restriction; mmasd precedent).
 
 Source layout (verified on disk 2026-09-01):

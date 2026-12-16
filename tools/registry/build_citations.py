@@ -27,7 +27,7 @@ Hosts resolved automatically:
   osf.io                    OSF API
   arxiv.org                 arXiv API
 
-Env: /Users/xavi/.venvs/kinefm. Usage:
+Needs Python 3.9+. Usage:
     python build_citations.py [--repo PATH] [--only id1,id2] [--refresh]
 
 Results are cached in docs/_citation_cache.json so a re-run costs no network.

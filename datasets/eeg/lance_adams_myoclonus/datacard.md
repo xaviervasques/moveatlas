@@ -8,5 +8,5 @@
 - signal: EEG-EMG polygraphy (~10.5 MB)
 - license: CC BY 4.0 (verified on page 2026-09-01) ; redistribution: yes
 - access: Zenodo direct download
-- status (2026-08-22): DOWNLOADED 2026-09-01 (owner GO): all 5 supplementary files (10.5 MB, sha256 journaled; two Zenodo 504 throttles resumed same day). Includes the patient video (.mov): INTERNAL raw only; release_lint hard-refuses .mov by design, so it can never ship
+- status (2026-08-22): DOWNLOADED 2026-09-01: all 5 supplementary files (10.5 MB, sha256 journaled; two Zenodo 504 throttles resumed same day). Includes the patient video (.mov): INTERNAL raw only; release_lint hard-refuses .mov by design, so it can never ship
 - link: https://zenodo.org/records/7620808

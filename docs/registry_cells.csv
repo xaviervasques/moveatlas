@@ -23,7 +23,7 @@ clinical_gait_multipatho,imu,B2|B3|D3|D4|E4,M2,,HP:0002067|HP:0002375,n_subjects
 daphnet,imu,B5,M2,,HP:0031825,license_token:CC-BY-4.0
 fog_star,imu,B5,M2,,HP:0031825,license_token:CC-BY-4.0
 gaitdb,imu,B2|B3|C3,M2,derived,HP:0002067|HP:0002375,license_token:ODC-By-1.0
-gaitndd,imu,A7|B2|C1|D3,M3,"HD|PD|controls|ALS is pyramidal, not ataxic; the ataxia code was dropped, owner ruling 2026-09-01",HP:0002072|HP:0002067,license_token:ODC-By-1.0
+gaitndd,imu,A7|B2|C1|D3,M3,"HD|PD|controls|ALS is pyramidal, not ataxic; the ataxia code was dropped, adjudication of 1 September 2026",HP:0002072|HP:0002067,license_token:ODC-By-1.0
 hd_accel_jnet,imu,A7,M2,,HP:0002072,license_token:CC-BY-4.0
 imu_inthewild_iprognosis,imu,A1|B2,M2,,HP:0001337|HP:0002067,cell_without_keyword:A1|license_token:CC-BY-4.0
 kaggle_fog,imu,B5,M2,,HP:0031825,license_no_spdx_token
@@ -31,7 +31,7 @@ ltmm,imu,C3,M2,,,n_subjects_nonnumeric|license_token:ODC-By-1.0
 monipar,imu,A1|B2,M2,,HP:0001337|HP:0002067,license_token:CC-BY-4.0
 multimodal_fog,imu,B5,M2|M5|M6,,HP:0031825,license_token:CC-BY-4.0
 nhanes_accel,imu,C1|C3,M2,age-conditioned normative,,n_subjects_nonnumeric|license_no_spdx_token
-pads,imu,A1|B2|D3,M2,"differential cohorts: ET, atypical parkinsonism, MS; is the nearest cell for the MS arm, owner ruling 2026-09-01",HP:0001337|HP:0002067,license_token:CC-BY-NC-SA-4.0
+pads,imu,A1|B2|D3,M2,"differential cohorts: ET, atypical parkinsonism, MS; is the nearest cell for the MS arm, adjudication of 1 September 2026",HP:0001337|HP:0002067,license_token:CC-BY-NC-SA-4.0
 pd_biostamprc21,imu,B2|B3,M2,,HP:0002067|HP:0002375,license_no_spdx_token
 physionet_gaitpdb,imu,B2|B3,M3,,HP:0002067|HP:0002375,license_token:ODC-By-1.0
 tremordb,imu,A1,M2,adjacent (velocity aux),HP:0001337,keyword_without_cell:B?(parkinson)|n_subjects_nonnumeric|license_token:ODC-By-1.0

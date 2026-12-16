@@ -8,5 +8,5 @@
 - signal: depth-imaging scalars (position, velocity, height) + MoSeq syllable sequences (~3.1 GB)
 - license: CC BY 4.0 (Zenodo, verified 2026-09-01) ; redistribution: yes
 - access: Zenodo direct download (record 3951698)
-- status (2026-08-22): DOWNLOADED 2026-09-01 (animal hunt): 3/3 files (dataset.pkl 2.86 GB + syllable labels + fingerprints), cc-by-4.0 via the API, sha256 journaled
+- status (2026-08-22): DOWNLOADED 2026-09-01: 3/3 files (dataset.pkl 2.86 GB + syllable labels + fingerprints), cc-by-4.0 via the API, sha256 journaled
 - link: https://zenodo.org/records/3951698

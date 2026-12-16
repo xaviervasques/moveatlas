@@ -42,7 +42,7 @@ Outputs:
   datasets/imu/capture24/processed/capture24_ingest_audit.csv
   datasets/_canonical_imu_manifest_capture24.csv             rows to merge
 
-Env: /Users/xavi/.venvs/kinefm (numpy, pandas). Usage:
+Needs numpy, pandas. Usage:
     python ingest_capture24.py [--repo PATH] [--limit N] [--hours H]
 """
 import argparse

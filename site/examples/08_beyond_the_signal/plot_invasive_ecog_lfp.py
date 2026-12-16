@@ -3,14 +3,16 @@
 Inside the loop: ECoG and STN-LFP during a grip-force task
 ==========================================================
 
-The invasive lane is real and on disk: the Merk and Neumann decoding
+The Merk and Neumann decoding
 testbed holds 73 BIDS iEEG recordings of Parkinson patients performing
 a grip-force task, with sensorimotor ECoG strips AND subthalamic LFP
 recorded together, plus the measured force trace. This is the signal a
 movement foundation model eventually meets at the electrode end of the
-loop. Nothing here is harmonized yet (rule R1 keeps invasive data out
-of the movement-pretraining contracts); the lane enters the EEG
-family's contract at its own ingestion pass.
+loop. Invasive recordings are not harmonized in MoveAtlas.
+
+The page reads a local copy of the testbed, obtained from its authors'
+repository and kept beside the atlas: it is not a MoveAtlas dataset. It
+also needs ``mne``.
 """
 import glob
 import os

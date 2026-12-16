@@ -34,9 +34,9 @@ dependencies = ["numpy>=1.22", "pandas>=1.4"]
 
 [project.urls]
 # These appear on the PyPI project page. Documentation is the Sphinx site
-# under site/, hosted on GitHub Pages from the same repository.
+# built from site/ and served on GitHub Pages.
 Homepage = "https://github.com/xaviervasques/moveatlas"
-Documentation = "https://xaviervasques.github.io/moveatlas"
+Documentation = "https://xaviervasques.github.io/moveatlas-site/"
 Source = "https://github.com/xaviervasques/moveatlas"
 Issues = "https://github.com/xaviervasques/moveatlas/issues"
 Changelog = "https://github.com/xaviervasques/moveatlas/blob/main/CHANGELOG.md"

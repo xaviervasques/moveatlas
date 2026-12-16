@@ -10,5 +10,5 @@
 - access: direct download (research use)
 - status (2026-08-22): INGESTED v1 (silhouette contract): 190 records / 96 subjects, 111,002 frames, 97.7% detected
 - link: https://data.mendeley.com/datasets/44pfnysy89
-- ingestion: SAM3 by owner -> build_canonical_silhouette.py; patient key koa_<COHORT>_<SEV>_<num>; sequences 01/02 = same subject, never split
+- ingestion: SAM3 -> build_canonical_silhouette.py; patient key koa_<COHORT>_<SEV>_<num>; sequences 01/02 = same subject, never split
 - notes: 1 NM video of 191 not processed by SAM3 (59/60 NM); all 96 subjects covered. Link resolved 2026-08-23 from download_data.py, whose Mendeley public-file URLs all live under dataset id 44pfnysy89

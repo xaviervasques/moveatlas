@@ -39,7 +39,7 @@
 | **Taxonomy cells** | A1-A8 pediatric; M1 |
 | **Subjects** | 12 |
 | **Status** | catalogued (2026-09-01) |
-| **License** | derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house). |
+| **License** | derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house). Same publication rule as cody_1: non-video files publishable, patient raw video never (pediatric: extra caution) |
 | **MoveAtlas record** | [10.5281/zenodo.22313507](https://doi.org/10.5281/zenodo.22313507) |
 
 Cell codes are defined on the {doc}`taxonomy page </taxonomy>`.
@@ -54,7 +54,7 @@ records, meta = ds.get_data()
 
 ## License and access
 
-- **License**: derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house).
+- **License**: derived data CC BY 4.0 (CODY Zenodo deposit, 2026-09-01); raw source private (in-house). Same publication rule as cody_1: non-video files publishable, patient raw video never (pediatric: extra caution)
 - **Redistribution**: yes
 - **Access route**: PUBLIC (derived) since 2026-09-01: the pediatric SAM3 timeseries and results ship inside the CODY Zenodo deposit (10.5281/zenodo.22232609, CC BY 4.0) in the datasets_1_2_3 files; raw video stays in-house
 - **Source**: <https://doi.org/10.5281/zenodo.22232609>

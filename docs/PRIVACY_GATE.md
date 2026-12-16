@@ -52,7 +52,7 @@ and by the automated linter (`release_lint.py`), and BOTH must pass.
    verify xlsx/csv column names carry no hospital identifiers.
 6. **Manifest + checksums**: the release ships a sha256 manifest of itself;
    the gate re-verifies it after the scrub.
-7. **Second pair of eyes**: the owner signs off on the linter report
+7. **Second pair of eyes**: the maintainer signs off on the linter report
    before any upload. The report is committed alongside the release tag.
 
 ## 4. Standing paranoia rules

@@ -1,9 +1,9 @@
 # moveatlas
 
 MoveAtlas is the open atlas of human movement data: one Python API over
-the movement-disorders corpus, 170 catalogued datasets across six modality
-families (pose, IMU, EMG, force, silhouette, EEG), harmonized into
-canonical contracts, with patient-level evaluation splits.
+the movement-disorders corpus: 196 catalogued datasets, of which 59 are
+harmonized into the canonical contracts of six signal families (pose, IMU,
+EMG, force, silhouette, EEG), with patient-level evaluation splits.
 
 The design deliberately follows MOABB (moabb.neurotechx.com), the
 reproducibility framework for BCI, credited here as the model.
@@ -22,14 +22,12 @@ records, meta = ds.get_data()          # canonical records + metadata frame
 
 Access cases surfaced by `get_data()`:
 
-- `hosted`: served from MoveAtlas's own records (local store today; Zenodo/HF
-  after the public launch), sha256-verified;
+- `hosted`: served from MoveAtlas's own Zenodo records, sha256-verified;
 - `recipe`: fetched from the original host by our ingestion recipe;
-- `local_only`: private or licence-held data read from a local path;
 - `barrier`: raises an informative error carrying the documented access
   route.
 
-Any ingested id loads, not only the six with a dedicated adapter:
+Any ingested id loads, not only those with a dedicated adapter:
 `moveatlas.dataset(code).get_data(subjects=..., modality=...)` discovers
 the canonical containers under the dataset's `processed/` directory
 (`canonical_eeg/`, `canonical_emg/`, `canonical.npz`, `canonical_imu.npz`,

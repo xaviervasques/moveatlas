@@ -10,7 +10,7 @@
 - MoveAtlas cells: A7 incl. premanifest; M1 M8 context
 
 ## Retrieval notes
-RE-VERIFY at fetch/request. No-emails policy for request tiers.
+RE-VERIFY at fetch/request. No request was made for gated tiers.
 
 ## Processing
 None. Catalogue-tier.

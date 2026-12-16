@@ -13,15 +13,13 @@
   page banner reads "Restricted Access Dataset" - controlled access
   via a ScienceDB access-request form + Data Use Agreement (the only
   self-serve file is Data_Use_Agreement.pdf; pediatric mocap,
-  anonymized but gated). The sweep's "open" was wrong. Per the
-  no-emails/no-DUA house policy this moves to the REQUEST tier: the
-  owner decides whether to submit the form (MJFF precedent). NOT
-  fetchable autonomously.
+  anonymized but gated). The sweep's "open" was wrong. The
+  dataset is therefore in the REQUEST tier; no request was made.
 
 ## Retrieval notes
 Found by the 2026-09-04 closing sweep. Every licence/access statement
 above is a catalogue-time reading of the record page or the DataCite
-index - RE-VERIFY AT FETCH TIME per house rule (verification dates go
+index - RE-VERIFY AT FETCH TIME (verification dates go
 in this card).
 
 ## Processing

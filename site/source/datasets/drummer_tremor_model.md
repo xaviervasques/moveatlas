@@ -56,7 +56,7 @@ records, meta = ds.get_data()
 ## License and access
 
 - **License**: etalab 2.0 (VERIFIED at fetch 2026-09-05 from the dataset version)
-- **Redistribution**: yes (etalab 2.0: attribution obligatoire - fetch-verified 2026-09-05)
+- **Redistribution**: yes (etalab 2.0: attribution required - fetch-verified 2026-09-05)
 - **Access route**: rdg doi:10.57745/thhwp2
 - **Source**: <https://doi.org/10.57745/thhwp2>
 

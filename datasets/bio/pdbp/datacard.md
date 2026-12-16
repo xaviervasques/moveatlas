@@ -8,5 +8,5 @@
 - signal: query portal with join/filter
 - license: account + Data Access Request ; redistribution: no
 - access: application
-- status (2026-08-22): DOCUMENTED BARRIER (owner, 2026-08-28): the publication focuses on genuinely open data; the application is not pursued. Procedure kept as evidence: NIH RAS login (Login.gov or ID.me) required before the portal, then account request + signed Data Use Certificate + DAC review; site banner notes the repository is under administrative review; embargo rules on recent data
+- status (2026-08-22): DOCUMENTED BARRIER (2026-08-28): the publication focuses on genuinely open data; the application is not pursued. Procedure kept as evidence: NIH RAS login (Login.gov or ID.me) required before the portal, then account request + signed Data Use Certificate + DAC review; site banner notes the repository is under administrative review; embargo rules on recent data
 - link: https://pdbp.ninds.nih.gov/

@@ -21,7 +21,7 @@ parts) are a hunt item, recorded on the datacard.
 
 COHORTS (2026-08-28): --cohort older (default) reads the 41-subject
 56+ y article (imu/nonan_gaitprint); --cohort young reads the 35-subject
-young-adults collection (imu/nonan_gaitprint_young, owner go 2026-08-28).
+young-adults collection (imu/nonan_gaitprint_young, approved 2026-08-28).
 Separate directories and namespaces ON PURPOSE: subject IDs collide
 across cohorts (S009/S013/S019 exist in both with different content).
 The format checks (mG unit, measured ~200 Hz, median |acc| ~1 g) verify
