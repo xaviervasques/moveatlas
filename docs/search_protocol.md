@@ -1,8 +1,10 @@
 # Search protocol for the public movement-data accessibility audit
 
-Date of this document: 2026-07-10.
-Status: DRAFT. This protocol must exist and be dated BEFORE the catalogue freeze
-(audit task 4), otherwise the coverage figure has no defined denominator.
+Date of this document: 2026-07-10; extended on 2026-08-22 (section 5), 2026-09-11
+(section 6) and 2026-12-16 (section 7).
+Status: final for the catalogue freeze of 14 December 2026. Sections 1 to 4 keep the
+proposal of 2026-07-10 as it was written; section 5 replaces its criteria for the
+passes run from 2026-08-22, and sections 6 and 7 record how the search was carried out.
 
 Author role: this file records HOW the candidate dataset set was assembled, so a
 third party can reproduce it. It contains no interpretation.
@@ -178,3 +180,29 @@ magnitude (MobilityAPP: 31 KB of derived parameters, not 31 MB).
 This is recorded rather than smoothed away. An automated pass that is
 declared, bounded and verified at the source is reproducible; one that is
 hidden is not.
+
+---
+
+## 7. ADDENDUM (2026-12-16): the authors' manual searches
+
+Sections 2 to 6 do not name every source the authors searched by hand. This
+section adds them, as the descriptor's Methods and Supplementary Note 1 state them.
+It was written on 2026-12-16 from the authors' account, after the searches: no query
+string, hit count or query date was logged for them, and none is reconstructed here.
+
+- **Initial set (37 datasets, before 2026-07-10).** Compiled by the authors through
+  manual searches of Google, data repositories and the literature (PubMed, arXiv and
+  publisher sites). The two spreadsheets named in section 1 are the authors' own
+  working lists from these searches, not published source lists.
+- **Later passes (from 2026-08-22).** The authors continued to search the same sources
+  and institutional portals by hand, followed citations from known deposits, and read
+  the bibliographies of the three reviews that section 5.3 lists for screening:
+  - Pecoraro et al. 2025, Mov. Disord. Clin. Pract., doi:10.1002/mdc3.70123
+  - Martínez-García-Peña et al. 2025, Mov. Disord., doi:10.1002/mds.30327
+  - Pisanò et al. 2025, J. Clin. Med., doi:10.3390/jcm14175925
+- **Inclusion.** The authors checked every dataset retained against its record page or
+  the repository API for population, signals, licence and access, and decided on its
+  inclusion.
+
+These manual searches were not systematic database searches and support no screening
+funnel. The dated passes of sections 5 and 6 remain the reproducible part of the search.
