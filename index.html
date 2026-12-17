@@ -651,7 +651,8 @@ gates: license triage and privacy.</p>
 
 <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span>                    <span class="c1"># the catalogue + access cases</span>
 <span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"gait120"</span><span class="p">)</span>            <span class="c1"># a hosted multimodal dataset</span>
-<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">modality</span><span class="o">=</span><span class="s2">"emg"</span><span class="p">)</span>  <span class="c1"># downloaded from its record, verified</span>
+<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span>                 <span class="c1"># one subject, downloaded and verified</span>
+    <span class="n">modality</span><span class="o">=</span><span class="s2">"emg"</span><span class="p">,</span> <span class="n">subjects</span><span class="o">=</span><span class="p">[</span><span class="s2">"gait120:S001"</span><span class="p">])</span>
 
 <span class="n">moveatlas</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span>                  <span class="c1"># a recipe: fetched at the origin,</span>
 <span class="n">moveatlas</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span>                 <span class="c1"># harmonized on your machine</span>
