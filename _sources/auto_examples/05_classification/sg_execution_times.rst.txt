@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:28.924** total execution time for 4 files **from auto_examples/05_classification**:
+**00:39.569** total execution time for 4 files **from auto_examples\05_classification**:
 
 .. container::
 
@@ -33,14 +33,14 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_pd_from_grf.py` (``plot_pd_from_grf.py``)
-     - 00:21.513
+     - 00:36.611
      - 0.0
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_cross_patient_benchmark.py` (``plot_cross_patient_benchmark.py``)
-     - 00:06.473
+     - 00:01.913
      - 0.0
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_cv_visualization.py` (``plot_cv_visualization.py``)
-     - 00:00.544
+     - 00:00.666
      - 0.0
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_patient_level_splits.py` (``plot_patient_level_splits.py``)
-     - 00:00.394
+     - 00:00.379
      - 0.0

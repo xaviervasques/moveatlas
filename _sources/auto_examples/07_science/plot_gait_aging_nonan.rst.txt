@@ -18,16 +18,17 @@
 .. _sphx_glr_auto_examples_07_science_plot_gait_aging_nonan.py:
 
 
-Descriptive science, ready to run: step frequency across the lifespan
-=====================================================================
+Step frequency in young and older adults
+========================================
 
-Two NONAN GaitPrint cohorts share one protocol (16-IMU overground
-walking at 200 Hz): 35 young adults and 41 older adults. This example
-computes each walker's dominant step frequency from the lower-back
-vertical acceleration and compares the cohorts, the kind of one-figure
-descriptive result a study starts from.
+Two NONAN GaitPrint cohorts follow the same protocol (walking with 16
+inertial sensors at 200 Hz): 35 young adults and 41 older adults. This
+example computes the step frequency of each person from the vertical
+acceleration of the lower back and compares the two groups.
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-53
+Download: 330 MB the first time, then read from your computer.
+
+.. GENERATED FROM PYTHON SOURCE LINES 13-51
 
 .. code-block:: Python
 
@@ -36,7 +37,7 @@ descriptive result a study starts from.
 
     import moveatlas
 
-    N_PER_COHORT = 8      # keep the docs build light; raise freely
+    N_PER_COHORT = 8      # subjects per group: raise it to use them all
 
 
     def step_frequency(rec):
@@ -55,14 +56,11 @@ descriptive result a study starts from.
     for code, label in (("nonan_gaitprint_young", "young adults"),
                         ("nonan_gaitprint", "older adults")):
         ds = moveatlas.dataset(code)
-        # cheap subject discovery: the store's per-subject shard names,
-        # so we never load data just to enumerate subjects
-        from moveatlas.store import open_store
-        import os
-        shards = [p for p in open_store().list_dir(ds._reldir)
-                  if p.endswith(".npz")]
-        picks = [f"{code}:{os.path.basename(p)[:-4]}"
-                 for p in shards[:N_PER_COHORT]]
+        # one file per subject, named after the subject: files() lists them
+        # without downloading anything
+        names = [f.rsplit("/", 1)[-1] for f in ds.files() if "/canonical/" in f]
+        picks = [f"{code}:{n[:-4]}" for n in names
+                 if n.endswith(".npz")][:N_PER_COHORT]
         records, meta = ds.get_data(subjects=picks)
         freqs = []
         for subj in picks:
@@ -86,13 +84,12 @@ descriptive result a study starts from.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-57
+.. GENERATED FROM PYTHON SOURCE LINES 52-54
 
-One figure, one message. (With 8 subjects per side this is a demo of
-the tooling, not a finding; raise N_PER_COHORT to the full cohorts for
-the real comparison.)
+With 8 subjects per group this figure shows the method, not a result:
+raise N_PER_COHORT to use the full cohorts.
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-69
+.. GENERATED FROM PYTHON SOURCE LINES 54-67
 
 .. code-block:: Python
 
@@ -108,6 +105,7 @@ the real comparison.)
     ax.set_title("Overground walking, lower-back accelerometry "
                  "(bar = median)")
     fig.tight_layout()
+    plt.show()
 
 
 
@@ -123,7 +121,7 @@ the real comparison.)
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.576 seconds)
+   **Total running time of the script:** (0 minutes 3.491 seconds)
 
 
 .. _sphx_glr_download_auto_examples_07_science_plot_gait_aging_nonan.py:

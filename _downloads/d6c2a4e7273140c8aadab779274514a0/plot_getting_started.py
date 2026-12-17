@@ -4,9 +4,11 @@ Getting started: load a hosted dataset
 ======================================
 
 Load one subject of Gait120 (120 healthy adults, 7 locomotion tasks,
-surface EMG of 12 named right-leg muscles at 2000 Hz) and look at one
-level-walking trial. Gait120 is a *hosted* dataset: one call returns
-canonical records.
+surface EMG of 12 right-leg muscles at 2000 Hz) and look at one trial of
+level walking. Gait120 is a *hosted* dataset: one call downloads it and returns
+the records of this subject.
+
+Download: 1.5 GB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,8 +22,8 @@ records, meta = ds.get_data(subjects=["gait120:S001"])
 print(meta.head())
 
 # %%
-# Each record is a canonical EMG record: signal (T, C) in mV at the native
-# 2000 Hz, and a channel table naming every muscle.
+# Each record holds the signal (samples, channels) in mV at its original
+# 2000 Hz, and a table that names the muscle of every channel.
 
 rec = next(r for r in records if r["task"] == "level_walking_trial01")
 sig = rec["signal"]
@@ -35,3 +37,4 @@ for ax, k in zip(axes, range(4)):
 axes[-1].set_xlabel("time (s)")
 fig.suptitle("Gait120 S001, level walking, first 4 of 12 muscles")
 fig.tight_layout()
+plt.show()

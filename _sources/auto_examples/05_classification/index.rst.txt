@@ -2,10 +2,10 @@
 
 .. _sphx_glr_auto_examples_05_classification:
 
-Cross-patient classification
-============================
+Machine learning with splits by subject
+=======================================
 
-Standardized pipelines under leak-free patient-level evaluation.
+Train and test models so that no person is on both sides.
 
 
 .. raw:: html
@@ -21,7 +21,7 @@ Standardized pipelines under leak-free patient-level evaluation.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Evaluation splits in MoveAtlas are patient-level, always: a subject never appears on both sides of a split. This example builds 5 cross-patient folds over the CODY hyperkinetic cohort and verifies the folds are leak-free.">
+    <div class="sphx-glr-thumbcontainer" tooltip="In MoveAtlas a subject never appears on both sides of a split. This example builds five folds over the cody_3 cohort (hyperkinetic movement disorders) and checks them.">
 
 .. only:: html
 
@@ -32,13 +32,13 @@ Standardized pipelines under leak-free patient-level evaluation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Patient-level splits: the house rule</div>
+      <div class="sphx-glr-thumbnail-title">Splits by subject</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The full research loop on one dataset, end to end: cut canonical records into fixed windows, run pipelines under a patient-level evaluation, look at the per-fold outputs, and test a pipeline comparison properly. Every step is a tool a study can reuse as-is.">
+    <div class="sphx-glr-thumbcontainer" tooltip="One dataset from beginning to end: cut the records into windows of fixed duration, train and test models with splits by subject, look at the score of each fold, and compare two models with a statistical test.">
 
 .. only:: html
 
@@ -49,13 +49,13 @@ Standardized pipelines under leak-free patient-level evaluation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">A complete cross-patient study: windows, pipelines, scores, statistics</div>
+      <div class="sphx-glr-thumbnail-title">A complete study: windows, models, scores, statistics</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The classic sin of clinical machine learning is subject leakage: windows of the same patient on both sides of a split. This example draws the split structure itself (the scikit-learn plot_cv_indices idea) for a naive KFold and for MoveAtlas&#x27; patient-level folds, on real stroke-gait windows, and counts the leaked subjects in each.">
+    <div class="sphx-glr-thumbcontainer" tooltip="When windows of the same patient are in both the training and the test set, the score is too good. This example draws the splits of a plain KFold and those of MoveAtlas on real windows of stroke gait, and counts the subjects present on both sides in each.">
 
 .. only:: html
 
@@ -66,13 +66,13 @@ Standardized pipelines under leak-free patient-level evaluation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">See your splits before you trust them</div>
+      <div class="sphx-glr-thumbnail-title">Draw the splits and count the leaks</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The cross-patient recipe generalizes across pathologies and modalities. Here: Parkinson vs control from insole vertical GRF (PhysioNet gaitpdb, 93 patients / 72 controls), with the standardization step explicit in the pipeline, a confusion matrix on held-out patients, and a permutation test so chance cannot fool us.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The same method on another disease and another signal: patients with Parkinson&#x27;s disease against controls, from the vertical force under the feet (PhysioNet gaitpdb, 93 patients and 72 controls). With a confusion matrix on held-out patients and a permutation test.">
 
 .. only:: html
 
@@ -83,7 +83,7 @@ Standardized pipelines under leak-free patient-level evaluation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">A second disease, the same recipe: Parkinson from ground-reaction forces</div>
+      <div class="sphx-glr-thumbnail-title">Parkinson from ground-reaction forces</div>
     </div>
 
 

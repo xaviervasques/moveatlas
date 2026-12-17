@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>moveatlas.frames &#8212; MoveAtlas</title>
+<title>moveatlas.frames | MoveAtlas</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -516,10 +516,9 @@
 <span class="sd">"""Records as pandas DataFrames.</span>
 
 <span class="sd">`to_frame(record)` turns any canonical record into a tidy, time-indexed</span>
-<span class="sd">DataFrame with NAMED columns, so a researcher can `.head()`, `.describe()`,</span>
-<span class="sd">resample, merge and plot with the pandas they already know. The masks are</span>
-<span class="sd">honored the honest way: whatever a mask marks invalid becomes NaN in the</span>
-<span class="sd">frame, never a silent zero.</span>
+<span class="sd">DataFrame with named columns, so that you can `.head()`, `.describe()`,</span>
+<span class="sd">resample, merge and plot with the pandas they already know. Whatever</span>
+<span class="sd">a mask marks invalid becomes NaN in the frame, never zero.</span>
 
 <span class="sd">Column layout per family::</span>
 

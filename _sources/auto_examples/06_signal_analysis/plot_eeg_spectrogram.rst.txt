@@ -18,16 +18,17 @@
 .. _sphx_glr_auto_examples_06_signal_analysis_plot_eeg_spectrogram.py:
 
 
-Time-frequency views: a walking EEG spectrogram
-===============================================
+Spectrogram of the EEG at rest and during walking
+=================================================
 
-The same subject of the Parkinson walking-protocol study (OpenNeuro
-ds007526), at rest and walking, seen as spectrograms of one channel.
-Movement writes itself into the spectrum: gait-locked low-frequency
-power and broadband motion artifacts appear the moment walking starts,
-which is exactly why movement EEG needs its own preprocessing care.
+One subject of the study of walking in Parkinson's disease (OpenNeuro
+ds007526), at rest and walking: the spectrograms of one channel. Walking adds
+low-frequency power and broadband artefacts, so EEG recorded during movement
+needs its own preprocessing.
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-27
+Download: 3.9 GB the first time, then read from your computer.
+
+.. GENERATED FROM PYTHON SOURCE LINES 13-26
 
 .. code-block:: Python
 
@@ -36,15 +37,13 @@ which is exactly why movement EEG needs its own preprocessing care.
     import numpy as np
     from scipy.signal import spectrogram
 
-    from moveatlas.datasets.base import load_record
-    from moveatlas.store import open_store
+    import moveatlas
 
-    store = open_store()
-    base = ("datasets/eeg/pd_walking_eeg_ds007526/processed/canonical_eeg/"
-            "pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-002__{}.pkl")
-    rest = load_record(store.path(base.format("rest")))
-    walk = load_record(store.path(base.format("walk")))
-    print("channels:", rest["channels"][:6], "... fs", rest["fps"])
+    ds = moveatlas.dataset("pd_walking_eeg_ds007526")
+    name = "pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-002__{}.npz"
+    rest = moveatlas.records.load(ds.path(name.format("rest")))
+    walk = moveatlas.records.load(ds.path(name.format("walk")))
+    print("channels:", [c["site"] for c in rest["channels"][:6]], "... fs", rest["fps"])
 
 
 
@@ -54,12 +53,12 @@ which is exactly why movement EEG needs its own preprocessing care.
 
  .. code-block:: none
 
-    channels: [{'site': 'F10', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'AF4', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'F2', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'FCZ', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'FP2', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}, {'site': 'FZ', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}] ... fs 250.0
+    channels: ['F10', 'AF4', 'F2', 'FCZ', 'FP2', 'FZ'] ... fs 250.0
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-42
+.. GENERATED FROM PYTHON SOURCE LINES 27-42
 
 .. code-block:: Python
 
@@ -72,16 +71,17 @@ which is exactly why movement EEG needs its own preprocessing care.
         keep = f <= 40
         ax.pcolormesh(t, f[keep], 10 * np.log10(S[keep] + 1e-12),
                       shading="gouraud", cmap="Blues")
-        ax.set_title(f"{label} (channel {rec['channels'][CH]})", fontsize=9)
+        ax.set_title(f"{label} (channel {rec['channels'][CH]['site']})", fontsize=9)
         ax.set_xlabel("time (s)")
     axes[0].set_ylabel("frequency (Hz)")
     fig.suptitle("60 s spectrograms, same subject, dB scale", fontsize=10)
     fig.tight_layout()
+    plt.show()
 
 
 
 .. image-sg:: /auto_examples/06_signal_analysis/images/sphx_glr_plot_eeg_spectrogram_001.png
-   :alt: 60 s spectrograms, same subject, dB scale, rest (channel {'site': 'F2', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'}), walk (channel {'site': 'F2', 'ref': 'REF_COMMON_UNKNOWN', 'kind': 'eeg'})
+   :alt: 60 s spectrograms, same subject, dB scale, rest (channel F2), walk (channel F2)
    :srcset: /auto_examples/06_signal_analysis/images/sphx_glr_plot_eeg_spectrogram_001.png
    :class: sphx-glr-single-img
 
@@ -92,7 +92,7 @@ which is exactly why movement EEG needs its own preprocessing care.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.527 seconds)
+   **Total running time of the script:** (0 minutes 0.757 seconds)
 
 
 .. _sphx_glr_download_auto_examples_06_signal_analysis_plot_eeg_spectrogram.py:

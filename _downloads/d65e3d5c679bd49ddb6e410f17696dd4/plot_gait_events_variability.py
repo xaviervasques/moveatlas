@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-Gait events and stride-time variability: the classic Parkinson marker
-=====================================================================
+Gait events and stride-time variability
+=======================================
 
-Heel strikes are visible in insole forces as load onsets; the series of
-stride times they define is one of the most replicated Parkinson
-markers: patients walk with MORE VARIABLE stride times. This example
-detects events with a plain threshold, builds the stride-time series,
-and compares the variability across the two gaitpdb cohorts.
+Heel strikes appear in the force of an insole as the onset of the load. The
+times between them are the stride times, which vary more in Parkinson's
+disease than in controls. This example detects the events with a threshold
+and compares the variability of the two groups of gaitpdb.
+
+Download: 77 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -29,8 +30,7 @@ def stride_times(rec, foot=0):
 
 
 # %%
-# The object itself: one control's stride-time series, with the events
-# marked on the raw force.
+# The stride times of one control, with the events marked on the force.
 
 rec = next(r for r in records if cohort_of(r["subject_ns"]) == "control")
 f = rec["force"][:, 0, 8]
@@ -50,7 +50,7 @@ ax.set_title(f"{rec['subject_ns']}: left-foot load with detected "
 fig.tight_layout()
 
 # %%
-# Per-subject stride-time coefficient of variation (CV%), the marker.
+# Coefficient of variation of the stride time (CV%), per subject.
 
 cv = {"control": [], "parkinson": []}
 for r in records:
@@ -77,8 +77,8 @@ ax.set_title("Stride-time variability per walking record "
 fig.tight_layout()
 
 # %%
-# A rank test across records (subject-level aggregation and covariates
-# are the next step a real study would add):
+# A rank test across records. A real study would aggregate by subject and
+# account for age and walking speed.
 
 from scipy.stats import mannwhitneyu
 
@@ -86,3 +86,4 @@ u, p = mannwhitneyu(cv["control"], cv["parkinson"],
                     alternative="less")
 print(f"control median {np.median(cv['control']):.1f}% vs parkinson "
       f"{np.median(cv['parkinson']):.1f}%; Mann-Whitney p = {p:.2e}")
+plt.show()

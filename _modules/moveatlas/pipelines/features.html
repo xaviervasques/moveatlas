@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>moveatlas.pipelines.features &#8212; MoveAtlas</title>
+<title>moveatlas.pipelines.features | MoveAtlas</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -513,8 +513,8 @@
                   
   <h1>Source code for moveatlas.pipelines.features</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">"""Statistical feature baselines (the LogVariance+LDA tradition MOABB's</span>
-<span class="sd">2024 study showed is still a hard floor to beat).</span>
+<span class="sd">"""Statistical feature baselines: simple per-window statistics and linear</span>
+<span class="sd">classifiers, the reference a new method should beat.</span>
 
 <span class="sd">scikit-learn is an optional dependency (the ``bench`` extra). The module</span>
 <span class="sd">imports without it: ``StatFeatures`` falls back to plain-object bases and</span>

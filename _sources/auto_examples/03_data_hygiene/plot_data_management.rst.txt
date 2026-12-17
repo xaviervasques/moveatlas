@@ -18,15 +18,14 @@
 .. _sphx_glr_auto_examples_03_data_hygiene_plot_data_management.py:
 
 
-Data management: the record store
-=================================
+Where the data are stored
+=========================
 
-Where does the data come from? ``get_data()`` looks in the local store
-first, then in the dataset's published Zenodo record, which it downloads
-once, verifies against the record's sha256 manifest and caches. This
-example looks at the local side.
+``get_data()`` looks in the local store first, then in the Zenodo record of
+the dataset. It downloads a file once, checks it against its SHA-256 digest
+and keeps it. This example looks at the local side.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-20
+.. GENERATED FROM PYTHON SOURCE LINES 10-17
 
 .. code-block:: Python
 
@@ -35,8 +34,6 @@ example looks at the local side.
     from moveatlas.store import LocalStore
 
     store = LocalStore()
-    # the root is a local path on whichever machine ran the build; print
-    # only that it resolved, never the path itself
     print("store root resolved:", os.path.isdir(store.root))
 
 
@@ -52,12 +49,12 @@ example looks at the local side.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-23
+.. GENERATED FROM PYTHON SOURCE LINES 18-20
 
 ``MOVEATLAS_REPO`` overrides the root when the package is installed
 outside the repository:
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-27
+.. GENERATED FROM PYTHON SOURCE LINES 20-24
 
 .. code-block:: Python
 
@@ -78,13 +75,12 @@ outside the repository:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-31
+.. GENERATED FROM PYTHON SOURCE LINES 25-27
 
-The store hands out verified paths and can check a sha256 manifest;
-a missing record is a clear error naming the ingestion recipe to run,
-never a silent empty result.
+A record that is not there raises an error that says what to run; the
+result is never silently empty.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-37
+.. GENERATED FROM PYTHON SOURCE LINES 27-33
 
 .. code-block:: Python
 
@@ -110,7 +106,7 @@ never a silent empty result.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.001 seconds)
+   **Total running time of the script:** (0 minutes 0.003 seconds)
 
 
 .. _sphx_glr_download_auto_examples_03_data_hygiene_plot_data_management.py:

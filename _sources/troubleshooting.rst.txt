@@ -1,10 +1,29 @@
 Troubleshooting
 ===============
 
-Every error MoveAtlas raises names the next thing to do. This page lists
-them by the situation a researcher meets, with the message's first words
-so you can find yours. If you hit an error that does not tell you what to
-do next, that is a bug: open an issue with the full message.
+This page lists the error messages by situation, with their first words so that you can
+find yours. If a message does not tell you what to do next, `open an issue
+<https://github.com/xaviervasques/moveatlas/issues>`_ with its full text.
+
+Installing and running a script
+-------------------------------
+
+**"name 'moveatlas' is not defined"** (``NameError``)
+   The script does not start with ``import moveatlas``. This happens when one block of a
+   page is copied without the blocks above it. Every example page starts with its complete
+   script: copy that one.
+
+**"No module named 'moveatlas'"** (``ModuleNotFoundError``)
+   The environment that runs the script is not the one where MoveAtlas is installed.
+   Activate it (``conda activate moveatlas``), then check with ``moveatlas --version``.
+
+**The script runs but shows nothing**
+   A script shows only what you ask it to show. Use ``print(...)`` for a table, and finish
+   with ``plt.show()`` for a figure.
+
+**"No module named 'matplotlib'"** (or ``sklearn``, ``scipy``, ``pyreadr``, ``mne``)
+   These packages are needed by the figures and by some examples only:
+   ``pip install matplotlib scikit-learn scipy pyreadr mne``.
 
 Loading a dataset
 -----------------
@@ -48,8 +67,7 @@ Downloading from a record
 
 **"record needs network: connect, or point MOVEATLAS_REPO at ..."** (``OfflineError``)
    The record is not in the cache and the network is unreachable after
-   the retries. ``OfflineError`` is a ``FileNotFoundError``, so code that
-   handles "not here" keeps working.
+   the retries. Connect and run the same call again.
 
 **"sha256 mismatch for ..."** (``IOError``)
    A downloaded file did not match the record's manifest. It was removed,
@@ -77,9 +95,8 @@ Fetching and ingesting a recipe
 **"...: the host answers clients with a browser challenge ..."** (``ManualDownload``)
    The origin host (figshare, as of 2026-09-15) serves a bot challenge to
    programs. The message names the URL, the exact path to save the file
-   at, its size and md5. Save it in a browser, run the same ``fetch()``
-   again: the file is verified and journaled, and ``ingest()`` proceeds.
-   MoveAtlas never tries to defeat such a challenge.
+   at, its size and md5. Save it in a browser and run the same ``fetch()``
+   again: the file is verified, and ``ingest()`` can run.
 
 **"...: md5 mismatch after download"** (``FetchError``)
    The origin served bytes that do not match its own listing. The file
@@ -108,7 +125,7 @@ Where things are
 
 **"datasets_index.csv not found; set MOVEATLAS_REPO ..."**
    The registry snapshot is missing from the package: a broken install.
-   ``pip install --force-reinstall moveatlas``.
+   ``pip install --force-reinstall git+https://github.com/xaviervasques/moveatlas.git``.
 
 **"...: not a moveatlas-record/1 container (no meta.json)"** (``ValueError``)
    The ``.npz`` you opened is not a MoveAtlas record container (a raw

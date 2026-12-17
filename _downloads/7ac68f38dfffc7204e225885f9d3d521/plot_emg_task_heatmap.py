@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Muscle-by-task activity maps from a multimodal dataset
-======================================================
+Which muscle works in which task
+================================
 
-Gait120 records 12 named right-leg muscles across 7 locomotion tasks.
-One matrix answers "which muscle works in which task": median RMS
-activity per (muscle, task), computed over subjects. This is also the
-template for any channels-by-conditions map (EEG bands by task, IMU
-locations by activity).
+Gait120 records 12 right-leg muscles during 7 locomotion tasks. This example
+computes the median RMS activity of each muscle in each task and shows it as
+one matrix. The same code suits any table of channels by conditions.
+
+Download: 1.5 GB the first time, then read from your computer.
 """
 import re
 
@@ -49,7 +49,8 @@ ax.set_title(f"Right-leg muscle activity by task "
 fig.tight_layout()
 
 # %%
-# Read it off the matrix (data, not narrative): tibialis anterior is the
-# busiest muscle across every task; the calf group (gastrocnemius,
-# soleus, peroneus) rises for slope and stair work; the vasti wake up
-# for sit-to-stand. Rerun with more subjects and it sharpens.
+# In these subjects, tibialis anterior is the most active muscle in every
+# task; the calf muscles (gastrocnemius, soleus, peroneus) rise on slopes
+# and stairs, and the vasti when standing up.
+
+plt.show()

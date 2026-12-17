@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; MoveAtlas</title>
+<title>Getting started | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -532,52 +532,126 @@
                   
   <section id="getting-started">
 <h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
-<p>MoveAtlas is a Python package over a catalogue of movement datasets. In
-three lines you have canonical records of a real dataset in memory; the
-rest of this page is what those lines did and where the data went.</p>
+<p>MoveAtlas is a Python package over a catalogue of movement datasets. This page installs
+it and loads a first dataset.</p>
 <section id="install">
 <h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
-<p>MoveAtlas targets Python 3.9+ and depends on numpy and pandas only.
-Install the current version from the repository:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/xaviervasques/moveatlas.git
-
-<span class="c1"># with scikit-learn and scipy, for the baselines</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'moveatlas[bench] @ git+https://github.com/xaviervasques/moveatlas.git'</span>
+<p>Work in a separate environment, so that MoveAtlas does not change the packages of your
+other projects. MoveAtlas needs Python 3.9 or later.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+conda or miniforge</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>moveatlas<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+conda<span class="w"> </span>activate<span class="w"> </span>moveatlas
+pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/xaviervasques/moveatlas.git
+pip<span class="w"> </span>install<span class="w"> </span>matplotlib<span class="w">                    </span><span class="c1"># for the figures</span>
 </pre></div>
 </div>
-<p>Check the install and see the catalogue:</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+venv, macOS and Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>moveatlas-env
+<span class="nb">source</span><span class="w"> </span>moveatlas-env/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/xaviervasques/moveatlas.git
+pip<span class="w"> </span>install<span class="w"> </span>matplotlib<span class="w">                    </span><span class="c1"># for the figures</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+venv, Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="n">moveatlas-env</span>
+<span class="n">moveatlas-env</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="n">git</span><span class="p">+</span><span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">xaviervasques</span><span class="p">/</span><span class="n">moveatlas</span><span class="p">.</span><span class="n">git</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="n">matplotlib</span>                    <span class="c"># for the figures</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Activate the environment again each time you open a terminal. <code class="docutils literal notranslate"><span class="pre">pip</span></code> needs <code class="docutils literal notranslate"><span class="pre">git</span></code> to
+install from GitHub; without it, use
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">https://github.com/xaviervasques/moveatlas/archive/refs/heads/main.zip</span></code>.
+For the examples of the <a class="reference internal" href="auto_examples/index.html"><span class="doc">gallery</span></a>, also run
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">scikit-learn</span> <span class="pre">scipy</span></code>; a few of them need <code class="docutils literal notranslate"><span class="pre">pyreadr</span></code> or <code class="docutils literal notranslate"><span class="pre">mne</span></code>.</p>
+<p>Check the installation:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>moveatlas<span class="w"> </span>--version
-moveatlas<span class="w"> </span>list<span class="w">                   </span><span class="c1"># every dataset, one access case each</span>
-moveatlas<span class="w"> </span>info<span class="w"> </span>modys_video<span class="w">       </span><span class="c1"># one dataset: licence, route, record, recipe</span>
+moveatlas<span class="w"> </span>list<span class="w">                   </span><span class="c1"># every dataset, with its access case</span>
+moveatlas<span class="w"> </span>info<span class="w"> </span>modys_video<span class="w">       </span><span class="c1"># one dataset: licence, record, access</span>
 </pre></div>
 </div>
 </section>
-<section id="first-dataset-three-lines">
-<h2>First dataset, three lines<a class="headerlink" href="#first-dataset-three-lines" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+<section id="a-first-script">
+<h2>A first script<a class="headerlink" href="#a-first-script" title="Link to this heading">#</a></h2>
+<p>Copy this block into a file, for example <code class="docutils literal notranslate"><span class="pre">test.py</span></code>, and run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">test.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
-<span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"modys_video"</span><span class="p">)</span>     <span class="c1"># a hosted dataset (CC BY 4.0)</span>
-<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>             <span class="c1"># 94 records, downloaded once</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+
+<span class="c1"># the catalogue, as a table</span>
+<span class="n">catalogue</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">catalogue</span><span class="p">[[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"family"</span><span class="p">,</span> <span class="s2">"access_case"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+
+<span class="c1"># one dataset: video pose in dyskinetic cerebral palsy, 2.8 MB</span>
+<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"modys_video"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">),</span> <span class="s2">"records"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="p">[[</span><span class="s2">"subject_ns"</span><span class="p">,</span> <span class="s2">"modality"</span><span class="p">,</span> <span class="s2">"n_frames"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+
+<span class="c1"># one record as a table: the position of each joint, frame by frame</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">5</span><span class="p">,</span> <span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="c1"># one frame as a picture</span>
+<span class="n">moveatlas</span><span class="o">.</span><span class="n">viz</span><span class="o">.</span><span class="n">plot_skeleton</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">frame</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>What happened: the registry classified <code class="docutils literal notranslate"><span class="pre">modys_video</span></code> as <strong>hosted</strong>, so
-<code class="docutils literal notranslate"><span class="pre">get_data()</span></code> fetched the dataset’s published MoveAtlas record from
-Zenodo (2.8 MB), verified every byte against the record’s sha256
-manifest, cached it under <code class="docutils literal notranslate"><span class="pre">~/.moveatlas</span></code> and opened the canonical
-container. The second call reads the cache.</p>
-<p><code class="docutils literal notranslate"><span class="pre">records</span></code> is a list of dicts, one per recording; <code class="docutils literal notranslate"><span class="pre">meta</span></code> is a
-<code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> with one row per record (dataset, subject, task,
-modality, frames, sampling rate). Every record is self-describing:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">r</span><span class="p">[</span><span class="s2">"subject_ns"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"n_frames"</span><span class="p">]</span>              <span class="c1"># 'modys_video:...', 501</span>
-<span class="n">r</span><span class="p">[</span><span class="s2">"coords"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>                           <span class="c1"># (501, 15, 3): frames, joints, x/y/z (z is 0 in 2D)</span>
-<span class="n">r</span><span class="p">[</span><span class="s2">"modality"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"dim"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"scale"</span><span class="p">]</span>         <span class="c1"># '2d_pixel', 2, the pixel scale</span>
-<span class="n">r</span><span class="p">[</span><span class="s2">"joint_mask"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"coord_mask"</span><span class="p">]</span>            <span class="c1"># what is present, per joint / sample</span>
+<p>It prints the beginning of the catalogue, of the dataset and of one record, then opens a
+figure:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>                   id   family access_case
+0           cdystonia  auxdata      hosted
+1       kaggle_spiral  auxdata      recipe
+2          nqmitcsxpd  auxdata      hosted
+3     tappy_keystroke  auxdata      hosted
+4  uci_parkinson_voix  auxdata      hosted
+94 records
+  subject_ns modality  n_frames
+0  modys:001     pose       501
+1  modys:002     pose       501
+2  modys:003     pose       501
+3  modys:004     pose       501
+4  modys:005     pose       501
+joint pelvis        neck       
+axis       x    y      x      y
+frame                          
+0        0.0 -0.0  0.386  0.906
+1        0.0 -0.0  0.379  0.899
+2        0.0 -0.0  0.374  0.897
+3        0.0 -0.0  0.371  0.904
+4        0.0 -0.0  0.369  0.909
 </pre></div>
 </div>
-<p>Each canonical family has its own contract (pose, IMU, EMG, force,
-silhouette, EEG); <a class="reference internal" href="modalities.html"><span class="doc">Modalities</span></a> shows what the records look like and
-<a class="reference internal" href="user_guide.html"><span class="doc">User guide</span></a> lists the fields.</p>
+</div>
+<img alt="One frame of the first record drawn as a skeleton" class="only-light" src="_images/quickstart.png" />
+<img alt="One frame of the first record drawn as a skeleton" class="only-dark" src="_images/quickstart_dark.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A script shows only what you ask it to show: <code class="docutils literal notranslate"><span class="pre">print(...)</span></code> for a table, <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code>
+for a figure. In a notebook, the value of the last line of a cell appears by itself.</p>
+</div>
+</section>
+<section id="what-happened">
+<h2>What happened<a class="headerlink" href="#what-happened" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">modys_video</span></code> is <strong>hosted</strong>: <code class="docutils literal notranslate"><span class="pre">get_data()</span></code> downloaded its record from Zenodo (2.8 MB),
+checked every file against its SHA-256 digest and kept it in a local cache, so that the
+second call needs no network. <code class="docutils literal notranslate"><span class="pre">records</span></code> holds one dictionary per recording and <code class="docutils literal notranslate"><span class="pre">meta</span></code>
+one row per recording.</p>
+<p>The other kinds of signal (wearable sensors, EMG, force, silhouettes, EEG) load in the same
+way; <a class="reference internal" href="modalities.html"><span class="doc">Modalities</span></a> shows what they look like and <a class="reference internal" href="user_guide.html"><span class="doc">User guide</span></a> lists the fields.</p>
 </section>
 <section id="where-the-data-lives">
 <h2>Where the data lives<a class="headerlink" href="#where-the-data-lives" title="Link to this heading">#</a></h2>
@@ -588,8 +662,6 @@ silhouette, EEG); <a class="reference internal" href="modalities.html"><span cla
 </div>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">$MOVEATLAS_STORE</span></code> moves it (a big disk, a shared mount);</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">$MOVEATLAS_REPO</span></code> points the package at a clone of the repository
-that already holds harmonized data (a developer’s checkout);</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">$MOVEATLAS_CACHE</span></code> moves the download cache of the hosted records.</p></li>
 </ul>
 <p>The store is laid out like the repository, <code class="docutils literal notranslate"><span class="pre">datasets/&lt;family&gt;/&lt;id&gt;/</span></code>
@@ -638,11 +710,9 @@ to ingest</p></td>
 <section id="next">
 <h2>Next<a class="headerlink" href="#next" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="user_guide.html"><span class="doc">User guide</span></a>: the three walks, the record format, subject-level
-splits, the evaluation paradigms.</p></li>
-<li><p><a class="reference internal" href="auto_examples/index.html"><span class="doc">Examples</span></a>: executed examples, each downloadable as
-<code class="docutils literal notranslate"><span class="pre">.py</span></code> and <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>.</p></li>
-<li><p><a class="reference internal" href="datasets/index.html"><span class="doc">Dataset pages</span></a>: every dataset’s card, licence and access route.</p></li>
+<li><p><a class="reference internal" href="user_guide.html"><span class="doc">User guide</span></a>: the full tutorial, with the output of every step.</p></li>
+<li><p><a class="reference internal" href="auto_examples/index.html"><span class="doc">Examples</span></a>: worked examples, each to copy or download.</p></li>
+<li><p><a class="reference internal" href="datasets/index.html"><span class="doc">Dataset pages</span></a>: every dataset's card, licence and access route.</p></li>
 <li><p><a class="reference internal" href="api.html"><span class="doc">API</span></a>: the reference.</p></li>
 </ul>
 </section>
@@ -696,7 +766,8 @@ splits, the evaluation paradigms.</p></li>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install">Install</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-dataset-three-lines">First dataset, three lines</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-first-script">A first script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happened">What happened</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-data-lives">Where the data lives</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-three-access-cases">The three access cases</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>

@@ -1,0 +1,1 @@
+'tuh_eeg' is a documented access barrier, not a download. Route on record: registration + signed form, then download (TB-scale storage). Card: datasets/eeg/tuh_eeg/datacard.md

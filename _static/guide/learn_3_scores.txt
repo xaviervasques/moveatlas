@@ -1,0 +1,12 @@
+   fold               pipeline  score
+0     0      chance (majority)  0.500
+1     0     StatFeatures + LDA  0.967
+2     0  StatFeatures + LogReg  0.983
+3     1      chance (majority)  0.500
+4     1     StatFeatures + LDA  0.944
+5     1  StatFeatures + LogReg  0.967
+                        mean    std
+pipeline                           
+StatFeatures + LDA     0.941  0.030
+StatFeatures + LogReg  0.964  0.018
+chance (majority)      0.500  0.000

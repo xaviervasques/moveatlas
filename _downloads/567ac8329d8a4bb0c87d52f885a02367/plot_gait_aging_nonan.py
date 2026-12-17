@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Descriptive science, ready to run: step frequency across the lifespan
-=====================================================================
+Step frequency in young and older adults
+========================================
 
-Two NONAN GaitPrint cohorts share one protocol (16-IMU overground
-walking at 200 Hz): 35 young adults and 41 older adults. This example
-computes each walker's dominant step frequency from the lower-back
-vertical acceleration and compares the cohorts, the kind of one-figure
-descriptive result a study starts from.
+Two NONAN GaitPrint cohorts follow the same protocol (walking with 16
+inertial sensors at 200 Hz): 35 young adults and 41 older adults. This
+example computes the step frequency of each person from the vertical
+acceleration of the lower back and compares the two groups.
+
+Download: 330 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
 
 import moveatlas
 
-N_PER_COHORT = 8      # keep the docs build light; raise freely
+N_PER_COHORT = 8      # subjects per group: raise it to use them all
 
 
 def step_frequency(rec):
@@ -33,14 +34,11 @@ results = {}
 for code, label in (("nonan_gaitprint_young", "young adults"),
                     ("nonan_gaitprint", "older adults")):
     ds = moveatlas.dataset(code)
-    # cheap subject discovery: the store's per-subject shard names,
-    # so we never load data just to enumerate subjects
-    from moveatlas.store import open_store
-    import os
-    shards = [p for p in open_store().list_dir(ds._reldir)
-              if p.endswith(".npz")]
-    picks = [f"{code}:{os.path.basename(p)[:-4]}"
-             for p in shards[:N_PER_COHORT]]
+    # one file per subject, named after the subject: files() lists them
+    # without downloading anything
+    names = [f.rsplit("/", 1)[-1] for f in ds.files() if "/canonical/" in f]
+    picks = [f"{code}:{n[:-4]}" for n in names
+             if n.endswith(".npz")][:N_PER_COHORT]
     records, meta = ds.get_data(subjects=picks)
     freqs = []
     for subj in picks:
@@ -51,9 +49,8 @@ for code, label in (("nonan_gaitprint_young", "young adults"),
           f"median {np.median(freqs):.2f} Hz")
 
 # %%
-# One figure, one message. (With 8 subjects per side this is a demo of
-# the tooling, not a finding; raise N_PER_COHORT to the full cohorts for
-# the real comparison.)
+# With 8 subjects per group this figure shows the method, not a result:
+# raise N_PER_COHORT to use the full cohorts.
 
 fig, ax = plt.subplots(figsize=(6, 3.2))
 for i, (label, v) in enumerate(results.items()):
@@ -66,3 +63,4 @@ ax.set_ylabel("dominant step frequency (Hz)")
 ax.set_title("Overground walking, lower-back accelerometry "
              "(bar = median)")
 fig.tight_layout()
+plt.show()

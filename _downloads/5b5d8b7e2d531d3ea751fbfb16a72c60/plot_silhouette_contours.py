@@ -5,7 +5,7 @@ Silhouettes: clinical video without the image
 
 64-point body contours from the KOA-PD-NM gait dataset. A contour keeps
 the movement without the image of the person, so it can be shared where
-the video cannot (see the privacy gate). Detection masks mark the frames
+the video cannot (see the privacy rules of the project). Detection masks mark the frames
 where the walker was not found.
 
 This dataset is a recipe, not a download: fetch the source videos and
@@ -42,3 +42,4 @@ ax.set_aspect("equal")
 ax.axis("off")
 ax.set_title(f"{rec['cohort']} ({rec['severity']}) - one gait sequence")
 fig.tight_layout()
+plt.show()

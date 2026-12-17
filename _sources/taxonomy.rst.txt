@@ -1,38 +1,28 @@
 Taxonomy
 ========
 
-Every dataset in the registry carries one ``moveatlas_cells`` string,
-for example ``B2, D3; M2``: the clinical or context cells it covers,
-then the modality lanes it records. This page defines the codes. The
-table below is generated at build time: the cell codes come from
-``build_taxonomy_map.py`` (the validator every mapping passes through),
-the names from ``build_portal.py`` (the portal's canonical mapping), and
-the HPO column from ``docs/hpo_movement_terms.csv``, the subtree of
-HP:0100022 "Abnormality of movement" projected onto the cells by
-``build_hpo_movement_map.py``. If the code and name tables ever
-disagree, the site build fails instead of picking one.
+Every dataset of the catalogue carries codes, for example ``B2, D3; M2``: the clinical
+signs or the context it covers, then the kinds of recording it holds. This page defines
+them. The clinical signs are linked to the terms of the Human Phenotype Ontology (HPO).
 
-Five classes, one modality axis
--------------------------------
+The codes
+---------
 
 - **A, hyperkinetic (A1-A8)**: tremor, myoclonus, tics, dystonia,
-  stereotypies, athetosis, chorea, ballismus. The atlas's centre of
-  gravity: this is where open data is scarcest.
+  stereotypies, athetosis, chorea, ballismus. Open data are the scarcest here.
 - **B, hypokinetic (B1-B5)**: rigidity, bradykinesia, hypokinesia,
   akinesia, freezing of gait.
-- **C, age-conditioned normal (C1-C3)**: the healthy lifespan axis
-  (adult, infant, aging) that every pathological cell is read against.
+- **C, normal movement (C1-C3)**: adults, infants and older people, the
+  reference for every sign.
 - **D, neurological comorbidity (D1-D7)** and **E, systemic comorbidity
-  (E1-E7)**: context lanes, never targets on their own.
-- **M, modality codes (M1-M12)**: the recording lane, from pose and
-  inertial signals to clinical scales.
+  (E1-E7)**: conditions that change movement or accompany a disorder.
+- **M, kind of data (M1-M12)**: from pose and inertial signals to clinical
+  scales.
 
-A dataset counts in every cell and lane it covers. Animal entries
-(mouse, rat and macaque models) map to symptom analogs in free text on
-their own cards and never enter the human cells, so each coverage matrix
-stays single-species. An empty cell means no open dataset was found by
-the dated searches recorded in the repository; the table further down
-lists them.
+A dataset counts in every code it covers. Animal
+datasets (mouse, rat and macaque models) are described on their own pages and are not
+counted in these human codes. An empty cell means that the dated searches found no open
+dataset; the table further down lists them.
 
 Cell table
 ----------
@@ -43,11 +33,10 @@ Cell table
 Confirmed absences
 ------------------
 
-Cells where systematic, dated searches of the repositories and the
-literature found no open dataset. "Absent" is a result: the search
-protocol, the repositories covered and the dated search reports are
-versioned in the repository, and a cell leaves this list the day a
-dataset is found.
+Cells where dated searches of the repositories and the literature found no open dataset.
+The `search protocol
+<https://github.com/xaviervasques/moveatlas/blob/main/docs/search_protocol.md>`_ gives the
+terms and the dates. A cell leaves this list when a dataset is found.
 
 .. raw:: html
    :file: _generated/absences.html
@@ -55,11 +44,12 @@ dataset is found.
 Access-barriers casebook
 ------------------------
 
-How often "open" data is not practically open, documented case by case
-with its evidence in the repository. The kinds of case met so far, each
-a pattern a data user may meet again:
+Cases in which data described as available could not be obtained or used as described. The
+`casebook
+<https://github.com/xaviervasques/moveatlas/blob/main/docs/ACCESS_BARRIERS_CASES.md>`_ gives
+the evidence of each:
 
 .. include:: _generated/barriers_cases.rst
 
-See also :doc:`statistics` for the coverage matrices drawn over these
-cells and :doc:`dataset_summary` for the per-dataset cell strings.
+See also :doc:`statistics` for the number of datasets per code and
+:doc:`dataset_summary` for the codes of each dataset.

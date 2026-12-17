@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Modalities &#8212; MoveAtlas</title>
+<title>Modalities | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -515,15 +515,12 @@
                   
   <section id="modalities">
 <h1>Modalities<a class="headerlink" href="#modalities" title="Link to this heading">#</a></h1>
-<p>What movement looks like in each family, shown on REAL records from the
-corpus (regenerate with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">site/gen_figures.py</span></code>). The six
-harmonized families carry a canonical contract each
-(<code class="docutils literal notranslate"><span class="pre">configs/canonical_*.yaml</span></code>): native sampling rates, honest validity
-masks, no silent unit guesses. Beyond them, the catalogue documents six
-more lanes (invasive electrophysiology, imaging, genetics, histology
-and transcriptomics, digital proxies and clinical scales) with cards
-and access routes; they get their own sections at the bottom of this
-page.</p>
+<p>What each kind of signal looks like, on real records. Six kinds are
+harmonized, each in one format: original sampling rate, masks that mark
+the missing values, units as stated by the source. The catalogue also
+covers six other kinds of data (invasive electrophysiology, imaging,
+genetics, histology and transcriptomics, voice and handwriting, clinical
+scales), described at the bottom of this page.</p>
 <section id="pose">
 <h2>Pose<a class="headerlink" href="#pose" title="Link to this heading">#</a></h2>
 <p>3D optical mocap and video-derived 2D keypoints, mapped to a 15-joint
@@ -547,8 +544,7 @@ slots, per-channel masks): protocol trials and multi-day free living.
 <section id="emg">
 <h2>EMG<a class="headerlink" href="#emg" title="Link to this heading">#</a></h2>
 <p>Surface electromyography with a variable channel table naming each
-muscle and side (identity resolved or explicitly unknown, never
-guessed). 11 datasets, 8,251 records; a raw 2 kHz
+muscle and side (marked unknown when the source does not say). 11 datasets, 8,251 records; a raw 2 kHz
 recording:</p>
 <a class="only-light reference internal image-reference" href="_images/modality_emg.png"><img alt="Real tibialis anterior EMG during walking" class="only-light" src="_images/modality_emg.png" style="width: 100%;" />
 </a>
@@ -587,23 +583,19 @@ per-frame detection masks, a form of clinical video that can be shared.
 </section>
 <section id="the-catalogue-beyond-the-signal-families">
 <h2>The catalogue beyond the signal families<a class="headerlink" href="#the-catalogue-beyond-the-signal-families" title="Link to this heading">#</a></h2>
-<p>The six lanes below are catalogued with data cards, licences and access
-routes, not harmonized signal (yet). They exist because a movement
-foundation model eventually meets deep-brain electrophysiology,
-anatomy, genetics and clinical scores; each card says exactly what may
-be used and how. Three of these lanes can be explored on real data
-today in the gallery’s “Beyond the signal” section: invasive ECoG and
-STN-LFP during a grip-force task, movement-gene expression across the
-brain, and the PanelApp genetic landscape.</p>
+<p>The six kinds of data below are catalogued with their licence and access
+route, but not harmonized. They help to relate movement to the brain, to
+genes and to clinical scores. The section &quot;Beyond movement signals&quot; of the
+<a class="reference internal" href="auto_examples/index.html"><span class="doc">examples</span></a> explores some of them.</p>
 <section id="invasive-electrophysiology-lfp-ecog">
 <h3>Invasive electrophysiology (LFP / ECoG)<a class="headerlink" href="#invasive-electrophysiology-lfp-ecog" title="Link to this heading">#</a></h3>
 <p>Catalogued, not harmonized: deep-brain LFP from dystonia patients
 (<a class="reference internal" href="datasets/oxford_dystonia_lfp.html"><span class="doc">Oxford BNDU cervical dystonia STN/thalamic LFP + EEG + neck EMG + ACC</span></a>, 14.7 GB, the only open dystonia LFP
 our search found), subthalamic LFP with MEG in
-Parkinson (<a class="reference internal" href="datasets/pd_meg_stn_lfp_ds004998.html"><span class="doc">MEG + STN-LFP + EMG in Parkinson’s (OpenNeuro ds004998)</span></a>, 162 GB), and
+Parkinson (<a class="reference internal" href="datasets/pd_meg_stn_lfp_ds004998.html"><span class="doc">MEG + STN-LFP + EMG in Parkinson's (OpenNeuro ds004998)</span></a>, 162 GB), and
 polysomnography with pallidal/thalamic LFP across five sleep disorders
 (<a class="reference internal" href="datasets/beijing_sleep_lfp.html"><span class="doc">Beijing basal-ganglia sleep LFP (121 patients, NOT public)</span></a>, application-gated). The Merk and
-Neumann ECoG+LFP decoding testbed completes the lane as tooling.</p>
+Neumann ECoG+LFP decoding testbed is listed as a tool.</p>
 </section>
 <section id="mri-and-imaging">
 <h3>MRI and imaging<a class="headerlink" href="#mri-and-imaging" title="Link to this heading">#</a></h3>
@@ -616,7 +608,7 @@ barrier).</p>
 <section id="genetics">
 <h3>Genetics<a class="headerlink" href="#genetics" title="Link to this heading">#</a></h3>
 <p>Movement-disorder gene panels and genotype-phenotype references:
-<a class="reference internal" href="datasets/panelapp.html"><span class="doc">Genomics England PanelApp movement panels</span></a> (two signed-off panels, 207 + 986 genes),
+<a class="reference internal" href="datasets/panelapp.html"><span class="doc">Genomics England PanelApp movement panels</span></a> (gene panels reviewed by experts),
 <a class="reference internal" href="datasets/clinvar.html"><span class="doc">ClinVar bulk (movement-disorder gene subset)</span></a> (variant summaries for movement genes),
 <a class="reference internal" href="datasets/hpo.html"><span class="doc">Human Phenotype Ontology (movement pivot)</span></a> (the Human Phenotype Ontology),
 <a class="reference internal" href="datasets/mdsgene.html"><span class="doc">MDSGene (genotype-phenotype knowledge base)</span></a> (reference only) and the questionnaire+genetics
@@ -624,26 +616,26 @@ cohort <a class="reference internal" href="datasets/foxinsight.html"><span class
 </section>
 <section id="histology-and-transcriptomics">
 <h3>Histology and transcriptomics<a class="headerlink" href="#histology-and-transcriptomics" title="Link to this heading">#</a></h3>
-<p>The cellular substrate of movement disorders:
+<p>Brain tissue and cells:
 <a class="reference internal" href="datasets/allen_human_brain.html"><span class="doc">Allen Human Brain Atlas (microarray + ISH histology)</span></a> (six-donor microarray + histology,
 1.65 GB), <a class="reference internal" href="datasets/kamath_snpc_geo.html"><span class="doc">Kamath 2022 human SNpc snRNA-seq (GEO GSE178265)</span></a> (single-nucleus
 substantia nigra, PD vs controls, 5.1 GB) and
 <a class="reference internal" href="datasets/cellxgene_pd_multiregion.html"><span class="doc">Multi-region PD single-nucleus atlas (2.1M nuclei)</span></a> (2.1M-nucleus PD atlas).</p>
 </section>
-<section id="digital-proxies-voice-writing-typing">
-<h3>Digital proxies (voice, writing, typing)<a class="headerlink" href="#digital-proxies-voice-writing-typing" title="Link to this heading">#</a></h3>
-<p>Movement signal through everyday instruments:
-<a class="reference internal" href="datasets/uci_parkinson_voix.html"><span class="doc">UCI Parkinson’s voice</span></a> (voice),
+<section id="voice-writing-and-typing">
+<h3>Voice, writing and typing<a class="headerlink" href="#voice-writing-and-typing" title="Link to this heading">#</a></h3>
+<p>Movement seen through everyday activities:
+<a class="reference internal" href="datasets/uci_parkinson_voix.html"><span class="doc">UCI Parkinson's voice</span></a> (voice),
 <a class="reference internal" href="datasets/kaggle_spiral.html"><span class="doc">NIATS spiral + wave drawings</span></a> (Archimedes spirals),
 <a class="reference internal" href="datasets/nqmitcsxpd.html"><span class="doc">neuroQWERTY MIT-CSXPD (keystroke)</span></a> and <a class="reference internal" href="datasets/tappy_keystroke.html"><span class="doc">Tappy keystroke (PhysioNet)</span></a>
 (keystroke dynamics, including prodromal cohorts).</p>
 </section>
 <section id="clinical-scales">
 <h3>Clinical scales<a class="headerlink" href="#clinical-scales" title="Link to this heading">#</a></h3>
-<p>Machine-readable clinical scores that anchor every evaluation:
+<p>Clinical scores in tables:
 <a class="reference internal" href="datasets/clinical_scales.html"><span class="doc">NINDS Common Data Elements, motor scales (machine-readable)</span></a> (NINDS common data elements),
 <a class="reference internal" href="datasets/cdystonia.html"><span class="doc">cdystonia (TWSTRS trial scores, hbiostat)</span></a> (TWSTRS over 16 weeks, three trial arms),
-plus the scale tables riding inside <a class="reference internal" href="datasets/hpo.html"><span class="doc">Human Phenotype Ontology (movement pivot)</span></a>,
+and the scores included in <a class="reference internal" href="datasets/hpo.html"><span class="doc">Human Phenotype Ontology (movement pivot)</span></a>,
 <a class="reference internal" href="datasets/foxinsight.html"><span class="doc">Fox Insight / Fox DEN (PD mega-cohort)</span></a> and <a class="reference internal" href="datasets/pdbp.html"><span class="doc">NINDS PDBP Data Management Resource</span></a>.</p>
 </section>
 </section>
@@ -707,7 +699,7 @@ plus the scale tables riding inside <a class="reference internal" href="datasets
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mri-and-imaging">MRI and imaging</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#genetics">Genetics</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histology-and-transcriptomics">Histology and transcriptomics</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-proxies-voice-writing-typing">Digital proxies (voice, writing, typing)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#voice-writing-and-typing">Voice, writing and typing</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clinical-scales">Clinical scales</a></li>
 </ul>
 </li>

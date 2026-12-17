@@ -2,10 +2,10 @@
 
 .. _sphx_glr_auto_examples_07_science:
 
-Ready-to-run science
-====================
+Small studies
+=============
 
-Descriptive studies across cohorts, pathologies, scales and vocabularies.
+Comparisons between groups, a clinical trial, and the clinical vocabulary.
 
 
 .. raw:: html
@@ -21,7 +21,7 @@ Descriptive studies across cohorts, pathologies, scales and vocabularies.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Movement science is not only signals: the auxdata tier carries clinical scale tables. The cdystonia table is a classic randomized trial of botulinum toxin in cervical dystonia (TWSTRS severity scores over 16 weeks, three arms). Longitudinal spaghetti + group means in a few pandas lines.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Some datasets hold clinical scores rather than signals. cdystonia is a randomized trial of botulinum toxin in cervical dystonia: the severity score TWSTRS over 16 weeks, in three arms. This example needs pyreadr.">
 
 .. only:: html
 
@@ -32,13 +32,13 @@ Descriptive studies across cohorts, pathologies, scales and vocabularies.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Clinical scales are data too: a botulinum-toxin trial in dystonia</div>
+      <div class="sphx-glr-thumbnail-title">A clinical scale: botulinum toxin in cervical dystonia</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas anchors its labels to the Human Phenotype Ontology: every movement-abnormality term under HP:0100022, with its depth, parents and the taxonomy cells it maps to. The table is a file of the repository, read here from a clone or from GitHub.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The clinical codes of MoveAtlas are linked to the Human Phenotype Ontology (HPO). This table lists every term under &quot;Abnormality of movement&quot; (HP:0100022), with its depth, its parents and the codes it maps to. It is a file of the repository, read here from a clone or from GitHub.">
 
 .. only:: html
 
@@ -49,30 +49,13 @@ Descriptive studies across cohorts, pathologies, scales and vocabularies.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">The label vocabulary: HPO movement terms mapped to the taxonomy</div>
+      <div class="sphx-glr-thumbnail-title">Human Phenotype Ontology terms and clinical codes</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas exists because open hyperkinetic data is scarce - and CODY is the project&#x27;s own contribution: the public, dystonia-centred release of adult and pediatric hyperkinetic pose data (CC BY 4.0, concept DOI 10.5281/zenodo.22232609, v1.1.0). This example loads the canonical records of one dystonic patient and one control, compares their right-wrist kinematics, and shows the per-frame expert phenomenology ratings that ride on every patient record (kept for evaluation, never used for pretraining).">
-
-.. only:: html
-
-  .. image:: /auto_examples/07_science/images/thumb/sphx_glr_plot_cody_dystonia_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/07_science/plot_cody_dystonia`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">CODY: dystonia in the atlas's own cohort</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Two NONAN GaitPrint cohorts share one protocol (16-IMU overground walking at 200 Hz): 35 young adults and 41 older adults. This example computes each walker&#x27;s dominant step frequency from the lower-back vertical acceleration and compares the cohorts, the kind of one-figure descriptive result a study starts from.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Two NONAN GaitPrint cohorts follow the same protocol (walking with 16 inertial sensors at 200 Hz): 35 young adults and 41 older adults. This example computes the step frequency of each person from the vertical acceleration of the lower back and compares the two groups.">
 
 .. only:: html
 
@@ -83,13 +66,30 @@ Descriptive studies across cohorts, pathologies, scales and vocabularies.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Descriptive science, ready to run: step frequency across the lifespan</div>
+      <div class="sphx-glr-thumbnail-title">Step frequency in young and older adults</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="One walking-rate measure computed on four cohorts from THREE datasets and two modalities: young and older healthy adults (NONAN, lower-back accelerometry), Parkinson patients and their controls (gaitpdb, insole forces). The point is methodological as much as clinical: MoveAtlas lets you line cohorts up in minutes, and the caveat at the end is part of the lesson.">
+    <div class="sphx-glr-thumbcontainer" tooltip="cody_3 is a public dataset of hyperkinetic movement disorders in adults and children, recorded on video and shared as joint positions (CC BY 4.0, DOI 10.5281/zenodo.22232609, v1.1.0). This example loads one patient with dystonia and one control, compares the movement of the right wrist, and shows the ratings given by an expert to every frame.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_science/images/thumb/sphx_glr_plot_cody_dystonia_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_science/plot_cody_dystonia`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dystonia in the CODY cohort</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same measure on four groups from three datasets and two kinds of signal: young and older healthy adults (NONAN, acceleration of the lower back), patients with Parkinson&#x27;s disease and their controls (gaitpdb, force under the feet). The end of the page says what such a comparison can and cannot show.">
 
 .. only:: html
 
@@ -100,7 +100,7 @@ Descriptive studies across cohorts, pathologies, scales and vocabularies.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Four cohorts, one measure: cadence across health, aging and disease</div>
+      <div class="sphx-glr-thumbnail-title">Walking cadence in four groups</div>
     </div>
 
 
@@ -116,7 +116,7 @@ Descriptive studies across cohorts, pathologies, scales and vocabularies.
 
    /auto_examples/07_science/plot_clinical_scales
    /auto_examples/07_science/plot_hpo_vocabulary
-   /auto_examples/07_science/plot_cody_dystonia
    /auto_examples/07_science/plot_gait_aging_nonan
+   /auto_examples/07_science/plot_cody_dystonia
    /auto_examples/07_science/plot_multi_cohort_cadence
 

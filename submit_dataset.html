@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Submit a new dataset &#8212; MoveAtlas</title>
+<title>Submit a new dataset | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -57,7 +57,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="API" href="api.html" />
-    <link rel="prev" title="The diseased striatum in single neurons: Q175 Huntington model vs control" href="auto_examples/08_beyond_the_signal/plot_hd_neuron_morphology.html" />
+    <link rel="prev" title="Neurons of the striatum in a mouse model of Huntington&#39;s disease" href="auto_examples/08_beyond_the_signal/plot_hd_neuron_morphology.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -515,43 +515,44 @@
                   
   <section id="submit-a-new-dataset">
 <h1>Submit a new dataset<a class="headerlink" href="#submit-a-new-dataset" title="Link to this heading">#</a></h1>
-<p>MoveAtlas grows the way MOABB grew: the unit of contribution is one small
-adapter file, and a contributed dataset instantly gains a data card
-and a place in every applicable table.</p>
-<section id="the-flow">
-<h2>The flow<a class="headerlink" href="#the-flow" title="Link to this heading">#</a></h2>
+<p>MoveAtlas grows with the datasets its users tell us about. One line is enough to start;
+the rest can be done together.</p>
+<section id="tell-us-about-a-dataset">
+<h2>Tell us about a dataset<a class="headerlink" href="#tell-us-about-a-dataset" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/xaviervasques/moveatlas/issues">Open an issue</a> with the name of the
+dataset, its link and, if you know it, its licence. We check it, catalogue it and give it
+its own page. Corrections to an existing page are just as welcome.</p>
+</section>
+<section id="add-your-own-data">
+<h2>Add your own data<a class="headerlink" href="#add-your-own-data" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p><strong>Signal the dataset</strong> with an <a class="reference external" href="https://github.com/xaviervasques/moveatlas/issues">issue on the repository</a> (one line: name, link, licence if known). We are open to any
-suggestion.</p></li>
-<li><p><strong>Host the data openly.</strong> If you own the data, deposit it on Zenodo,
-Hugging Face or Kaggle first, under an explicit licence (CC0 or
-CC BY 4.0 preferred). An openly hosted dataset enters the hosted tier
-and becomes one-click; anything else enters as a recipe or a pointer.</p></li>
-<li><p><strong>Write the adapter</strong>: subclass <code class="docutils literal notranslate"><span class="pre">moveatlas.datasets.base.BaseDataset</span></code>,
-declare the metadata (subjects, modalities, licence, citation, DOI,
-taxonomy cells) and implement <code class="docutils literal notranslate"><span class="pre">_load</span></code> mapping your format to the
-canonical contract of its family (<code class="docutils literal notranslate"><span class="pre">configs/canonical_*.yaml</span></code>).
-The adapters in <code class="docutils literal notranslate"><span class="pre">moveatlas/datasets/</span></code> are the templates.</p></li>
-<li><p><strong>Open the pull request</strong> with the adapter, the data card, and a
-passing smoke test.</p></li>
+<li><p><strong>Deposit the data openly.</strong> Use Zenodo or another repository that gives a DOI, with an
+explicit licence (CC0 or CC BY 4.0 if you can). An openly licensed dataset can be served
+in one call; any other is catalogued with its access route.</p></li>
+<li><p><strong>Describe it.</strong> Open an issue with the link, the number of subjects, the sensors, the
+sampling rate and units, and the article to cite.</p></li>
+<li><p><strong>Write the adapter, if you wish to see it harmonized.</strong> It is one small Python file: a
+class derived from <code class="docutils literal notranslate"><span class="pre">moveatlas.datasets.base.BaseDataset</span></code> whose <code class="docutils literal notranslate"><span class="pre">_load</span></code> method turns
+your format into the common one (<code class="docutils literal notranslate"><span class="pre">configs/canonical_*.yaml</span></code>). The files of
+<code class="docutils literal notranslate"><span class="pre">moveatlas/datasets/</span></code> are good starting points.</p></li>
+<li><p><strong>Open a pull request</strong> with the adapter, the data card and a test. Your contribution is
+credited.</p></li>
 </ol>
 </section>
-<section id="two-moveatlas-specific-gates-before-any-merge">
-<h2>Two MoveAtlas-specific gates, before any merge<a class="headerlink" href="#two-moveatlas-specific-gates-before-any-merge" title="Link to this heading">#</a></h2>
+<section id="what-we-check">
+<h2>What we check<a class="headerlink" href="#what-we-check" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Licence triage</strong>: the licence evidence (verbatim source, URL, date
-checked) lands on the data card. “Probably fine” is not a licence.</p></li>
-<li><p><strong>The privacy gate</strong>: no patient-identifiable imagery, ever, in
-anything hosted or rendered. Derived series (keypoints, masks without
-visible patients, tabular features) are the publishable forms.</p></li>
+<li><p><strong>The licence</strong>: its exact terms, where they are written and the date we read them go on
+the dataset page.</p></li>
+<li><p><strong>Privacy</strong>: no image in which a patient can be recognized is ever hosted or shown. Joint
+positions, outlines and tables of features can be.</p></li>
 </ul>
 </section>
 <section id="what-we-never-do">
 <h2>What we never do<a class="headerlink" href="#what-we-never-do" title="Link to this heading">#</a></h2>
-<p>We never mirror data whose licence forbids redistribution, never bypass
-an access control, and never host a retracted deposit. Datasets in those
-situations are documented as pointers or barriers, with their access
-route on the card.</p>
+<p>We do not redistribute data whose licence forbids it, go around an access control, or serve
+a dataset that its authors have withdrawn. These datasets are described with their access
+route.</p>
 </section>
 </section>
 
@@ -571,7 +572,7 @@ route on the card.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">The diseased striatum in single neurons: Q175 Huntington model vs control</p>
+        <p class="prev-next-title">Neurons of the striatum in a mouse model of Huntington's disease</p>
       </div>
     </a>
     <a class="right-next"
@@ -602,8 +603,9 @@ route on the card.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-flow">The flow</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-moveatlas-specific-gates-before-any-merge">Two MoveAtlas-specific gates, before any merge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tell-us-about-a-dataset">Tell us about a dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-your-own-data">Add your own data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-we-check">What we check</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-we-never-do">What we never do</a></li>
 </ul>
   </nav></div>

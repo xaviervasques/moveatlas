@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-One patient, in depth: trials, trajectories, asymmetry
+One patient in detail: trials, trajectories, asymmetry
 ======================================================
 
-The complement of cohort statistics is the single-subject view every
-clinician starts from. One stroke survivor from the Van Criekinge
-dataset: all their walking trials, their knee trajectories, and the
-left-right asymmetry that hemiparesis produces.
+One stroke survivor from the Van Criekinge dataset: all the walking trials
+of this person, the trajectories of the knees, and the left-right asymmetry
+that hemiparesis produces.
+
+Download: 234 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -23,7 +24,7 @@ print(f"{subj}: {len(trials)} walking trials, "
       "of gait")
 
 # %%
-# Their skeleton, via the one-liner plotter.
+# The skeleton at one instant.
 
 fig, axes = plt.subplots(1, 5, figsize=(8, 2.8))
 rec = trials[0]
@@ -83,3 +84,4 @@ ax.set_title(f"{subj}'s trials (orange lines) against the able-bodied "
 fig.tight_layout()
 print(f"median asymmetry: subject {np.median(asym_subj):.2f} vs "
       f"able-bodied {np.median(asym_able):.2f}")
+plt.show()

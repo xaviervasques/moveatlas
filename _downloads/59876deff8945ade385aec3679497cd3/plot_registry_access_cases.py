@@ -1,13 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Explore the catalogue: families, pathologies, healthy cohorts, access
-=====================================================================
+Explore the catalogue
+=====================
 
-The registry catalogues the movement datasets. This example shows every
-way to slice it without downloading a byte: by modality family, by
-access case, by clinical taxonomy cell (pathological axes A/B/D/E
-against the healthy lifespan axis C), and what happens
-when a dataset cannot be downloaded.
+The catalogue can be searched without downloading any data: by kind of
+signal, by access case, or by clinical code. This example shows these
+searches, and what happens when a dataset cannot be downloaded.
 """
 import collections
 import re
@@ -92,3 +90,4 @@ try:
     moveatlas.dataset("tim_tremor").get_data()
 except Exception as e:
     print(f"{type(e).__name__}: {str(e)[:180]}")
+plt.show()

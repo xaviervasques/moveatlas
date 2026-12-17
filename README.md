@@ -49,9 +49,9 @@ reference.
 |---|---|
 | Find a dataset by disease, sign, sensor, licence or access | [Datasets](https://xaviervasques.github.io/moveatlas-site/dataset_summary.html): a table of all 196 datasets to filter, sort and export |
 | Read about one dataset before using it | [Dataset pages](https://xaviervasques.github.io/moveatlas-site/datasets/index.html): subjects, licence, access, how to load it, references |
-| Load your first data | [Getting started](https://xaviervasques.github.io/moveatlas-site/getting_started.html): installation and a first dataset in three lines |
-| Follow a full tutorial | [User guide](https://xaviervasques.github.io/moveatlas-site/user_guide.html): one complete walk per access case, the record format, subject-level evaluation |
-| Start from working code | [Examples](https://xaviervasques.github.io/moveatlas-site/auto_examples/index.html): 29 worked examples with their figures, each to download as a notebook or a script |
+| Load your first data | [Getting started](https://xaviervasques.github.io/moveatlas-site/getting_started.html): installation and a first script |
+| Follow a full tutorial | [User guide](https://xaviervasques.github.io/moveatlas-site/user_guide.html): from installation to a first model, with the output and the figure of every step |
+| Start from working code | [Examples](https://xaviervasques.github.io/moveatlas-site/auto_examples/index.html): 29 worked examples with their figures, each to copy, or to download as a notebook or a script |
 | See what movement data look like | [Modalities](https://xaviervasques.github.io/moveatlas-site/modalities.html) and [Corpus statistics](https://xaviervasques.github.io/moveatlas-site/statistics.html) |
 | Know what is covered and what is missing | [Taxonomy](https://xaviervasques.github.io/moveatlas-site/taxonomy.html): the clinical signs, and those without open data |
 | Solve a problem | [Troubleshooting](https://xaviervasques.github.io/moveatlas-site/troubleshooting.html) and the [API reference](https://xaviervasques.github.io/moveatlas-site/api.html) |

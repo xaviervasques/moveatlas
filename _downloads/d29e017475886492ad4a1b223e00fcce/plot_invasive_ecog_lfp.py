@@ -1,18 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-Inside the loop: ECoG and STN-LFP during a grip-force task
-==========================================================
+ECoG and deep-brain LFP during a grip-force task
+================================================
 
-The Merk and Neumann decoding
-testbed holds 73 BIDS iEEG recordings of Parkinson patients performing
-a grip-force task, with sensorimotor ECoG strips AND subthalamic LFP
-recorded together, plus the measured force trace. This is the signal a
-movement foundation model eventually meets at the electrode end of the
-loop. Invasive recordings are not harmonized in MoveAtlas.
+The decoding dataset of Merk and Neumann holds 73 recordings of patients with
+Parkinson's disease during a grip-force task: ECoG over the sensorimotor
+cortex and LFP in the subthalamic nucleus, recorded together, and the force of
+the hand. Invasive recordings are not harmonized in MoveAtlas.
 
-The page reads a local copy of the testbed, obtained from its authors'
-repository and kept beside the atlas: it is not a MoveAtlas dataset. It
-also needs ``mne``.
+This page reads a local copy obtained from the repository of its authors: it
+is not a MoveAtlas dataset. It also needs ``mne``.
 """
 import glob
 import os
@@ -35,8 +32,7 @@ print(f"{len(runs)} iEEG recordings from {len(subjects)} subjects "
       "(Merk & Neumann testbed, BIDS)")
 
 # %%
-# One run, all three signals at once: cortex, subthalamic nucleus, and
-# the hand. sub-000, right hemisphere, run 3 carries a 6-contact ECoG
+# One run with its three signals: cortex, subthalamic nucleus and hand. sub-000, right hemisphere, run 3 carries a 6-contact ECoG
 # strip, 3 STN-LFP contacts and the cleaned force trace at 1 kHz.
 
 stem = "sub-000_ses-right_task-force_run-3"
@@ -86,8 +82,8 @@ ax.set_title("12 s of a grip-force run: STN-LFP, sensorimotor ECoG, "
 fig.tight_layout()
 
 # %%
-# Where the electrodes sit, in MNI space. The coordinates are BIDS
-# metadata, not an illustration: an ECoG strip over sensorimotor
+# Where the electrodes are, in MNI space, from the metadata of the dataset:
+# an ECoG strip over sensorimotor
 # cortex and three LFP contacts deep in the subthalamic region.
 
 el = pd.read_csv(os.path.join(base, "sub-000_electrodes.tsv"), sep="\t")
@@ -111,8 +107,8 @@ fig.suptitle("sub-000 electrode positions (coronal and sagittal views)",
 fig.tight_layout(rect=(0, 0, 1, 0.94))
 
 # %%
-# The rest of the invasive lane, waiting for its contract: the Oxford
-# cervical-dystonia LFP deposit (the only open dystonia LFP in
-# existence, 14.7 GB held) and OpenNeuro ds004998 (MEG + STN-LFP in
-# Parkinson, 162 GB held). Their cards document exactly what each
-# holds and how it was verified.
+# Other invasive recordings of the catalogue: the LFP of cervical dystonia
+# deposited by Oxford (14.7 GB) and OpenNeuro ds004998, MEG and subthalamic
+# LFP in Parkinson's disease (162 GB). Their pages say what each holds.
+
+plt.show()

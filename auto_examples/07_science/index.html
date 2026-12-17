@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Ready-to-run science &#8212; MoveAtlas</title>
+<title>Small studies | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -56,8 +56,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Clinical scales are data too: a botulinum-toxin trial in dystonia" href="plot_clinical_scales.html" />
-    <link rel="prev" title="Gait events and stride-time variability: the classic Parkinson marker" href="../06_signal_analysis/plot_gait_events_variability.html" />
+    <link rel="next" title="A clinical scale: botulinum toxin in cervical dystonia" href="plot_clinical_scales.html" />
+    <link rel="prev" title="Gait events and stride-time variability" href="../06_signal_analysis/plot_gait_events_variability.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -476,8 +476,8 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../01_catalogue/index.html">The catalogue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data for one pathology: a Parkinson tour</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue: families, pathologies, healthy cohorts, access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data on one disease: Parkinson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../02_first_look/index.html">First look at the data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -485,47 +485,47 @@
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_eeg_channels.html">EEG during movement protocols</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record is a DataFrame away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record as a pandas table</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Data hygiene</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Data management: the record store</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Consuming records correctly: masks, channel tables, native rates</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Reading records correctly</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Where the data are stored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Masks, channel tables and sampling rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_cohorts/index.html">Cohorts and subjects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_patients_vs_controls.html">Patients and controls: cohorts, balance, and descriptive statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient, in depth: trials, trajectories, asymmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient in detail: trials, trajectories, asymmetry</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Cross-patient classification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Patient-level splits: the house rule</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete cross-patient study: windows, pipelines, scores, statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">See your splits before you trust them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">A second disease, the same recipe: Parkinson from ground-reaction forces</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Machine learning with splits by subject</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Splits by subject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete study: windows, models, scores, statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">Draw the splits and count the leaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">Parkinson from ground-reaction forces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../06_signal_analysis/index.html">Signal analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Time-frequency views: a walking EEG spectrogram</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Muscle-by-task activity maps from a multimodal dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Amplitude distributions and when to log them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Joint angles from canonical skeletons: the knee, stroke vs able-bodied</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability: the classic Parkinson marker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Spectrogram of the EEG at rest and during walking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Which muscle works in which task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Distribution of the EMG amplitude</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Knee angle after a stroke and in able-bodied adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Ready-to-run science</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Small studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="plot_clinical_scales.html">A clinical scale: botulinum toxin in cervical dystonia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hpo_vocabulary.html">Human Phenotype Ontology terms and clinical codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_gait_aging_nonan.html">Step frequency in young and older adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_cody_dystonia.html">Dystonia in the CODY cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_multi_cohort_cadence.html">Walking cadence in four groups</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond the signal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">Inside the loop: ECoG and STN-LFP during a grip-force task</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes live in the brain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genetic landscape of movement disorders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">The diseased striatum in single neurons: Q175 Huntington model vs control</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond movement signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">ECoG and deep-brain LFP during a grip-force task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes are expressed in the brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genes of movement disorders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">Neurons of the striatum in a mouse model of Huntington's disease</a></li>
 </ul>
 </details></li>
 </ul>
@@ -571,7 +571,7 @@
     
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Ready-to-run science</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Small studies</span></li>
   </ul>
 </nav>
 </div>
@@ -588,24 +588,24 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="ready-to-run-science">
-<span id="sphx-glr-auto-examples-07-science"></span><h1>Ready-to-run science<a class="headerlink" href="#ready-to-run-science" title="Link to this heading">#</a></h1>
-<p>Descriptive studies across cohorts, pathologies, scales and vocabularies.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Movement science is not only signals: the auxdata tier carries clinical scale tables. The cdystonia table is a classic randomized trial of botulinum toxin in cervical dystonia (TWSTRS severity scores over 16 weeks, three arms). Longitudinal spaghetti + group means in a few pandas lines."><img alt="" src="../../_images/sphx_glr_plot_clinical_scales_thumb.png" />
-<p><a class="reference internal" href="plot_clinical_scales.html"><span class="doc">Clinical scales are data too: a botulinum-toxin trial in dystonia</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Clinical scales are data too: a botulinum-toxin trial in dystonia</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas anchors its labels to the Human Phenotype Ontology: every movement-abnormality term under HP:0100022, with its depth, parents and the taxonomy cells it maps to. The table is a file of the repository, read here from a clone or from GitHub."><img alt="" src="../../_images/sphx_glr_plot_hpo_vocabulary_thumb.png" />
-<p><a class="reference internal" href="plot_hpo_vocabulary.html"><span class="doc">The label vocabulary: HPO movement terms mapped to the taxonomy</span></a></p>
-  <div class="sphx-glr-thumbnail-title">The label vocabulary: HPO movement terms mapped to the taxonomy</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="MoveAtlas exists because open hyperkinetic data is scarce - and CODY is the project&#x27;s own contribution: the public, dystonia-centred release of adult and pediatric hyperkinetic pose data (CC BY 4.0, concept DOI 10.5281/zenodo.22232609, v1.1.0). This example loads the canonical records of one dystonic patient and one control, compares their right-wrist kinematics, and shows the per-frame expert phenomenology ratings that ride on every patient record (kept for evaluation, never used for pretraining)."><img alt="" src="../../_images/sphx_glr_plot_cody_dystonia_thumb.png" />
-<p><a class="reference internal" href="plot_cody_dystonia.html"><span class="doc">CODY: dystonia in the atlas’s own cohort</span></a></p>
-  <div class="sphx-glr-thumbnail-title">CODY: dystonia in the atlas's own cohort</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Two NONAN GaitPrint cohorts share one protocol (16-IMU overground walking at 200 Hz): 35 young adults and 41 older adults. This example computes each walker&#x27;s dominant step frequency from the lower-back vertical acceleration and compares the cohorts, the kind of one-figure descriptive result a study starts from."><img alt="" src="../../_images/sphx_glr_plot_gait_aging_nonan_thumb.png" />
-<p><a class="reference internal" href="plot_gait_aging_nonan.html"><span class="doc">Descriptive science, ready to run: step frequency across the lifespan</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Descriptive science, ready to run: step frequency across the lifespan</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="One walking-rate measure computed on four cohorts from THREE datasets and two modalities: young and older healthy adults (NONAN, lower-back accelerometry), Parkinson patients and their controls (gaitpdb, insole forces). The point is methodological as much as clinical: MoveAtlas lets you line cohorts up in minutes, and the caveat at the end is part of the lesson."><img alt="" src="../../_images/sphx_glr_plot_multi_cohort_cadence_thumb.png" />
-<p><a class="reference internal" href="plot_multi_cohort_cadence.html"><span class="doc">Four cohorts, one measure: cadence across health, aging and disease</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Four cohorts, one measure: cadence across health, aging and disease</div>
+  <section id="small-studies">
+<span id="sphx-glr-auto-examples-07-science"></span><h1>Small studies<a class="headerlink" href="#small-studies" title="Link to this heading">#</a></h1>
+<p>Comparisons between groups, a clinical trial, and the clinical vocabulary.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Some datasets hold clinical scores rather than signals. cdystonia is a randomized trial of botulinum toxin in cervical dystonia: the severity score TWSTRS over 16 weeks, in three arms. This example needs pyreadr."><img alt="" src="../../_images/sphx_glr_plot_clinical_scales_thumb.png" />
+<p><a class="reference internal" href="plot_clinical_scales.html"><span class="doc">A clinical scale: botulinum toxin in cervical dystonia</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A clinical scale: botulinum toxin in cervical dystonia</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The clinical codes of MoveAtlas are linked to the Human Phenotype Ontology (HPO). This table lists every term under &quot;Abnormality of movement&quot; (HP:0100022), with its depth, its parents and the codes it maps to. It is a file of the repository, read here from a clone or from GitHub."><img alt="" src="../../_images/sphx_glr_plot_hpo_vocabulary_thumb.png" />
+<p><a class="reference internal" href="plot_hpo_vocabulary.html"><span class="doc">Human Phenotype Ontology terms and clinical codes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Human Phenotype Ontology terms and clinical codes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two NONAN GaitPrint cohorts follow the same protocol (walking with 16 inertial sensors at 200 Hz): 35 young adults and 41 older adults. This example computes the step frequency of each person from the vertical acceleration of the lower back and compares the two groups."><img alt="" src="../../_images/sphx_glr_plot_gait_aging_nonan_thumb.png" />
+<p><a class="reference internal" href="plot_gait_aging_nonan.html"><span class="doc">Step frequency in young and older adults</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Step frequency in young and older adults</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="cody_3 is a public dataset of hyperkinetic movement disorders in adults and children, recorded on video and shared as joint positions (CC BY 4.0, DOI 10.5281/zenodo.22232609, v1.1.0). This example loads one patient with dystonia and one control, compares the movement of the right wrist, and shows the ratings given by an expert to every frame."><img alt="" src="../../_images/sphx_glr_plot_cody_dystonia_thumb.png" />
+<p><a class="reference internal" href="plot_cody_dystonia.html"><span class="doc">Dystonia in the CODY cohort</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Dystonia in the CODY cohort</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The same measure on four groups from three datasets and two kinds of signal: young and older healthy adults (NONAN, acceleration of the lower back), patients with Parkinson&#x27;s disease and their controls (gaitpdb, force under the feet). The end of the page says what such a comparison can and cannot show."><img alt="" src="../../_images/sphx_glr_plot_multi_cohort_cadence_thumb.png" />
+<p><a class="reference internal" href="plot_multi_cohort_cadence.html"><span class="doc">Walking cadence in four groups</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Walking cadence in four groups</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -626,7 +626,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Gait events and stride-time variability: the classic Parkinson marker</p>
+        <p class="prev-next-title">Gait events and stride-time variability</p>
       </div>
     </a>
     <a class="right-next"
@@ -634,7 +634,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Clinical scales are data too: a botulinum-toxin trial in dystonia</p>
+        <p class="prev-next-title">A clinical scale: botulinum toxin in cervical dystonia</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

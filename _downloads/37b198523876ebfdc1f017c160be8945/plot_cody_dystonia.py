@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-CODY: dystonia in the atlas's own cohort
-========================================
+Dystonia in the CODY cohort
+===========================
 
-MoveAtlas exists because open hyperkinetic data is scarce - and CODY is
-the project's own contribution: the public, dystonia-centred release of
-adult and pediatric hyperkinetic pose data (CC BY 4.0, concept DOI
-`10.5281/zenodo.22232609 <https://doi.org/10.5281/zenodo.22232609>`_,
-v1.1.0). This example loads the canonical records of one dystonic
-patient and one control, compares their right-wrist kinematics, and
-shows the per-frame expert phenomenology ratings that ride on every
-patient record (kept for evaluation, never used for pretraining).
+``cody_3`` is a public dataset of hyperkinetic movement disorders in adults
+and children, recorded on video and shared as joint positions (CC BY 4.0, DOI
+`10.5281/zenodo.22232609 <https://doi.org/10.5281/zenodo.22232609>`_, v1.1.0).
+This example loads one patient with dystonia and one control, compares the
+movement of the right wrist, and shows the ratings given by an expert to every
+frame.
+
+Download: 39 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -61,9 +61,8 @@ ax1.legend(loc="upper right", fontsize=8)
 ax1.set_title("Right-wrist kinematics, 30 s, same task family")
 
 # %%
-# The expert layer: rater DD's per-frame ordinal ratings (0-2) for the
-# same patient take. Dystonia is the dominant phenomenon in this
-# subject; the strip shows when the rater saw it, frame by frame.
+# The ratings of one expert (0 to 2) for the same recording of the patient,
+# frame by frame. Dystonia dominates in this subject.
 
 dd = patient["labels"]["dd"]
 n = int(30.0 * patient["fps"])
@@ -83,7 +82,4 @@ fig.suptitle("CODY adult cohort: signal and expert phenomenology",
 plt.show()
 
 # %%
-# Both layers - canonical skeleton kinematics and frame-level expert
-# labels - download on demand from the public record for anyone
-# without the corpus machine (`pip install moveatlas`), and the labels
-# stay quarantined to evaluation by construction.
+# The ratings are meant to evaluate a method, not to train one.

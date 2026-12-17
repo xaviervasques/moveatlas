@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>The diseased striatum in single neurons: Q175 Huntington model vs control &#8212; MoveAtlas</title>
+<title>Neurons of the striatum in a mouse model of Huntington&#39;s disease | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -57,7 +57,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Submit a new dataset" href="../../submit_dataset.html" />
-    <link rel="prev" title="The genetic landscape of movement disorders" href="plot_genetics_landscape.html" />
+    <link rel="prev" title="The genes of movement disorders" href="plot_genetics_landscape.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -476,8 +476,8 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../01_catalogue/index.html">The catalogue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data for one pathology: a Parkinson tour</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue: families, pathologies, healthy cohorts, access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data on one disease: Parkinson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../02_first_look/index.html">First look at the data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -485,47 +485,47 @@
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_eeg_channels.html">EEG during movement protocols</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record is a DataFrame away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record as a pandas table</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Data hygiene</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Data management: the record store</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Consuming records correctly: masks, channel tables, native rates</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Reading records correctly</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Where the data are stored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Masks, channel tables and sampling rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_cohorts/index.html">Cohorts and subjects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_patients_vs_controls.html">Patients and controls: cohorts, balance, and descriptive statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient, in depth: trials, trajectories, asymmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient in detail: trials, trajectories, asymmetry</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Cross-patient classification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Patient-level splits: the house rule</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete cross-patient study: windows, pipelines, scores, statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">See your splits before you trust them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">A second disease, the same recipe: Parkinson from ground-reaction forces</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Machine learning with splits by subject</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Splits by subject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete study: windows, models, scores, statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">Draw the splits and count the leaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">Parkinson from ground-reaction forces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../06_signal_analysis/index.html">Signal analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Time-frequency views: a walking EEG spectrogram</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Muscle-by-task activity maps from a multimodal dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Amplitude distributions and when to log them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Joint angles from canonical skeletons: the knee, stroke vs able-bodied</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability: the classic Parkinson marker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Spectrogram of the EEG at rest and during walking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Which muscle works in which task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Distribution of the EMG amplitude</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Knee angle after a stroke and in able-bodied adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Small studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">A clinical scale: botulinum toxin in cervical dystonia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">Human Phenotype Ontology terms and clinical codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Step frequency in young and older adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">Dystonia in the CODY cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Walking cadence in four groups</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Beyond the signal</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="plot_invasive_ecog_lfp.html">Inside the loop: ECoG and STN-LFP during a grip-force task</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_movement_genes_brain.html">Where movement-disorder genes live in the brain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_genetics_landscape.html">The genetic landscape of movement disorders</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">The diseased striatum in single neurons: Q175 Huntington model vs control</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Beyond movement signals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_invasive_ecog_lfp.html">ECoG and deep-brain LFP during a grip-force task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_movement_genes_brain.html">Where movement-disorder genes are expressed in the brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_genetics_landscape.html">The genes of movement disorders</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Neurons of the striatum in a mouse model of Huntington's disease</a></li>
 </ul>
 </details></li>
 </ul>
@@ -572,9 +572,9 @@
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Beyond the signal</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Beyond movement signals</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The diseased striatum in single neurons: Q175 Huntington model vs control</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Neurons of the striatum in a mouse model of Huntington's disease</span></li>
   </ul>
 </nav>
 </div>
@@ -596,19 +596,166 @@
 <p><a class="reference internal" href="#sphx-glr-download-auto-examples-08-beyond-the-signal-plot-hd-neuron-morphology-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="the-diseased-striatum-in-single-neurons-q175-huntington-model-vs-control">
-<span id="sphx-glr-auto-examples-08-beyond-the-signal-plot-hd-neuron-morphology-py"></span><h1>The diseased striatum in single neurons: Q175 Huntington model vs control<a class="headerlink" href="#the-diseased-striatum-in-single-neurons-q175-huntington-model-vs-control" title="Link to this heading">#</a></h1>
-<p>The atlas’s animal lane holds 7,567 striatal neuron reconstructions
-bulk-fetched from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke)
-contains a method-matched comparison: medium spiny neurons from
-control mice and from the Q175 Huntington’s-disease knock-in model,
-reconstructed by the same lab. Chorea’s cellular substrate, drawn from
-real morphology files. The link to the symptom is through the animal
-model: no movement was measured.</p>
-<p>The reconstructions come from NeuroMorpho.Org, fetched with
-<code class="docutils literal notranslate"><span class="pre">tools/fetch/fetch_neuromorpho.py</span></code> from a clone of the repository; the
-MoveAtlas record holds the table of conditions only.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<section class="sphx-glr-example-title" id="neurons-of-the-striatum-in-a-mouse-model-of-huntington-s-disease">
+<span id="sphx-glr-auto-examples-08-beyond-the-signal-plot-hd-neuron-morphology-py"></span><h1>Neurons of the striatum in a mouse model of Huntington's disease<a class="headerlink" href="#neurons-of-the-striatum-in-a-mouse-model-of-huntington-s-disease" title="Link to this heading">#</a></h1>
+<p>The animal part of the catalogue includes 7,567 reconstructions of striatal
+neurons from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) compares medium
+spiny neurons of control mice and of the Q175 model of Huntington's disease,
+reconstructed by the same laboratory. No movement was measured.</p>
+<p>Fetch the reconstructions with <code class="docutils literal notranslate"><span class="pre">tools/fetch/fetch_neuromorpho.py</span></code> from a
+clone of the repository; the MoveAtlas record holds the table of conditions
+only.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-light sd-bg-text-light">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">The complete script, to copy in one go</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Save it as <code class="docutils literal notranslate"><span class="pre">plot_hd_neuron_morphology.py</span></code> and run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">plot_hd_neuron_morphology.py</span></code>. The blocks below are the same
+code step by step: run them in order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""</span>
+<span class="sd">Neurons of the striatum in a mouse model of Huntington's disease</span>
+<span class="sd">================================================================</span>
+
+<span class="sd">The animal part of the catalogue includes 7,567 reconstructions of striatal</span>
+<span class="sd">neurons from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) compares medium</span>
+<span class="sd">spiny neurons of control mice and of the Q175 model of Huntington's disease,</span>
+<span class="sd">reconstructed by the same laboratory. No movement was measured.</span>
+
+<span class="sd">Fetch the reconstructions with ``tools/fetch/fetch_neuromorpho.py`` from a</span>
+<span class="sd">clone of the repository; the MoveAtlas record holds the table of conditions</span>
+<span class="sd">only.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalStore</span>
+
+<span class="n">BLUE</span><span class="p">,</span> <span class="n">ORANGE</span><span class="p">,</span> <span class="n">INK2</span> <span class="o">=</span> <span class="s2">"#2a78d6"</span><span class="p">,</span> <span class="s2">"#eb6834"</span><span class="p">,</span> <span class="s2">"#52514e"</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">LocalStore</span><span class="p">()</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"datasets/bio/neuromorpho_bg/raw"</span><span class="p">)</span>
+<span class="n">neurons</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"metadata_striatum.json"</span><span class="p">),</span>
+                         <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cond_of</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"experiment_condition"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+
+
+<span class="n">luebke</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">neurons</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"archive"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Luebke"</span><span class="p">]</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Control"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"Q175 HD model"</span><span class="p">:</span> <span class="p">[]}</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">luebke</span><span class="p">:</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">cond_of</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="s2">"Control"</span><span class="p">:</span>
+        <span class="n">groups</span><span class="p">[</span><span class="s2">"Control"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Q175"</span><span class="p">):</span>
+        <span class="n">groups</span><span class="p">[</span><span class="s2">"Q175 HD model"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+      <span class="s2">"medium spiny neurons (same archive, same method)"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_swc</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"swc"</span><span class="p">,</span> <span class="n">n</span><span class="p">[</span><span class="s2">"archive"</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span>
+                     <span class="n">n</span><span class="p">[</span><span class="s2">"neuron_name"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">".CNG.swc"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">open</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">):</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span> <span class="ow">or</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span>
+                     <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">4</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">6</span><span class="p">])))</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dendritic_length</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Sum of parent-child segment lengths over dendrite points</span>
+<span class="sd">    (SWC types 3 basal / 4 apical), micrometres."""</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">-</span> <span class="n">pos</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">6</span><span class="p">]]))</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="c1"># %%</span>
+<span class="c1"># Three neurons per group (xy projection, micrometres, same scale). Dots</span>
+<span class="c1"># mark the cell body.</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.5</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">"Control"</span><span class="p">,</span> <span class="n">BLUE</span><span class="p">),</span>
+                                      <span class="p">(</span><span class="s2">"Q175 HD model"</span><span class="p">,</span> <span class="n">ORANGE</span><span class="p">)]):</span>
+    <span class="n">drawn</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">[</span><span class="n">label</span><span class="p">]:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">load_swc</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span> <span class="ow">or</span> <span class="n">drawn</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">drawn</span><span class="p">]</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+        <span class="n">soma</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">),</span> <span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="ow">in</span> <span class="n">pos</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+                <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">6</span><span class="p">]]</span>
+                <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">x0</span> <span class="o">-</span> <span class="n">soma</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">soma</span><span class="p">[</span><span class="mi">2</span><span class="p">]],</span>
+                        <span class="p">[</span><span class="n">y0</span> <span class="o">-</span> <span class="n">soma</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">y1</span> <span class="o">-</span> <span class="n">soma</span><span class="p">[</span><span class="mi">3</span><span class="p">]],</span>
+                        <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">INK2</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">220</span><span class="p">,</span> <span class="mi">220</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">220</span><span class="p">,</span> <span class="mi">220</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">drawn</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mi">210</span><span class="p">,</span> <span class="mi">195</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                    <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+        <span class="n">drawn</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Real medium-spiny-neuron reconstructions, striatum "</span>
+             <span class="s2">"(NeuroMorpho, Luebke archive)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>
+             <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">rect</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">))</span>
+
+<span class="c1"># %%</span>
+<span class="c1"># Total dendritic length per neuron, control vs Q175: a purely</span>
+<span class="c1"># descriptive measurement over every reconstruction of both groups</span>
+<span class="c1"># (no hypothesis test here; this page describes the data).</span>
+
+<span class="n">lengths</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+    <span class="n">vals</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">[</span><span class="n">label</span><span class="p">]:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">load_swc</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dendritic_length</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1000.0</span><span class="p">)</span>  <span class="c1"># mm</span>
+    <span class="n">lengths</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span><span class="si">}</span><span class="s2"> reconstructions, median total "</span>
+          <span class="sa">f</span><span class="s2">"dendritic length </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> mm"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">"Control"</span><span class="p">,</span> <span class="n">BLUE</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="s2">"Q175 HD model"</span><span class="p">,</span> <span class="n">ORANGE</span><span class="p">)]):</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">lengths</span><span class="p">[</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.13</span><span class="p">,</span> <span class="mf">0.13</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hlines</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="n">i</span> <span class="o">-</span> <span class="mf">0.22</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mf">0.22</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">INK2</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+              <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="s2">"Control"</span><span class="p">,</span> <span class="s2">"Q175 HD model"</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"total dendritic length (mm)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Per-neuron dendritic length, medians marked"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+             <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details><div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -670,8 +817,8 @@ MoveAtlas record holds the table of conditions only.</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'Control': 41, 'Q175 HD model': 43} medium spiny neurons (same archive, same method)
 </pre></div>
 </div>
-<p>Three real arbors per group (xy projection, micrometres). Same scale
-everywhere; dots mark the soma.</p>
+<p>Three neurons per group (xy projection, micrometres, same scale). Dots
+mark the cell body.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.5</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">"Control"</span><span class="p">,</span> <span class="n">BLUE</span><span class="p">),</span>
                                       <span class="p">(</span><span class="s2">"Q175 HD model"</span><span class="p">,</span> <span class="n">ORANGE</span><span class="p">)]):</span>
@@ -735,13 +882,14 @@ descriptive measurement over every reconstruction of both groups
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Per-neuron dendritic length, medians marked"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
              <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 <img src="../../_images/sphx_glr_plot_hd_neuron_morphology_002.png" srcset="../../_images/sphx_glr_plot_hd_neuron_morphology_002.png" alt="Per-neuron dendritic length, medians marked" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Control: 41 reconstructions, median total dendritic length 2.57 mm
 Q175 HD model: 43 reconstructions, median total dendritic length 2.64 mm
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.833 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.465 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-08-beyond-the-signal-plot-hd-neuron-morphology-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/0605ea62012a6ddc01463bc29babf6a1/plot_hd_neuron_morphology.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_hd_neuron_morphology.ipynb</span></code></a></p>
@@ -772,7 +920,7 @@ Q175 HD model: 43 reconstructions, median total dendritic length 2.64 mm
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">The genetic landscape of movement disorders</p>
+        <p class="prev-next-title">The genes of movement disorders</p>
       </div>
     </a>
     <a class="right-next"

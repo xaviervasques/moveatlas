@@ -2,10 +2,10 @@
 
 .. _sphx_glr_auto_examples_03_data_hygiene:
 
-Data hygiene
-============
+Reading records correctly
+=========================
 
-Masks, channel tables, native rates, stores: consume records correctly.
+Masks, channel tables, sampling rates, and where the files are stored.
 
 
 .. raw:: html
@@ -21,7 +21,7 @@ Masks, channel tables, native rates, stores: consume records correctly.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Where does the data come from? get_data() looks in the local store first, then in the dataset&#x27;s published Zenodo record, which it downloads once, verifies against the record&#x27;s sha256 manifest and caches. This example looks at the local side.">
+    <div class="sphx-glr-thumbcontainer" tooltip="get_data() looks in the local store first, then in the Zenodo record of the dataset. It downloads a file once, checks it against its SHA-256 digest and keeps it. This example looks at the local side.">
 
 .. only:: html
 
@@ -32,13 +32,13 @@ Masks, channel tables, native rates, stores: consume records correctly.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Data management: the record store</div>
+      <div class="sphx-glr-thumbnail-title">Where the data are stored</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The canonical contracts never guess: what a sensor did not capture is masked, not invented. This example is the safety briefing every analysis should follow, on three real records from three families.">
+    <div class="sphx-glr-thumbcontainer" tooltip="What a sensor did not record is marked as missing, never filled in. This example shows how to read these marks on three real records from three kinds of signal.">
 
 .. only:: html
 
@@ -49,7 +49,7 @@ Masks, channel tables, native rates, stores: consume records correctly.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Consuming records correctly: masks, channel tables, native rates</div>
+      <div class="sphx-glr-thumbnail-title">Masks, channel tables and sampling rates</div>
     </div>
 
 

@@ -1,16 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-The genetic landscape of movement disorders
-===========================================
+The genes of movement disorders
+===============================
 
-Five signed-off Genomics England PanelApp panels sit in the bio lane as
-machine-readable TSVs: dystonia/chorea (adult and childhood onset),
-early-onset dystonia, hereditary ataxia, and adult-onset
-neurodegenerative disease. Together they define the review-grade gene
-vocabulary a movement atlas can anchor genetic labels to.
+Five Genomics England PanelApp panels: dystonia and chorea (adult and
+childhood onset), early-onset dystonia, hereditary ataxia, and adult-onset
+neurodegenerative disease.
 
-The panels come from their origin:
-``moveatlas.recipe("panelapp")`` gives the steps.
+The panels come from their original host: ``moveatlas.recipe("panelapp")``
+gives the steps.
 """
 import glob
 import os
@@ -66,9 +64,8 @@ ax.set_title("Five PanelApp panels, by review status", loc="left",
 fig.tight_layout()
 
 # %%
-# How specific is each gene? Count, for every diagnostic-grade (green)
-# gene, how many of the five panels list it: most genes belong to one
-# clinical picture, but a pleiotropic core crosses several.
+# How specific is each gene? For every green gene, count the panels that
+# list it: most genes belong to one panel, a few to several.
 
 green = {n: set(df.loc[df["GEL_Status"] >= 3, "Gene Symbol"])
          for n, df in panels.items()}
@@ -135,3 +132,4 @@ ax.spines[["top", "right"]].set_visible(False)
 ax.set_title("Inheritance models, childhood vs adult dystonia/chorea",
              loc="left", fontsize=10)
 fig.tight_layout()
+plt.show()

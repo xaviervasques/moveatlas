@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Corpus statistics &#8212; MoveAtlas</title>
+<title>Corpus statistics | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -515,12 +515,9 @@
                   
   <section id="corpus-statistics">
 <h1>Corpus statistics<a class="headerlink" href="#corpus-statistics" title="Link to this heading">#</a></h1>
-<p>Everything on this page is computed from the canonical manifests (the
-files <code class="docutils literal notranslate"><span class="pre">datasets/_canonical_*_manifest*.csv</span></code> that every ingestion
-maintains); nothing is estimated or copied from papers. Counting rule:
-one record = one canonical file entry (a trial, a night, a wear-block,
-depending on the family); hours = sum of n_frames / native rate.
-Regenerate with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">site/gen_figures.py</span></code>.</p>
+<p>The numbers of this page are counted from the harmonized records, not copied from
+articles. A record is one recording: a trial, a night or a period of wear, depending on
+the kind of signal. The hours are the number of samples divided by the sampling rate.</p>
 <section id="the-harmonized-corpus-at-a-glance">
 <h2>The harmonized corpus at a glance<a class="headerlink" href="#the-harmonized-corpus-at-a-glance" title="Link to this heading">#</a></h2>
 <table class="table"><thead><tr><th>Family</th><th>Datasets ingested</th><th>Subjects</th><th>Records</th><th>Hours</th></tr></thead><tbody>
@@ -539,10 +536,9 @@ Regenerate with <code class="docutils literal notranslate"><span class="pre">pyt
 <section id="how-to-read-these-numbers">
 <h2>How to read these numbers<a class="headerlink" href="#how-to-read-these-numbers" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>pose</strong> is record-rich but hour-light: mocap and video-derived trials
-are short (seconds to minutes) and there are many of them, across
-27,000+ subjects (large-scale action corpora dominate the subject
-count).</p></li>
+<li><p><strong>pose</strong> has many records and few hours: trials of motion capture or
+video last from seconds to minutes. Most of the subjects come from
+large datasets of everyday actions.</p></li>
 <li><p><strong>imu</strong> dominates the hours: wearable studies record days of free
 living per subject (weeks-long accelerometry in the ageing and
 Parkinson cohorts).</p></li>
@@ -551,24 +547,18 @@ polysomnography, hours-long freezing-of-gait protocols) rather than by
 record counts.</p></li>
 <li><p><strong>force</strong> is trial-shaped (a footstep pair per record), hence many
 records, few hours; <strong>silhouette</strong> is the smallest family today.</p></li>
-<li><p>These figures cover the INGESTED harmonized corpus: 59
-distinct datasets with measured records (a multimodal set counts in
-each family it feeds, so the per-family dataset counts sum higher).
-The full catalogue holds 196: the remainder splits into
-pointer-tier sets used through their original access routes, aux
-tables, and documented barriers; see <a class="reference internal" href="dataset_summary.html"><span class="doc">Datasets</span></a>.</p></li>
+<li><p>These figures cover the 59 harmonized datasets. A dataset
+with several kinds of signal counts in each of them, so the counts per
+family add up to more. The full catalogue holds 196
+datasets; see <a class="reference internal" href="dataset_summary.html"><span class="doc">Datasets</span></a>.</p></li>
 <li><p><strong>What is downloadable</strong>: 139,911 of the 314,417 records
 (50 datasets) are served from the 68
 published MoveAtlas records; 174,506 (9
-datasets, chiefly the large healthy 3D pose bases and the licence-held
-clinical sets) are not redistributed and are
-reproducible from the original host with <code class="docutils literal notranslate"><span class="pre">moveatlas.fetch</span></code> and
-<code class="docutils literal notranslate"><span class="pre">moveatlas.ingest</span></code> where the origin allows.</p></li>
-<li><p>Every number on this page is HUMAN data. The animal lane (11
-catalogued datasets: mouse, rat and macaque models) is deliberately
-absent from every table here: animal entries map to symptom analogs
-in free text on their own cards and never enter the human clinical
-cells, so each matrix stays single-species.</p></li>
+datasets, mostly large collections of healthy 3D motion and clinical sets
+whose licence forbids sharing) are not redistributed; obtain them from
+their original host, see the <a class="reference internal" href="user_guide.html"><span class="doc">User guide</span></a>.</p></li>
+<li><p>Every number on this page is about human data. The 11 animal
+datasets (mouse, rat and macaque models) are not counted here.</p></li>
 </ul>
 </section>
 <section id="what-a-record-looks-like">
@@ -588,25 +578,23 @@ cells, so each matrix stays single-species.</p></li>
 </a>
 <a class="only-dark reference internal image-reference" href="_images/duration_distributions_dark.png"><img alt="Record-duration histograms per family" class="only-dark" src="_images/duration_distributions_dark.png" style="width: 100%;" />
 </a>
-<p>Each family has its own shape and the histograms show it honestly: pose
-records live in the seconds range (trials); IMU is bimodal (short
-protocol trials against multi-hour free-living wear blocks); EMG and EEG
-mix short trials with whole-session and whole-night recordings; force
-records are sub-second footstep pairs.</p>
+<p>Pose records last a few seconds (trials). IMU records are either short
+trials or many hours of daily life. EMG and EEG mix short trials with
+whole sessions and whole nights. Most force records are pairs of
+footsteps of less than a second.</p>
 </section>
 <section id="modalities-by-symptom">
 <h2>Modalities by symptom<a class="headerlink" href="#modalities-by-symptom" title="Link to this heading">#</a></h2>
-<p>Which modality lanes carry data for each target symptom cell of the
-taxonomy (hyperkinetic A1-A8, hypokinetic B1-B5; every code is defined
-on the <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page). A dataset counts in
-every cell and lane it covers, at any level: a cohort recruited for the
+<p>The number of datasets for each clinical sign and each kind of data
+(hyperkinetic A1-A8, hypokinetic B1-B5; the <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page defines
+the codes). A dataset counts in every cell it covers, at any level: a cohort recruited for the
 sign, or one where the sign only follows from the diagnosis or serves as
 context. The parenthesized number is the open-access subset. A count here
 therefore does not mean that the sign itself was recorded: no open dataset
 records akinesia as its primary target, for instance. The
 <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page lists the cells without open data at the primary
 level. Human datasets only; animal models never enter these cells.</p>
-<p class="ma-count-note">Target symptoms: datasets per cell and modality lane; the parenthesized number is the open-access subset (hosted or recipe). Computed from the registry at build time.</p>
+<p class="ma-count-note">Target symptoms: datasets per cell and kind of data; the parenthesized number is the open-access subset (hosted or recipe).</p>
 <div style="overflow-x:auto">
 <table class="table"><thead><tr><th></th>
 <th>Pose & video</th>
@@ -621,7 +609,7 @@ level. Human datasets only; animal models never enter these cells.</p>
 <th>Histology & transcriptomics</th>
 <th>Voice, writing & typing</th>
 <th>Clinical scales</th>
-<th>any lane</th></tr></thead><tbody>
+<th>any kind</th></tr></thead><tbody>
 <tr><td><b>A1 Tremor</b></td><td><b>4</b> <span class="ma-count-note">(3)</span></td><td><b>10</b></td><td><b>3</b></td><td><b>1</b></td><td></td><td><b>1</b></td><td><b>3</b></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td><b>1</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td>21</td></tr>
 <tr><td><b>A2 Myoclonus</b></td><td></td><td><b>1</b></td><td><b>2</b></td><td><b>3</b> <span class="ma-count-note">(2)</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td></tr>
 <tr><td><b>A3 Tics</b></td><td><b>3</b></td><td></td><td></td><td></td><td></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td></td><td>5</td></tr>
@@ -638,9 +626,9 @@ level. Human datasets only; animal models never enter these cells.</p>
 </tbody></table></div></section>
 <section id="modalities-by-healthy-context-and-comorbidity">
 <h2>Modalities by healthy context and comorbidity<a class="headerlink" href="#modalities-by-healthy-context-and-comorbidity" title="Link to this heading">#</a></h2>
-<p>The same crossing for the age-conditioned normal axis (C) and the
-neurological and systemic comorbidity axes (D, E).</p>
-<p class="ma-count-note">Healthy context and comorbidities: datasets per cell and modality lane; the parenthesized number is the open-access subset (hosted or recipe). Computed from the registry at build time.</p>
+<p>The same table for normal movement by age (C) and for the neurological
+and systemic comorbidities (D, E).</p>
+<p class="ma-count-note">Healthy context and comorbidities: datasets per cell and kind of data; the parenthesized number is the open-access subset (hosted or recipe).</p>
 <div style="overflow-x:auto">
 <table class="table"><thead><tr><th></th>
 <th>Pose & video</th>
@@ -652,7 +640,7 @@ neurological and systemic comorbidity axes (D, E).</p>
 <th>LFP / ECoG (invasive)</th>
 <th>MRI & imaging</th>
 <th>Voice, writing & typing</th>
-<th>any lane</th></tr></thead><tbody>
+<th>any kind</th></tr></thead><tbody>
 <tr><td><b>C1 Normal adult movement</b></td><td><b>21</b></td><td><b>18</b> <span class="ma-count-note">(13)</span></td><td><b>7</b></td><td><b>1</b></td><td><b>9</b> <span class="ma-count-note">(8)</span></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td><b>3</b></td><td>47</td></tr>
 <tr><td><b>C2 Infant development</b></td><td><b>7</b> <span class="ma-count-note">(5)</span></td><td></td><td><b>1</b></td><td></td><td><b>1</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td></td><td></td><td>8</td></tr>
 <tr><td><b>C3 Aging</b></td><td><b>1</b></td><td><b>9</b> <span class="ma-count-note">(8)</span></td><td></td><td></td><td><b>2</b></td><td><b>1</b> <span class="ma-count-note">(0)</span></td><td></td><td><b>2</b> <span class="ma-count-note">(1)</span></td><td></td><td>14</td></tr>
@@ -673,9 +661,8 @@ neurological and systemic comorbidity axes (D, E).</p>
 </tbody></table></div></section>
 <section id="subjects-with-several-modalities">
 <h2>Subjects with several modalities<a class="headerlink" href="#subjects-with-several-modalities" title="Link to this heading">#</a></h2>
-<p>Datasets whose HARMONIZED records pair two or more families on the
-same subjects (matched by subject namespace inside each dataset).
-These are the subjects a multimodal model can actually align today.</p>
+<p>Datasets whose harmonized records hold two or more kinds of signal for
+the same subjects.</p>
 <table class="table"><thead><tr><th>Dataset</th><th>Families</th><th>Subjects per family</th><th>Subjects with 2+ modalities</th></tr></thead><tbody>
 <tr><td><b>physionet_multimodal_gait</b></td><td>eeg + emg + force + imu</td><td>eeg 59, emg 58, force 59, imu 57</td><td><b>56</b></td></tr>
 <tr><td><b>stroke_gait_vancriekinge</b></td><td>emg + force + pose</td><td>emg 163, force 185, pose 188</td><td><b>160</b></td></tr>
@@ -689,16 +676,14 @@ These are the subjects a multimodal model can actually align today.</p>
 </tbody></table></section>
 <section id="interventions-and-state-labels">
 <h2>Interventions and state labels<a class="headerlink" href="#interventions-and-state-labels" title="Link to this heading">#</a></h2>
-<p>Datasets carrying an intervention axis (a drug, deep brain
-stimulation, or a treatment trial) with machine-usable state labels:
-the raw material for “what does a molecule or a stimulator do to the
-movement” questions. Curated in <code class="docutils literal notranslate"><span class="pre">docs/interventions.csv</span></code> with the
-evidence for each claim.</p>
+<p>Datasets that compare states: with and without a drug, with and without
+deep brain stimulation, or the arms of a treatment trial. The evidence
+for each is in <code class="docutils literal notranslate"><span class="pre">docs/interventions.csv</span></code>.</p>
 <table class="table"><thead><tr><th>Dataset</th><th>Intervention</th><th>State labels available</th><th>Evidence</th></tr></thead><tbody>
 <tr><td><b>li_taati</b></td><td>levodopa (chronic PD treatment; dyskinesias are the outcome)</td><td>UDysRS dyskinesia scores per clip; communication/drinking/leg_agility tasks</td><td class="ma-count-note">data card and source paper (Li & Taati); scores ride as eval-only labels [2026-08 ingestion]</td></tr>
 <tr><td><b>cdystonia</b></td><td>botulinum toxin B randomized trial (placebo / 5000U / 10000U)</td><td>TWSTRS total score at weeks 0-2-4-8-12-16 per patient</td><td class="ma-count-note">status 2026-08-28: 631 rows / 109 patients / 9 sites / three arms (hbiostat table) [2026-08-28 read with pyreadr]</td></tr>
 <tr><td><b>pd_biostamprc21</b></td><td>levodopa</td><td>medication ON/OFF windows and MDS-UPDRS-III assessment windows per subject (eval-only)</td><td class="ma-count-note">status 2026-08-26: UPDRS windows and medication ON/OFF kept per subject under processed/annotations/ [2026-08-26 ingestion]</td></tr>
-<tr><td><b>pd_meg_stn_lfp_ds004998</b></td><td>levodopa</td><td>med ON vs med OFF recording sessions (MEG + STN-LFP)</td><td class="ma-count-note">dataset title and OpenNeuro ds004998 description; raw on disk (161.8 GB); invasive lane awaits its contract [2026-08-24 download]</td></tr>
+<tr><td><b>pd_meg_stn_lfp_ds004998</b></td><td>levodopa</td><td>med ON vs med OFF recording sessions (MEG + STN-LFP)</td><td class="ma-count-note">dataset title and OpenNeuro ds004998 description; raw on disk (161.8 GB); not harmonized [2026-08-24 download]</td></tr>
 <tr><td><b>kaggle_fog</b></td><td>levodopa</td><td>Medication on/off per recording in defog_metadata.csv and tdcsfog_metadata.csv</td><td class="ma-count-note">column verified inside the raw competition zip [2026-09-01 verified in zip]</td></tr>
 <tr><td><b>tremordb</b></td><td>deep brain stimulation</td><td>tremor VELOCITY (laser Doppler) under DBS on/off and washout timepoints per target (GPi/Vim/STN)</td><td class="ma-count-note">RESOLVED 2026-09-01: ingested AS AUX by design (processed/tremordb_velocity.pkl; velocity sits outside the acc/gyro IMU contract so no canonical manifest rows are expected) [2026-08-22 aux ingestion; clarified 2026-09-01]</td></tr>
 <tr><td><b>oxford_dystonia_lfp</b></td><td>DBS-implanted cohort (STN/thalamic electrodes; recordings)</td><td>per-hemisphere LFP + EEG + neck EMG + ACC; stimulation-state structure to be established at ingestion</td><td class="ma-count-note">card + MRC deposit structure (P1..P7 zips on disk) [2026-08-25 download]</td></tr>
@@ -714,22 +699,17 @@ evidence for each claim.</p>
 </a>
 <a class="only-dark reference internal image-reference" href="_images/taxonomy_coverage_dark.png"><img alt="Datasets per taxonomy cell" class="only-dark" src="_images/taxonomy_coverage_dark.png" style="width: 100%;" />
 </a>
-<p>The rich cells (pose/video and wearable IMU among modalities,
-bradykinesia and normal adult movement among the clinical axes) and the
-sparse ones (tics, stereotypies, athetosis) are both visible at a
-glance. In the harmonized corpus, myoclonus, tics and ballismus are
+<p>Bradykinesia and normal adult movement have the most datasets; tics,
+stereotypies and athetosis have the fewest. In the harmonized corpus, myoclonus, tics and ballismus are
 represented only by the CODY cohorts (Zenodo, CC BY 4.0).</p>
 </section>
 <section id="signal-usability-validity-masks">
 <h2>Signal usability (validity masks)<a class="headerlink" href="#signal-usability-validity-masks" title="Link to this heading">#</a></h2>
-<p>How much of each record is USABLE signal, measured through each
-family’s own validity information: per-frame/per-joint validity masks
-(pose), detection masks (silhouette), sample-validity and channel
-masks (IMU), sensor masks (force), declared-bad channels and finite
-fractions (EEG), finite fractions (EMG, a family without masks by
-design). Datasets larger than the sampling cap are measured on a
-fixed-seed sample and say so in the Sampled column; regenerate
-exhaustively with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">mask_statistics.py</span> <span class="pre">--cap</span> <span class="pre">0</span></code>.</p>
+<p>The share of each record that is usable signal, from the masks stored
+with the data: valid joints in each frame (pose), detected frames
+(silhouette), valid samples and channels (IMU), sensors present (force),
+channels not declared bad (EEG), and values present (EMG). The largest
+datasets are measured on a random sample, as the Sampled column says.</p>
 <div style="overflow-x:auto">
 <table class="table"><thead><tr><th>Family</th><th>Dataset</th><th>Records seen</th><th>Measured</th><th>Sampled</th><th>Usable mean</th><th>median</th><th>p10</th><th>fully usable</th></tr></thead><tbody>
 <tr><td><span class="ma-fam ma-eeg">eeg</span></td><td><b>cap_sleep</b></td><td>35</td><td>35</td><td>no</td><td><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr>
@@ -849,11 +829,10 @@ exhaustively with <code class="docutils literal notranslate"><span class="pre">p
 </tbody></table></section>
 <section id="age-and-sex-per-harmonized-dataset">
 <h2>Age and sex per harmonized dataset<a class="headerlink" href="#age-and-sex-per-harmonized-dataset" title="Link to this heading">#</a></h2>
-<p>What each source states about its participants, quoted from the source
-publication or the repository’s own record (the reading date and the URL
-are kept with every quote); “not reported by source” is the source’s gap,
-never filled in. A per-subject age and sex pyramid is possible only for
-the datasets that ship a per-subject table, which the last column names.</p>
+<p>What each source says about its participants, taken from the publication
+or the page of the dataset. &quot;Not reported by source&quot; means that the source
+does not say. The last column names the table of age and sex by subject,
+when the dataset has one.</p>
 <table class="table datatable"><thead><tr><th>Dataset</th><th>Subject identifiers</th><th>Age</th><th>Sex</th><th>Read from</th><th>Per-subject table</th></tr></thead><tbody>
 <tr><td><code>amass</code></td><td>503</td><td><span class="ma-count-note">not reported by source</span></td><td><span class="ma-count-note">not reported by source</span></td><td><a href="https://arxiv.org/abs/1904.03278">source publication or record</a></td><td></td></tr>
 <tr><td><code>cap_sleep</code></td><td>35</td><td><span class="ma-count-note">not reported by source</span></td><td><span class="ma-count-note">not reported by source</span></td><td><a href="https://physionet.org/content/capslpdb/1.0.0/">source publication or record</a></td><td></td></tr>

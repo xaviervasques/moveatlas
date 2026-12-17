@@ -1,0 +1,7 @@
+106 records, 22 subjects
+   subject_ns   task  n_frames   fps
+0  fog_star:1  s1_t1      2690  60.0
+1  fog_star:1  s1_t2      1919  60.0
+2  fog_star:1  s1_t4      4886  60.0
+3  fog_star:1  s1_t7      9563  60.0
+4  fog_star:1  s2_t1      2431  60.0

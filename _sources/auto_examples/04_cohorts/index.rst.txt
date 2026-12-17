@@ -5,7 +5,7 @@
 Cohorts and subjects
 ====================
 
-Patients vs controls, single-subject deep dives, Table-1 numbers.
+Patients against controls, and one patient in detail.
 
 
 .. raw:: html
@@ -21,7 +21,7 @@ Patients vs controls, single-subject deep dives, Table-1 numbers.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Most clinical questions start with &quot;who is in the data&quot;. The Van Criekinge stroke-gait dataset carries an eval-only cohort label on every record (1 = stroke, 0 = able-bodied); this example builds the cohort table a paper&#x27;s Table 1 starts from, and two honest descriptive views.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The stroke-gait dataset of Van Criekinge labels every record (1 = stroke, 0 = able-bodied). This example builds the table of the two groups, as in the first table of an article, and two descriptive figures.">
 
 .. only:: html
 
@@ -38,7 +38,7 @@ Patients vs controls, single-subject deep dives, Table-1 numbers.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The complement of cohort statistics is the single-subject view every clinician starts from. One stroke survivor from the Van Criekinge dataset: all their walking trials, their knee trajectories, and the left-right asymmetry that hemiparesis produces.">
+    <div class="sphx-glr-thumbcontainer" tooltip="One stroke survivor from the Van Criekinge dataset: all the walking trials of this person, the trajectories of the knees, and the left-right asymmetry that hemiparesis produces.">
 
 .. only:: html
 
@@ -49,7 +49,7 @@ Patients vs controls, single-subject deep dives, Table-1 numbers.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">One patient, in depth: trials, trajectories, asymmetry</div>
+      <div class="sphx-glr-thumbnail-title">One patient in detail: trials, trajectories, asymmetry</div>
     </div>
 
 

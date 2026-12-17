@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Datasets &#8212; MoveAtlas</title>
+<title>Datasets | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -515,24 +515,18 @@
                   
   <section id="datasets">
 <h1>Datasets<a class="headerlink" href="#datasets" title="Link to this heading">#</a></h1>
-<p>196 movement datasets are catalogued across twelve human
-modality lanes and one animal lane: 185 human, 11 animal
-(counts read from the registry at build time). The cell codes in the
-tables are defined on the <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page.
-Every dataset keeps ONE identity (one name, one card, one download)
-however many modality streams it carries; multimodal sets appear in
-each family table they contribute to. Animal entries (mouse, rat and
-macaque models of movement disorders) carry species and model
-metadata and map to symptom analogs in free text; they never mix
-into the human clinical taxonomy cells.</p>
+<p>The catalogue holds 196 datasets: 185 human and 11
+animal (mouse, rat and macaque models of movement disorders). The codes in
+the tables are defined on the <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page. A dataset with several
+kinds of signal has one name and one page, and appears in the table of each
+kind.</p>
 <section id="access-cases">
 <h2>Access cases<a class="headerlink" href="#access-cases" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>hosted</strong>: served from MoveAtlas’s own verified Zenodo records; one
-call downloads.</p></li>
-<li><p><strong>recipe</strong>: fetched from the original host by the documented recipe.</p></li>
-<li><p><strong>barrier</strong>: a documented access barrier; the package raises the
-documented route instead of a download.</p></li>
+<li><p><strong>hosted</strong>: one call downloads it from the Zenodo records of MoveAtlas.</p></li>
+<li><p><strong>recipe</strong>: you obtain it from its original host, with the steps given.</p></li>
+<li><p><strong>barrier</strong>: it needs an application, an agreement or a registration;
+its page gives the route.</p></li>
 </ul>
 </section>
 <section id="master-table">
@@ -1042,10 +1036,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="submit-a-new-dataset">
 <h2>Submit a new dataset<a class="headerlink" href="#submit-a-new-dataset" title="Link to this heading">#</a></h2>
-<p>See <a class="reference internal" href="submit_dataset.html"><span class="doc">Submit a new dataset</span></a> for the full flow. In one line: signal your
-dataset with an issue on the repository, host it openly (Zenodo / Hugging
-Face / Kaggle) if you own it, write the adapter, and pass the two
-MoveAtlas gates (license triage and the privacy gate) before merge.</p>
+<p>You know a dataset that is missing? One line in an issue is enough; see
+<a class="reference internal" href="submit_dataset.html"><span class="doc">Submit a new dataset</span></a>.</p>
 </section>
 </section>
 

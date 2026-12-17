@@ -1,9 +1,6 @@
 Citation
 ========
 
-Three rules. The reference of the MoveAtlas data descriptor will be added
-to this page when it is published.
-
 1. **Always cite the source dataset papers** of every dataset you use.
    Every data card carries its publications with ready BibTeX (use the
    copy button on any code block).
@@ -27,7 +24,20 @@ to this page when it is published.
      doi       = {10.5281/zenodo.25151547},
    }
 
-3. **Cite the MoveAtlas software** by name, version and repository:
+3. **Cite the article** that describes MoveAtlas. It is not published yet; this entry
+   will be replaced by the final reference:
+
+.. code-block:: bibtex
+
+   @unpublished{moveatlas_article,
+     author = {Vasques, Xavier and Oullier, Olivier and Cif, Laura},
+     title  = {A phenotype-indexed catalogue and harmonized corpus of normal
+               and disordered movement recordings},
+     year   = {2026},
+     note   = {Manuscript in preparation},
+   }
+
+4. **Cite the MoveAtlas software** when you use the Python package:
 
 .. code-block:: bibtex
 
@@ -42,6 +52,10 @@ to this page when it is published.
 APA style:
 
 .. code-block:: text
+
+   Vasques, X., Oullier, O., & Cif, L. (2026). A phenotype-indexed catalogue
+   and harmonized corpus of normal and disordered movement recordings
+   [Manuscript in preparation].
 
    Vasques, X. (2026). MoveAtlas harmonized corpus, release 2
    (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25151547

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Data management: the record store &#8212; MoveAtlas</title>
+<title>Where the data are stored | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -56,8 +56,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Consuming records correctly: masks, channel tables, native rates" href="plot_masks_and_contracts.html" />
-    <link rel="prev" title="Data hygiene" href="index.html" />
+    <link rel="next" title="Masks, channel tables and sampling rates" href="plot_masks_and_contracts.html" />
+    <link rel="prev" title="Reading records correctly" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -476,8 +476,8 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../01_catalogue/index.html">The catalogue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data for one pathology: a Parkinson tour</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue: families, pathologies, healthy cohorts, access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data on one disease: Parkinson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../02_first_look/index.html">First look at the data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -485,47 +485,47 @@
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_eeg_channels.html">EEG during movement protocols</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record is a DataFrame away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record as a pandas table</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Data hygiene</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Data management: the record store</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_masks_and_contracts.html">Consuming records correctly: masks, channel tables, native rates</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Reading records correctly</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Where the data are stored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_masks_and_contracts.html">Masks, channel tables and sampling rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_cohorts/index.html">Cohorts and subjects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_patients_vs_controls.html">Patients and controls: cohorts, balance, and descriptive statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient, in depth: trials, trajectories, asymmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient in detail: trials, trajectories, asymmetry</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Cross-patient classification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Patient-level splits: the house rule</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete cross-patient study: windows, pipelines, scores, statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">See your splits before you trust them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">A second disease, the same recipe: Parkinson from ground-reaction forces</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Machine learning with splits by subject</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Splits by subject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete study: windows, models, scores, statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">Draw the splits and count the leaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">Parkinson from ground-reaction forces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../06_signal_analysis/index.html">Signal analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Time-frequency views: a walking EEG spectrogram</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Muscle-by-task activity maps from a multimodal dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Amplitude distributions and when to log them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Joint angles from canonical skeletons: the knee, stroke vs able-bodied</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability: the classic Parkinson marker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Spectrogram of the EEG at rest and during walking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Which muscle works in which task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Distribution of the EMG amplitude</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Knee angle after a stroke and in able-bodied adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Small studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">A clinical scale: botulinum toxin in cervical dystonia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">Human Phenotype Ontology terms and clinical codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Step frequency in young and older adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">Dystonia in the CODY cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Walking cadence in four groups</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond the signal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">Inside the loop: ECoG and STN-LFP during a grip-force task</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes live in the brain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genetic landscape of movement disorders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">The diseased striatum in single neurons: Q175 Huntington model vs control</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond movement signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">ECoG and deep-brain LFP during a grip-force task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes are expressed in the brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genes of movement disorders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">Neurons of the striatum in a mouse model of Huntington's disease</a></li>
 </ul>
 </details></li>
 </ul>
@@ -572,9 +572,9 @@
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Data hygiene</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reading records correctly</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Data management: the record store</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Where the data are stored</span></li>
   </ul>
 </nav>
 </div>
@@ -596,19 +596,56 @@
 <p><a class="reference internal" href="#sphx-glr-download-auto-examples-03-data-hygiene-plot-data-management-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="data-management-the-record-store">
-<span id="sphx-glr-auto-examples-03-data-hygiene-plot-data-management-py"></span><h1>Data management: the record store<a class="headerlink" href="#data-management-the-record-store" title="Link to this heading">#</a></h1>
-<p>Where does the data come from? <code class="docutils literal notranslate"><span class="pre">get_data()</span></code> looks in the local store
-first, then in the dataset’s published Zenodo record, which it downloads
-once, verifies against the record’s sha256 manifest and caches. This
-example looks at the local side.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<section class="sphx-glr-example-title" id="where-the-data-are-stored">
+<span id="sphx-glr-auto-examples-03-data-hygiene-plot-data-management-py"></span><h1>Where the data are stored<a class="headerlink" href="#where-the-data-are-stored" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">get_data()</span></code> looks in the local store first, then in the Zenodo record of
+the dataset. It downloads a file once, checks it against its SHA-256 digest
+and keeps it. This example looks at the local side.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-light sd-bg-text-light">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">The complete script, to copy in one go</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Save it as <code class="docutils literal notranslate"><span class="pre">plot_data_management.py</span></code> and run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">plot_data_management.py</span></code>. The blocks below are the same
+code step by step: run them in order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""</span>
+<span class="sd">Where the data are stored</span>
+<span class="sd">=========================</span>
+
+<span class="sd">``get_data()`` looks in the local store first, then in the Zenodo record of</span>
+<span class="sd">the dataset. It downloads a file once, checks it against its SHA-256 digest</span>
+<span class="sd">and keeps it. This example looks at the local side.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalStore</span>
 
 <span class="n">store</span> <span class="o">=</span> <span class="n">LocalStore</span><span class="p">()</span>
-<span class="c1"># the root is a local path on whichever machine ran the build; print</span>
-<span class="c1"># only that it resolved, never the path itself</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"store root resolved:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">root</span><span class="p">))</span>
+
+<span class="c1"># %%</span>
+<span class="c1"># ``MOVEATLAS_REPO`` overrides the root when the package is installed</span>
+<span class="c1"># outside the repository:</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"override via MOVEATLAS_REPO:"</span><span class="p">,</span>
+      <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"MOVEATLAS_REPO"</span><span class="p">,</span> <span class="s2">"(not set, auto-detected)"</span><span class="p">))</span>
+
+<span class="c1"># %%</span>
+<span class="c1"># A record that is not there raises an error that says what to run; the</span>
+<span class="c1"># result is never silently empty.</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"datasets/pose/nonexistent/processed/canonical.npz"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="c1"># the message names the local root, so show only its first sentence</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"FileNotFoundError:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" (root"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</details><div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalStore</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">LocalStore</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"store root resolved:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">root</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -624,9 +661,8 @@ outside the repository:</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>override via MOVEATLAS_REPO: (not set, auto-detected)
 </pre></div>
 </div>
-<p>The store hands out verified paths and can check a sha256 manifest;
-a missing record is a clear error naming the ingestion recipe to run,
-never a silent empty result.</p>
+<p>A record that is not there raises an error that says what to run; the
+result is never silently empty.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="n">store</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"datasets/pose/nonexistent/processed/canonical.npz"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
@@ -637,7 +673,7 @@ never a silent empty result.</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>FileNotFoundError: record not in the local store: datasets/pose/nonexistent/processed/canonical.npz
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.001 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.003 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-03-data-hygiene-plot-data-management-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/b0587726afba3a5bd0f61dbd7d18f6a5/plot_data_management.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_data_management.ipynb</span></code></a></p>
@@ -668,7 +704,7 @@ never a silent empty result.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Data hygiene</p>
+        <p class="prev-next-title">Reading records correctly</p>
       </div>
     </a>
     <a class="right-next"
@@ -676,7 +712,7 @@ never a silent empty result.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Consuming records correctly: masks, channel tables, native rates</p>
+        <p class="prev-next-title">Masks, channel tables and sampling rates</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>User guide &#8212; MoveAtlas</title>
+<title>User guide | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -532,131 +532,438 @@
                   
   <section id="user-guide">
 <h1>User guide<a class="headerlink" href="#user-guide" title="Link to this heading">#</a></h1>
-<p>This guide follows a researcher from an empty machine to an evaluation:
-one complete walk per access case, executed as written on 2026-09-15 from
-a fresh virtual environment with an empty store, then the record format,
-the subject-level splits and the evaluation paradigms.</p>
-<section id="walk-1-a-hosted-dataset">
-<h2>Walk 1: a hosted dataset<a class="headerlink" href="#walk-1-a-hosted-dataset" title="Link to this heading">#</a></h2>
-<p>Hosted means the licence allows redistribution and MoveAtlas serves a
-published record, one per dataset, on Zenodo. Nothing to fetch, nothing
-to configure.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+<p>This guide goes from an empty machine to a first evaluation. Every block is followed
+by what it prints or draws: the outputs on this page were produced by running the code
+shown. Within a section the blocks follow each other, so run them in order, in the same
+notebook or in the same file.</p>
+<section id="prepare-your-environment">
+<h2>Prepare your environment<a class="headerlink" href="#prepare-your-environment" title="Link to this heading">#</a></h2>
+<p>Work in a separate environment, so that MoveAtlas does not change the packages of your
+other projects. With conda or miniforge (the last line is for the figures and the models):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>moveatlas<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+conda<span class="w"> </span>activate<span class="w"> </span>moveatlas
+pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/xaviervasques/moveatlas.git
+pip<span class="w"> </span>install<span class="w"> </span>matplotlib<span class="w"> </span>scikit-learn<span class="w"> </span>scipy
+</pre></div>
+</div>
+<p><a class="reference internal" href="getting_started.html"><span class="doc">Getting started</span></a> gives the same with <code class="docutils literal notranslate"><span class="pre">venv</span></code> and explains how to check the
+installation.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>In a notebook, the value of the last line of a cell is shown. In a file run with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">my_script.py</span></code> nothing is shown unless you ask: use <code class="docutils literal notranslate"><span class="pre">print(...)</span></code> for a
+table and <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> for a figure, as the blocks below do.</p>
+</div>
+</section>
+<section id="find-a-dataset">
+<h2>Find a dataset<a class="headerlink" href="#find-a-dataset" title="Link to this heading">#</a></h2>
+<p>The catalogue is a list of entries that pandas turns into a table. Here is how many
+datasets each family holds, for each access case:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+
+<span class="n">catalogue</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">())</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="n">catalogue</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"family"</span><span class="p">,</span> <span class="s2">"access_case"</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>access_case  barrier  hosted  recipe
+family                              
+animal             0       1      10
+auxdata            6       6      10
+bio                4       3      15
+eeg                5       8      10
+emg                0       2       3
+imu               16      22      22
+ontology           0       1       0
+pose               6      24      16
+socle              0       1       3
+video              1       0       1
+</pre></div>
+</div>
+</div>
+<p>Each dataset carries the codes of the clinical signs it covers; the <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a>
+page defines them. To list the wearable-sensor datasets on tremor that load in one
+call:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tremor is cell A1; keep the inertial datasets that load in one call</span>
+<span class="n">tremor</span> <span class="o">=</span> <span class="n">catalogue</span><span class="p">[</span><span class="n">catalogue</span><span class="p">[</span><span class="s2">"moveatlas_cells"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"A1"</span><span class="p">)</span>
+                   <span class="o">&amp;</span> <span class="p">(</span><span class="n">catalogue</span><span class="p">[</span><span class="s2">"family"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"imu"</span><span class="p">)</span>
+                   <span class="o">&amp;</span> <span class="p">(</span><span class="n">catalogue</span><span class="p">[</span><span class="s2">"access_case"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"hosted"</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tremor</span><span class="p">[[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"n_subjects"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id2" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>                      id         n_subjects
+          alameda_tremor                 11
+imu_inthewild_iprognosis                 45
+                 monipar                 28
+                    pads                469
+                tremordb 15 (97 recordings)
+    drummer_tremor_model                 18
+</pre></div>
+</div>
+</div>
+<p>The <a class="reference internal" href="dataset_summary.html"><span class="doc">Datasets</span></a> page offers the same search in your browser, without any
+installation.</p>
+</section>
+<section id="load-a-hosted-dataset">
+<h2>Load a hosted dataset<a class="headerlink" href="#load-a-hosted-dataset" title="Link to this heading">#</a></h2>
+<p><em>Hosted</em> means that the licence allows sharing, and that MoveAtlas serves the dataset
+from its own Zenodo record. One call downloads it, checks every file against its SHA-256
+digest and keeps it in a local cache. <code class="docutils literal notranslate"><span class="pre">modys_video</span></code> weighs 2.8 MB:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
 
 <span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"modys_video"</span><span class="p">)</span>
 <span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
-<span class="c1"># 94 records; meta (94, 6); 2.8 MB downloaded in 3 s, then cached</span>
-</pre></div>
-</div>
-<p>Behind <code class="docutils literal notranslate"><span class="pre">get_data()</span></code>: the package looks the dataset up in its records
-table (<code class="docutils literal notranslate"><span class="pre">moveatlas/data/zenodo_records.json</span></code>, shipped with the package),
-downloads the record’s <code class="docutils literal notranslate"><span class="pre">files.csv</span></code> manifest, then every file it needs,
-resuming an interrupted transfer and verifying each file’s sha256
-against the manifest before opening it. A record that fails
-verification is refused, not repaired.</p>
-<p><code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">info</span> <span class="pre">modys_video</span></code> prints the record’s DOI; cite the source
-paper named on the data card, and the record when you redistribute
-derived work.</p>
-<section id="records-that-hold-tables-not-records">
-<h3>Records that hold tables, not records<a class="headerlink" href="#records-that-hold-tables-not-records" title="Link to this heading">#</a></h3>
-<p>Nineteen of the 68 published records hold no canonical
-container. Seventeen carry what their dataset is: a clinical table, a
-feature CSV, an archive, an ontology; two (<code class="docutils literal notranslate"><span class="pre">cody_1</span></code> and <code class="docutils literal notranslate"><span class="pre">cody_2</span></code>) hold
-a manifest and point to the CODY deposit. There is no canonical record to return, and <code class="docutils literal notranslate"><span class="pre">get_data()</span></code> says so and
-lists the files. Every dataset exposes its files:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"alameda_tremor"</span><span class="p">)</span>
-<span class="n">ds</span><span class="o">.</span><span class="n">files</span><span class="p">()</span>                                   <span class="c1"># ['datasets/imu/alameda_tremor/raw/ALAMEDA_PD_tremor_dataset.csv']</span>
-<span class="n">p</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"ALAMEDA_PD_tremor_dataset.csv"</span><span class="p">)</span>  <span class="c1"># downloaded from the record, sha256-verified</span>
-<span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>                               <span class="c1"># (rows, columns) of the source's features</span>
-</pre></div>
-</div>
-<p>The same on the command line: <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">files</span> <span class="pre">&lt;id&gt;</span></code> and
-<code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">get</span> <span class="pre">&lt;id&gt;</span> <span class="pre">&lt;name&gt;</span></code>. Read a table with pandas, an archive with
-<code class="docutils literal notranslate"><span class="pre">zipfile</span></code>, an <code class="docutils literal notranslate"><span class="pre">.npz</span></code> container with <code class="docutils literal notranslate"><span class="pre">moveatlas.records.load()</span></code>.</p>
-</section>
-</section>
-<section id="walk-2-a-recipe-dataset">
-<h2>Walk 2: a recipe dataset<a class="headerlink" href="#walk-2-a-recipe-dataset" title="Link to this heading">#</a></h2>
-<p>Recipe means the origin host serves the raw data and MoveAtlas
-harmonizes it on your machine with the same code that built the corpus.
-Two calls before <code class="docutils literal notranslate"><span class="pre">get_data()</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
 
-<span class="n">moveatlas</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span>      <span class="c1"># Zenodo 17838806: 120 MB, verified, 39 s</span>
-<span class="n">moveatlas</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span>     <span class="c1"># 106 canonical IMU records, 2 s</span>
-<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">),</span> <span class="s2">"records"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="p">[[</span><span class="s2">"subject_ns"</span><span class="p">,</span> <span class="s2">"modality"</span><span class="p">,</span> <span class="s2">"n_frames"</span><span class="p">,</span> <span class="s2">"fps"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">fetch()</span></code> downloads into <code class="docutils literal notranslate"><span class="pre">&lt;store&gt;/datasets/imu/fog_star/raw/</span></code> and
-journals every file’s sha256 in <code class="docutils literal notranslate"><span class="pre">downloads.sha256</span></code> beside it; run it
-again and complete files are skipped. <code class="docutils literal notranslate"><span class="pre">ingest()</span></code> reads <code class="docutils literal notranslate"><span class="pre">raw/</span></code> and
-writes <code class="docutils literal notranslate"><span class="pre">processed/canonical_imu.npz</span></code>; the records it produced on
-2026-09-15 were byte-identical to the corpus’s own.</p>
-<p><code class="docutils literal notranslate"><span class="pre">fog_star</span></code> is also hosted, which makes it the right dataset to check
-the harmonization with: rebuild it from the origin and compare with the
-record. The same two calls serve datasets that are not hosted:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">moveatlas</span><span class="o">.</span><span class="n">recipe</span><span class="p">(</span><span class="s2">"ninapro"</span><span class="p">)</span>      <span class="c1"># what this recipe needs, before running it</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id3" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>94 records
+  subject_ns modality  n_frames   fps
+0  modys:001     pose       501  None
+1  modys:002     pose       501  None
+2  modys:003     pose       501  None
+3  modys:004     pose       501  None
+4  modys:005     pose       501  None
 </pre></div>
 </div>
-<p>Every recipe answers one of three ways, and <code class="docutils literal notranslate"><span class="pre">moveatlas.recipe(id)</span></code> says
-which before you start:</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">records</span></code> is a list with one record per recording. <code class="docutils literal notranslate"><span class="pre">meta</span></code> is a pandas table with one
+row per record. Two things to know about this dataset, both written on its
+<a class="reference internal" href="datasets/modys_video.html"><span class="doc">page</span></a>: its source gives no frame rate, so <code class="docutils literal notranslate"><span class="pre">fps</span></code> is empty,
+and it numbers the videos, not the people, so these 94 identifiers are videos of 34
+children and young adults.</p>
+<section id="look-inside-a-record">
+<h3>Look inside a record<a class="headerlink" href="#look-inside-a-record" title="Link to this heading">#</a></h3>
+<p>A record is a Python dictionary: the signal, the masks that say which values are valid,
+and what is known of the recording.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">record</span> <span class="o">=</span> <span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">12s</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"shape"</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id4" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>coords       (501, 15, 3)
+coord_mask   (3,)
+joint_mask   (15,)
+valid_mask   (501, 15)
+dim          2
+fps          None
+modality     2d_pixel
+source       modys
+subject_ns   modys:001
+take         001_19DLC_resnet101_ESMAC_19Apr16shuffle1_200000filtered
+n_frames     501
+scale        82.8752040565738
+</pre></div>
+</div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">coords</span></code> holds 501 frames of 15 joints.</p>
+</section>
+<section id="as-a-table">
+<h3>As a table<a class="headerlink" href="#as-a-table" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">moveatlas.to_frame</span></code> turns any record into a pandas table, with one row per sample. A
+value that the source does not provide is <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, never zero:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">5</span><span class="p">,</span> <span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id5" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>(501, 30)
+joint pelvis        neck        head    
+axis       x    y      x      y    x   y
+frame                                   
+0        0.0 -0.0  0.386  0.906  NaN NaN
+1        0.0 -0.0  0.379  0.899  NaN NaN
+2        0.0 -0.0  0.374  0.897  NaN NaN
+3        0.0 -0.0  0.371  0.904  NaN NaN
+4        0.0 -0.0  0.369  0.909  NaN NaN
+</pre></div>
+</div>
+</div>
+</section>
+<section id="as-a-figure">
+<h3>As a figure<a class="headerlink" href="#as-a-figure" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">)):</span>
+    <span class="n">moveatlas</span><span class="o">.</span><span class="n">viz</span><span class="o">.</span><span class="n">plot_skeleton</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="n">frame</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"frame </span><span class="si">{</span><span class="n">frame</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="Four frames of the first record drawn as skeletons" class="only-light" src="_images/hosted_4_plot.png" />
+<img alt="Four frames of the first record drawn as skeletons" class="only-dark" src="_images/hosted_4_plot_dark.png" />
+<p>To load a few subjects only: <code class="docutils literal notranslate"><span class="pre">ds.get_data(subjects=[&quot;modys:001&quot;,</span> <span class="pre">&quot;modys:002&quot;])</span></code>. Some
+large datasets are stored on Zenodo as one archive, which is then downloaded whole the
+first time; the Zenodo record linked on the page of the dataset gives its size. When it holds several kinds of
+signal, choose one: <code class="docutils literal notranslate"><span class="pre">get_data(modality=&quot;emg&quot;)</span></code>.</p>
+</section>
+</section>
+<section id="datasets-made-of-tables">
+<h2>Datasets made of tables<a class="headerlink" href="#datasets-made-of-tables" title="Link to this heading">#</a></h2>
+<p>Some hosted datasets are a clinical table, a file of features or an archive, not
+recordings. Every dataset can list its files and give you the path of each, downloaded
+and verified:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+
+<span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"alameda_tremor"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">files</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".csv"</span><span class="p">)])</span>
+
+<span class="n">features</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"ALAMEDA_PD_tremor_dataset.csv"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id6" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>['datasets/imu/alameda_tremor/raw/ALAMEDA_PD_tremor_dataset.csv']
+(4151, 99)
+   subject_id  Magnitude_mean  Magnitude_std_dev  Magnitude_var
+0          11          0.0268             0.0306         0.0009
+1          11          0.0135             0.0130         0.0002
+2          11          0.0072             0.0049         0.0000
+3          11          0.0068             0.0052         0.0000
+4          11          0.0080             0.0068         0.0000
+</pre></div>
+</div>
+</div>
+<p>On the command line: <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">files</span> <span class="pre">alameda_tremor</span></code>, then
+<code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">get</span> <span class="pre">alameda_tremor</span> <span class="pre">ALAMEDA_PD_tremor_dataset.csv</span></code>.</p>
+</section>
+<section id="rebuild-a-dataset-from-its-source">
+<h2>Rebuild a dataset from its source<a class="headerlink" href="#rebuild-a-dataset-from-its-source" title="Link to this heading">#</a></h2>
+<p><em>Recipe</em> means that you obtain the raw data from the original host, and that MoveAtlas
+harmonizes them on your machine. <code class="docutils literal notranslate"><span class="pre">moveatlas.recipe</span></code> says what a dataset needs before
+you start:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">moveatlas</span><span class="o">.</span><span class="n">recipe</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id7" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>fog_star: library recipe (hosted; imu; datasets/imu/fog_star)
+  note: Zenodo 17838806 (CC BY 4.0): sensor_data.csv 120 MB; also served from its MoveAtlas record, so get_data() alone works
+  served: moveatlas.dataset('fog_star').get_data() downloads the MoveAtlas record; the recipe below rebuilds it from the origin instead
+  fetch : moveatlas.fetch('fog_star')
+  ingest: moveatlas.ingest('fog_star')
+  card  : datasets/imu/fog_star/datacard.md
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">fog_star</span></code> offers both ways. To rebuild it from its source (a download of 120 MB):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">moveatlas</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span>       <span class="c1"># download from the original host</span>
+<span class="n">moveatlas</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span>      <span class="c1"># harmonize on this machine</span>
+</pre></div>
+</div>
+<p>Then load it like any other dataset (without these two lines, the same call downloads
+30 MB from MoveAtlas):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"fog_star"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">),</span> <span class="s2">"records,"</span><span class="p">,</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"subject_ns"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="s2">"subjects"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="p">[[</span><span class="s2">"subject_ns"</span><span class="p">,</span> <span class="s2">"task"</span><span class="p">,</span> <span class="s2">"n_frames"</span><span class="p">,</span> <span class="s2">"fps"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id8" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>106 records, 22 subjects
+   subject_ns   task  n_frames   fps
+0  fog_star:1  s1_t1      2690  60.0
+1  fog_star:1  s1_t2      1919  60.0
+2  fog_star:1  s1_t4      4886  60.0
+3  fog_star:1  s1_t7      9563  60.0
+4  fog_star:1  s2_t1      2431  60.0
+</pre></div>
+</div>
+</div>
+<p>These are recordings of wearable sensors, with a sampling rate, so the table is indexed
+by time in seconds:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">5</span><span class="p">,</span> <span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="n">back</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"lower_back"</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">20</span><span class="p">]</span>          <span class="c1"># seconds 5 to 20</span>
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">back</span><span class="p">[[</span><span class="s2">"acc_x"</span><span class="p">,</span> <span class="s2">"acc_y"</span><span class="p">,</span> <span class="s2">"acc_z"</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">top</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">back</span><span class="p">[[</span><span class="s2">"gyr_x"</span><span class="p">,</span> <span class="s2">"gyr_y"</span><span class="p">,</span> <span class="s2">"gyr_z"</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">bottom</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">top</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"g"</span><span class="p">)</span>
+<span class="n">bottom</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"deg/s"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"time (s)"</span><span class="p">)</span>
+<span class="n">top</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"fog_star, first record: sensor on the lower back"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id9" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>location lower_back                              
+channel       acc_x acc_y acc_z gyr_x gyr_y gyr_z
+time_s                                           
+0.000000      -0.99 -0.09  0.17 -0.04 -1.03 -1.05
+0.016667      -1.00 -0.09  0.18 -0.07 -1.10 -1.02
+0.033333      -1.00 -0.09  0.18 -0.14 -1.00 -1.05
+0.050000      -0.99 -0.09  0.18 -0.19 -0.99 -1.19
+0.066667      -1.00 -0.09  0.18 -0.20 -1.03 -1.11
+</pre></div>
+</div>
+</div>
+<a class="only-light reference internal image-reference" href="_images/recipe_3_plot.png"><img alt="Accelerometer and gyroscope of the lower back over fifteen seconds" class="only-light" src="_images/recipe_3_plot.png" style="width: 100%;" />
+</a>
+<a class="only-dark reference internal image-reference" href="_images/recipe_3_plot_dark.png"><img alt="Accelerometer and gyroscope of the lower back over fifteen seconds" class="only-dark" src="_images/recipe_3_plot_dark.png" style="width: 100%;" />
+</a>
+<p><code class="docutils literal notranslate"><span class="pre">moveatlas.recipe(id)</span></code> gives one of three answers:</p>
 <ul class="simple">
-<li><p><strong>library</strong>: both steps run in Python from the package (<code class="docutils literal notranslate"><span class="pre">fog_star</span></code>,
-<code class="docutils literal notranslate"><span class="pre">daphnet</span></code>, <code class="docutils literal notranslate"><span class="pre">hd_accel_jnet</span></code>, <code class="docutils literal notranslate"><span class="pre">monipar</span></code> and <code class="docutils literal notranslate"><span class="pre">fog_turning_filho</span></code>
-today, each rebuilt from its origin and compared record by record with
-the corpus; more with each release);</p></li>
-<li><p><strong>script</strong>: the dataset was harmonized by a repository script that is
-not ported yet. <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> and <code class="docutils literal notranslate"><span class="pre">ingest()</span></code> then raise
-<code class="docutils literal notranslate"><span class="pre">RecipeIsScript</span></code> with the exact commands to run from a clone of the
-repository, and what the origin requires first (an account, an
-agreement, a size);</p></li>
-<li><p><strong>none</strong>: hosted datasets need no recipe; barrier datasets have a
-route instead (walk 3).</p></li>
+<li><p><strong>library</strong>: <code class="docutils literal notranslate"><span class="pre">fetch</span></code> and <code class="docutils literal notranslate"><span class="pre">ingest</span></code> do everything, as here;</p></li>
+<li><p><strong>script</strong>: the dataset is harmonized by a script of the
+<a class="reference external" href="https://github.com/xaviervasques/moveatlas">code repository</a>. The answer gives the
+commands to run from a clone of it, and what the host asks for first;</p></li>
+<li><p><strong>none</strong>: the dataset is hosted, or its access needs a human step.</p></li>
 </ul>
-<p>Some hosts answer programs with a browser challenge (figshare does, as
-of 2026-09-15). <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> then raises <code class="docutils literal notranslate"><span class="pre">ManualDownload</span></code> naming the
-URL, the path to save the file at, and the size and checksum it must
-have; save it in the browser, run <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> again, and it is accepted
-and journaled. Nothing in MoveAtlas tries to defeat such a challenge.</p>
-<p>The same verbs exist on the command line:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>moveatlas<span class="w"> </span>fetch<span class="w"> </span>fog_star
-moveatlas<span class="w"> </span>ingest<span class="w"> </span>fog_star
-moveatlas<span class="w"> </span>info<span class="w"> </span>fog_star
-</pre></div>
-</div>
+<p>Some hosts refuse programs. <code class="docutils literal notranslate"><span class="pre">fetch</span></code> then gives you the address, the place where to save
+the file and its expected size: download it in your browser, and run <code class="docutils literal notranslate"><span class="pre">fetch</span></code> again.</p>
 </section>
-<section id="walk-3-a-barrier-dataset">
-<h2>Walk 3: a barrier dataset<a class="headerlink" href="#walk-3-a-barrier-dataset" title="Link to this heading">#</a></h2>
-<p>Barrier means access needs a human step that no program should take for
-you: an application, a data-use agreement, a registration with review.
-The package does not pretend:</p>
+<section id="when-access-needs-a-human-step">
+<h2>When access needs a human step<a class="headerlink" href="#when-access-needs-a-human-step" title="Link to this heading">#</a></h2>
+<p><em>Barrier</em> means an application, a signed agreement or a registration that only you can
+complete. The package tells you the route:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.datasets.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccessError</span>
 
-<span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"tuh_eeg"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
-<span class="c1"># AccessError: 'tuh_eeg' is a documented access barrier, not a download.</span>
-<span class="c1"># Route on record: registration + signed form, then ... Card: datasets/eeg/tuh_eeg/datacard.md</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"tuh_eeg"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+<span class="k">except</span> <span class="n">AccessError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The route on record is what the data card documents: where to apply,
-what to sign, what the corpus recorded when it went through the same
-door (the access-barriers casebook keeps every case with its dates).
-Once you hold the data, place it under <code class="docutils literal notranslate"><span class="pre">&lt;store&gt;/datasets/&lt;family&gt;/&lt;id&gt;/raw/</span></code>
-and the card names the ingestion script; <code class="docutils literal notranslate"><span class="pre">moveatlas.recipe(id)</span></code> repeats
-it.</p>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id10" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>'tuh_eeg' is a documented access barrier, not a download. Route on record: registration + signed form, then download (TB-scale storage). Card: datasets/eeg/tuh_eeg/datacard.md
+</pre></div>
+</div>
+</div>
+<p>Once you hold the data, the data card named at the end says where to place them.</p>
+</section>
+<section id="analyse-and-learn-from-the-data">
+<h2>Analyse and learn from the data<a class="headerlink" href="#analyse-and-learn-from-the-data" title="Link to this heading">#</a></h2>
+<p>Two recordings of the same person look alike. If one is used to train a model and the
+other to test it, the score is too good. MoveAtlas therefore splits by subject, never by
+recording. This example separates stroke survivors from able-bodied adults on their
+gait (a download of 234 MB):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.evaluations</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossPatientEvaluation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.evaluations</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_patient_folds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.paradigms</span><span class="w"> </span><span class="kn">import</span> <span class="n">FixedIntervalWindows</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.pipelines</span><span class="w"> </span><span class="kn">import</span> <span class="n">baseline_pipelines</span>
+
+<span class="n">ds</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"stroke_gait_vancriekinge"</span><span class="p">)</span>
+<span class="n">records</span><span class="p">,</span> <span class="n">meta</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cross_patient_folds</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">)):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">train</span><span class="p">][</span><span class="s2">"subject_ns"</span><span class="p">])</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">test</span><span class="p">][</span><span class="s2">"subject_ns"</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fold </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="si">}</span><span class="s2"> subjects to train, "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2"> to test, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2"> in both"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id11" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>fold 0: 150 subjects to train, 38 to test, 0 in both
+fold 1: 150 subjects to train, 38 to test, 0 in both
+fold 2: 150 subjects to train, 38 to test, 0 in both
+fold 3: 151 subjects to train, 37 to test, 0 in both
+fold 4: 151 subjects to train, 37 to test, 0 in both
+</pre></div>
+</div>
+</div>
+<p>Cut the recordings into windows of two seconds, each with its label and its subject:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">paradigm</span> <span class="o">=</span> <span class="n">FixedIntervalWindows</span><span class="p">(</span><span class="n">duration_s</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">label_from</span><span class="o">=</span><span class="s2">"record"</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">groups</span> <span class="o">=</span> <span class="n">paradigm</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">records</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="s2">"windows of"</span><span class="p">,</span> <span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"(samples, channels)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"windows per class:"</span><span class="p">,</span> <span class="p">{</span><span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="p">):</span> <span class="nb">int</span><span class="p">((</span><span class="n">y</span> <span class="o">==</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">y</span><span class="p">)})</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id12" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>918 windows of (200, 45) (samples, channels)
+windows per class: {0: 494, 1: 424}
+</pre></div>
+</div>
+</div>
+<p>Then compare simple models. <code class="docutils literal notranslate"><span class="pre">baseline_pipelines</span></code> provides two, and a reference that
+always answers the most frequent class; any scikit-learn pipeline can take their place:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evaluation</span> <span class="o">=</span> <span class="n">CrossPatientEvaluation</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">paradigm</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">baseline_pipelines</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">[[</span><span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"pipeline"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"pipeline"</span><span class="p">)[</span><span class="s2">"score"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id13" title="Link to this code">#</a></div>
+<div class="ma-output highlight-none notranslate"><div class="highlight"><pre><span></span>   fold               pipeline  score
+0     0      chance (majority)  0.500
+1     0     StatFeatures + LDA  0.967
+2     0  StatFeatures + LogReg  0.983
+3     1      chance (majority)  0.500
+4     1     StatFeatures + LDA  0.944
+5     1  StatFeatures + LogReg  0.967
+                        mean    std
+pipeline                           
+StatFeatures + LDA     0.941  0.030
+StatFeatures + LogReg  0.964  0.018
+chance (majority)      0.500  0.000
+</pre></div>
+</div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"pipeline"</span><span class="p">)):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span> <span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"score"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">mew</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">names</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="s2">"pipeline"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)),</span> <span class="n">names</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"balanced accuracy on new subjects (one dot per fold)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<a class="only-light reference internal image-reference" href="_images/learn_4_plot.png"><img alt="Balanced accuracy of each model on each fold" class="only-light" src="_images/learn_4_plot.png" style="width: 100%;" />
+</a>
+<a class="only-dark reference internal image-reference" href="_images/learn_4_plot_dark.png"><img alt="Balanced accuracy of each model on each fold" class="only-dark" src="_images/learn_4_plot_dark.png" style="width: 100%;" />
+</a>
+<p>Balanced accuracy is 0.5 at chance level. Such a score says that the two groups differ in
+these recordings; it does not say why. Age, walking speed or the recording conditions may
+differ between the groups too: check them in <code class="docutils literal notranslate"><span class="pre">meta</span></code> and on the dataset page before
+drawing a clinical conclusion. The <a class="reference internal" href="auto_examples/index.html"><span class="doc">gallery</span></a> continues with
+complete studies.</p>
 </section>
 <section id="the-record-format">
 <h2>The record format<a class="headerlink" href="#the-record-format" title="Link to this heading">#</a></h2>
-<p>A canonical record is a Python dict saved in a <code class="docutils literal notranslate"><span class="pre">.npz</span></code> container
-(format <code class="docutils literal notranslate"><span class="pre">moveatlas-record/1</span></code>, no pickle: every member is numpy’s own
-format plus a <code class="docutils literal notranslate"><span class="pre">meta.json</span></code>). The keys every family shares:</p>
+<p>A record is saved in an <code class="docutils literal notranslate"><span class="pre">.npz</span></code> file that numpy alone can open. Every family shares
+these keys:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">subject_ns</span></code>: the subject, namespaced <code class="docutils literal notranslate"><span class="pre">source:subject</span></code> so one person
-never straddles a split;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">task</span></code>, <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">n_frames</span></code>, <code class="docutils literal notranslate"><span class="pre">modality</span></code>;</p></li>
-<li><p>a signal array and its validity masks, per family.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">subject_ns</span></code>: the subject, written <code class="docutils literal notranslate"><span class="pre">source:subject</span></code>, so that one person keeps the
+same identifier everywhere;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">task</span></code> or <code class="docutils literal notranslate"><span class="pre">take</span></code>, <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">fps</span></code> and <code class="docutils literal notranslate"><span class="pre">n_frames</span></code>.</p></li>
 </ul>
-<p>Per family, in short (the contracts are the YAML files under
-<code class="docutils literal notranslate"><span class="pre">configs/</span></code>; <a class="reference internal" href="modalities.html"><span class="doc">Modalities</span></a> shows real records):</p>
+<p>Each family then has its signal and its masks:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 14.0%" />
@@ -671,19 +978,16 @@ never straddles a split;</p></li>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>pose</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">coords</span></code> (T, J, 2 or 3)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">joint_mask</span></code> (J), <code class="docutils literal notranslate"><span class="pre">coord_mask</span></code> (T, J); canonical 15-joint skeleton,
-<code class="docutils literal notranslate"><span class="pre">dim</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coords</span></code> (T, 15, 2 or 3)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joint_mask</span></code> (15), <code class="docutils literal notranslate"><span class="pre">valid_mask</span></code> (T, 15); 15 joints common to every source</p></td>
 </tr>
 <tr class="row-odd"><td><p>imu</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">signal</span></code> (T, L, 9)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">location_ids</span></code> (L), <code class="docutils literal notranslate"><span class="pre">channel_mask</span></code> (L, 9), <code class="docutils literal notranslate"><span class="pre">sample_valid</span></code>
-(T, L); g, deg/s, uT; native sampling rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">location_ids</span></code> (L), <code class="docutils literal notranslate"><span class="pre">channel_mask</span></code> (L, 9), <code class="docutils literal notranslate"><span class="pre">sample_valid</span></code> (T, L); g, deg/s, uT</p></td>
 </tr>
 <tr class="row-even"><td><p>emg</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">emg</span></code> (T, C)</p></td>
-<td><p>channel table with site vocabulary; mV, native rate; aux streams
-kept apart</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">signal</span></code> (T, C)</p></td>
+<td><p>one entry per channel with its muscle; mV where the source gives the unit</p></td>
 </tr>
 <tr class="row-odd"><td><p>force</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">force</span></code> (T, 2, S)</p></td>
@@ -691,57 +995,25 @@ kept apart</p></td>
 </tr>
 <tr class="row-even"><td><p>silhouette</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">contour</span></code> (T, 64, 2)</p></td>
-<td><p>dense 64-point contours at video rate; derived, never the video</p></td>
+<td><p>outline of 64 points per frame; the video itself is never included</p></td>
 </tr>
 <tr class="row-odd"><td><p>eeg</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">eeg</span></code> (T, C)</p></td>
-<td><p>channel names on the 10-20 vocabulary, reference recorded, uV;
-<code class="docutils literal notranslate"><span class="pre">aux</span></code> for EOG/ECG</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">signal</span></code> (T, C)</p></td>
+<td><p>channel names, reference and unit as recorded</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The rule behind every mask: the package refuses to guess. A channel
-without a finite sample is absent, not zero; a header that declares a
-unit the values contradict is flagged on the record, not silently
-rescaled.</p>
+<p>T is the number of samples, L the number of sensors, C the number of channels and S the
+number of force sensors. Nothing is resampled, filtered or guessed: a missing value is
+marked as missing, and an undocumented unit is recorded as unknown.
+<a class="reference internal" href="modalities.html"><span class="doc">Modalities</span></a> shows real records of each family.</p>
 </section>
-<section id="subject-level-splits">
-<h2>Subject-level splits<a class="headerlink" href="#subject-level-splits" title="Link to this heading">#</a></h2>
-<p>Random splits over records leak patients between train and test.
-<code class="docutils literal notranslate"><span class="pre">moveatlas.paradigms</span></code> and <code class="docutils literal notranslate"><span class="pre">moveatlas.evaluations</span></code> split on
-<code class="docutils literal notranslate"><span class="pre">subject_ns</span></code>, never on records, and the cross-dataset evaluations
-combine evidence by meta-analysis rather than pooling. See the executed
-examples under <em>Classification</em> in the <a class="reference internal" href="auto_examples/index.html"><span class="doc">gallery</span></a>
-and the <a class="reference internal" href="api.html"><span class="doc">API</span></a>.</p>
-</section>
-<section id="paradigms-and-pipelines">
-<h2>Paradigms and pipelines<a class="headerlink" href="#paradigms-and-pipelines" title="Link to this heading">#</a></h2>
-<p>A paradigm turns records into (X, y, groups) for one question (a
-diagnosis, a severity, a task); a pipeline is a scikit-learn estimator
-over X; an evaluation runs the pipeline under a subject-level scheme and
-reports per-dataset and pooled scores with confidence intervals. The
-decomposition is MOABB’s, transposed to movement data.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.paradigms.windows</span><span class="w"> </span><span class="kn">import</span> <span class="n">FixedIntervalWindows</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.evaluations.splits</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_patient_folds</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.evaluations.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossPatientEvaluation</span>
-
-<span class="n">paradigm</span> <span class="o">=</span> <span class="n">FixedIntervalWindows</span><span class="p">(</span><span class="n">duration_s</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">label_from</span><span class="o">=</span><span class="s2">"record"</span><span class="p">)</span>
-<span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">groups</span> <span class="o">=</span> <span class="n">paradigm</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">records</span><span class="p">)</span>     <span class="c1"># windows, labels, subject ids</span>
-<span class="k">for</span> <span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="ow">in</span> <span class="n">cross_patient_folds</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
-    <span class="o">...</span>                                       <span class="c1"># no subject on both sides, ever</span>
-<span class="n">CrossPatientEvaluation</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">paradigm</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">pipelines</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>The executed example <em>Cross-patient benchmark</em> in the gallery runs this
-end to end on real records.</p>
-</section>
-<section id="errors-are-documentation">
-<h2>Errors are documentation<a class="headerlink" href="#errors-are-documentation" title="Link to this heading">#</a></h2>
-<p>Every error a researcher can hit names the next thing to do: the access
-route, the recipe to run, the environment variable to set, the file to
-save. <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a> lists them all by situation. If one does not
-tell you what to do next, it is a bug: open an issue with the message.</p>
+<section id="when-something-fails">
+<h2>When something fails<a class="headerlink" href="#when-something-fails" title="Link to this heading">#</a></h2>
+<p>Error messages say what to do next: the access route, the recipe to run or the file to
+save. <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a> lists them by situation. If a message does not help you,
+<a class="reference external" href="https://github.com/xaviervasques/moveatlas/issues">open an issue</a> with its text.</p>
 </section>
 </section>
 
@@ -792,16 +1064,20 @@ tell you what to do next, it is a bug: open an issue with the message.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#walk-1-a-hosted-dataset">Walk 1: a hosted dataset</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#records-that-hold-tables-not-records">Records that hold tables, not records</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-your-environment">Prepare your environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-a-dataset">Find a dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-a-hosted-dataset">Load a hosted dataset</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#look-inside-a-record">Look inside a record</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#as-a-table">As a table</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#as-a-figure">As a figure</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#walk-2-a-recipe-dataset">Walk 2: a recipe dataset</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#walk-3-a-barrier-dataset">Walk 3: a barrier dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datasets-made-of-tables">Datasets made of tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rebuild-a-dataset-from-its-source">Rebuild a dataset from its source</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-access-needs-a-human-step">When access needs a human step</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analyse-and-learn-from-the-data">Analyse and learn from the data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-record-format">The record format</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subject-level-splits">Subject-level splits</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paradigms-and-pipelines">Paradigms and pipelines</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors-are-documentation">Errors are documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-something-fails">When something fails</a></li>
 </ul>
   </nav></div>
 

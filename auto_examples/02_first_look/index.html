@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>First look at the data &#8212; MoveAtlas</title>
+<title>First look at the data | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -57,7 +57,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Getting started: load a hosted dataset" href="plot_getting_started.html" />
-    <link rel="prev" title="Explore the catalogue: families, pathologies, healthy cohorts, access" href="../01_catalogue/plot_registry_access_cases.html" />
+    <link rel="prev" title="Explore the catalogue" href="../01_catalogue/plot_registry_access_cases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -476,8 +476,8 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../01_catalogue/index.html">The catalogue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data for one pathology: a Parkinson tour</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue: families, pathologies, healthy cohorts, access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data on one disease: Parkinson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">First look at the data</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -485,47 +485,47 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_eeg_channels.html">EEG during movement protocols</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_dataframes.html">Every record is a DataFrame away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_dataframes.html">Every record as a pandas table</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Data hygiene</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Data management: the record store</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Consuming records correctly: masks, channel tables, native rates</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Reading records correctly</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Where the data are stored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Masks, channel tables and sampling rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_cohorts/index.html">Cohorts and subjects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_patients_vs_controls.html">Patients and controls: cohorts, balance, and descriptive statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient, in depth: trials, trajectories, asymmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient in detail: trials, trajectories, asymmetry</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Cross-patient classification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Patient-level splits: the house rule</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete cross-patient study: windows, pipelines, scores, statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">See your splits before you trust them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">A second disease, the same recipe: Parkinson from ground-reaction forces</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Machine learning with splits by subject</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Splits by subject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete study: windows, models, scores, statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">Draw the splits and count the leaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">Parkinson from ground-reaction forces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../06_signal_analysis/index.html">Signal analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Time-frequency views: a walking EEG spectrogram</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Muscle-by-task activity maps from a multimodal dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Amplitude distributions and when to log them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Joint angles from canonical skeletons: the knee, stroke vs able-bodied</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability: the classic Parkinson marker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Spectrogram of the EEG at rest and during walking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Which muscle works in which task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Distribution of the EMG amplitude</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Knee angle after a stroke and in able-bodied adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Small studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">A clinical scale: botulinum toxin in cervical dystonia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">Human Phenotype Ontology terms and clinical codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Step frequency in young and older adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">Dystonia in the CODY cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Walking cadence in four groups</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond the signal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">Inside the loop: ECoG and STN-LFP during a grip-force task</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes live in the brain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genetic landscape of movement disorders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">The diseased striatum in single neurons: Q175 Huntington model vs control</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond movement signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">ECoG and deep-brain LFP during a grip-force task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes are expressed in the brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genes of movement disorders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">Neurons of the striatum in a mouse model of Huntington's disease</a></li>
 </ul>
 </details></li>
 </ul>
@@ -590,22 +590,22 @@
                   
   <section id="first-look-at-the-data">
 <span id="sphx-glr-auto-examples-02-first-look"></span><h1>First look at the data<a class="headerlink" href="#first-look-at-the-data" title="Link to this heading">#</a></h1>
-<p>Load real records, see them as DataFrames, plot every family’s raw signal.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Load one subject of Gait120 (120 healthy adults, 7 locomotion tasks, surface EMG of 12 named right-leg muscles at 2000 Hz) and look at one level-walking trial. Gait120 is a hosted dataset: one call returns canonical records."><img alt="" src="../../_images/sphx_glr_plot_getting_started_thumb.png" />
+<p>Load real records, see them as tables, and plot each kind of signal.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Load one subject of Gait120 (120 healthy adults, 7 locomotion tasks, surface EMG of 12 right-leg muscles at 2000 Hz) and look at one trial of level walking. Gait120 is a hosted dataset: one call downloads it and returns the records of this subject."><img alt="" src="../../_images/sphx_glr_plot_getting_started_thumb.png" />
 <p><a class="reference internal" href="plot_getting_started.html"><span class="doc">Getting started: load a hosted dataset</span></a></p>
   <div class="sphx-glr-thumbnail-title">Getting started: load a hosted dataset</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Vertical ground-reaction forces from the PhysioNet gait-in-Parkinson database (gaitpdb): 8 insole sensors plus the per-foot total at 100 Hz. The alternating left/right pattern IS the gait cycle; its timing irregularity is one of the oldest quantitative Parkinson markers."><img alt="" src="../../_images/sphx_glr_plot_force_gait_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Vertical ground-reaction forces from the PhysioNet database on gait in Parkinson&#x27;s disease: eight sensors in each insole and the total of each foot, at 100 Hz. The left and right feet alternate; the irregularity of this rhythm is one of the oldest quantitative markers of the disease."><img alt="" src="../../_images/sphx_glr_plot_force_gait_thumb.png" />
 <p><a class="reference internal" href="plot_force_gait.html"><span class="doc">Force plates and insoles: the gait cycle in newtons</span></a></p>
   <div class="sphx-glr-thumbnail-title">Force plates and insoles: the gait cycle in newtons</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="64-point body contours from the KOA-PD-NM gait dataset. A contour keeps the movement without the image of the person, so it can be shared where the video cannot (see the privacy gate). Detection masks mark the frames where the walker was not found."><img alt="" src="../../_images/sphx_glr_plot_silhouette_contours_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="64-point body contours from the KOA-PD-NM gait dataset. A contour keeps the movement without the image of the person, so it can be shared where the video cannot (see the privacy rules of the project). Detection masks mark the frames where the walker was not found."><img alt="" src="../../_images/sphx_glr_plot_silhouette_contours_thumb.png" />
 <p><a class="reference internal" href="plot_silhouette_contours.html"><span class="doc">Silhouettes: clinical video without the image</span></a></p>
   <div class="sphx-glr-thumbnail-title">Silhouettes: clinical video without the image</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Scalp EEG from a Parkinson walking-protocol study (OpenNeuro ds007526), harmonized to the canonical EEG contract: signal in microvolts at the native 250 Hz, channel sites from the source headers, bad channels carried explicitly."><img alt="" src="../../_images/sphx_glr_plot_eeg_channels_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Scalp EEG from a study of walking in Parkinson&#x27;s disease (OpenNeuro ds007526). The signal is in microvolts at its original rate of 250 Hz, and each channel keeps the name given by the source."><img alt="" src="../../_images/sphx_glr_plot_eeg_channels_thumb.png" />
 <p><a class="reference internal" href="plot_eeg_channels.html"><span class="doc">EEG during movement protocols</span></a></p>
   <div class="sphx-glr-thumbnail-title">EEG during movement protocols</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="moveatlas.to_frame(record) turns any canonical record into a tidy, time-indexed pandas DataFrame with named columns, and the masks become NaN (never silent zeros). From there the whole pandas toolbox applies: head(), describe(), resampling, rolling statistics, joins."><img alt="" src="../../_images/sphx_glr_plot_dataframes_thumb.png" />
-<p><a class="reference internal" href="plot_dataframes.html"><span class="doc">Every record is a DataFrame away</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Every record is a DataFrame away</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="moveatlas.to_frame(record) turns any record into a pandas DataFrame with named columns, indexed by time. Missing values are NaN, never zero. The usual pandas functions then apply: head(), describe(), resampling, rolling statistics, joins."><img alt="" src="../../_images/sphx_glr_plot_dataframes_thumb.png" />
+<p><a class="reference internal" href="plot_dataframes.html"><span class="doc">Every record as a pandas table</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Every record as a pandas table</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -626,7 +626,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Explore the catalogue: families, pathologies, healthy cohorts, access</p>
+        <p class="prev-next-title">Explore the catalogue</p>
       </div>
     </a>
     <a class="right-next"

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Beyond the signal &#8212; MoveAtlas</title>
+<title>Beyond movement signals | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -56,8 +56,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Inside the loop: ECoG and STN-LFP during a grip-force task" href="plot_invasive_ecog_lfp.html" />
-    <link rel="prev" title="Four cohorts, one measure: cadence across health, aging and disease" href="../07_science/plot_multi_cohort_cadence.html" />
+    <link rel="next" title="ECoG and deep-brain LFP during a grip-force task" href="plot_invasive_ecog_lfp.html" />
+    <link rel="prev" title="Walking cadence in four groups" href="../07_science/plot_multi_cohort_cadence.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -476,8 +476,8 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../01_catalogue/index.html">The catalogue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data for one pathology: a Parkinson tour</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue: families, pathologies, healthy cohorts, access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data on one disease: Parkinson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../02_first_look/index.html">First look at the data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -485,47 +485,47 @@
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_eeg_channels.html">EEG during movement protocols</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record is a DataFrame away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record as a pandas table</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Data hygiene</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Data management: the record store</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Consuming records correctly: masks, channel tables, native rates</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Reading records correctly</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Where the data are stored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Masks, channel tables and sampling rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_cohorts/index.html">Cohorts and subjects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_patients_vs_controls.html">Patients and controls: cohorts, balance, and descriptive statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient, in depth: trials, trajectories, asymmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient in detail: trials, trajectories, asymmetry</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Cross-patient classification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Patient-level splits: the house rule</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete cross-patient study: windows, pipelines, scores, statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">See your splits before you trust them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">A second disease, the same recipe: Parkinson from ground-reaction forces</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05_classification/index.html">Machine learning with splits by subject</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_patient_level_splits.html">Splits by subject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cross_patient_benchmark.html">A complete study: windows, models, scores, statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_cv_visualization.html">Draw the splits and count the leaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_classification/plot_pd_from_grf.html">Parkinson from ground-reaction forces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../06_signal_analysis/index.html">Signal analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Time-frequency views: a walking EEG spectrogram</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Muscle-by-task activity maps from a multimodal dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Amplitude distributions and when to log them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Joint angles from canonical skeletons: the knee, stroke vs able-bodied</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability: the classic Parkinson marker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Spectrogram of the EEG at rest and during walking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Which muscle works in which task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Distribution of the EMG amplitude</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Knee angle after a stroke and in able-bodied adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Small studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">A clinical scale: botulinum toxin in cervical dystonia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">Human Phenotype Ontology terms and clinical codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Step frequency in young and older adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">Dystonia in the CODY cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Walking cadence in four groups</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Beyond the signal</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="plot_invasive_ecog_lfp.html">Inside the loop: ECoG and STN-LFP during a grip-force task</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_movement_genes_brain.html">Where movement-disorder genes live in the brain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_genetics_landscape.html">The genetic landscape of movement disorders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_hd_neuron_morphology.html">The diseased striatum in single neurons: Q175 Huntington model vs control</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Beyond movement signals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="plot_invasive_ecog_lfp.html">ECoG and deep-brain LFP during a grip-force task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_movement_genes_brain.html">Where movement-disorder genes are expressed in the brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_genetics_landscape.html">The genes of movement disorders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_hd_neuron_morphology.html">Neurons of the striatum in a mouse model of Huntington's disease</a></li>
 </ul>
 </details></li>
 </ul>
@@ -571,7 +571,7 @@
     
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Beyond the signal</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Beyond movement signals</span></li>
   </ul>
 </nav>
 </div>
@@ -588,25 +588,23 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="beyond-the-signal">
-<span id="sphx-glr-auto-examples-08-beyond-the-signal"></span><h1>Beyond the signal<a class="headerlink" href="#beyond-the-signal" title="Link to this heading">#</a></h1>
-<p>The catalogue’s other lanes on real data: invasive ECoG and deep-brain
-LFP, gene expression across the brain, and the genetics of movement
-disorders. No MRI appears here: the MRI cohorts are catalogued
-only. These examples read source files that MoveAtlas does not
-redistribute; each page says where they come from.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The Merk and Neumann decoding testbed holds 73 BIDS iEEG recordings of Parkinson patients performing a grip-force task, with sensorimotor ECoG strips AND subthalamic LFP recorded together, plus the measured force trace. This is the signal a movement foundation model eventually meets at the electrode end of the loop. Invasive recordings are not harmonized in MoveAtlas."><img alt="" src="../../_images/sphx_glr_plot_invasive_ecog_lfp_thumb.png" />
-<p><a class="reference internal" href="plot_invasive_ecog_lfp.html"><span class="doc">Inside the loop: ECoG and STN-LFP during a grip-force task</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Inside the loop: ECoG and STN-LFP during a grip-force task</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="The bio lane holds the Allen Human Brain Atlas microarray survey (six donors). Here one donor&#x27;s 946 sampled brain sites answer a movement question: where are the canonical movement-disorder genes expressed? Every value is streamed from the raw Allen archive; the brain map at the bottom uses the donor&#x27;s own MNI sample coordinates, so no MRI is needed to see anatomy."><img alt="" src="../../_images/sphx_glr_plot_movement_genes_brain_thumb.png" />
-<p><a class="reference internal" href="plot_movement_genes_brain.html"><span class="doc">Where movement-disorder genes live in the brain</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Where movement-disorder genes live in the brain</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Five signed-off Genomics England PanelApp panels sit in the bio lane as machine-readable TSVs: dystonia/chorea (adult and childhood onset), early-onset dystonia, hereditary ataxia, and adult-onset neurodegenerative disease. Together they define the review-grade gene vocabulary a movement atlas can anchor genetic labels to."><img alt="" src="../../_images/sphx_glr_plot_genetics_landscape_thumb.png" />
-<p><a class="reference internal" href="plot_genetics_landscape.html"><span class="doc">The genetic landscape of movement disorders</span></a></p>
-  <div class="sphx-glr-thumbnail-title">The genetic landscape of movement disorders</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="The atlas&#x27;s animal lane holds 7,567 striatal neuron reconstructions bulk-fetched from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) contains a method-matched comparison: medium spiny neurons from control mice and from the Q175 Huntington&#x27;s-disease knock-in model, reconstructed by the same lab. Chorea&#x27;s cellular substrate, drawn from real morphology files. The link to the symptom is through the animal model: no movement was measured."><img alt="" src="../../_images/sphx_glr_plot_hd_neuron_morphology_thumb.png" />
-<p><a class="reference internal" href="plot_hd_neuron_morphology.html"><span class="doc">The diseased striatum in single neurons: Q175 Huntington model vs control</span></a></p>
-  <div class="sphx-glr-thumbnail-title">The diseased striatum in single neurons: Q175 Huntington model vs control</div>
+  <section id="beyond-movement-signals">
+<span id="sphx-glr-auto-examples-08-beyond-the-signal"></span><h1>Beyond movement signals<a class="headerlink" href="#beyond-movement-signals" title="Link to this heading">#</a></h1>
+<p>Deep-brain recordings, gene expression in the brain, the genes of movement disorders and
+the shape of neurons. These examples read source files that MoveAtlas does not
+redistribute; each page says where to obtain them.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The decoding dataset of Merk and Neumann holds 73 recordings of patients with Parkinson&#x27;s disease during a grip-force task: ECoG over the sensorimotor cortex and LFP in the subthalamic nucleus, recorded together, and the force of the hand. Invasive recordings are not harmonized in MoveAtlas."><img alt="" src="../../_images/sphx_glr_plot_invasive_ecog_lfp_thumb.png" />
+<p><a class="reference internal" href="plot_invasive_ecog_lfp.html"><span class="doc">ECoG and deep-brain LFP during a grip-force task</span></a></p>
+  <div class="sphx-glr-thumbnail-title">ECoG and deep-brain LFP during a grip-force task</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The Allen Human Brain Atlas measured gene expression in six donors. This example takes the 946 brain samples of one donor and shows where some genes of movement disorders are expressed, in a table of regions and on the MNI coordinates of the samples."><img alt="" src="../../_images/sphx_glr_plot_movement_genes_brain_thumb.png" />
+<p><a class="reference internal" href="plot_movement_genes_brain.html"><span class="doc">Where movement-disorder genes are expressed in the brain</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Where movement-disorder genes are expressed in the brain</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Five Genomics England PanelApp panels: dystonia and chorea (adult and childhood onset), early-onset dystonia, hereditary ataxia, and adult-onset neurodegenerative disease."><img alt="" src="../../_images/sphx_glr_plot_genetics_landscape_thumb.png" />
+<p><a class="reference internal" href="plot_genetics_landscape.html"><span class="doc">The genes of movement disorders</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The genes of movement disorders</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The animal part of the catalogue includes 7,567 reconstructions of striatal neurons from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) compares medium spiny neurons of control mice and of the Q175 model of Huntington&#x27;s disease, reconstructed by the same laboratory. No movement was measured."><img alt="" src="../../_images/sphx_glr_plot_hd_neuron_morphology_thumb.png" />
+<p><a class="reference internal" href="plot_hd_neuron_morphology.html"><span class="doc">Neurons of the striatum in a mouse model of Huntington's disease</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Neurons of the striatum in a mouse model of Huntington's disease</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -627,7 +625,7 @@ redistribute; each page says where they come from.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Four cohorts, one measure: cadence across health, aging and disease</p>
+        <p class="prev-next-title">Walking cadence in four groups</p>
       </div>
     </a>
     <a class="right-next"
@@ -635,7 +633,7 @@ redistribute; each page says where they come from.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Inside the loop: ECoG and STN-LFP during a grip-force task</p>
+        <p class="prev-next-title">ECoG and deep-brain LFP during a grip-force task</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

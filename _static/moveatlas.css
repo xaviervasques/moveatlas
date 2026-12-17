@@ -1,6 +1,5 @@
 /* MoveAtlas design system: badges, chips, stat band, family cards.
-   Colors come from the validated dataviz palette (light / dark steps).
-   Family accents are FIXED forever: pose=blue, imu=orange, emg=aqua,
+   One color per family: pose=blue, imu=orange, emg=aqua,
    eeg=yellow, force=magenta, silhouette=green. */
 
 :root {
@@ -187,3 +186,19 @@ html[data-theme="dark"] {
 }
 .ma-toolbar button:hover { border-color: var(--ma-muted); }
 .ma-count-note { color: var(--ma-muted); font-size: 0.78rem; white-space: nowrap; }
+
+/* ------------------------------------- what a block of code prints */
+.ma-output .code-block-caption {
+  font-size: 0.75rem;
+  color: var(--pst-color-text-muted);
+  background: none;
+  border: 0;
+  padding: 0 0 0.15rem 0;
+}
+.ma-output pre {
+  background: transparent;
+  border-left: 3px solid var(--ma-pose);
+  border-radius: 0;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}

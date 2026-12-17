@@ -18,15 +18,16 @@
 .. _sphx_glr_auto_examples_01_catalogue_plot_pathology_tour.py:
 
 
-All the data for one pathology: a Parkinson tour
-================================================
+All the data on one disease: Parkinson
+======================================
 
-"Show me everything on disease X" is the first question a clinical
-researcher asks. Cell B2 is the Parkinson/hypokinetic axis: this example
-lists every B2 dataset with its access case, then opens REAL records
-from two different modalities of the same disease.
+This example lists every dataset on Parkinson's disease (code B2 of the
+taxonomy) with the way to obtain it, then opens real records of the same
+disease from two different modalities.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-28
+Download: 2.9 GB the first time, then read from your computer.
+
+.. GENERATED FROM PYTHON SOURCE LINES 12-29
 
 .. code-block:: Python
 
@@ -101,12 +102,13 @@ from two different modalities of the same disease.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-31
+.. GENERATED FROM PYTHON SOURCE LINES 30-33
 
-The access column is the map: hosted ones load now; recipe ones
-fetch from their original home; barriers document why not.
+The access column says how to obtain each dataset: *hosted* loads in one
+call, *recipe* is rebuilt from its original host, *barrier* needs an
+application or an agreement.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-34
+.. GENERATED FROM PYTHON SOURCE LINES 33-36
 
 .. code-block:: Python
 
@@ -126,13 +128,13 @@ fetch from their original home; barriers document why not.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-38
+.. GENERATED FROM PYTHON SOURCE LINES 37-40
 
-Modality 1 - force: vertical ground reaction of a Parkinson patient vs
+First modality, force: vertical ground reaction of a Parkinson patient vs
 a control (PhysioNet gaitpdb; the cohort is encoded in the id by the
 source: Pt = patient, Co = control).
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-57
+.. GENERATED FROM PYTHON SOURCE LINES 40-59
 
 .. code-block:: Python
 
@@ -167,22 +169,19 @@ source: Pt = patient, Co = control).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-60
+.. GENERATED FROM PYTHON SOURCE LINES 60-62
 
-Modality 2 - EEG at rest from a Parkinson cohort (OpenNeuro ds004584),
-via the one-liner plotter.
+Second modality, EEG at rest from a Parkinson cohort (OpenNeuro
+ds004584). ``path`` gives the local copy of one file of the dataset.
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-72
+.. GENERATED FROM PYTHON SOURCE LINES 62-71
 
 .. code-block:: Python
 
 
-    from moveatlas.datasets.base import load_record
-    from moveatlas.store import open_store
-
-    rec = load_record(open_store().path(
-        "datasets/eeg/pd_rest_eeg_ds004584/processed/canonical_eeg/"
-        "pd_rest_eeg_ds004584__pd_rest_eeg_ds004584_sub-040__Rest.pkl"))
+    eeg = moveatlas.dataset("pd_rest_eeg_ds004584")
+    rec = moveatlas.records.load(eeg.path(
+        "pd_rest_eeg_ds004584__pd_rest_eeg_ds004584_sub-040__Rest.npz"))
     ax = moveatlas.viz.plot_trace(rec, n_channels=6, t_start=10, t_stop=20)
     ax.set_title("Parkinson resting EEG, 6 channels (ds004584, "
                  f"{rec['fps']:.0f} Hz)", loc="left", fontsize=9)
@@ -200,16 +199,29 @@ via the one-liner plotter.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-76
+.. GENERATED FROM PYTHON SOURCE LINES 72-75
 
-The same pattern works for any cell: tremor is A1, dystonia A4,
-freezing of gait B5, pyramidal syndromes (stroke included) D3; `moveatlas.list_datasets()` plus a
-cell filter is the whole query language.
+The same search works for any sign: tremor is A1, dystonia A4, freezing of
+gait B5, pyramidal syndromes (stroke included) D3. The Taxonomy page lists
+all the codes.
+
+.. GENERATED FROM PYTHON SOURCE LINES 75-77
+
+.. code-block:: Python
+
+
+    plt.show()
+
+
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.931 seconds)
+   **Total running time of the script:** (0 minutes 1.021 seconds)
 
 
 .. _sphx_glr_download_auto_examples_01_catalogue_plot_pathology_tour.py:

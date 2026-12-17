@@ -15,8 +15,8 @@ Movement gallery
 MoveAtlas gathers recorded movement data: pose, inertial sensors, EMG, force plates, silhouettes and EEG, harmonized
 across datasets (:doc:`statistics`). The recordings are scarcest where the clinical need is greatest: the hyperkinetic
 disorders (dystonia, tremor, chorea, myoclonus, tics, athetosis, ballismus, stereotypies) and the signs a clinician
-grades at the bedside. The gallery adds the other half: a synthetic patient whose movements can be shown, graded and
-compared, sign by sign.
+grades at the bedside. The gallery adds a synthetic patient whose movements can be shown, graded and compared, sign by
+sign.
 
 The gallery holds |gallery_n_clips| clips in |gallery_n_groups| groups: |gallery_n_symptom| clips of a sign and
 |gallery_n_level0| level 0 clips. It was exported on |gallery_created| (about |gallery_mb| MB, one page that works
@@ -96,5 +96,3 @@ motion-capture recording. The gallery holds no mesh, no shape coefficient and no
 
 The scales named in the captions belong to their authors and publishers (the MDS-UPDRS to the International
 Parkinson and Movement Disorder Society); the gallery names their items and grades and reproduces none of their forms.
-
-Regenerate the gallery's counts with ``python site/gen_movement_gallery.py --from <the public gallery folder>``.

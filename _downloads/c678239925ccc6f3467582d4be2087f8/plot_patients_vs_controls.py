@@ -3,10 +3,11 @@
 Patients and controls: cohorts, balance, and descriptive statistics
 ===================================================================
 
-Most clinical questions start with "who is in the data". The Van
-Criekinge stroke-gait dataset carries an eval-only cohort label on every
-record (1 = stroke, 0 = able-bodied); this example builds the cohort
-table a paper's Table 1 starts from, and two honest descriptive views.
+The stroke-gait dataset of Van Criekinge labels every record (1 = stroke,
+0 = able-bodied). This example builds the table of the two groups, as in the
+first table of an article, and two descriptive figures.
+
+Download: 234 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -32,7 +33,7 @@ print(tab)
 
 # %%
 # Records per subject: stroke subjects were recorded in fewer, longer
-# walks; the distribution shows the protocol difference honestly.
+# walks; the distribution shows this difference of protocol.
 
 per_subj = meta.groupby(["group", "subject_ns"]).size()
 fig, ax = plt.subplots(figsize=(7, 3))
@@ -64,3 +65,4 @@ fig.tight_layout()
 
 print(f"class balance (subjects): "
       f"{meta.groupby('group')['subject_ns'].nunique().to_dict()}")
+plt.show()

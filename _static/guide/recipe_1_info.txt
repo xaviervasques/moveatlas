@@ -1,0 +1,6 @@
+fog_star: library recipe (hosted; imu; datasets/imu/fog_star)
+  note: Zenodo 17838806 (CC BY 4.0): sensor_data.csv 120 MB; also served from its MoveAtlas record, so get_data() alone works
+  served: moveatlas.dataset('fog_star').get_data() downloads the MoveAtlas record; the recipe below rebuilds it from the origin instead
+  fetch : moveatlas.fetch('fog_star')
+  ingest: moveatlas.ingest('fog_star')
+  card  : datasets/imu/fog_star/datacard.md

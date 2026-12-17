@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>moveatlas.datasets.base &#8212; MoveAtlas</title>
+<title>moveatlas.datasets.base | MoveAtlas</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -695,13 +695,12 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">access_case</span> <span class="o">==</span> <span class="s2">"recipe"</span><span class="p">:</span>
             <span class="k">return</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">' is not ingested on this machine: run "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">recipe</span><span class="si">}</span><span class="s2">. Access: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'access'</span><span class="p">]</span><span class="si">}</span><span class="s2">. Status: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'status'</span><span class="p">]</span><span class="si">}</span><span class="s2">. "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">recipe</span><span class="si">}</span><span class="s2">. Access: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'access'</span><span class="p">]</span><span class="si">}</span><span class="s2">. "</span>
                 <span class="sa">f</span><span class="s2">"Card: </span><span class="si">{</span><span class="n">card</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="c1"># hosted, but the record holds no canonical container. Nineteen</span>
         <span class="c1"># of the 53 published records are like that (tables, archives,</span>
         <span class="c1"># documents, a non-canonical .npz): say what is there and how to</span>
-        <span class="c1"># read it, instead of sending a stranger to an ingestion script</span>
-        <span class="c1"># (finding of 2026-09-15, LAUNCH_PLAN 1.1)</span>
+        <span class="c1"># read it, instead of pointing to an ingestion script</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">()</span>
                      <span class="k">if</span> <span class="ow">not</span> <span class="n">f</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"downloads.sha256"</span><span class="p">)]</span>
@@ -725,8 +724,8 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">access_case</span> <span class="o">==</span> <span class="s2">"barrier"</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">AccessError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">' is a documented access barrier, not a "</span>
-                <span class="sa">f</span><span class="s2">"download. Route on record: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'access'</span><span class="p">]</span><span class="si">}</span><span class="s2">. Status: "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'status'</span><span class="p">]</span><span class="si">}</span><span class="s2">. Card: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span><span class="si">}</span><span class="s2">/datacard.md"</span><span class="p">)</span>
+                <span class="sa">f</span><span class="s2">"download. Route on record: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'access'</span><span class="p">]</span><span class="si">}</span><span class="s2">. "</span>
+                <span class="sa">f</span><span class="s2">"Card: </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span><span class="si">}</span><span class="s2">/datacard.md"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">access_case</span> <span class="o">==</span> <span class="s2">"tool"</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">AccessError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">' is software catalogued for reference, not a "</span>

@@ -1,28 +1,27 @@
 # -*- coding: utf-8 -*-
 """
-Time-frequency views: a walking EEG spectrogram
-===============================================
+Spectrogram of the EEG at rest and during walking
+=================================================
 
-The same subject of the Parkinson walking-protocol study (OpenNeuro
-ds007526), at rest and walking, seen as spectrograms of one channel.
-Movement writes itself into the spectrum: gait-locked low-frequency
-power and broadband motion artifacts appear the moment walking starts,
-which is exactly why movement EEG needs its own preprocessing care.
+One subject of the study of walking in Parkinson's disease (OpenNeuro
+ds007526), at rest and walking: the spectrograms of one channel. Walking adds
+low-frequency power and broadband artefacts, so EEG recorded during movement
+needs its own preprocessing.
+
+Download: 3.9 GB the first time, then read from your computer.
 """
 
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.signal import spectrogram
 
-from moveatlas.datasets.base import load_record
-from moveatlas.store import open_store
+import moveatlas
 
-store = open_store()
-base = ("datasets/eeg/pd_walking_eeg_ds007526/processed/canonical_eeg/"
-        "pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-002__{}.pkl")
-rest = load_record(store.path(base.format("rest")))
-walk = load_record(store.path(base.format("walk")))
-print("channels:", rest["channels"][:6], "... fs", rest["fps"])
+ds = moveatlas.dataset("pd_walking_eeg_ds007526")
+name = "pd_walking_eeg_ds007526__pd_walking_eeg_ds007526_sub-002__{}.npz"
+rest = moveatlas.records.load(ds.path(name.format("rest")))
+walk = moveatlas.records.load(ds.path(name.format("walk")))
+print("channels:", [c["site"] for c in rest["channels"][:6]], "... fs", rest["fps"])
 
 # %%
 
@@ -34,8 +33,9 @@ for ax, rec, label in ((axes[0], rest, "rest"), (axes[1], walk, "walk")):
     keep = f <= 40
     ax.pcolormesh(t, f[keep], 10 * np.log10(S[keep] + 1e-12),
                   shading="gouraud", cmap="Blues")
-    ax.set_title(f"{label} (channel {rec['channels'][CH]})", fontsize=9)
+    ax.set_title(f"{label} (channel {rec['channels'][CH]['site']})", fontsize=9)
     ax.set_xlabel("time (s)")
 axes[0].set_ylabel("frequency (Hz)")
 fig.suptitle("60 s spectrograms, same subject, dB scale", fontsize=10)
 fig.tight_layout()
+plt.show()

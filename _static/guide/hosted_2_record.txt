@@ -1,0 +1,12 @@
+coords       (501, 15, 3)
+coord_mask   (3,)
+joint_mask   (15,)
+valid_mask   (501, 15)
+dim          2
+fps          None
+modality     2d_pixel
+source       modys
+subject_ns   modys:001
+take         001_19DLC_resnet101_ESMAC_19Apr16shuffle1_200000filtered
+n_frames     501
+scale        82.8752040565738

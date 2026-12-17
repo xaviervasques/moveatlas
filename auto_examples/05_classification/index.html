@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Cross-patient classification &#8212; MoveAtlas</title>
+<title>Machine learning with splits by subject | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -56,8 +56,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Patient-level splits: the house rule" href="plot_patient_level_splits.html" />
-    <link rel="prev" title="One patient, in depth: trials, trajectories, asymmetry" href="../04_cohorts/plot_single_subject.html" />
+    <link rel="next" title="Splits by subject" href="plot_patient_level_splits.html" />
+    <link rel="prev" title="One patient in detail: trials, trajectories, asymmetry" href="../04_cohorts/plot_single_subject.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -476,8 +476,8 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../01_catalogue/index.html">The catalogue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data for one pathology: a Parkinson tour</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue: families, pathologies, healthy cohorts, access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_pathology_tour.html">All the data on one disease: Parkinson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_catalogue/plot_registry_access_cases.html">Explore the catalogue</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../02_first_look/index.html">First look at the data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -485,47 +485,47 @@
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_force_gait.html">Force plates and insoles: the gait cycle in newtons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_silhouette_contours.html">Silhouettes: clinical video without the image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_eeg_channels.html">EEG during movement protocols</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record is a DataFrame away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_first_look/plot_dataframes.html">Every record as a pandas table</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Data hygiene</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Data management: the record store</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Consuming records correctly: masks, channel tables, native rates</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03_data_hygiene/index.html">Reading records correctly</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_data_management.html">Where the data are stored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_data_hygiene/plot_masks_and_contracts.html">Masks, channel tables and sampling rates</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_cohorts/index.html">Cohorts and subjects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_patients_vs_controls.html">Patients and controls: cohorts, balance, and descriptive statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient, in depth: trials, trajectories, asymmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_cohorts/plot_single_subject.html">One patient in detail: trials, trajectories, asymmetry</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Cross-patient classification</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="plot_patient_level_splits.html">Patient-level splits: the house rule</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_cross_patient_benchmark.html">A complete cross-patient study: windows, pipelines, scores, statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_cv_visualization.html">See your splits before you trust them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_pd_from_grf.html">A second disease, the same recipe: Parkinson from ground-reaction forces</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Machine learning with splits by subject</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="plot_patient_level_splits.html">Splits by subject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_cross_patient_benchmark.html">A complete study: windows, models, scores, statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_cv_visualization.html">Draw the splits and count the leaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_pd_from_grf.html">Parkinson from ground-reaction forces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../06_signal_analysis/index.html">Signal analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Time-frequency views: a walking EEG spectrogram</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Muscle-by-task activity maps from a multimodal dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Amplitude distributions and when to log them</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Joint angles from canonical skeletons: the knee, stroke vs able-bodied</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability: the classic Parkinson marker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_eeg_spectrogram.html">Spectrogram of the EEG at rest and during walking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_task_heatmap.html">Which muscle works in which task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_emg_distributions.html">Distribution of the EMG amplitude</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_knee_angle.html">Knee angle after a stroke and in able-bodied adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_signal_analysis/plot_gait_events_variability.html">Gait events and stride-time variability</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Ready-to-run science</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">Clinical scales are data too: a botulinum-toxin trial in dystonia</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">The label vocabulary: HPO movement terms mapped to the taxonomy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">CODY: dystonia in the atlas’s own cohort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Descriptive science, ready to run: step frequency across the lifespan</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Four cohorts, one measure: cadence across health, aging and disease</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07_science/index.html">Small studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_clinical_scales.html">A clinical scale: botulinum toxin in cervical dystonia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_hpo_vocabulary.html">Human Phenotype Ontology terms and clinical codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_gait_aging_nonan.html">Step frequency in young and older adults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_cody_dystonia.html">Dystonia in the CODY cohort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_science/plot_multi_cohort_cadence.html">Walking cadence in four groups</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond the signal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">Inside the loop: ECoG and STN-LFP during a grip-force task</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes live in the brain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genetic landscape of movement disorders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">The diseased striatum in single neurons: Q175 Huntington model vs control</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08_beyond_the_signal/index.html">Beyond movement signals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_invasive_ecog_lfp.html">ECoG and deep-brain LFP during a grip-force task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_movement_genes_brain.html">Where movement-disorder genes are expressed in the brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_genetics_landscape.html">The genes of movement disorders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_beyond_the_signal/plot_hd_neuron_morphology.html">Neurons of the striatum in a mouse model of Huntington's disease</a></li>
 </ul>
 </details></li>
 </ul>
@@ -571,7 +571,7 @@
     
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Cross-patient classification</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Machine learning with splits by subject</span></li>
   </ul>
 </nav>
 </div>
@@ -588,21 +588,21 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="cross-patient-classification">
-<span id="sphx-glr-auto-examples-05-classification"></span><h1>Cross-patient classification<a class="headerlink" href="#cross-patient-classification" title="Link to this heading">#</a></h1>
-<p>Standardized pipelines under leak-free patient-level evaluation.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Evaluation splits in MoveAtlas are patient-level, always: a subject never appears on both sides of a split. This example builds 5 cross-patient folds over the CODY hyperkinetic cohort and verifies the folds are leak-free."><img alt="" src="../../_images/sphx_glr_plot_patient_level_splits_thumb.png" />
-<p><a class="reference internal" href="plot_patient_level_splits.html"><span class="doc">Patient-level splits: the house rule</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Patient-level splits: the house rule</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="The full research loop on one dataset, end to end: cut canonical records into fixed windows, run pipelines under a patient-level evaluation, look at the per-fold outputs, and test a pipeline comparison properly. Every step is a tool a study can reuse as-is."><img alt="" src="../../_images/sphx_glr_plot_cross_patient_benchmark_thumb.png" />
-<p><a class="reference internal" href="plot_cross_patient_benchmark.html"><span class="doc">A complete cross-patient study: windows, pipelines, scores, statistics</span></a></p>
-  <div class="sphx-glr-thumbnail-title">A complete cross-patient study: windows, pipelines, scores, statistics</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="The classic sin of clinical machine learning is subject leakage: windows of the same patient on both sides of a split. This example draws the split structure itself (the scikit-learn plot_cv_indices idea) for a naive KFold and for MoveAtlas&#x27; patient-level folds, on real stroke-gait windows, and counts the leaked subjects in each."><img alt="" src="../../_images/sphx_glr_plot_cv_visualization_thumb.png" />
-<p><a class="reference internal" href="plot_cv_visualization.html"><span class="doc">See your splits before you trust them</span></a></p>
-  <div class="sphx-glr-thumbnail-title">See your splits before you trust them</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="The cross-patient recipe generalizes across pathologies and modalities. Here: Parkinson vs control from insole vertical GRF (PhysioNet gaitpdb, 93 patients / 72 controls), with the standardization step explicit in the pipeline, a confusion matrix on held-out patients, and a permutation test so chance cannot fool us."><img alt="" src="../../_images/sphx_glr_plot_pd_from_grf_thumb.png" />
-<p><a class="reference internal" href="plot_pd_from_grf.html"><span class="doc">A second disease, the same recipe: Parkinson from ground-reaction forces</span></a></p>
-  <div class="sphx-glr-thumbnail-title">A second disease, the same recipe: Parkinson from ground-reaction forces</div>
+  <section id="machine-learning-with-splits-by-subject">
+<span id="sphx-glr-auto-examples-05-classification"></span><h1>Machine learning with splits by subject<a class="headerlink" href="#machine-learning-with-splits-by-subject" title="Link to this heading">#</a></h1>
+<p>Train and test models so that no person is on both sides.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In MoveAtlas a subject never appears on both sides of a split. This example builds five folds over the cody_3 cohort (hyperkinetic movement disorders) and checks them."><img alt="" src="../../_images/sphx_glr_plot_patient_level_splits_thumb.png" />
+<p><a class="reference internal" href="plot_patient_level_splits.html"><span class="doc">Splits by subject</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Splits by subject</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="One dataset from beginning to end: cut the records into windows of fixed duration, train and test models with splits by subject, look at the score of each fold, and compare two models with a statistical test."><img alt="" src="../../_images/sphx_glr_plot_cross_patient_benchmark_thumb.png" />
+<p><a class="reference internal" href="plot_cross_patient_benchmark.html"><span class="doc">A complete study: windows, models, scores, statistics</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A complete study: windows, models, scores, statistics</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="When windows of the same patient are in both the training and the test set, the score is too good. This example draws the splits of a plain KFold and those of MoveAtlas on real windows of stroke gait, and counts the subjects present on both sides in each."><img alt="" src="../../_images/sphx_glr_plot_cv_visualization_thumb.png" />
+<p><a class="reference internal" href="plot_cv_visualization.html"><span class="doc">Draw the splits and count the leaks</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Draw the splits and count the leaks</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The same method on another disease and another signal: patients with Parkinson&#x27;s disease against controls, from the vertical force under the feet (PhysioNet gaitpdb, 93 patients and 72 controls). With a confusion matrix on held-out patients and a permutation test."><img alt="" src="../../_images/sphx_glr_plot_pd_from_grf_thumb.png" />
+<p><a class="reference internal" href="plot_pd_from_grf.html"><span class="doc">Parkinson from ground-reaction forces</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Parkinson from ground-reaction forces</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -623,7 +623,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">One patient, in depth: trials, trajectories, asymmetry</p>
+        <p class="prev-next-title">One patient in detail: trials, trajectories, asymmetry</p>
       </div>
     </a>
     <a class="right-next"
@@ -631,7 +631,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Patient-level splits: the house rule</p>
+        <p class="prev-next-title">Splits by subject</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

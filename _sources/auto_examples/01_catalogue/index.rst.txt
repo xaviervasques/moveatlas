@@ -5,8 +5,7 @@
 The catalogue
 =============
 
-Browse the whole catalogue by family, pathology, healthy cohort and
-access case; the live count sits on the registry, never in this text.
+Search the catalogue by kind of signal, disease, healthy cohort and access case.
 
 
 .. raw:: html
@@ -22,7 +21,7 @@ access case; the live count sits on the registry, never in this text.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="&quot;Show me everything on disease X&quot; is the first question a clinical researcher asks. Cell B2 is the Parkinson/hypokinetic axis: this example lists every B2 dataset with its access case, then opens REAL records from two different modalities of the same disease.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example lists every dataset on Parkinson&#x27;s disease (code B2 of the taxonomy) with the way to obtain it, then opens real records of the same disease from two different modalities.">
 
 .. only:: html
 
@@ -33,13 +32,13 @@ access case; the live count sits on the registry, never in this text.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">All the data for one pathology: a Parkinson tour</div>
+      <div class="sphx-glr-thumbnail-title">All the data on one disease: Parkinson</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The registry catalogues the movement datasets. This example shows every way to slice it without downloading a byte: by modality family, by access case, by clinical taxonomy cell (pathological axes A/B/D/E against the healthy lifespan axis C), and what happens when a dataset cannot be downloaded.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The catalogue can be searched without downloading any data: by kind of signal, by access case, or by clinical code. This example shows these searches, and what happens when a dataset cannot be downloaded.">
 
 .. only:: html
 
@@ -50,7 +49,7 @@ access case; the live count sits on the registry, never in this text.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Explore the catalogue: families, pathologies, healthy cohorts, access</div>
+      <div class="sphx-glr-thumbnail-title">Explore the catalogue</div>
     </div>
 
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Troubleshooting &#8212; MoveAtlas</title>
+<title>Troubleshooting | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -532,39 +532,55 @@
                   
   <section id="troubleshooting">
 <h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h1>
-<p>Every error MoveAtlas raises names the next thing to do. This page lists
-them by the situation a researcher meets, with the message’s first words
-so you can find yours. If you hit an error that does not tell you what to
-do next, that is a bug: open an issue with the full message.</p>
+<p>This page lists the error messages by situation, with their first words so that you can
+find yours. If a message does not tell you what to do next, <a class="reference external" href="https://github.com/xaviervasques/moveatlas/issues">open an issue</a> with its full text.</p>
+<section id="installing-and-running-a-script">
+<h2>Installing and running a script<a class="headerlink" href="#installing-and-running-a-script" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><strong>&quot;name 'moveatlas' is not defined&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">NameError</span></code>)</dt><dd><p>The script does not start with <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">moveatlas</span></code>. This happens when one block of a
+page is copied without the blocks above it. Every example page starts with its complete
+script: copy that one.</p>
+</dd>
+<dt><strong>&quot;No module named 'moveatlas'&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code>)</dt><dd><p>The environment that runs the script is not the one where MoveAtlas is installed.
+Activate it (<code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span> <span class="pre">moveatlas</span></code>), then check with <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">--version</span></code>.</p>
+</dd>
+<dt><strong>The script runs but shows nothing</strong></dt><dd><p>A script shows only what you ask it to show. Use <code class="docutils literal notranslate"><span class="pre">print(...)</span></code> for a table, and finish
+with <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> for a figure.</p>
+</dd>
+<dt><strong>&quot;No module named 'matplotlib'&quot;</strong> (or <code class="docutils literal notranslate"><span class="pre">sklearn</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, <code class="docutils literal notranslate"><span class="pre">pyreadr</span></code>, <code class="docutils literal notranslate"><span class="pre">mne</span></code>)</dt><dd><p>These packages are needed by the figures and by some examples only:
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">matplotlib</span> <span class="pre">scikit-learn</span> <span class="pre">scipy</span> <span class="pre">pyreadr</span> <span class="pre">mne</span></code>.</p>
+</dd>
+</dl>
+</section>
 <section id="loading-a-dataset">
 <h2>Loading a dataset<a class="headerlink" href="#loading-a-dataset" title="Link to this heading">#</a></h2>
 <dl class="simple">
-<dt><strong>“… is a documented access barrier, not a download”</strong> (<code class="docutils literal notranslate"><span class="pre">AccessError</span></code>)</dt><dd><p>The dataset needs a human step: an application, a signed agreement,
+<dt><strong>&quot;... is a documented access barrier, not a download&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">AccessError</span></code>)</dt><dd><p>The dataset needs a human step: an application, a signed agreement,
 a registration with review. The message carries the route on record
 and the data card; <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">info</span> <span class="pre">&lt;id&gt;</span></code> prints both. Once you hold
 the data, put it under <code class="docutils literal notranslate"><span class="pre">&lt;store&gt;/datasets/&lt;family&gt;/&lt;id&gt;/raw/</span></code> and the
 card names the ingestion script.</p>
 </dd>
-<dt><strong>“… is not ingested on this machine: run …”</strong> (<code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>)</dt><dd><p>A recipe dataset with nothing harmonized here yet. Run
+<dt><strong>&quot;... is not ingested on this machine: run ...&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>)</dt><dd><p>A recipe dataset with nothing harmonized here yet. Run
 <code class="docutils literal notranslate"><span class="pre">moveatlas.fetch(id)</span></code> then <code class="docutils literal notranslate"><span class="pre">moveatlas.ingest(id)</span></code>; when the recipe
 is not in the library, the message names the repository script to run
 instead (see <em>RecipeIsScript</em> below).</p>
 </dd>
-<dt><strong>“… holds files, not canonical records: …”</strong> (<code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>)</dt><dd><p>The published record carries tables, archives or documents, which is
+<dt><strong>&quot;... holds files, not canonical records: ...&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>)</dt><dd><p>The published record carries tables, archives or documents, which is
 what that dataset is. <code class="docutils literal notranslate"><span class="pre">ds.files()</span></code> lists them; <code class="docutils literal notranslate"><span class="pre">ds.path(name)</span></code>
 downloads one, verifies it and returns a local path. Read a table with
 pandas, an archive with <code class="docutils literal notranslate"><span class="pre">zipfile</span></code>, an <code class="docutils literal notranslate"><span class="pre">.npz</span></code> container with
 <code class="docutils literal notranslate"><span class="pre">moveatlas.records.load()</span></code>.</p>
 </dd>
-<dt><strong>“… is hosted but no canonical container is under …/processed/”</strong></dt><dd><p>The dataset is served from a record but nothing is listed for it, and
+<dt><strong>&quot;... is hosted but no canonical container is under .../processed/&quot;</strong></dt><dd><p>The dataset is served from a record but nothing is listed for it, and
 nothing is on this machine: no network, or a record table older than
-the release. Check <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">info</span> <span class="pre">&lt;id&gt;</span></code> for the record’s DOI and
+the release. Check <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">info</span> <span class="pre">&lt;id&gt;</span></code> for the record's DOI and
 your connection.</p>
 </dd>
-<dt><strong>“unknown dataset ‘…’; known: …”</strong> (<code class="docutils literal notranslate"><span class="pre">KeyError</span></code>)</dt><dd><p>A typo in the id. <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">list</span></code> prints every id; ids are the
+<dt><strong>&quot;unknown dataset '...'; known: ...&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">KeyError</span></code>)</dt><dd><p>A typo in the id. <code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">list</span></code> prints every id; ids are the
 lower-case snake-case names of the catalogue.</p>
 </dd>
-<dt><strong>“… carries (…), not ‘…’”</strong> (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>)</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">modality=</span></code> you asked for is not one of the streams that
+<dt><strong>&quot;... carries (...), not '...'&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>)</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">modality=</span></code> you asked for is not one of the streams that
 dataset holds; the message lists them.</p>
 </dd>
 </dl>
@@ -572,18 +588,17 @@ dataset holds; the message lists them.</p>
 <section id="downloading-from-a-record">
 <h2>Downloading from a record<a class="headerlink" href="#downloading-from-a-record" title="Link to this heading">#</a></h2>
 <dl class="simple">
-<dt><strong>“record needs network: connect, or point MOVEATLAS_REPO at …”</strong> (<code class="docutils literal notranslate"><span class="pre">OfflineError</span></code>)</dt><dd><p>The record is not in the cache and the network is unreachable after
-the retries. <code class="docutils literal notranslate"><span class="pre">OfflineError</span></code> is a <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>, so code that
-handles “not here” keeps working.</p>
+<dt><strong>&quot;record needs network: connect, or point MOVEATLAS_REPO at ...&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">OfflineError</span></code>)</dt><dd><p>The record is not in the cache and the network is unreachable after
+the retries. Connect and run the same call again.</p>
 </dd>
-<dt><strong>“sha256 mismatch for …”</strong> (<code class="docutils literal notranslate"><span class="pre">IOError</span></code>)</dt><dd><p>A downloaded file did not match the record’s manifest. It was removed,
+<dt><strong>&quot;sha256 mismatch for ...&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">IOError</span></code>)</dt><dd><p>A downloaded file did not match the record's manifest. It was removed,
 not served; run again. If it repeats, the record is damaged: report
 it with the file name.</p>
 </dd>
-<dt><strong>“the record manifest carries no sha256 for this file”</strong> (<code class="docutils literal notranslate"><span class="pre">IOError</span></code>)</dt><dd><p>The record’s own <code class="docutils literal notranslate"><span class="pre">files.csv</span></code> lacks a digest, so the download cannot
+<dt><strong>&quot;the record manifest carries no sha256 for this file&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">IOError</span></code>)</dt><dd><p>The record's own <code class="docutils literal notranslate"><span class="pre">files.csv</span></code> lacks a digest, so the download cannot
 be verified and is refused. Report the record as malformed.</p>
 </dd>
-<dt><strong>“… has no published MoveAtlas record in this release’s table”</strong></dt><dd><p>The package’s records table does not list the dataset: the dataset is
+<dt><strong>&quot;... has no published MoveAtlas record in this release's table&quot;</strong></dt><dd><p>The package's records table does not list the dataset: the dataset is
 recipe or barrier tier, or your package predates the record. Upgrade
 the package or use the recipe.</p>
 </dd>
@@ -592,27 +607,26 @@ the package or use the recipe.</p>
 <section id="fetching-and-ingesting-a-recipe">
 <h2>Fetching and ingesting a recipe<a class="headerlink" href="#fetching-and-ingesting-a-recipe" title="Link to this heading">#</a></h2>
 <dl class="simple">
-<dt><strong>“…: the fetch step is not in the library yet. From a clone of the repository …”</strong> (<code class="docutils literal notranslate"><span class="pre">RecipeIsScript</span></code>)</dt><dd><p>The dataset was harmonized by a repository script not ported to the
+<dt><strong>&quot;...: the fetch step is not in the library yet. From a clone of the repository ...&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">RecipeIsScript</span></code>)</dt><dd><p>The dataset was harmonized by a repository script not ported to the
 library. The message is the exact command line to run from a clone,
 plus what the origin requires first (an account, an agreement, a
 size). <code class="docutils literal notranslate"><span class="pre">moveatlas.recipe(id)</span></code> prints the same before you start.</p>
 </dd>
-<dt><strong>“…: the host answers clients with a browser challenge …”</strong> (<code class="docutils literal notranslate"><span class="pre">ManualDownload</span></code>)</dt><dd><p>The origin host (figshare, as of 2026-09-15) serves a bot challenge to
+<dt><strong>&quot;...: the host answers clients with a browser challenge ...&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">ManualDownload</span></code>)</dt><dd><p>The origin host (figshare, as of 2026-09-15) serves a bot challenge to
 programs. The message names the URL, the exact path to save the file
-at, its size and md5. Save it in a browser, run the same <code class="docutils literal notranslate"><span class="pre">fetch()</span></code>
-again: the file is verified and journaled, and <code class="docutils literal notranslate"><span class="pre">ingest()</span></code> proceeds.
-MoveAtlas never tries to defeat such a challenge.</p>
+at, its size and md5. Save it in a browser and run the same <code class="docutils literal notranslate"><span class="pre">fetch()</span></code>
+again: the file is verified, and <code class="docutils literal notranslate"><span class="pre">ingest()</span></code> can run.</p>
 </dd>
-<dt><strong>“…: md5 mismatch after download”</strong> (<code class="docutils literal notranslate"><span class="pre">FetchError</span></code>)</dt><dd><p>The origin served bytes that do not match its own listing. The file
+<dt><strong>&quot;...: md5 mismatch after download&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">FetchError</span></code>)</dt><dd><p>The origin served bytes that do not match its own listing. The file
 was removed; run again. A repeat means the origin changed the file:
-check the source’s page and the data card’s journal.</p>
+check the source's page and the data card's journal.</p>
 </dd>
-<dt><strong>“…: no IMU.zip under raw/; run moveatlas.fetch(…) first”</strong> (<code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">ingest()</span></code> before <code class="docutils literal notranslate"><span class="pre">fetch()</span></code>; run the fetch.</p>
+<dt><strong>&quot;...: no IMU.zip under raw/; run moveatlas.fetch(...) first&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">ingest()</span></code> before <code class="docutils literal notranslate"><span class="pre">fetch()</span></code>; run the fetch.</p>
 </dd>
-<dt><strong>“curl is not installed; figshare refuses python’s TLS stack”</strong> (<code class="docutils literal notranslate"><span class="pre">FetchError</span></code>)</dt><dd><p>Install curl (it ships with macOS and Windows 10+; <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span> <span class="pre">curl</span></code>
+<dt><strong>&quot;curl is not installed; figshare refuses python's TLS stack&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">FetchError</span></code>)</dt><dd><p>Install curl (it ships with macOS and Windows 10+; <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span> <span class="pre">curl</span></code>
 elsewhere).</p>
 </dd>
-<dt><strong>“… is hosted: moveatlas.dataset(…).get_data() downloads it …; no recipe needed”</strong> (<code class="docutils literal notranslate"><span class="pre">NoRecipe</span></code>)</dt><dd><p>You asked for a recipe of a hosted dataset that has none in the
+<dt><strong>&quot;... is hosted: moveatlas.dataset(...).get_data() downloads it ...; no recipe needed&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">NoRecipe</span></code>)</dt><dd><p>You asked for a recipe of a hosted dataset that has none in the
 library: just call <code class="docutils literal notranslate"><span class="pre">get_data()</span></code>.</p>
 </dd>
 </dl>
@@ -620,15 +634,15 @@ library: just call <code class="docutils literal notranslate"><span class="pre">
 <section id="where-things-are">
 <h2>Where things are<a class="headerlink" href="#where-things-are" title="Link to this heading">#</a></h2>
 <dl class="simple">
-<dt><strong>“MoveAtlas record store not found”</strong> or an empty store</dt><dd><p>A pip-installed package keeps everything under <code class="docutils literal notranslate"><span class="pre">~/.moveatlas/store</span></code>
+<dt><strong>&quot;MoveAtlas record store not found&quot;</strong> or an empty store</dt><dd><p>A pip-installed package keeps everything under <code class="docutils literal notranslate"><span class="pre">~/.moveatlas/store</span></code>
 (<code class="docutils literal notranslate"><span class="pre">moveatlas</span> <span class="pre">where</span></code> prints it). <code class="docutils literal notranslate"><span class="pre">$MOVEATLAS_STORE</span></code> moves it;
 <code class="docutils literal notranslate"><span class="pre">$MOVEATLAS_REPO</span></code> points at a repository checkout that already holds
 harmonized data; <code class="docutils literal notranslate"><span class="pre">$MOVEATLAS_CACHE</span></code> moves the record download cache.</p>
 </dd>
-<dt><strong>“datasets_index.csv not found; set MOVEATLAS_REPO …”</strong></dt><dd><p>The registry snapshot is missing from the package: a broken install.
-<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--force-reinstall</span> <span class="pre">moveatlas</span></code>.</p>
+<dt><strong>&quot;datasets_index.csv not found; set MOVEATLAS_REPO ...&quot;</strong></dt><dd><p>The registry snapshot is missing from the package: a broken install.
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--force-reinstall</span> <span class="pre">git+https://github.com/xaviervasques/moveatlas.git</span></code>.</p>
 </dd>
-<dt><strong>“…: not a moveatlas-record/1 container (no meta.json)”</strong> (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>)</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">.npz</span></code> you opened is not a MoveAtlas record container (a raw
+<dt><strong>&quot;...: not a moveatlas-record/1 container (no meta.json)&quot;</strong> (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>)</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">.npz</span></code> you opened is not a MoveAtlas record container (a raw
 numpy archive, or a file from another tool). Records are written by
 <code class="docutils literal notranslate"><span class="pre">moveatlas.records.save()</span></code>; legacy <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> records are read through
 <code class="docutils literal notranslate"><span class="pre">moveatlas.records.load_any()</span></code> with a deprecation warning.</p>
@@ -684,6 +698,7 @@ numpy archive, or a file from another tool). Records are written by
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-and-running-a-script">Installing and running a script</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-a-dataset">Loading a dataset</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-from-a-record">Downloading from a record</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fetching-and-ingesting-a-recipe">Fetching and ingesting a recipe</a></li>

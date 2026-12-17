@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-See your splits before you trust them
-=====================================
+Draw the splits and count the leaks
+===================================
 
-The classic sin of clinical machine learning is subject leakage: windows
-of the same patient on both sides of a split. This example draws the
-split structure itself (the scikit-learn `plot_cv_indices` idea) for a
-naive KFold and for MoveAtlas' patient-level folds, on real stroke-gait
-windows, and counts the leaked subjects in each.
+When windows of the same patient are in both the training and the test set,
+the score is too good. This example draws the splits of a plain KFold and
+those of MoveAtlas on real windows of stroke gait, and counts the subjects
+present on both sides in each.
+
+Download: 234 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -61,6 +62,7 @@ fig.suptitle("Blue = train, red = test. Leakage is visible as folds "
 fig.tight_layout()
 
 # %%
-# The numbers behind the picture: the naive KFold splits subjects across
-# train and test in every fold; the patient-level folds never do. This
-# is why every MoveAtlas evaluation is built on the grouped primitive.
+# The same in numbers: the plain KFold puts some subjects in both the
+# training and the test set of every fold; the folds by subject never do.
+
+plt.show()

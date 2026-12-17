@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API &#8212; MoveAtlas</title>
+<title>API | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -535,7 +535,7 @@
 <section id="module-moveatlas.registry">
 <span id="registry"></span><h2>Registry<a class="headerlink" href="#module-moveatlas.registry" title="Link to this heading">#</a></h2>
 <p>The dataset registry: one row per catalogued dataset.</p>
-<p>Single source of truth is the repository’s generated index
+<p>Single source of truth is the repository's generated index
 (docs/datasets_index.csv + docs/license_matrix.csv, both emitted by
 gen_datacards.py). Resolution order for the CSVs:</p>
 <ol class="arabic simple">
@@ -559,7 +559,7 @@ reading docs/ instead (see _docs_dir).</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="moveatlas.registry.records_table">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.registry.</span></span><span class="sig-name descname"><span class="pre">records_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/registry.html#records_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.registry.records_table" title="Link to this definition">#</a></dt>
-<dd><p>dataset id -&gt; {“record”: zenodo record id, “doi”: …}: the published
+<dd><p>dataset id -&gt; {&quot;record&quot;: zenodo record id, &quot;doi&quot;: ...}: the published
 MoveAtlas records, shipped with the package
 (moveatlas/data/zenodo_records.json, written by build_records_table.py).
 {} when the file is absent. Read once per process.</p>
@@ -583,9 +583,9 @@ in this case today; raw patient video is outside the atlas).</p></li>
 <dt class="sig sig-object py" id="moveatlas.registry.list_datasets">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.registry.</span></span><span class="sig-name descname"><span class="pre">list_datasets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">family</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_tools</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/registry.html#list_datasets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.registry.list_datasets" title="Link to this definition">#</a></dt>
 <dd><p>Return registry rows (dicts), optionally filtered by family or
-access case. Each row gains an ‘access_case’ key. Rows describing
-software rather than data (access case “tool”) are left out unless
-include_tools is true or case=”tool” is asked.</p>
+access case. Each row gains an 'access_case' key. Rows describing
+software rather than data (access case &quot;tool&quot;) are left out unless
+include_tools is true or case=&quot;tool&quot; is asked.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -607,7 +607,7 @@ with the evaluation layer.</p>
 <dl class="py exception">
 <dt class="sig sig-object py" id="moveatlas.datasets.base.AccessError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.base.</span></span><span class="sig-name descname"><span class="pre">AccessError</span></span><a class="reference internal" href="_modules/moveatlas/datasets/base.html#AccessError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.base.AccessError" title="Link to this definition">#</a></dt>
-<dd><p>Raised when a dataset’s access case forbids automated download.</p>
+<dd><p>Raised when a dataset's access case forbids automated download.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -628,7 +628,7 @@ rather than canonical records; this is how you see them.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="moveatlas.datasets.base.BaseDataset.path">
 <span class="sig-name descname"><span class="pre">path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/datasets/base.html#BaseDataset.path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.base.BaseDataset.path" title="Link to this definition">#</a></dt>
-<dd><p>A local path to one of the dataset’s files, by file name or
+<dd><p>A local path to one of the dataset's files, by file name or
 store-relative path: served from this machine when it is there,
 else downloaded from the published record and sha256-verified.
 Read a table with pandas, an archive with zipfile, an .npz
@@ -699,7 +699,7 @@ different content), which is exactly why they are SEPARATE datasets with
 separate namespaces (<code class="docutils literal notranslate"><span class="pre">nonan_gaitprint:</span></code> vs <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint_young:</span></code>),
 per the 2026-08-28 acquisition decision.</p>
 <p>Records: canonical IMU contract (14-location grid), one container per subject
-holding that subject’s trial records, produced by ingest_nonan.py.</p>
+holding that subject's trial records, produced by ingest_nonan.py.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.nonan_gaitprint.NonanGaitprint">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.nonan_gaitprint.</span></span><span class="sig-name descname"><span class="pre">NonanGaitprint</span></span><a class="reference internal" href="_modules/moveatlas/datasets/nonan_gaitprint.html#NonanGaitprint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.nonan_gaitprint.NonanGaitprint" title="Link to this definition">#</a></dt>
@@ -715,7 +715,7 @@ holding that subject’s trial records, produced by ingest_nonan.py.</p>
 <p id="module-moveatlas.datasets.gait120">Gait120 adapter: the multimodal pilot (one dataset, several streams).</p>
 <p>Two harmonized streams under one identity (one dataset, one card, one DOI):
 EMG, 12 named right-leg muscles at 2000 Hz in mV, which get_data() returns
-by default, and 3D pose at 100 Hz, which get_data(modality=”pose”) returns.</p>
+by default, and 3D pose at 100 Hz, which get_data(modality=&quot;pose&quot;) returns.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.gait120.Gait120">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.gait120.</span></span><span class="sig-name descname"><span class="pre">Gait120</span></span><a class="reference internal" href="_modules/moveatlas/datasets/gait120.html#Gait120"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.gait120.Gait120" title="Link to this definition">#</a></dt>
@@ -724,14 +724,13 @@ by default, and 3D pose at 100 Hz, which get_data(modality=”pose”) returns.<
 <p id="module-moveatlas.datasets.gaitpdb">PhysioNet gaitpdb adapter (gait in Parkinson, VGRF insoles).</p>
 <p>Vertical ground-reaction forces from 8 insole sensors + the per-foot
 total at 100 Hz, three studies pooled by PhysioNet (Ga/Ju/Si prefixes).
-The cohort is encoded in the subject id by the SOURCE itself: ‘Co’ =
-control, ‘Pt’ = Parkinson patient; the adapter exposes it as an
-eval-only ‘group’ the honest way (read from the id, documented, never
-guessed from the signal).</p>
+The cohort is encoded in the subject id by the source: 'Co' =
+control, 'Pt' = Parkinson patient; the adapter exposes it as an
+eval-only 'group', read from the id.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="moveatlas.datasets.gaitpdb.cohort_of">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.gaitpdb.</span></span><span class="sig-name descname"><span class="pre">cohort_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subject_ns</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/datasets/gaitpdb.html#cohort_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.gaitpdb.cohort_of" title="Link to this definition">#</a></dt>
-<dd><p>‘gaitpdb:GaPt07’ -&gt; ‘parkinson’; ‘gaitpdb:SiCo12’ -&gt; ‘control’.</p>
+<dd><p>'gaitpdb:GaPt07' -&gt; 'parkinson'; 'gaitpdb:SiCo12' -&gt; 'control'.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -745,13 +744,13 @@ guessed from the signal).</p>
 record carries the eval-only cohort label (1 stroke, 0 able-bodied) and
 its group attribute; 737 records / 188 subjects since the 2026-08-28
 prefixed-labels recovery. get_data() returns the pose records;
-modality=”emg” and modality=”force” return the two other streams.</p>
+modality=&quot;emg&quot; and modality=&quot;force&quot; return the two other streams.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.stroke_gait.StrokeGaitVanCriekinge">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.datasets.stroke_gait.</span></span><span class="sig-name descname"><span class="pre">StrokeGaitVanCriekinge</span></span><a class="reference internal" href="_modules/moveatlas/datasets/stroke_gait.html#StrokeGaitVanCriekinge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.datasets.stroke_gait.StrokeGaitVanCriekinge" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p id="module-moveatlas.datasets.cody">CODY adapter: the authors’ own hyperkinetic cohort (hosted tier).</p>
+<p id="module-moveatlas.datasets.cody">CODY adapter: the authors' own hyperkinetic cohort (hosted tier).</p>
 <p>Raw patient video is not part of MoveAtlas and is never distributed
 (docs/PRIVACY_GATE.md); what this adapter reads is the canonical 2D-pose
 derivative already ingested from cody_3, the canonical source for the
@@ -762,7 +761,7 @@ deposit (concept DOI 10.5281/zenodo.22232609, CC BY 4.0), fetched and
 md5-verified by tools/fetch/fetch_cody_zenodo.py. This class stays the local,
 full-cohort canonical view; a machine without the local records fetches
 the deposit and runs the ingestion recipe.</p>
-<p>get_data() returns the pose records; modality=”silhouette” returns the
+<p>get_data() returns the pose records; modality=&quot;silhouette&quot; returns the
 silhouette records.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.datasets.cody.Cody">
@@ -776,28 +775,28 @@ silhouette records.</p>
 harmonize it into the store, then <cite>moveatlas.dataset(id).get_data()</cite>.</p>
 <blockquote>
 <div><p>import moveatlas
-moveatlas.fetch(“fog_turning_filho”)     # origin download, journaled
-moveatlas.ingest(“fog_turning_filho”)    # canonical records in the store
-recs, meta = moveatlas.dataset(“fog_turning_filho”).get_data()</p>
+moveatlas.fetch(&quot;fog_turning_filho&quot;)     # origin download, journaled
+moveatlas.ingest(&quot;fog_turning_filho&quot;)    # canonical records in the store
+recs, meta = moveatlas.dataset(&quot;fog_turning_filho&quot;).get_data()</p>
 </div></blockquote>
 <p>A recipe is one of three things, and <cite>moveatlas.recipe(id)</cite> says which:</p>
 <ul class="simple">
 <li><p>LIBRARY: both steps run in Python from this package (the transports in
 moveatlas.recipes.transports, the contract writers such as
-moveatlas.recipes.imu). What a stranger can do from a pip install.</p></li>
+moveatlas.recipes.imu). A pip install is enough.</p></li>
 <li><p>SCRIPT: the dataset was harmonized by a repository script that is not
 ported yet; fetch()/ingest() raise RecipeIsScript naming the exact
-commands to run from a clone of the repository. Honest, not silent.</p></li>
+commands to run from a clone of the repository.</p></li>
 <li><p>NONE: hosted datasets need no recipe (they download from their
 MoveAtlas record); barrier datasets have a documented route instead.</p></li>
 </ul>
 <p>The store both steps write to is moveatlas.store._repo_root(): the
-developer’s checkout when MOVEATLAS_REPO points at it, the source tree
+developer's checkout when MOVEATLAS_REPO points at it, the source tree
 when the package sits in one, else ~/.moveatlas/store (MOVEATLAS_STORE).</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="moveatlas.recipes.fetch">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.recipes.</span></span><span class="sig-name descname"><span class="pre">fetch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/recipes.html#fetch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.recipes.fetch" title="Link to this definition">#</a></dt>
-<dd><p>Download <cite>id</cite> from its origin host into the store’s raw/ directory
+<dd><p>Download <cite>id</cite> from its origin host into the store's raw/ directory
 (resumable, checksums journaled). Returns what the transport reports.</p>
 </dd></dl>
 
@@ -836,13 +835,13 @@ LocalStore serves (see the module doc).</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="moveatlas.recipes.Recipe">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.recipes.</span></span><span class="sig-name descname"><span class="pre">Recipe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fetch_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ingest_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fetch_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ingest_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/recipes.html#Recipe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.recipes.Recipe" title="Link to this definition">#</a></dt>
-<dd><p>One dataset’s recipe. <cite>fetch_fn(root)</cite> and <cite>ingest_fn(root)</cite> are
+<dd><p>One dataset's recipe. <cite>fetch_fn(root)</cite> and <cite>ingest_fn(root)</cite> are
 library implementations; <cite>fetch_cmd</cite> / <cite>ingest_cmd</cite> are the repository
 commands for a script recipe; <cite>notes</cite> is what a user must know first
 (an account, a licence condition, a size).</p>
 </dd></dl>
 
-<p id="module-moveatlas.recipes.transports">Origin-host transports for the recipe tier: download into the store’s
+<p id="module-moveatlas.recipes.transports">Origin-host transports for the recipe tier: download into the store's
 raw/ directory, resumable, verified, journaled.</p>
 <p>Every transport writes under <cite>&lt;root&gt;/datasets/&lt;family&gt;/&lt;id&gt;/raw/</cite> and
 appends one line per completed file to <cite>downloads.sha256</cite> beside raw/
@@ -851,7 +850,7 @@ appends one line per completed file to <cite>downloads.sha256</cite> beside raw/
 size and checksum is not downloaded again, so a fetch can be re-run.</p>
 <p>Nothing here needs more than the standard library, except the figshare
 transport which shells out to curl: ndownloader.figshare.com answers
-python’s TLS stack with empty 202 bodies and curl’s with the file
+python's TLS stack with empty 202 bodies and curl's with the file
 (established 2026-08-26, see tools/fetch/fetch_figshare_curl.py in the
 public tree for the full account). curl ships with macOS and Windows 10+
 and is a package away on Linux.</p>
@@ -890,7 +889,7 @@ Returns the list of (name, bytes, sha256) fetched or already there.</p>
 <dt class="sig sig-object py" id="moveatlas.recipes.transports.zenodo_record">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.recipes.transports.</span></span><span class="sig-name descname"><span class="pre">zenodo_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/recipes/transports.html#zenodo_record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.recipes.transports.zenodo_record" title="Link to this definition">#</a></dt>
 <dd><p>Fetch the files of a public Zenodo record into <cite>&lt;root&gt;/&lt;path&gt;/raw</cite>,
-checksums verified against the record’s own manifest.</p>
+checksums verified against the record's own manifest.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -902,7 +901,7 @@ what arrived.</p>
 </dd></dl>
 
 <p id="module-moveatlas.recipes.imu">The canonical IMU contract (configs/canonical_imu.yaml) as a library:
-the record maker and the writer, ported from the repository’s
+the record maker and the writer, ported from the repository's
 build_canonical_imu.py so a recipe can harmonize into a user store.</p>
 <p>Only what the library recipes need is here; the repository builder keeps
 every dataset mapping and stays the provenance record. The two must agree
@@ -927,7 +926,7 @@ whose finite samples are all exactly zero is absent as well
 <span class="sig-prename descclassname"><span class="pre">moveatlas.recipes.imu.</span></span><span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/recipes/imu.html#save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.recipes.imu.save" title="Link to this definition">#</a></dt>
 <dd><p>Write the records as <cite>&lt;root&gt;/&lt;path&gt;/processed/canonical_imu.npz</cite>
 (moveatlas-record/1), <cite>path</cite> defaulting to datasets/imu/&lt;source&gt;, the
-dataset’s registry path, which is where the generic loader looks.
+dataset's registry path, which is where the generic loader looks.
 Merge the per-record rows into <cite>&lt;root&gt;/datasets/_canonical_imu_manifest.csv</cite>
 when that central manifest exists (an ingestion machine); a user store
 gets the rows in <cite>processed/manifest.csv</cite> instead. Returns the output
@@ -938,7 +937,7 @@ path.</p>
 <section id="module-moveatlas.cli">
 <span id="command-line"></span><h2>Command line<a class="headerlink" href="#module-moveatlas.cli" title="Link to this heading">#</a></h2>
 <p>The <cite>moveatlas</cite> command line: the same verbs as the library.</p>
-<p>moveatlas list [–family imu] [–case hosted|recipe|barrier|tool]
+<p>moveatlas list [--family imu] [--case hosted|recipe|barrier|tool]
 moveatlas info &lt;id&gt;
 moveatlas fetch &lt;id&gt;
 moveatlas ingest &lt;id&gt;
@@ -950,10 +949,9 @@ moveatlas where</p>
 <span id="frames-and-visualization"></span><h2>Frames and visualization<a class="headerlink" href="#module-moveatlas.frames" title="Link to this heading">#</a></h2>
 <p>Records as pandas DataFrames.</p>
 <p><cite>to_frame(record)</cite> turns any canonical record into a tidy, time-indexed
-DataFrame with NAMED columns, so a researcher can <cite>.head()</cite>, <cite>.describe()</cite>,
-resample, merge and plot with the pandas they already know. The masks are
-honored the honest way: whatever a mask marks invalid becomes NaN in the
-frame, never a silent zero.</p>
+DataFrame with named columns, so that you can <cite>.head()</cite>, <cite>.describe()</cite>,
+resample, merge and plot with the pandas they already know. Whatever
+a mask marks invalid becomes NaN in the frame, never zero.</p>
 <p>Column layout per family:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pose</span>        <span class="n">MultiIndex</span> <span class="p">(</span><span class="n">joint</span><span class="p">,</span> <span class="n">axis</span><span class="p">[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">,</span><span class="s1">'z'</span><span class="p">])</span>
 <span class="n">emg</span> <span class="o">/</span> <span class="n">eeg</span>   <span class="n">channel</span> <span class="n">names</span> <span class="p">(</span><span class="n">muscle_side</span> <span class="k">for</span> <span class="n">EMG</span><span class="p">,</span> <span class="n">site</span> <span class="k">for</span> <span class="n">EEG</span><span class="p">)</span>
@@ -962,7 +960,7 @@ frame, never a silent zero.</p>
 <span class="n">silhouette</span>  <span class="n">the</span> <span class="mi">8</span> <span class="n">per</span><span class="o">-</span><span class="n">frame</span> <span class="n">scalar</span> <span class="n">descriptors</span> <span class="p">(</span><span class="n">undetected</span> <span class="n">frames</span> <span class="n">NaN</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The index is time in seconds at the record’s native rate. A record whose
+<p>The index is time in seconds at the record's native rate. A record whose
 source declares no sampling rate (<code class="docutils literal notranslate"><span class="pre">fps</span></code> is None) is indexed by frame number
 instead, and the index is named <code class="docutils literal notranslate"><span class="pre">frame</span></code>: no rate is assumed.</p>
 <dl class="py function">
@@ -980,9 +978,10 @@ domain object gets a sensible-defaults visualizer):</p>
 <p>Both return the matplotlib Axes so callers can keep styling.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="moveatlas.viz.plot_skeleton">
-<span class="sig-prename descclassname"><span class="pre">moveatlas.viz.</span></span><span class="sig-name descname"><span class="pre">plot_skeleton</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#2a78d6'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">2)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/viz.html#plot_skeleton"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.viz.plot_skeleton" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">moveatlas.viz.</span></span><span class="sig-name descname"><span class="pre">plot_skeleton</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#2a78d6'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/viz.html#plot_skeleton"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.viz.plot_skeleton" title="Link to this definition">#</a></dt>
 <dd><p>Draw one frame of a canonical pose record; masked joints stay
-absent (never invented).</p>
+absent (never invented). <cite>axes</cite> are the two coordinates to draw: by
+default x and y for a record from video (2D), y and z for a 3D one.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -996,16 +995,15 @@ force), first n channels, mean-centered with per-channel offsets.</p>
 <section id="module-moveatlas.paradigms.windows">
 <span id="paradigms"></span><h2>Paradigms<a class="headerlink" href="#module-moveatlas.paradigms.windows" title="Link to this heading">#</a></h2>
 <p>FixedIntervalWindows: the first concrete paradigm.</p>
-<p>A paradigm defines what a valid SAMPLE is, independently of any dataset
-(the MOABB transposition). This one cuts continuous canonical records
-into fixed-duration windows at each record’s NATIVE rate (no resampling,
-per the contracts), and returns the (X, y, groups, meta) quadruple that
-evaluations consume. Windows inherit their record’s subject_ns as group,
-so patient-level splits stay leak-free by construction.</p>
-<p>Label sources are explicit, never guessed: <cite>label_from=”record”</cite> reads
-rec[“label”] (eval-only labels riding on the record, e.g. stroke vs
-able-bodied); <cite>label_from=”task_prefix”</cite> derives the class from the task
-name stripped of its trial suffix (e.g. gait120’s 7 locomotion tasks).</p>
+<p>A paradigm defines what a valid sample is, independently of any dataset.
+This one cuts records into windows of a fixed duration at the original
+sampling rate of each record, and returns (X, y, groups), which evaluations
+use. The group of a window is the subject of its record, so that splits by
+subject keep each person on one side.</p>
+<p>Label sources are explicit, never guessed: <cite>label_from=&quot;record&quot;</cite> reads
+rec[&quot;label&quot;] (eval-only labels riding on the record, e.g. stroke vs
+able-bodied); <cite>label_from=&quot;task_prefix&quot;</cite> derives the class from the task
+name stripped of its trial suffix (e.g. gait120's 7 locomotion tasks).</p>
 </section>
 <section id="module-moveatlas.evaluations.splits">
 <span id="evaluations"></span><h2>Evaluations<a class="headerlink" href="#module-moveatlas.evaluations.splits" title="Link to this heading">#</a></h2>
@@ -1028,8 +1026,8 @@ imported when <code class="docutils literal notranslate"><span class="pre">evalu
 </section>
 <section id="module-moveatlas.pipelines.features">
 <span id="pipelines"></span><h2>Pipelines<a class="headerlink" href="#module-moveatlas.pipelines.features" title="Link to this heading">#</a></h2>
-<p>Statistical feature baselines (the LogVariance+LDA tradition MOABB’s
-2024 study showed is still a hard floor to beat).</p>
+<p>Statistical feature baselines: simple per-window statistics and linear
+classifiers, the reference a new method should beat.</p>
 <p>scikit-learn is an optional dependency (the <code class="docutils literal notranslate"><span class="pre">bench</span></code> extra). The module
 imports without it: <code class="docutils literal notranslate"><span class="pre">StatFeatures</span></code> falls back to plain-object bases and
 <code class="docutils literal notranslate"><span class="pre">baseline_pipelines()</span></code> raises an informative ImportError.</p>
@@ -1054,15 +1052,15 @@ dropouts as zeros, so plain stats stay finite.</p>
 <p>The MoveAtlas record store: where harmonized canonical records live.</p>
 <p>Three stores, one interface (path / glob_dir / list_dir / verify_manifest):</p>
 <ul class="simple">
-<li><p>LocalStore: the repository’s datasets/ tree (the ingestion machine).</p></li>
-<li><p>RemoteStore: MoveAtlas’s own Zenodo records, downloaded on demand into a
+<li><p>LocalStore: the repository's datasets/ tree (the ingestion machine).</p></li>
+<li><p>RemoteStore: MoveAtlas's own Zenodo records, downloaded on demand into a
 local cache (~/.moveatlas/records or MOVEATLAS_CACHE) and sha256-verified
-against each record’s files.csv manifest. Downloads resume from a .part
+against each record's files.csv manifest. Downloads resume from a .part
 file (Range requests), retry with backoff on transient errors, print a
-progress line for large files, and turn “no network” into OfflineError.</p></li>
+progress line for large files, and turn &quot;no network&quot; into OfflineError.</p></li>
 <li><p>HybridStore: local first, remote second, returned by open_store() when
 this machine has a repository AND the release ships a records table; a
-relpath absent locally is fetched from the dataset’s record when one
+relpath absent locally is fetched from the dataset's record when one
 exists.</p></li>
 </ul>
 <p>sha256 discipline: verify_manifest() checks record files against a
@@ -1075,7 +1073,7 @@ cache), MOVEATLAS_QUIET=1 (no progress or retry lines on stderr).</p>
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.store.</span></span><span class="sig-name descname"><span class="pre">OfflineError</span></span><a class="reference internal" href="_modules/moveatlas/store.html#OfflineError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.OfflineError" title="Link to this definition">#</a></dt>
 <dd><p>A record is not in the local cache and the network is unreachable
 (urllib URLError after the retries). Subclasses FileNotFoundError so
-callers that already handle “not here” keep working.</p>
+callers that already handle &quot;not here&quot; keep working.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1083,7 +1081,7 @@ callers that already handle “not here” keep working.</p>
 <span class="sig-prename descclassname"><span class="pre">moveatlas.store.</span></span><span class="sig-name descname"><span class="pre">user_store_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#user_store_root"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.user_store_root" title="Link to this definition">#</a></dt>
 <dd><p>The per-user store a pip-installed package writes to:
 $MOVEATLAS_STORE, else ~/.moveatlas/store. It holds a datasets/ tree
-laid out exactly like the repository’s, so every recipe writes to
+laid out exactly like the repository's, so every recipe writes to
 datasets/&lt;family&gt;/&lt;id&gt;/{raw,processed}/ there and LocalStore serves it.</p>
 </dd></dl>
 
@@ -1102,7 +1100,7 @@ back to legacy .pkl only when a directory holds no .npz at all.</p>
 <dt class="sig sig-object py" id="moveatlas.store.LocalStore.list_dir">
 <span class="sig-name descname"><span class="pre">list_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reldir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#LocalStore.list_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.LocalStore.list_dir" title="Link to this definition">#</a></dt>
 <dd><p>Immediate children of reldir as store-relative paths (forward
-slashes, sorted); sub-directories carry a trailing ‘/’. An absent
+slashes, sorted); sub-directories carry a trailing '/'. An absent
 directory answers [] (discovery, not access: nothing raises).</p>
 </dd></dl>
 
@@ -1119,11 +1117,11 @@ directory answers [] (discovery, not access: nothing raises).</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.store.</span></span><span class="sig-name descname"><span class="pre">RemoteStore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'https://zenodo.org/api'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#RemoteStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.RemoteStore" title="Link to this definition">#</a></dt>
 <dd><p>The Zenodo record store: downloads record files on demand into a
 local cache (~/.moveatlas/records or MOVEATLAS_CACHE) and verifies
-every byte against the record’s own files.csv manifest (sha256).</p>
+every byte against the record's own files.csv manifest (sha256).</p>
 <p>Two record layouts, both produced by upload_zenodo.py:</p>
 <ul class="simple">
-<li><p>direct: one record file per store file, flat name = path with ‘/’
-replaced by ‘__’; manifest columns path,bytes,sha256,record_name.</p></li>
+<li><p>direct: one record file per store file, flat name = path with '/'
+replaced by '__'; manifest columns path,bytes,sha256,record_name.</p></li>
 <li><p>bundled (&gt;100-file datasets): ZIP parts; manifest columns
 path,bytes,sha256,zip_part[,zip_part_sha256]; members keep their
 true relpath. When zip_part_sha256 is present the part is verified
@@ -1136,7 +1134,7 @@ are retried RETRIES times with BACKOFF seconds between tries; 404 and
 other client errors raise at once. A URLError that survives the
 retries becomes OfflineError (a FileNotFoundError).</p>
 <p>An unpublished (still-draft) record answers 404 on the public API:
-the error says so honestly instead of guessing.</p>
+the error says so.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="moveatlas.store.RemoteStore.has_record">
 <span class="sig-name descname"><span class="pre">has_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relpath_or_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#RemoteStore.has_record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.RemoteStore.has_record" title="Link to this definition">#</a></dt>
@@ -1149,7 +1147,7 @@ relpath (or bare id) belongs to.</p>
 <span class="sig-name descname"><span class="pre">list_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reldir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#RemoteStore.list_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.RemoteStore.list_dir" title="Link to this definition">#</a></dt>
 <dd><p>Immediate children of reldir according to the record manifest
 (nothing is downloaded): store-relative paths, sub-directories with
-a trailing ‘/’. [] when the manifest holds nothing there; a dataset
+a trailing '/'. [] when the manifest holds nothing there; a dataset
 without a published record raises FileNotFoundError.</p>
 </dd></dl>
 
@@ -1166,7 +1164,7 @@ published in the migrated format.</p>
 <dt class="sig sig-object py" id="moveatlas.store.HybridStore">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">moveatlas.store.</span></span><span class="sig-name descname"><span class="pre">HybridStore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#HybridStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.HybridStore" title="Link to this definition">#</a></dt>
 <dd><p>Local first, remote second, same interface. A relpath the local
-tree lacks is served from the dataset’s published record when the
+tree lacks is served from the dataset's published record when the
 release table lists one; otherwise the local error (with its
 ingestion hint) stands. Being a LocalStore, <cite>.root</cite> and the local
 behaviour are unchanged for everything that exists on disk.</p>
@@ -1181,7 +1179,7 @@ back to legacy .pkl only when a directory holds no .npz at all.</p>
 <dt class="sig sig-object py" id="moveatlas.store.HybridStore.list_dir">
 <span class="sig-name descname"><span class="pre">list_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reldir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#HybridStore.list_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.HybridStore.list_dir" title="Link to this definition">#</a></dt>
 <dd><p>Immediate children of reldir as store-relative paths (forward
-slashes, sorted); sub-directories carry a trailing ‘/’. An absent
+slashes, sorted); sub-directories carry a trailing '/'. An absent
 directory answers [] (discovery, not access: nothing raises).</p>
 </dd></dl>
 
@@ -1190,7 +1188,7 @@ directory answers [] (discovery, not access: nothing raises).</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="moveatlas.store.open_store">
 <span class="sig-prename descclassname"><span class="pre">moveatlas.store.</span></span><span class="sig-name descname"><span class="pre">open_store</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/moveatlas/store.html#open_store"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moveatlas.store.open_store" title="Link to this definition">#</a></dt>
-<dd><p>The hosted tier’s store: the local repository when this machine has
+<dd><p>The hosted tier's store: the local repository when this machine has
 it (fronted by the published records for whatever it lacks, when the
 release ships a records table), else the public Zenodo record store
 (download-on-demand cache).</p>

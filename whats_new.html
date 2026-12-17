@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Release notes &#8212; MoveAtlas</title>
+<title>Release notes | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -514,190 +514,65 @@
                   
   <section id="release-notes">
 <h1>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h1>
-<section id="in-development-2026-12-16">
-<h2>In development (2026-12-16)<a class="headerlink" href="#in-development-2026-12-16" title="Link to this heading">#</a></h2>
+<p>What changed for the users of MoveAtlas, most recent first. The package is in development
+(version 0.1.0.dev0): names and functions may still change before version 0.1.0.</p>
+<section id="december-2026">
+<h2>December 2026<a class="headerlink" href="#december-2026" title="Link to this heading">#</a></h2>
+<p><strong>Data</strong></p>
 <ul class="simple">
-<li><p>Streams that were published but not exposed now load: the pose of <code class="docutils literal notranslate"><span class="pre">gait120</span></code>, the EMG and force of
-<code class="docutils literal notranslate"><span class="pre">stroke_gait_vancriekinge</span></code>, the silhouettes of <code class="docutils literal notranslate"><span class="pre">cody_3</span></code> (<code class="docutils literal notranslate"><span class="pre">get_data(modality=...)</span></code>).</p></li>
-<li><p>Asking for a few subjects of <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint</span></code>, <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint_young</span></code> or <code class="docutils literal notranslate"><span class="pre">gait120</span></code> downloads their files
-only. <code class="docutils literal notranslate"><span class="pre">to_frame</span></code> accepts records whose source declares no sampling rate and indexes them by frame.</p></li>
-<li><p>The <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page gives the HPO anchor of each phenomenological cell and lists the cells without open data
-at the primary level; the <a class="reference internal" href="statistics.html"><span class="doc">Corpus statistics</span></a> page gives age and sex for all 59 harmonized datasets.</p></li>
-<li><p>The gallery examples on hosted datasets run from the published records, without a clone of the repository.</p></li>
+<li><p>The catalogue counts 196 datasets. Twelve are new, on metabolic disease,
+diabetes, skin disease and psychiatric disorders.</p></li>
+<li><p>Fourteen harmonized datasets are now served in one call: 13 motion-capture datasets and
+SeizeIT2 (EEG and EMG during epileptic seizures). 68 records are
+published on Zenodo.</p></li>
+<li><p>Release 2 of the corpus has its own DOI; see <a class="reference internal" href="cite.html"><span class="doc">Citation</span></a>.</p></li>
+</ul>
+<p><strong>Package</strong></p>
+<ul class="simple">
+<li><p>More signals can be loaded: the pose of <code class="docutils literal notranslate"><span class="pre">gait120</span></code>, the EMG and force of
+<code class="docutils literal notranslate"><span class="pre">stroke_gait_vancriekinge</span></code>, the silhouettes of <code class="docutils literal notranslate"><span class="pre">cody_3</span></code>
+(<code class="docutils literal notranslate"><span class="pre">get_data(modality=...)</span></code>).</p></li>
+<li><p>Asking for a few subjects of <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint</span></code> or <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint_young</span></code> downloads
+their files only.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">to_frame</span></code> accepts recordings without a known sampling rate and indexes them by frame.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plot_skeleton</span></code> draws recordings from video the right way up by default.</p></li>
+</ul>
+<p><strong>Website</strong></p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="user_guide.html"><span class="doc">User guide</span></a> shows the output and the figure of every block of code.</p></li>
+<li><p>Every example has its complete script to copy at the top of its page.</p></li>
+<li><p>The <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page links each clinical sign to the Human Phenotype Ontology and
+lists the signs without open data; <a class="reference internal" href="statistics.html"><span class="doc">Corpus statistics</span></a> gives age and sex for the
+59 harmonized datasets.</p></li>
 </ul>
 </section>
-<section id="in-development-2026-12-14">
-<h2>In development (2026-12-14)<a class="headerlink" href="#in-development-2026-12-14" title="Link to this heading">#</a></h2>
+<section id="november-2026">
+<h2>November 2026<a class="headerlink" href="#november-2026" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Twelve datasets catalogued from the comorbidity search of 14 December 2026, for the systemic comorbidity cells
-that had none: GLUT1 deficiency gait (metabolic); two PhysioNet studies of diabetes, diabetic neuropathy gait
-kinematics, in-shoe plantar stress and an IEEE DataPort gait and ECG set (diabetes-related); Psorcast in-clinic
-validation (dermatologic); HRV-ACC, the DIAPASON actigraphy, the Androids corpus, MODMA audio and Bridge2AI-Voice
-(psychiatric). OBF-Psychiatric is now indexed to the psychiatric cell as well. They are catalogued, not
-harmonized: their dataset pages give the source and its access route. The catalogue counts 196
-datasets.</p></li>
+<li><p>13 open motion-capture datasets harmonized.</p></li>
+<li><p>The <a class="reference internal" href="movement_gallery.html"><span class="doc">Movement gallery</span></a> shows animated synthetic movements, sign by sign.</p></li>
 </ul>
 </section>
-<section id="in-development-2026-12-13">
-<h2>In development (2026-12-13)<a class="headerlink" href="#in-development-2026-12-13" title="Link to this heading">#</a></h2>
+<section id="september-2026">
+<h2>September 2026<a class="headerlink" href="#september-2026" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Fourteen new MoveAtlas records on Zenodo: the 13 open motion-capture datasets harmonized in November
-(ceti_age_kinematics, cmu_mocap, deepdance, horst_gait_fullbody, lencioni_gait_stairs, moore_perturbed_gait,
-notredame_noncyclic, push_recovery_perturbations, schreiber_moissenet_gait, shida_pd_gait, style100, umons_taichi,
-vanderzee_walking) and SeizeIT2 (72.3 GB, in two zip parts). They are now hosted: one call downloads them, and their
-dataset pages give the record DOI. The release counts 68 records.</p></li>
-<li><p>The corpus record moves to release 2 (10.5281/zenodo.25151547), which links to every dataset record; the
-<a class="reference internal" href="cite.html"><span class="doc">Citation</span></a> page gives its BibTeX.</p></li>
+<li><p>First harmonized datasets published on Zenodo, with <code class="docutils literal notranslate"><span class="pre">moveatlas.dataset(id).get_data()</span></code>
+to load them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">moveatlas.fetch</span></code> and <code class="docutils literal notranslate"><span class="pre">moveatlas.ingest</span></code> rebuild a dataset from its original source;
+<code class="docutils literal notranslate"><span class="pre">moveatlas.recipe</span></code> says what it needs.</p></li>
+<li><p>Records are stored in a format that numpy alone can open.</p></li>
+<li><p>Corrections to the data: 404 AMASS records rebuilt, whose skeletons were distorted;
+samples lost by the force insoles of <code class="docutils literal notranslate"><span class="pre">weargait_pd</span></code> marked as missing; frame rates added
+to <code class="docutils literal notranslate"><span class="pre">remap_open</span></code> and <code class="docutils literal notranslate"><span class="pre">li_taati</span></code>.</p></li>
 </ul>
 </section>
-<section id="in-development-2026-11-15">
-<h2>In development (2026-11-15)<a class="headerlink" href="#in-development-2026-11-15" title="Link to this heading">#</a></h2>
+<section id="august-2026">
+<h2>August 2026<a class="headerlink" href="#august-2026" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>The <a class="reference internal" href="movement_gallery.html"><span class="doc">Movement gallery</span></a> page is back: synthetic movements of the MD_FM synthetic patient, sign by sign, each
-clip beside its level 0, organized by group and graded on the scale items it illustrates, rebuilt on the open Anny
-body model (code Apache-2.0, model data CC0 1.0). Joint positions only, generated movements only (no motion-capture
-take), released under CC BY 4.0. Its counts are read from the gallery’s manifest by <code class="docutils literal notranslate"><span class="pre">site/gen_movement_gallery.py</span></code>.</p></li>
+<li><p>First version of the package: the catalogue, the access cases, <code class="docutils literal notranslate"><span class="pre">to_frame</span></code>, the plotting
+functions and the splits by subject.</p></li>
+<li><p>First version of this website.</p></li>
 </ul>
-</section>
-<section id="in-development-2026-09-08">
-<h2>In development (2026-09-08)<a class="headerlink" href="#in-development-2026-09-08" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>New <a class="reference internal" href="taxonomy.html"><span class="doc">Taxonomy</span></a> page: the cell table (A1-A8 hyperkinetic, B1-B5
-hypokinetic, C, D and E context lanes, M1-M12 modality codes) with
-the HPO terms mapped to each cell, the confirmed-absences ledger
-included verbatim, and the titles of the access-barrier cases. Codes
-are read from <code class="docutils literal notranslate"><span class="pre">build_taxonomy_map.py</span></code> and names from
-<code class="docutils literal notranslate"><span class="pre">build_portal.py</span></code> at build time; a disagreement fails the build.</p></li>
-<li><p>One number, one source: every dataset count on the site is now a
-substitution computed in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> from the registry
-(<code class="docutils literal notranslate"><span class="pre">docs/datasets_index.csv</span></code>) and the mask statistics
-(<code class="docutils literal notranslate"><span class="pre">docs/mask_statistics.csv</span></code>). Today they read 196
-catalogued (185 human, 11 animal), 59
-harmonized, 314,417 records. Dated figures in older entries
-below are kept as historical record.</p></li>
-<li><p>Dataset pages carry a schema.org <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> JSON-LD block and their
-key-facts table now shows status and license, as the cards do.</p></li>
-</ul>
-</section>
-<section id="in-development-2026-09-01">
-<h2>In development (2026-09-01)<a class="headerlink" href="#in-development-2026-09-01" title="Link to this heading">#</a></h2>
-<p>The catalogue grows from 83 to 99 datasets (the count at that date;
-the live count is 196) and the taxonomy gets one source of
-truth:</p>
-<ul class="simple">
-<li><p>Taxonomy adjudication: 21 rulings applied (the standing B2/B3
-rule for parkinsonian gait; modys_video recognized as
-choreoathetosis, giving athetosis its first open dataset; gaitndd’s
-ALS arm corrected from ataxia to pyramidal; accel_fluctuations
-recovered as the only akinesia-cell candidate). taxonomy_map.csv is
-now emitted from the registry: drift is impossible by construction.</p></li>
-<li><p>tremordb clarified: ingested as an AUX velocity asset by design
-(laser-Doppler, outside the acc/gyro contract), not missing.</p></li>
-<li><p>16 new catalogued datasets from a licence-verified gap search,
-including: the only open stereotypy corpora anywhere (SSBD
-annotations; Goodwin SMM accelerometry, internal-only), the first
-open dystonia MRI (OpenNeuro ds006395, CC0), pallidal single-unit
-electrophysiology with gene labels, DANDI macaque circuit
-recordings, NeuroMorpho striatal morphologies, within-subject
-levodopa ON/OFF EEG, an alcohol-responsiveness dystonia table, and
-real (non-synthetic) infant pose. Five confirmed open-data deserts
-(tics, akinesia, rigidity-as-signal, kinematic Huntington chorea,
-pharmacological-challenge kinematics) are recorded as confirmed
-absences.</p></li>
-<li><p>Scientific Data groundwork: conformity check against the live
-journal policies, the descriptor outline, and a licence gate in the
-release lint.</p></li>
-</ul>
-</section>
-<section id="in-development-2026-08-31">
-<h2>In development (2026-08-31)<a class="headerlink" href="#in-development-2026-08-31" title="Link to this heading">#</a></h2>
-<p>New gallery section <strong>Beyond the signal</strong> (three executed examples on
-real data): ECoG + STN-LFP traces and MNI electrode maps from the
-Merk and Neumann grip-force testbed; movement-disorder gene expression
-across one Allen donor’s 946 sampled brain sites (streamed from the
-raw archive, mapped on the donor’s own MNI coordinates); the genetic
-landscape across five signed-off PanelApp panels. No MRI appears
-because none is on disk; everything shown is measured.</p>
-<p>Site design pass, guided by the field’s reference sites (scikit-learn,
-MOABB, PhysioNet, MNE, the Allen Institute portals):</p>
-<ul class="simple">
-<li><p>Every figure now ships light and dark variants paired to the site
-theme, under the validated palette.</p></li>
-<li><p>The landing page shows the FULL catalogue: a 12-lane modality glance
-(invasive LFP/ECoG, MRI, genetics, histology, digital proxies and
-clinical scales are now first-class), a live stat band, six
-family cards drawn from real records, and a provenance chip row.</p></li>
-<li><p>The master table gained sortable columns, CSV export, a live match
-count, and two badges per row: access case and harmonization status.
-Harmonization status is measured from the canonical manifests, never
-from prose.</p></li>
-<li><p>Dataset pages follow one scholarly order: identity badges, key facts,
-how to load, license and access, publications with BibTeX, then the
-verbatim data card as the evidence trail. Copy buttons on all code.</p></li>
-<li><p>Taxonomy coverage is drawn as six named small multiples (Tremor,
-Bradykinesia, …), replacing the cryptic cell codes.</p></li>
-<li><p>Corpus-count correction surfaced by the pass: the main family
-manifests already contain the datasets that also keep a dedicated
-manifest file (capture24, ltmm, pads, pd_biostamprc21,
-sixmwt_lifespan, multimodal_fog, cervical_motion), and the site’s
-statistics read both, double-counting 27,147 records and ~16,500
-hours (IMU hours were literally doubled). Measured truth, each
-dataset counted once: <strong>293,288 records / 32,764 subjects / 40,303
-hours across 40 distinct ingested datasets</strong>. Per-dataset record
-counts in the data cards were always correct; only the family
-aggregates were inflated.</p></li>
-</ul>
-</section>
-<section id="version-0-1-0-dev0-2026-08-28">
-<h2>Version 0.1.0.dev0 (2026-08-28)<a class="headerlink" href="#version-0-1-0-dev0-2026-08-28" title="Link to this heading">#</a></h2>
-<p>The founding release, local-only (pre-launch).</p>
-<section id="late-day-additions-same-date">
-<h3>Late-day additions (same date)<a class="headerlink" href="#late-day-additions-same-date" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">moveatlas.to_frame</span></code>: any canonical record as a tidy time-indexed
-pandas DataFrame, masks rendered as NaN.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">moveatlas.viz</span></code>: <code class="docutils literal notranslate"><span class="pre">plot_skeleton</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_trace</span></code> one-liners.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">physionet_gaitpdb</span></code> adapter (VGRF insoles; cohort encoded in the
-source ids: 93 Parkinson, 72 controls).</p></li>
-<li><p>The example gallery grew to 24 executed pages in 7 curriculum
-sections, including split-structure visualization, a subject-level
-permutation test, and cross-pathology descriptive studies.</p></li>
-<li><p>Subject-filtered shard loading: asking for 3 subjects reads 3 files.</p></li>
-<li><p>Data-card correction: the cdystonia table is a gzip-compressed R save
-file mislabeled <code class="docutils literal notranslate"><span class="pre">.sav</span></code> by its host; read with <code class="docutils literal notranslate"><span class="pre">pyreadr</span></code>.</p></li>
-</ul>
-</section>
-<section id="enhancements">
-<h3>Enhancements<a class="headerlink" href="#enhancements" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">moveatlas</span></code> package exists: registry over 83 catalogued datasets,
-four enforced access cases (51 hosted / 17 recipe / 12 barrier /
-3 local_only), BSD-3-Clause.</p></li>
-<li><p>Pilot dataset adapters: <code class="docutils literal notranslate"><span class="pre">nonan_gaitprint</span></code> (41 older adults, 16-IMU),
-<code class="docutils literal notranslate"><span class="pre">nonan_gaitprint_young</span></code> (35 young adults, same protocol),
-<code class="docutils literal notranslate"><span class="pre">gait120</span></code> (multimodal identity, EMG stream, 120 subjects),
-<code class="docutils literal notranslate"><span class="pre">cody_3</span></code> (labels for evaluation only).</p></li>
-<li><p>Patient-level split primitive <code class="docutils literal notranslate"><span class="pre">cross_patient_folds</span></code> (leak-free by
-construction).</p></li>
-<li><p>This documentation site (pydata-sphinx-theme + sphinx-gallery), built
-and served locally.</p></li>
-</ul>
-</section>
-<section id="api-changes">
-<h3>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>First API; everything is new.</p></li>
-</ul>
-</section>
-<section id="naming">
-<h3>Naming<a class="headerlink" href="#naming" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>The project was renamed from MOAMB to <strong>MoveAtlas</strong> on 2026-08-28
-(PyPI and trademark collision checks ruled out OpenMove; MoveAtlas is
-free and echoes the project’s original working title “Atlas du
-mouvement”). Historical documents keep the old name.</p></li>
-</ul>
-</section>
 </section>
 </section>
 
@@ -739,20 +614,10 @@ mouvement”). Historical documents keep the old name.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-12-16">In development (2026-12-16)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-12-14">In development (2026-12-14)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-12-13">In development (2026-12-13)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-11-15">In development (2026-11-15)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-09-08">In development (2026-09-08)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-09-01">In development (2026-09-01)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-development-2026-08-31">In development (2026-08-31)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-1-0-dev0-2026-08-28">Version 0.1.0.dev0 (2026-08-28)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#late-day-additions-same-date">Late-day additions (same date)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enhancements">Enhancements</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-changes">API changes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#naming">Naming</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026">December 2026</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#november-2026">November 2026</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#september-2026">September 2026</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#august-2026">August 2026</a></li>
 </ul>
   </nav></div>
 

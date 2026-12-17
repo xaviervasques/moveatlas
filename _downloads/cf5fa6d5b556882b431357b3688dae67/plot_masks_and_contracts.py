@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Consuming records correctly: masks, channel tables, native rates
-================================================================
+Masks, channel tables and sampling rates
+========================================
 
-The canonical contracts never guess: what a sensor did not capture is
-masked, not invented. This example is the safety briefing every analysis
-should follow, on three real records from three families.
+What a sensor did not record is marked as missing, never filled in. This
+example shows how to read these marks on three real records from three kinds
+of signal.
+
+Download: 1.8 GB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -31,8 +33,8 @@ ax.set_title(f"{rec['subject_ns']}: joint validity in one trial "
 fig.tight_layout()
 
 # %%
-# Averaging without the mask silently mixes zeros into your statistic.
-# The contract makes the correct version one line:
+# Averaging without the mask mixes zeros into the result. The correct
+# version takes one line:
 
 coords = rec["coords"]                       # (T, 15, 3), zeros where invalid
 mask = rec["valid_mask"][:, :, None]         # (T, 15, 1)
@@ -43,8 +45,8 @@ print(f"largest naive-vs-masked mean error in this trial: {worst:.3f} "
       "(torso-normalized units)")
 
 # %%
-# EMG: the channel table IS the identity. Never assume column order;
-# read muscle, side and the resolved flag.
+# EMG: the order of the columns differs between datasets. Read the muscle
+# and the side of each channel in the channel table.
 
 recs, _ = moveatlas.dataset("gait120").get_data(
     subjects=["gait120:S001"])
@@ -67,3 +69,4 @@ print(f"instrumented locations in this record: {present}")
 print(f"signal shape (T, n_locations, channels): {r['signal'].shape}; "
       f"native rate {r['fps']} Hz; gravity "
       f"{'included' if r['acc_content'] == 'with_gravity' else 'removed'}")
+plt.show()

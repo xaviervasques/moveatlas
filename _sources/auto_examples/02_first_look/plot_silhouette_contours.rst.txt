@@ -23,7 +23,7 @@ Silhouettes: clinical video without the image
 
 64-point body contours from the KOA-PD-NM gait dataset. A contour keeps
 the movement without the image of the person, so it can be shared where
-the video cannot (see the privacy gate). Detection masks mark the frames
+the video cannot (see the privacy rules of the project). Detection masks mark the frames
 where the walker was not found.
 
 This dataset is a recipe, not a download: fetch the source videos and
@@ -67,7 +67,7 @@ steps). The silhouettes of ``cody_3``, which is hosted, load in one call:
 
 Eight mid-sequence contours, walking left to right.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-45
+.. GENERATED FROM PYTHON SOURCE LINES 33-46
 
 .. code-block:: Python
 
@@ -83,6 +83,7 @@ Eight mid-sequence contours, walking left to right.
     ax.axis("off")
     ax.set_title(f"{rec['cohort']} ({rec['severity']}) - one gait sequence")
     fig.tight_layout()
+    plt.show()
 
 
 
@@ -98,7 +99,7 @@ Eight mid-sequence contours, walking left to right.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.303 seconds)
+   **Total running time of the script:** (0 minutes 0.307 seconds)
 
 
 .. _sphx_glr_download_auto_examples_02_first_look_plot_silhouette_contours.py:

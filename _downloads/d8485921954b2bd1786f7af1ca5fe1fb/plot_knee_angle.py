@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Joint angles from canonical skeletons: the knee, stroke vs able-bodied
-======================================================================
+Knee angle after a stroke and in able-bodied adults
+===================================================
 
-Clinical gait analysis speaks in joint angles. The canonical 15-joint
-skeleton supports them directly: the knee flexion angle is the angle at
-the knee between the thigh (hip->knee) and shank (knee->ankle) vectors.
-This example computes it for every trial and compares the distribution
-of knee range-of-motion between cohorts, one of the most robust
-hemiparesis markers.
+The knee flexion angle is the angle between the thigh (hip to knee) and the
+shank (knee to ankle). This example computes it from the skeleton for every
+trial and compares the range of motion of the two groups.
+
+Download: 234 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -33,8 +32,7 @@ def knee_angle_deg(rec):
 
 
 # %%
-# The raw object first: a few seconds of knee angle for one subject of
-# each cohort.
+# A few seconds of knee angle for one subject of each group.
 
 fig, ax = plt.subplots(figsize=(8, 3))
 for group, color in (("able_bodied", "#2a78d6"), ("stroke", "#eb6834")):
@@ -51,8 +49,8 @@ ax.set_title("Knee flexion during walking, one subject per cohort",
 fig.tight_layout()
 
 # %%
-# Population level: per-trial knee range of motion (5th-95th percentile
-# span), the flat-knee signature of hemiparetic gait made quantitative.
+# All trials: the range of motion of the knee (from the 5th to the 95th
+# percentile), which hemiparesis reduces.
 
 rom = {"able-bodied": [], "stroke": []}
 for r in records:
@@ -71,3 +69,4 @@ ax.legend(frameon=False, fontsize=8)
 ax.set_title("Knee ROM distributions", loc="left", fontsize=9)
 fig.tight_layout()
 print({k: f"median {np.median(v):.0f} deg" for k, v in rom.items()})
+plt.show()

@@ -1,29 +1,28 @@
 MoveAtlas
 =========
 
-**The open atlas of movement data, human and animal**: one API over the
-movement-disorders corpus. |n_catalogued| catalogued datasets
-(|n_human| human, |n_animal| animal); |n_records| harmonized records
-from |n_subjects| subject identifiers and |n_hours| hours of signal across six
-canonical families (pose, IMU, EMG, force plates, silhouette, EEG),
-with patient-level evaluation splits. Of those records, |n_served_records|
-from |n_served_datasets| datasets download in one call from MoveAtlas's
-own |n_published_records| Zenodo records; the others are reproducible from
-their original host with the documented recipe, because their licences do
-not allow redistribution. Every
-count on this page is computed from the registry at build time.
-MoveAtlas exists because the **hyperkinetic disorders - dystonia,
-tremor, chorea, myoclonus, tics, athetosis, ballismus, stereotypies -**
-are where open data is scarcest: the atlas documents every gap it could
-not fill (an empty cell of the coverage matrix is a documented gap), and contributes its own: **CODY**, the public
-dystonia-centred release of adult and pediatric hyperkinetic pose data
-(`10.5281/zenodo.22232609 <https://doi.org/10.5281/zenodo.22232609>`_).
-The catalogue reaches further than the six harmonized families: invasive
-LFP and ECoG recordings, structural MRI cohorts, brain histology and
-transcriptomics, genetics panels and clinical scales are catalogued with
-their own cards and access routes, and a translational animal lane
-(mouse, rat and macaque models of the same disorders) is kept strictly
-separate from the human clinical axes.
+**The open atlas of movement data, human and animal.** MoveAtlas gathers the
+recordings of movement that researchers have made public, describes them in one
+catalogue, and serves them in one format through one Python package.
+
+**What it contains.** |n_catalogued| datasets (|n_human| human, |n_animal| animal):
+
+- movement disorders, **hypokinetic** (bradykinesia, rigidity, freezing of gait, as in
+  Parkinson's disease) and **hyperkinetic** (tremor, dystonia, chorea, myoclonus, tics,
+  stereotypies), as well as ataxia, spasticity and gait after a stroke;
+- **normal movement** in infants, adults and older people, as a reference;
+- video pose, wearable sensors, motion capture, force plates, EMG and EEG, and also deep
+  brain recordings, imaging, genetics, voice, handwriting and clinical scales.
+
+|n_harmonized| of these datasets are harmonized: |n_records| records and |n_hours| hours
+of signal in the same format, |n_served_datasets| of them ready to load in one call.
+
+**What you can do with it.** Find data by sign, disease, sensor or licence; know how to
+obtain them; load them as pandas tables; plot and compare recordings; extract features;
+train and test machine-learning models with splits that keep each person on one side.
+
+**Who it is for.** Clinicians and researchers who look for data on a sign or a disease,
+data scientists and engineers who develop methods, teachers and students.
 
 .. raw:: html
 
@@ -57,20 +56,19 @@ separate from the human clinical axes.
    :file: _generated/hero_stats.html
 
 .. image:: _static/catalogue_glance.png
-   :alt: The full catalogue at a glance, 12 modality lanes and the harmonized hours per family
+   :alt: Number of datasets per kind of data, and hours of harmonized signal
    :width: 100%
    :class: only-light
 
 .. image:: _static/catalogue_glance_dark.png
-   :alt: The full catalogue at a glance, 12 modality lanes and the harmonized hours per family
+   :alt: Number of datasets per kind of data, and hours of harmonized signal
    :width: 100%
    :class: only-dark
 
-Six harmonized families
------------------------
+Six kinds of harmonized signal
+------------------------------
 
-Every thumbnail below is a real record from the corpus; every count is
-measured from the canonical manifests at build time.
+Each picture below is a real recording.
 
 .. raw:: html
    :file: _generated/family_cards.html
@@ -95,79 +93,62 @@ Find your path
       :link: dataset_summary
       :link-type: doc
 
-      The master table of all |n_catalogued| datasets, human and animal
-      lanes side by side: filter, sort, export; access and harmonization
-      badges on every row.
+      The table of all |n_catalogued| datasets: filter, sort, export, and
+      see at once which ones load in one call.
 
    .. grid-item-card:: Learn
       :link: modalities
       :link-type: doc
 
-      The modalities tour: what each family looks like on real records,
-      and the six lanes beyond the signal. The :doc:`taxonomy` page
-      defines every cell code and its HPO terms.
+      What each kind of signal looks like, on real records. The
+      :doc:`taxonomy` page defines the clinical codes.
 
    .. grid-item-card:: Analyze
       :link: auto_examples/index
       :link-type: doc
 
-      Executed examples over real corpus data; every page downloads
-      as ``.py`` and ``.ipynb``. Full :doc:`API reference <api>`.
+      Worked examples on real data, each to copy or to download as a
+      script or a notebook. Full :doc:`API reference <api>`.
 
    .. grid-item-card:: Contribute
       :link: submit_dataset
       :link-type: doc
 
-      Signal a dataset, host it openly, write the adapter, pass the two
-      gates: license triage and privacy.
+      Tell us about a dataset, or add yours: the steps, and what is
+      checked before it enters.
 
 Quickstart
 ----------
 
-.. code-block:: python
+.. literalinclude:: _static/guide/hosted_1_load.py
+   :language: python
 
-   import moveatlas
+.. literalinclude:: _static/guide/hosted_1_load.txt
+   :language: none
+   :class: ma-output
+   :caption: Output
 
-   moveatlas.list_datasets()                    # the catalogue + access cases
-   ds = moveatlas.dataset("gait120")            # a hosted multimodal dataset
-   records, meta = ds.get_data(                 # one subject, downloaded and verified
-       modality="emg", subjects=["gait120:S001"])
+The :doc:`user_guide` continues from here, with every output and figure.
 
-   moveatlas.fetch("fog_star")                  # a recipe: fetched at the origin,
-   moveatlas.ingest("fog_star")                 # harmonized on your machine
+Two ways in: browse the data first (:doc:`statistics`, :doc:`dataset_summary`,
+:doc:`modalities`, :doc:`taxonomy`, the :doc:`dataset pages <datasets/index>`), or start
+with the package (:doc:`getting_started`, then the :doc:`user_guide`).
 
-Two ways in, one catalogue: browse the data first (:doc:`statistics`,
-:doc:`dataset_summary`, :doc:`modalities`, :doc:`taxonomy`, the
-:doc:`dataset pages <datasets/index>`), or start from the library
-(:doc:`getting_started` in three lines, then the :doc:`user_guide` for
-one complete walk per access case, the record format and the
-subject-level evaluations).
+Why MoveAtlas
+-------------
 
-The problem
------------
-
-Movement-disorders data is scattered across dozens of repositories in
-incompatible formats, behind licenses ranging from CC0 to retracted
-tombstones; published pipelines are validated on single small cohorts
-with splits that leak patients between train and test. Nobody can say
-what generalizes. The access-barriers casebook documents, case by case,
-how often "open" data is not practically open.
-
-The solution
-------------
-
-One package, one canonical contract per modality, fixed patient-level
-evaluations, and honest access machinery: hosted datasets download in one
-call from MoveAtlas's own verified records; recipe datasets fetch from their
-original home through the documented recipe; barriers raise their documented
-route instead of pretending. Benchmarks combine evidence across datasets
-by meta-analysis.
+Recordings of movement are scattered across dozens of repositories, in different formats
+and under different licences. Many methods are tested on one small group, sometimes with
+the same person in the training and in the test set, so it is hard to know what holds
+elsewhere. MoveAtlas gives one description and one format per kind of signal, says for
+each dataset how it can be obtained, and provides splits by subject. Where no open data
+exist for a sign, the :doc:`taxonomy` page says so.
 
 Data provenance
 ---------------
 
-Every dataset keeps its identity, license text and citation trail; the
-catalogue draws from the open repositories of the field.
+Every dataset keeps its name, its licence and its references. They come from these
+repositories:
 
 .. raw:: html
    :file: _generated/provenance.html
@@ -176,27 +157,19 @@ Core team
 ---------
 
 MoveAtlas is founded and owned by Institut du Neurone. Contributions are
-credited in the release notes.
-
-Contributors
-------------
-
-See the :doc:`release notes <whats_new>` and the contributor list of the
-`repository <https://github.com/xaviervasques/moveatlas>`_.
+listed in the `repository <https://github.com/xaviervasques/moveatlas>`_.
 
 Citation
 --------
 
-Cite the source papers listed on each data card, and the MoveAtlas corpus
-record when you use its harmonized records; see :doc:`cite`.
+Cite the articles of the datasets that you use, and MoveAtlas; see :doc:`cite`.
 
 Disclaimer and contact
 ----------------------
 
-MoveAtlas is an open-science project that will evolve with the needs of
-its community. Nothing on this site redistributes data whose licence
-forbids it; access cases are enforced in the package itself. Contact:
-the repository's `issue tracker
+MoveAtlas is an open-science project. It is a research resource, not a medical device.
+Data whose licence forbids redistribution are described here, never redistributed. To
+ask a question or report an error, `open an issue
 <https://github.com/xaviervasques/moveatlas/issues>`_.
 
 .. toctree::

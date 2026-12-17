@@ -18,19 +18,17 @@
 .. _sphx_glr_auto_examples_08_beyond_the_signal_plot_genetics_landscape.py:
 
 
-The genetic landscape of movement disorders
-===========================================
+The genes of movement disorders
+===============================
 
-Five signed-off Genomics England PanelApp panels sit in the bio lane as
-machine-readable TSVs: dystonia/chorea (adult and childhood onset),
-early-onset dystonia, hereditary ataxia, and adult-onset
-neurodegenerative disease. Together they define the review-grade gene
-vocabulary a movement atlas can anchor genetic labels to.
+Five Genomics England PanelApp panels: dystonia and chorea (adult and
+childhood onset), early-onset dystonia, hereditary ataxia, and adult-onset
+neurodegenerative disease.
 
-The panels come from their origin:
-``moveatlas.recipe("panelapp")`` gives the steps.
+The panels come from their original host: ``moveatlas.recipe("panelapp")``
+gives the steps.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-38
+.. GENERATED FROM PYTHON SOURCE LINES 13-36
 
 .. code-block:: Python
 
@@ -74,13 +72,13 @@ The panels come from their origin:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-42
+.. GENERATED FROM PYTHON SOURCE LINES 37-40
 
 Review status per panel. PanelApp rates every gene green (diagnostic
 grade), amber (borderline) or red (insufficient evidence); the
 GEL_Status column carries the rating.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-68
+.. GENERATED FROM PYTHON SOURCE LINES 40-66
 
 .. code-block:: Python
 
@@ -122,13 +120,12 @@ GEL_Status column carries the rating.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-72
+.. GENERATED FROM PYTHON SOURCE LINES 67-69
 
-How specific is each gene? Count, for every diagnostic-grade (green)
-gene, how many of the five panels list it: most genes belong to one
-clinical picture, but a pleiotropic core crosses several.
+How specific is each gene? For every green gene, count the panels that
+list it: most genes belong to one panel, a few to several.
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-96
+.. GENERATED FROM PYTHON SOURCE LINES 69-93
 
 .. code-block:: Python
 
@@ -174,13 +171,13 @@ clinical picture, but a pleiotropic core crosses several.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-100
+.. GENERATED FROM PYTHON SOURCE LINES 94-97
 
 Inheritance, where the panels declare it: the childhood and adult
 dystonia/chorea panels split differently between dominant, recessive
 and X-linked models.
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-138
+.. GENERATED FROM PYTHON SOURCE LINES 97-136
 
 .. code-block:: Python
 
@@ -222,6 +219,7 @@ and X-linked models.
     ax.set_title("Inheritance models, childhood vs adult dystonia/chorea",
                  loc="left", fontsize=10)
     fig.tight_layout()
+    plt.show()
 
 
 
@@ -237,7 +235,7 @@ and X-linked models.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.294 seconds)
+   **Total running time of the script:** (0 minutes 0.280 seconds)
 
 
 .. _sphx_glr_download_auto_examples_08_beyond_the_signal_plot_genetics_landscape.py:

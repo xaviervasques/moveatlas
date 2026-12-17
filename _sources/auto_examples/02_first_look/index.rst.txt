@@ -5,7 +5,7 @@
 First look at the data
 ======================
 
-Load real records, see them as DataFrames, plot every family's raw signal.
+Load real records, see them as tables, and plot each kind of signal.
 
 
 .. raw:: html
@@ -21,7 +21,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Load one subject of Gait120 (120 healthy adults, 7 locomotion tasks, surface EMG of 12 named right-leg muscles at 2000 Hz) and look at one level-walking trial. Gait120 is a hosted dataset: one call returns canonical records.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Load one subject of Gait120 (120 healthy adults, 7 locomotion tasks, surface EMG of 12 right-leg muscles at 2000 Hz) and look at one trial of level walking. Gait120 is a hosted dataset: one call downloads it and returns the records of this subject.">
 
 .. only:: html
 
@@ -38,7 +38,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Vertical ground-reaction forces from the PhysioNet gait-in-Parkinson database (gaitpdb): 8 insole sensors plus the per-foot total at 100 Hz. The alternating left/right pattern IS the gait cycle; its timing irregularity is one of the oldest quantitative Parkinson markers.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Vertical ground-reaction forces from the PhysioNet database on gait in Parkinson&#x27;s disease: eight sensors in each insole and the total of each foot, at 100 Hz. The left and right feet alternate; the irregularity of this rhythm is one of the oldest quantitative markers of the disease.">
 
 .. only:: html
 
@@ -55,7 +55,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="64-point body contours from the KOA-PD-NM gait dataset. A contour keeps the movement without the image of the person, so it can be shared where the video cannot (see the privacy gate). Detection masks mark the frames where the walker was not found.">
+    <div class="sphx-glr-thumbcontainer" tooltip="64-point body contours from the KOA-PD-NM gait dataset. A contour keeps the movement without the image of the person, so it can be shared where the video cannot (see the privacy rules of the project). Detection masks mark the frames where the walker was not found.">
 
 .. only:: html
 
@@ -72,7 +72,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Scalp EEG from a Parkinson walking-protocol study (OpenNeuro ds007526), harmonized to the canonical EEG contract: signal in microvolts at the native 250 Hz, channel sites from the source headers, bad channels carried explicitly.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Scalp EEG from a study of walking in Parkinson&#x27;s disease (OpenNeuro ds007526). The signal is in microvolts at its original rate of 250 Hz, and each channel keeps the name given by the source.">
 
 .. only:: html
 
@@ -89,7 +89,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="moveatlas.to_frame(record) turns any canonical record into a tidy, time-indexed pandas DataFrame with named columns, and the masks become NaN (never silent zeros). From there the whole pandas toolbox applies: head(), describe(), resampling, rolling statistics, joins.">
+    <div class="sphx-glr-thumbcontainer" tooltip="moveatlas.to_frame(record) turns any record into a pandas DataFrame with named columns, indexed by time. Missing values are NaN, never zero. The usual pandas functions then apply: head(), describe(), resampling, rolling statistics, joins.">
 
 .. only:: html
 
@@ -100,7 +100,7 @@ Load real records, see them as DataFrames, plot every family's raw signal.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Every record is a DataFrame away</div>
+      <div class="sphx-glr-thumbnail-title">Every record as a pandas table</div>
     </div>
 
 

@@ -18,14 +18,16 @@
 .. _sphx_glr_auto_examples_05_classification_plot_patient_level_splits.py:
 
 
-Patient-level splits: the house rule
-====================================
+Splits by subject
+=================
 
-Evaluation splits in MoveAtlas are patient-level, always: a subject never
-appears on both sides of a split. This example builds 5 cross-patient
-folds over the CODY hyperkinetic cohort and verifies the folds are leak-free.
+In MoveAtlas a subject never appears on both sides of a split. This example
+builds five folds over the ``cody_3`` cohort (hyperkinetic movement
+disorders) and checks them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-18
+Download: 39 MB the first time, then read from your computer.
+
+.. GENERATED FROM PYTHON SOURCE LINES 12-20
 
 .. code-block:: Python
 
@@ -50,11 +52,11 @@ folds over the CODY hyperkinetic cohort and verifies the folds are leak-free.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-20
+.. GENERATED FROM PYTHON SOURCE LINES 21-22
 
 Build the folds and check the invariant.
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-28
+.. GENERATED FROM PYTHON SOURCE LINES 22-30
 
 .. code-block:: Python
 
@@ -83,15 +85,14 @@ Build the folds and check the invariant.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-31
+.. GENERATED FROM PYTHON SOURCE LINES 31-32
 
-The same primitive backs the CrossPatient evaluation; grouping by dataset
-instead of by subject gives a cross-dataset evaluation.
+``CrossPatientEvaluation`` uses these folds.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.394 seconds)
+   **Total running time of the script:** (0 minutes 0.379 seconds)
 
 
 .. _sphx_glr_download_auto_examples_05_classification_plot_patient_level_splits.py:

@@ -21,26 +21,23 @@
 Force plates and insoles: the gait cycle in newtons
 ===================================================
 
-Vertical ground-reaction forces from the PhysioNet gait-in-Parkinson
-database (gaitpdb): 8 insole sensors plus the per-foot total at 100 Hz.
-The alternating left/right pattern IS the gait cycle; its timing
-irregularity is one of the oldest quantitative Parkinson markers.
+Vertical ground-reaction forces from the PhysioNet database on gait in
+Parkinson's disease: eight sensors in each insole and the total of each foot,
+at 100 Hz. The left and right feet alternate; the irregularity of this rhythm
+is one of the oldest quantitative markers of the disease.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-25
+Download: 77 MB the first time, then read from your computer.
+
+.. GENERATED FROM PYTHON SOURCE LINES 13-22
 
 .. code-block:: Python
-
-    import os
 
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from moveatlas.datasets.base import load_record
-    from moveatlas.store import open_store
+    import moveatlas
 
-    store = open_store()
-    recs = load_record(store.path(
-        "datasets/imu/physionet_gaitpdb/processed/canonical_force.pkl"))
+    recs, meta = moveatlas.dataset("physionet_gaitpdb").get_data()
     print(f"{len(recs)} force records; first subject:",
           recs[0]["subject_ns"], recs[0]["force"].shape)
 
@@ -57,11 +54,11 @@ irregularity is one of the oldest quantitative Parkinson markers.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-27
+.. GENERATED FROM PYTHON SOURCE LINES 23-24
 
-Ten seconds of double-support walking, both feet's totals.
+Ten seconds of walking, total force under each foot.
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-40
+.. GENERATED FROM PYTHON SOURCE LINES 24-38
 
 .. code-block:: Python
 
@@ -78,6 +75,7 @@ Ten seconds of double-support walking, both feet's totals.
     ax.legend(frameon=False)
     ax.set_title(f"{rec['subject_ns']} - alternating stance phases")
     fig.tight_layout()
+    plt.show()
 
 
 
@@ -93,7 +91,7 @@ Ten seconds of double-support walking, both feet's totals.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.659 seconds)
+   **Total running time of the script:** (0 minutes 0.692 seconds)
 
 
 .. _sphx_glr_download_auto_examples_02_first_look_plot_force_gait.py:

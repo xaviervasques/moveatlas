@@ -18,22 +18,19 @@
 .. _sphx_glr_auto_examples_08_beyond_the_signal_plot_hd_neuron_morphology.py:
 
 
-The diseased striatum in single neurons: Q175 Huntington model vs control
-=========================================================================
+Neurons of the striatum in a mouse model of Huntington's disease
+================================================================
 
-The atlas's animal lane holds 7,567 striatal neuron reconstructions
-bulk-fetched from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke)
-contains a method-matched comparison: medium spiny neurons from
-control mice and from the Q175 Huntington's-disease knock-in model,
-reconstructed by the same lab. Chorea's cellular substrate, drawn from
-real morphology files. The link to the symptom is through the animal
-model: no movement was measured.
+The animal part of the catalogue includes 7,567 reconstructions of striatal
+neurons from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) compares medium
+spiny neurons of control mice and of the Q175 model of Huntington's disease,
+reconstructed by the same laboratory. No movement was measured.
 
-The reconstructions come from NeuroMorpho.Org, fetched with
-``tools/fetch/fetch_neuromorpho.py`` from a clone of the repository; the
-MoveAtlas record holds the table of conditions only.
+Fetch the reconstructions with ``tools/fetch/fetch_neuromorpho.py`` from a
+clone of the repository; the MoveAtlas record holds the table of conditions
+only.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-77
+.. GENERATED FROM PYTHON SOURCE LINES 15-74
 
 .. code-block:: Python
 
@@ -109,12 +106,12 @@ MoveAtlas record holds the table of conditions only.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-80
+.. GENERATED FROM PYTHON SOURCE LINES 75-77
 
-Three real arbors per group (xy projection, micrometres). Same scale
-everywhere; dots mark the soma.
+Three neurons per group (xy projection, micrometres, same scale). Dots
+mark the cell body.
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-113
+.. GENERATED FROM PYTHON SOURCE LINES 77-110
 
 .. code-block:: Python
 
@@ -163,13 +160,13 @@ everywhere; dots mark the soma.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 114-117
+.. GENERATED FROM PYTHON SOURCE LINES 111-114
 
 Total dendritic length per neuron, control vs Q175: a purely
 descriptive measurement over every reconstruction of both groups
 (no hypothesis test here; this page describes the data).
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-145
+.. GENERATED FROM PYTHON SOURCE LINES 114-143
 
 .. code-block:: Python
 
@@ -201,6 +198,7 @@ descriptive measurement over every reconstruction of both groups
     ax.set_title("Per-neuron dendritic length, medians marked", loc="left",
                  fontsize=10)
     fig.tight_layout()
+    plt.show()
 
 
 
@@ -223,7 +221,7 @@ descriptive measurement over every reconstruction of both groups
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.833 seconds)
+   **Total running time of the script:** (0 minutes 6.465 seconds)
 
 
 .. _sphx_glr_download_auto_examples_08_beyond_the_signal_plot_hd_neuron_morphology.py:

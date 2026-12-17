@@ -5,7 +5,7 @@
 Signal analysis
 ===============
 
-Spectra, joint angles, gait events, activity maps, distributions.
+Spectrograms, joint angles, gait events, muscle activity and amplitude distributions.
 
 
 .. raw:: html
@@ -21,7 +21,7 @@ Spectra, joint angles, gait events, activity maps, distributions.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The same subject of the Parkinson walking-protocol study (OpenNeuro ds007526), at rest and walking, seen as spectrograms of one channel. Movement writes itself into the spectrum: gait-locked low-frequency power and broadband motion artifacts appear the moment walking starts, which is exactly why movement EEG needs its own preprocessing care.">
+    <div class="sphx-glr-thumbcontainer" tooltip="One subject of the study of walking in Parkinson&#x27;s disease (OpenNeuro ds007526), at rest and walking: the spectrograms of one channel. Walking adds low-frequency power and broadband artefacts, so EEG recorded during movement needs its own preprocessing.">
 
 .. only:: html
 
@@ -32,13 +32,13 @@ Spectra, joint angles, gait events, activity maps, distributions.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Time-frequency views: a walking EEG spectrogram</div>
+      <div class="sphx-glr-thumbnail-title">Spectrogram of the EEG at rest and during walking</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Gait120 records 12 named right-leg muscles across 7 locomotion tasks. One matrix answers &quot;which muscle works in which task&quot;: median RMS activity per (muscle, task), computed over subjects. This is also the template for any channels-by-conditions map (EEG bands by task, IMU locations by activity).">
+    <div class="sphx-glr-thumbcontainer" tooltip="Gait120 records 12 right-leg muscles during 7 locomotion tasks. This example computes the median RMS activity of each muscle in each task and shows it as one matrix. The same code suits any table of channels by conditions.">
 
 .. only:: html
 
@@ -49,13 +49,13 @@ Spectra, joint angles, gait events, activity maps, distributions.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Muscle-by-task activity maps from a multimodal dataset</div>
+      <div class="sphx-glr-thumbnail-title">Which muscle works in which task</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Raw sEMG amplitudes are heavy-tailed: histograms of the rectified signal look nothing like a Gaussian, and become tractable in log space. Seeing the distribution BEFORE modeling is the cheapest protection against mis-specified features.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The amplitude of surface EMG is far from a normal distribution: most values are small and a few are very large. On a logarithmic scale it becomes easier to describe. Look at it before choosing features or a model.">
 
 .. only:: html
 
@@ -66,13 +66,13 @@ Spectra, joint angles, gait events, activity maps, distributions.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Amplitude distributions and when to log them</div>
+      <div class="sphx-glr-thumbnail-title">Distribution of the EMG amplitude</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Clinical gait analysis speaks in joint angles. The canonical 15-joint skeleton supports them directly: the knee flexion angle is the angle at the knee between the thigh (hip-&gt;knee) and shank (knee-&gt;ankle) vectors. This example computes it for every trial and compares the distribution of knee range-of-motion between cohorts, one of the most robust hemiparesis markers.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The knee flexion angle is the angle between the thigh (hip to knee) and the shank (knee to ankle). This example computes it from the skeleton for every trial and compares the range of motion of the two groups.">
 
 .. only:: html
 
@@ -83,13 +83,13 @@ Spectra, joint angles, gait events, activity maps, distributions.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Joint angles from canonical skeletons: the knee, stroke vs able-bodied</div>
+      <div class="sphx-glr-thumbnail-title">Knee angle after a stroke and in able-bodied adults</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Heel strikes are visible in insole forces as load onsets; the series of stride times they define is one of the most replicated Parkinson markers: patients walk with MORE VARIABLE stride times. This example detects events with a plain threshold, builds the stride-time series, and compares the variability across the two gaitpdb cohorts.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Heel strikes appear in the force of an insole as the onset of the load. The times between them are the stride times, which vary more in Parkinson&#x27;s disease than in controls. This example detects the events with a threshold and compares the variability of the two groups of gaitpdb.">
 
 .. only:: html
 
@@ -100,7 +100,7 @@ Spectra, joint angles, gait events, activity maps, distributions.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Gait events and stride-time variability: the classic Parkinson marker</div>
+      <div class="sphx-glr-thumbnail-title">Gait events and stride-time variability</div>
     </div>
 
 

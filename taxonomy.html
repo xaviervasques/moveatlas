@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Taxonomy &#8212; MoveAtlas</title>
+<title>Taxonomy | MoveAtlas</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=0760cefd" />
+    <link rel="stylesheet" type="text/css" href="_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
@@ -515,37 +515,27 @@
                   
   <section id="taxonomy">
 <h1>Taxonomy<a class="headerlink" href="#taxonomy" title="Link to this heading">#</a></h1>
-<p>Every dataset in the registry carries one <code class="docutils literal notranslate"><span class="pre">moveatlas_cells</span></code> string,
-for example <code class="docutils literal notranslate"><span class="pre">B2,</span> <span class="pre">D3;</span> <span class="pre">M2</span></code>: the clinical or context cells it covers,
-then the modality lanes it records. This page defines the codes. The
-table below is generated at build time: the cell codes come from
-<code class="docutils literal notranslate"><span class="pre">build_taxonomy_map.py</span></code> (the validator every mapping passes through),
-the names from <code class="docutils literal notranslate"><span class="pre">build_portal.py</span></code> (the portal’s canonical mapping), and
-the HPO column from <code class="docutils literal notranslate"><span class="pre">docs/hpo_movement_terms.csv</span></code>, the subtree of
-HP:0100022 “Abnormality of movement” projected onto the cells by
-<code class="docutils literal notranslate"><span class="pre">build_hpo_movement_map.py</span></code>. If the code and name tables ever
-disagree, the site build fails instead of picking one.</p>
-<section id="five-classes-one-modality-axis">
-<h2>Five classes, one modality axis<a class="headerlink" href="#five-classes-one-modality-axis" title="Link to this heading">#</a></h2>
+<p>Every dataset of the catalogue carries codes, for example <code class="docutils literal notranslate"><span class="pre">B2,</span> <span class="pre">D3;</span> <span class="pre">M2</span></code>: the clinical
+signs or the context it covers, then the kinds of recording it holds. This page defines
+them. The clinical signs are linked to the terms of the Human Phenotype Ontology (HPO).</p>
+<section id="the-codes">
+<h2>The codes<a class="headerlink" href="#the-codes" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>A, hyperkinetic (A1-A8)</strong>: tremor, myoclonus, tics, dystonia,
-stereotypies, athetosis, chorea, ballismus. The atlas’s centre of
-gravity: this is where open data is scarcest.</p></li>
+stereotypies, athetosis, chorea, ballismus. Open data are the scarcest here.</p></li>
 <li><p><strong>B, hypokinetic (B1-B5)</strong>: rigidity, bradykinesia, hypokinesia,
 akinesia, freezing of gait.</p></li>
-<li><p><strong>C, age-conditioned normal (C1-C3)</strong>: the healthy lifespan axis
-(adult, infant, aging) that every pathological cell is read against.</p></li>
+<li><p><strong>C, normal movement (C1-C3)</strong>: adults, infants and older people, the
+reference for every sign.</p></li>
 <li><p><strong>D, neurological comorbidity (D1-D7)</strong> and <strong>E, systemic comorbidity
-(E1-E7)</strong>: context lanes, never targets on their own.</p></li>
-<li><p><strong>M, modality codes (M1-M12)</strong>: the recording lane, from pose and
-inertial signals to clinical scales.</p></li>
+(E1-E7)</strong>: conditions that change movement or accompany a disorder.</p></li>
+<li><p><strong>M, kind of data (M1-M12)</strong>: from pose and inertial signals to clinical
+scales.</p></li>
 </ul>
-<p>A dataset counts in every cell and lane it covers. Animal entries
-(mouse, rat and macaque models) map to symptom analogs in free text on
-their own cards and never enter the human cells, so each coverage matrix
-stays single-species. An empty cell means no open dataset was found by
-the dated searches recorded in the repository; the table further down
-lists them.</p>
+<p>A dataset counts in every code it covers. Animal
+datasets (mouse, rat and macaque models) are described on their own pages and are not
+counted in these human codes. An empty cell means that the dated searches found no open
+dataset; the table further down lists them.</p>
 </section>
 <section id="cell-table">
 <h2>Cell table<a class="headerlink" href="#cell-table" title="Link to this heading">#</a></h2>
@@ -594,7 +584,7 @@ lists them.</p>
 <tr><td><code>E6</code></td><td>Iatrogenic</td><td></td><td><span class="ma-count-note">defined by population</span></td></tr>
 <tr><td><code>E7</code></td><td>Psychiatric</td><td></td><td><span class="ma-count-note">defined by population</span></td></tr>
 </tbody></table>
-<h3>Modality codes <span class="ma-count-note">12 lanes</span></h3>
+<h3>Modality codes <span class="ma-count-note">12 kinds of data</span></h3>
 <table class="table"><thead><tr><th>Code</th><th>Modality</th></tr></thead><tbody>
 <tr><td><code>M1</code></td><td>pose / video</td></tr>
 <tr><td><code>M2</code></td><td>inertial (IMU)</td></tr>
@@ -614,11 +604,9 @@ lists them.</p>
 </section>
 <section id="confirmed-absences">
 <h2>Confirmed absences<a class="headerlink" href="#confirmed-absences" title="Link to this heading">#</a></h2>
-<p>Cells where systematic, dated searches of the repositories and the
-literature found no open dataset. “Absent” is a result: the search
-protocol, the repositories covered and the dated search reports are
-versioned in the repository, and a cell leaves this list the day a
-dataset is found.</p>
+<p>Cells where dated searches of the repositories and the literature found no open dataset.
+The <a class="reference external" href="https://github.com/xaviervasques/moveatlas/blob/main/docs/search_protocol.md">search protocol</a> gives the
+terms and the dates. A cell leaves this list when a dataset is found.</p>
 <table class="table"><thead><tr><th>Cell</th><th>Name</th><th>Primary level</th><th>Cohort or context level</th></tr></thead><tbody>
 <tr><td><code>B1</code></td><td>Rigidity</td><td>none</td><td>22 datasets</td></tr>
 <tr><td><code>B4</code></td><td>Akinesia</td><td>3 datasets, all behind an access barrier</td><td>12 datasets</td></tr>
@@ -629,27 +617,27 @@ dataset is found.</p>
 </section>
 <section id="access-barriers-casebook">
 <h2>Access-barriers casebook<a class="headerlink" href="#access-barriers-casebook" title="Link to this heading">#</a></h2>
-<p>How often “open” data is not practically open, documented case by case
-with its evidence in the repository. The kinds of case met so far, each
-a pattern a data user may meet again:</p>
+<p>Cases in which data described as available could not be obtained or used as described. The
+<a class="reference external" href="https://github.com/xaviervasques/moveatlas/blob/main/docs/ACCESS_BARRIERS_CASES.md">casebook</a> gives
+the evidence of each:</p>
 <p>13 documented cases, of these kinds:</p>
 <ul class="simple">
 <li><p>Published but never deposited</p></li>
 <li><p>Data in hand, licence self-contradictory</p></li>
 <li><p>Data public, values contradict their declaration</p></li>
 <li><p>Open licence, closed format</p></li>
-<li><p>The transport arms race</p></li>
+<li><p>Open files that refuse scripted clients</p></li>
 <li><p>The open-data deserts, quantified</p></li>
 <li><p>Published, benchmarked by a whole field, and licence-free</p></li>
-<li><p>“open data” that turns out to be figures</p></li>
+<li><p>&quot;open data&quot; that turns out to be figures</p></li>
 <li><p>No human patient neuron morphology exists</p></li>
-<li><p>The animal kingdom repeats the human asymmetry</p></li>
-<li><p>“the data are with this article”, and they are not</p></li>
-<li><p>The atlas’s own deposit, audited like a stranger’s</p></li>
-<li><p>Withdrawn after publication, badges still green</p></li>
+<li><p>Animal data repeat the human asymmetry</p></li>
+<li><p>&quot;the data are with this article&quot;, and they are not</p></li>
+<li><p>The atlas's own deposit, checked like the others</p></li>
+<li><p>Withdrawn after publication, still marked public</p></li>
 </ul>
-<p>See also <a class="reference internal" href="statistics.html"><span class="doc">Corpus statistics</span></a> for the coverage matrices drawn over these
-cells and <a class="reference internal" href="dataset_summary.html"><span class="doc">Datasets</span></a> for the per-dataset cell strings.</p>
+<p>See also <a class="reference internal" href="statistics.html"><span class="doc">Corpus statistics</span></a> for the number of datasets per code and
+<a class="reference internal" href="dataset_summary.html"><span class="doc">Datasets</span></a> for the codes of each dataset.</p>
 </section>
 </section>
 
@@ -700,7 +688,7 @@ cells and <a class="reference internal" href="dataset_summary.html"><span class=
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#five-classes-one-modality-axis">Five classes, one modality axis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-codes">The codes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-table">Cell table</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#confirmed-absences">Confirmed absences</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access-barriers-casebook">Access-barriers casebook</a></li>

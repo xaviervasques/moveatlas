@@ -4,12 +4,12 @@
 - Data in hand, licence self-contradictory
 - Data public, values contradict their declaration
 - Open licence, closed format
-- The transport arms race
+- Open files that refuse scripted clients
 - The open-data deserts, quantified
 - Published, benchmarked by a whole field, and licence-free
 - "open data" that turns out to be figures
 - No human patient neuron morphology exists
-- The animal kingdom repeats the human asymmetry
+- Animal data repeat the human asymmetry
 - "the data are with this article", and they are not
-- The atlas's own deposit, audited like a stranger's
-- Withdrawn after publication, badges still green
+- The atlas's own deposit, checked like the others
+- Withdrawn after publication, still marked public
