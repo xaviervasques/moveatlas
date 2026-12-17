@@ -15,7 +15,7 @@ the .npz extension so numpy users can open it directly:
         r000012/signal.npy   arrays of record 12      (kind list)
 
 Why this shape: pickle.load on a downloaded file is arbitrary code
-execution, and a public corpus cannot ask strangers to do that. .npy
+execution, and a public corpus cannot ask its users to do that. .npy
 members are numpy's own format (np.load reads them, np.lib.format
 documents them); meta.json is inspectable with any text tool. The
 container granularity stays what the ingestion produced (one file per

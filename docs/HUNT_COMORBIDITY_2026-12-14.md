@@ -272,7 +272,7 @@ Eligible datasets exist: DEPRESJON, PSYKOSE, HYPERAKTIV, OBF-Psychiatric (aggreg
 
 ## Catalogued on 14 December 2026
 
-At the owner's decision the eligible datasets entered the registry the same day, before the freeze of 14 December
+The eligible datasets entered the registry the same day, before the freeze of 14 December
 2026 (docs/datasets_index.csv, docs/license_matrix.csv, one datacard each):
 
 | Registry id | Cell | Access case | Record |

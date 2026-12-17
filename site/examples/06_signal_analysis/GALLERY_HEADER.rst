@@ -1,4 +1,4 @@
 Signal analysis
 ===============
 
-Spectra, joint angles, gait events, activity maps, distributions.
+Spectrograms, joint angles, gait events, muscle activity and amplitude distributions.

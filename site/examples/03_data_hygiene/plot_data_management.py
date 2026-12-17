@@ -1,20 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-Data management: the record store
-=================================
+Where the data are stored
+=========================
 
-Where does the data come from? ``get_data()`` looks in the local store
-first, then in the dataset's published Zenodo record, which it downloads
-once, verifies against the record's sha256 manifest and caches. This
-example looks at the local side.
+``get_data()`` looks in the local store first, then in the Zenodo record of
+the dataset. It downloads a file once, checks it against its SHA-256 digest
+and keeps it. This example looks at the local side.
 """
 import os
 
 from moveatlas.store import LocalStore
 
 store = LocalStore()
-# the root is a local path on whichever machine ran the build; print
-# only that it resolved, never the path itself
 print("store root resolved:", os.path.isdir(store.root))
 
 # %%
@@ -25,9 +22,8 @@ print("override via MOVEATLAS_REPO:",
       os.environ.get("MOVEATLAS_REPO", "(not set, auto-detected)"))
 
 # %%
-# The store hands out verified paths and can check a sha256 manifest;
-# a missing record is a clear error naming the ingestion recipe to run,
-# never a silent empty result.
+# A record that is not there raises an error that says what to run; the
+# result is never silently empty.
 
 try:
     store.path("datasets/pose/nonexistent/processed/canonical.npz")

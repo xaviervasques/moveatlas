@@ -1,4 +1,4 @@
-Cross-patient classification
-============================
+Machine learning with splits by subject
+=======================================
 
-Standardized pipelines under leak-free patient-level evaluation.
+Train and test models so that no person is on both sides.

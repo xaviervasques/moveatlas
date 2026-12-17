@@ -1,4 +1,4 @@
 First look at the data
 ======================
 
-Load real records, see them as DataFrames, plot every family's raw signal.
+Load real records, see them as tables, and plot each kind of signal.

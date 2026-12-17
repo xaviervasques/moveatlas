@@ -42,7 +42,7 @@ units:
   canonical: mV
   policy: convert only when the source documents its unit; otherwise keep values
     as-recorded with unit unknown and flag in the audit (the stem normalizes per
-    channel, so scale honesty matters more than scale uniformity)
+    channel, so a correct scale matters more than a uniform one)
 
 sampling:
   policy: native_per_sample      # 500 Hz (fog) to 2000 Hz (semg) and above

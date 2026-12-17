@@ -3,10 +3,9 @@
 
 Vertical ground-reaction forces from 8 insole sensors + the per-foot
 total at 100 Hz, three studies pooled by PhysioNet (Ga/Ju/Si prefixes).
-The cohort is encoded in the subject id by the SOURCE itself: 'Co' =
+The cohort is encoded in the subject id by the source: 'Co' =
 control, 'Pt' = Parkinson patient; the adapter exposes it as an
-eval-only 'group' the honest way (read from the id, documented, never
-guessed from the signal).
+eval-only 'group', read from the id.
 """
 from moveatlas.datasets.base import BaseDataset, load_pickle
 

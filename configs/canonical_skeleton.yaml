@@ -1,6 +1,5 @@
 # MoveAtlas canonical skeleton
-# Declarative harmonization config for the movement foundation model.
-# Designed from the REAL joint sets of the processed datasets, not assumptions:
+# The common skeleton, from the joint sets of the processed datasets:
 #   - SMPL / CARE-PD  : 24 joints, 3D, meters, y up (datasets/pose/care_pd/processed)
 #   - Li/Taati        : 15 joints, 2D, pixels  (datasets/pose/li_taati/processed)
 #   - CODY (COCO-17)  : 17 joints, 2D, pixels  (datasets/pose/cody_*, build_cody_manifest)

@@ -1,0 +1,7 @@
+94 records
+  subject_ns modality  n_frames   fps
+0  modys:001     pose       501  None
+1  modys:002     pose       501  None
+2  modys:003     pose       501  None
+3  modys:004     pose       501  None
+4  modys:005     pose       501  None

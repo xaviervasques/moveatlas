@@ -1,15 +1,12 @@
 Modalities
 ==========
 
-What movement looks like in each family, shown on REAL records from the
-corpus (regenerate with ``python site/gen_figures.py``). The six
-harmonized families carry a canonical contract each
-(``configs/canonical_*.yaml``): native sampling rates, honest validity
-masks, no silent unit guesses. Beyond them, the catalogue documents six
-more lanes (invasive electrophysiology, imaging, genetics, histology
-and transcriptomics, digital proxies and clinical scales) with cards
-and access routes; they get their own sections at the bottom of this
-page.
+What each kind of signal looks like, on real records. Six kinds are
+harmonized, each in one format: original sampling rate, masks that mark
+the missing values, units as stated by the source. The catalogue also
+covers six other kinds of data (invasive electrophysiology, imaging,
+genetics, histology and transcriptomics, voice and handwriting, clinical
+scales), described at the bottom of this page.
 
 Pose
 ----
@@ -49,8 +46,7 @@ EMG
 ---
 
 Surface electromyography with a variable channel table naming each
-muscle and side (identity resolved or explicitly unknown, never
-guessed). |n_emg_datasets| datasets, |n_emg_records| records; a raw 2 kHz
+muscle and side (marked unknown when the source does not say). |n_emg_datasets| datasets, |n_emg_records| records; a raw 2 kHz
 recording:
 
 .. image:: _static/modality_emg.png
@@ -117,14 +113,10 @@ per-frame detection masks, a form of clinical video that can be shared.
 The catalogue beyond the signal families
 ----------------------------------------
 
-The six lanes below are catalogued with data cards, licences and access
-routes, not harmonized signal (yet). They exist because a movement
-foundation model eventually meets deep-brain electrophysiology,
-anatomy, genetics and clinical scores; each card says exactly what may
-be used and how. Three of these lanes can be explored on real data
-today in the gallery's "Beyond the signal" section: invasive ECoG and
-STN-LFP during a grip-force task, movement-gene expression across the
-brain, and the PanelApp genetic landscape.
+The six kinds of data below are catalogued with their licence and access
+route, but not harmonized. They help to relate movement to the brain, to
+genes and to clinical scores. The section "Beyond movement signals" of the
+:doc:`examples <auto_examples/index>` explores some of them.
 
 Invasive electrophysiology (LFP / ECoG)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -135,7 +127,7 @@ our search found), subthalamic LFP with MEG in
 Parkinson (:doc:`datasets/pd_meg_stn_lfp_ds004998`, 162 GB), and
 polysomnography with pallidal/thalamic LFP across five sleep disorders
 (:doc:`datasets/beijing_sleep_lfp`, application-gated). The Merk and
-Neumann ECoG+LFP decoding testbed completes the lane as tooling.
+Neumann ECoG+LFP decoding testbed is listed as a tool.
 
 MRI and imaging
 ~~~~~~~~~~~~~~~
@@ -150,7 +142,7 @@ Genetics
 ~~~~~~~~
 
 Movement-disorder gene panels and genotype-phenotype references:
-:doc:`datasets/panelapp` (two signed-off panels, 207 + 986 genes),
+:doc:`datasets/panelapp` (gene panels reviewed by experts),
 :doc:`datasets/clinvar` (variant summaries for movement genes),
 :doc:`datasets/hpo` (the Human Phenotype Ontology),
 :doc:`datasets/mdsgene` (reference only) and the questionnaire+genetics
@@ -159,16 +151,16 @@ cohort :doc:`datasets/foxinsight` (documented barrier).
 Histology and transcriptomics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The cellular substrate of movement disorders:
+Brain tissue and cells:
 :doc:`datasets/allen_human_brain` (six-donor microarray + histology,
 1.65 GB), :doc:`datasets/kamath_snpc_geo` (single-nucleus
 substantia nigra, PD vs controls, 5.1 GB) and
 :doc:`datasets/cellxgene_pd_multiregion` (2.1M-nucleus PD atlas).
 
-Digital proxies (voice, writing, typing)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Voice, writing and typing
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Movement signal through everyday instruments:
+Movement seen through everyday activities:
 :doc:`datasets/uci_parkinson_voix` (voice),
 :doc:`datasets/kaggle_spiral` (Archimedes spirals),
 :doc:`datasets/nqmitcsxpd` and :doc:`datasets/tappy_keystroke`
@@ -177,8 +169,8 @@ Movement signal through everyday instruments:
 Clinical scales
 ~~~~~~~~~~~~~~~
 
-Machine-readable clinical scores that anchor every evaluation:
+Clinical scores in tables:
 :doc:`datasets/clinical_scales` (NINDS common data elements),
 :doc:`datasets/cdystonia` (TWSTRS over 16 weeks, three trial arms),
-plus the scale tables riding inside :doc:`datasets/hpo`,
+and the scores included in :doc:`datasets/hpo`,
 :doc:`datasets/foxinsight` and :doc:`datasets/pdbp`.

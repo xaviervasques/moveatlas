@@ -1,25 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Clinical scales are data too: a botulinum-toxin trial in dystonia
-=================================================================
+A clinical scale: botulinum toxin in cervical dystonia
+======================================================
 
-Movement science is not only signals: the auxdata tier carries clinical
-scale tables. The cdystonia table is a classic randomized trial of
-botulinum toxin in cervical dystonia (TWSTRS severity scores over 16
-weeks, three arms). Longitudinal spaghetti + group means in a few pandas
-lines.
+Some datasets hold clinical scores rather than signals. ``cdystonia`` is a
+randomized trial of botulinum toxin in cervical dystonia: the severity score
+TWSTRS over 16 weeks, in three arms. This example needs ``pyreadr``.
 """
 import matplotlib.pyplot as plt
 import pandas as pd
 import pyreadr
 
-from moveatlas.store import open_store
+import moveatlas
 
-# access-barrier miniature, worth savoring: hbiostat serves this as
-# '.sav', which suggests SPSS; it is actually a gzip-compressed R save
-# file (RDX2). pyreadr reads it in one line. The data card records this.
-df = pyreadr.read_r(open_store().path(
-    "datasets/auxdata/cdystonia/raw/cdystonia.sav"))["cdystonia"]
+# the extension suggests SPSS, but the file was saved by R: pyreadr reads it
+ds = moveatlas.dataset("cdystonia")
+df = pyreadr.read_r(ds.path("cdystonia.sav"))["cdystonia"]
 df["patient"] = df["site"].astype(str) + ":" + df["id"].astype(str)
 print(df.head())
 print(f"\n{df['patient'].nunique()} patients across "
@@ -27,8 +23,7 @@ print(f"\n{df['patient'].nunique()} patients across "
       f"{sorted(df['treat'].unique())}")
 
 # %%
-# Individual trajectories (thin) and arm means (thick): the shape of a
-# treatment effect, straight from the table.
+# Each patient (thin lines) and the mean of each arm (thick lines).
 
 fig, ax = plt.subplots(figsize=(7.5, 3.6))
 colors = {}
@@ -49,7 +44,8 @@ ax.set_title("Cervical dystonia trial: individual and mean trajectories",
 fig.tight_layout()
 
 # %%
-# The same table answers Table-2 questions in one line each:
+# Summaries by arm, from the same table:
 
 print(df.groupby(["treat", "week"], observed=True)["twstrs"]
       .mean().unstack().round(1))
+plt.show()

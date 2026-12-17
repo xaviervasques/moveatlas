@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Statistical feature baselines (the LogVariance+LDA tradition MOABB's
-2024 study showed is still a hard floor to beat).
+"""Statistical feature baselines: simple per-window statistics and linear
+classifiers, the reference a new method should beat.
 
 scikit-learn is an optional dependency (the ``bench`` extra). The module
 imports without it: ``StatFeatures`` falls back to plain-object bases and

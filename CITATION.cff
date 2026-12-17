@@ -6,16 +6,16 @@ message: >-
 type: software
 title: "MoveAtlas: the open atlas of movement data, human and animal"
 abstract: >-
-  One Python API (moveatlas) over the movement-disorders corpus: a
-  taxonomy-driven registry of catalogued datasets with three enforced
-  access cases, canonical contracts per modality family (pose, IMU, EMG,
-  force, silhouette, EEG), and patient-level evaluation splits.
+  Python package to find, load and analyse open recordings of normal and
+  disordered movement: a catalogue of datasets with their access and
+  licence, one record format for six signal families (pose, inertial, EMG,
+  force, silhouette, EEG), and evaluation splits by subject.
 authors:
   - family-names: Vasques
     given-names: Xavier
     orcid: "https://orcid.org/0009-0004-3752-5473"
 version: 0.1.0.dev0
-date-released: "2026-09-08"
+date-released: "2026-12-17"
 license: BSD-3-Clause
 repository-code: "https://github.com/xaviervasques/moveatlas"
 keywords:
@@ -25,9 +25,29 @@ keywords:
   - inertial sensors
   - electromyography
   - electroencephalography
-  - foundation models
   - open data
 references:
+  - type: unpublished
+    status: in-preparation
+    title: >-
+      A phenotype-indexed catalogue and harmonized corpus of normal and
+      disordered movement recordings
+    authors:
+      - family-names: Vasques
+        given-names: Xavier
+      - family-names: Oullier
+        given-names: Olivier
+      - family-names: Cif
+        given-names: Laura
+    year: 2026
+    notes: Manuscript in preparation
+  - type: dataset
+    title: "MoveAtlas harmonized corpus, release 2"
+    authors:
+      - family-names: Vasques
+        given-names: Xavier
+    doi: 10.5281/zenodo.25151547
+    year: 2026
   - type: dataset
     title: "CODY: clinical dystonia video-derived motion dataset (MoveAtlas)"
     authors:

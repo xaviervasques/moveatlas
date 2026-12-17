@@ -231,7 +231,7 @@ class RemoteStore:
     retries becomes OfflineError (a FileNotFoundError).
 
     An unpublished (still-draft) record answers 404 on the public API:
-    the error says so honestly instead of guessing."""
+    the error says so."""
 
     MANIFEST = "files.csv"
     RETRIES = 3

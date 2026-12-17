@@ -52,7 +52,7 @@ def importable(name):
 # ------------------------------------------------------------ release lint
 def run_lint(path):
     return subprocess.run(
-        [sys.executable, os.path.join(REPO, "release_lint.py"), str(path)],
+        [sys.executable, tool("release_lint.py"), str(path)],
         capture_output=True, text=True, cwd=REPO)
 
 

@@ -1,25 +1,19 @@
 Datasets
 ========
 
-|n_catalogued| movement datasets are catalogued across twelve human
-modality lanes and one animal lane: |n_human| human, |n_animal| animal
-(counts read from the registry at build time). The cell codes in the
-tables are defined on the :doc:`taxonomy` page.
-Every dataset keeps ONE identity (one name, one card, one download)
-however many modality streams it carries; multimodal sets appear in
-each family table they contribute to. Animal entries (mouse, rat and
-macaque models of movement disorders) carry species and model
-metadata and map to symptom analogs in free text; they never mix
-into the human clinical taxonomy cells.
+The catalogue holds |n_catalogued| datasets: |n_human| human and |n_animal|
+animal (mouse, rat and macaque models of movement disorders). The codes in
+the tables are defined on the :doc:`taxonomy` page. A dataset with several
+kinds of signal has one name and one page, and appears in the table of each
+kind.
 
 Access cases
 ------------
 
-- **hosted**: served from MoveAtlas's own verified Zenodo records; one
-  call downloads.
-- **recipe**: fetched from the original host by the documented recipe.
-- **barrier**: a documented access barrier; the package raises the
-  documented route instead of a download.
+- **hosted**: one call downloads it from the Zenodo records of MoveAtlas.
+- **recipe**: you obtain it from its original host, with the steps given.
+- **barrier**: it needs an application, an agreement or a registration;
+  its page gives the route.
 
 Master table
 ------------
@@ -36,7 +30,5 @@ Per-family detail tables
 Submit a new dataset
 --------------------
 
-See :doc:`submit_dataset` for the full flow. In one line: signal your
-dataset with an issue on the repository, host it openly (Zenodo / Hugging
-Face / Kaggle) if you own it, write the adapter, and pass the two
-MoveAtlas gates (license triage and the privacy gate) before merge.
+You know a dataset that is missing? One line in an issue is enough; see
+:doc:`submit_dataset`.

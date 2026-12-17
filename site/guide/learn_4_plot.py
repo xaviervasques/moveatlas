@@ -1,0 +1,10 @@
+fig, ax = plt.subplots(figsize=(7, 3))
+for i, (name, rows) in enumerate(scores.groupby("pipeline")):
+    ax.plot(rows["score"], [i] * len(rows), "o", alpha=0.7)
+    ax.plot(rows["score"].mean(), i, "|", ms=22, mew=2, color="gray")
+names = sorted(scores["pipeline"].unique())
+ax.set_yticks(range(len(names)), names)
+ax.axvline(0.5, lw=0.8, ls="--", color="gray")
+ax.set_xlabel("balanced accuracy on new subjects (one dot per fold)")
+fig.tight_layout()
+plt.show()

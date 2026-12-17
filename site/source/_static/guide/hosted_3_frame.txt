@@ -1,0 +1,9 @@
+(501, 30)
+joint pelvis        neck        head    
+axis       x    y      x      y    x   y
+frame                                   
+0        0.0 -0.0  0.386  0.906  NaN NaN
+1        0.0 -0.0  0.379  0.899  NaN NaN
+2        0.0 -0.0  0.374  0.897  NaN NaN
+3        0.0 -0.0  0.371  0.904  NaN NaN
+4        0.0 -0.0  0.369  0.909  NaN NaN

@@ -1,20 +1,14 @@
 # Canonical manifests and record dicts: column-by-column schema
 
-Written 2026-09-08 from the files on disk (headers, first rows, and one
-record opened per source), cross-checked against configs/canonical_*.yaml.
-Six canonical families, six manifests under datasets/, one record-dict
-contract per family. Examples below are verbatim first rows, not invented.
+Written from the files themselves and checked against configs/canonical_*.yaml. Six canonical families, six manifests under datasets/, one record-dict
+contract per family. The examples are the first rows of each manifest.
 
 The manifests are the source of truth for splits and counts: every
-record on disk has exactly one manifest row, and paper/build_figure2.py,
-paper/build_harmonization_table.py and paper/build_demographics.py read
-only these files (records are never opened to count anything).
+record has exactly one manifest row.
 
-On-disk container: since 2026-09-08 every canonical container is a
+Every canonical container is a
 self-describing `moveatlas-record/1` .npz (a zip with one .npy member per
-array plus meta.json carrying a `"format": "moveatlas-record/1"` tag);
-the pickles the migration replaced still sit next to them until deletion
-and must not be opened by new code. The format itself is documented in
+array plus meta.json carrying a `"format": "moveatlas-record/1"` tag). The format is documented in
 docs/RECORD_FORMAT.md (reference implementation moveatlas/records.py).
 
 Conventions shared by all six manifests:
@@ -80,7 +74,7 @@ Record dict (configs/canonical_skeleton.yaml), as observed:
 | coords | float32 [n_frames, 15, 3] | the 15 canonical joints; z is zero-filled and masked when dim == 2 |
 | coord_mask | bool [3] | which coordinate axes are real (x, y, z) |
 | joint_mask | bool [15] | which canonical joints the source provides (direct / midpoint / proxy) |
-| valid_mask | bool [n_frames, 15] | per-frame, per-joint validity (missing detections, NaN-filled joints); the family's honesty mechanism |
+| valid_mask | bool [n_frames, 15] | per-frame, per-joint validity (missing detections, NaN-filled joints) |
 | dim | int | 2 or 3 |
 | fps | float or None | native frame rate |
 | fps_provenance | str, optional | where fps comes from when it is declared or stated rather than read from the data (remap_open, li_taati) |
@@ -177,7 +171,7 @@ Record dict (configs/canonical_eeg.yaml), as observed:
 |---|---|---|
 | signal | float32 [n_frames, n_channels] | as-recorded EEG, one column per channel, no software re-referencing |
 | channels | list of dict {site, ref, kind} | montage made explicit per channel; `ref` is a site, AVG, LE, LM or REF_COMMON_UNKNOWN; seizeit2 adds `placement` |
-| bad_channels | list, optional | declared-bad channels (OpenNeuro sources); the family's honesty mechanism together with the finite fraction |
+| bad_channels | list, optional | declared-bad channels (OpenNeuro sources), read together with the finite fraction |
 | fps | float | native rate |
 | unit | str | `uV` on every record |
 | unit_scale | float | factor applied at ingestion (1.0, or 0.1 for sensefog whose header stored 0.1 uV units) |
@@ -303,7 +297,7 @@ Record dict (configs/canonical_silhouette.yaml), as observed:
 |---|---|---|
 | contour | float32 [n_frames, 64, 2] | arc-length resampled outline, centred, y flipped up, divided by `scale` |
 | scalars | float32 [n_frames, 8] | area, perimeter, solidity, extent, aspect_ratio, orientation_deg, major_axis, minor_axis (size channels normalized by scale) |
-| detect_mask | bool [n_frames] | per-frame detection; the family's honesty mechanism |
+| detect_mask | bool [n_frames] | per-frame detection |
 | scalar_mask | bool [8] | which scalar channels are present |
 | fps | float | native rate |
 | scale | float | normalization scale in pixels |
@@ -313,7 +307,7 @@ Record dict (configs/canonical_silhouette.yaml), as observed:
 | n_frames | int | frames |
 | labels, label_raters, label_phenoms | optional | cody_external only: int8 [n_raters, n_phenomena] multi-rater phenomenology matrix with its rater and phenomenon lists |
 
-## Cross-check against configs/canonical_*.yaml: disagreements to settle
+## Where the records and configs/canonical_*.yaml differ
 
 1. IMU storage is compact, the config is dense. canonical_imu.yaml
    declares `signal (T, 14, 9)` + `location_mask (14,)`; records carry

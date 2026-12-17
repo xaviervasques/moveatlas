@@ -47,7 +47,7 @@ def test_script_recipe_raises_with_the_commands():
 
 
 def test_uncurated_recipe_points_at_the_card():
-    # a recipe-tier id with no curated entry still answers, honestly
+    # a recipe-tier id with no curated entry still answers
     rows = [r for r in moveatlas.list_datasets(case="recipe")
             if r["id"] not in recipes._LIBRARY and r["id"] not in recipes._SCRIPTS]
     assert rows, "the registry has uncurated recipe ids"

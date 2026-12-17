@@ -1,0 +1,2 @@
+918 windows of (200, 45) (samples, channels)
+windows per class: {0: 494, 1: 424}

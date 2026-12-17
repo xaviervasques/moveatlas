@@ -1,186 +1,93 @@
-# Confirmed public-data absences (dated searches; resource-paper material)
+# Confirmed absences: signs and diseases without open data
 
-Negative results of the two dated hunts (P1 morning + second hunt afternoon,
-2026-08-22; four parallel web sweeps: imaging/genetics, electrophysiology,
-video/pose/pediatric/aging, comorbidities/histology/scales). "Absent" means: no
-public dataset found by systematic search of Zenodo, Figshare, PhysioNet,
-OpenNeuro, IEEE DataPort, OSF, Dryad, institutional repositories and the
-2023-2026 literature, at the stated date. These absences justify the internal
-production protocols and are themselves a publishable finding of the resource
-paper.
+Results of the dated searches of 22 August, 1, 4 and 5 September and 14 December 2026
+(protocol: `docs/search_protocol.md`). "Absent" means that no public dataset was found
+on the date given in Zenodo, figshare, PhysioNet, OpenNeuro, IEEE DataPort, OSF, Dryad,
+institutional repositories and the 2023-2026 literature. It is a statement about what
+was found, not a proof that nothing exists. A cell leaves this list when a dataset is
+found: to report one, open an issue.
 
-## Signal-level absences (phenomenology cells)
+## Movement signs
 
-- A2 Myoclonus EMG at capture grade (>= 1000 Hz surface EMG): NOTHING public.
-  Polymyography stays in clinical archives; only case-report figures exist.
-  Consequence: internal high-rate protocol is the only route.
-- A3 Tics video: REVISION PENDING VERIFICATION (2026-09-04 closing
-  sweep). Two candidates surfaced on generalist repositories: MindTS-MMD
-  (Mendeley 10.17632/kswgcms346.1: 60 children with Tourette, >120 h of
-  video+audio+text sessions, expert tic-frequency annotations, CC BY 4.0
-  claimed, "de-identified" claimed) and OSF 46vxm (video-derived tic
-  detection data). NEITHER is verified: for both, the de-identification
-  claim and actual signal content must be checked BEFORE the paper
-  claims refutation (video of minors - the SSBD ethics precedent).
-  Until then the paper wording is: "one annotated pediatric corpus
-  appeared in 2026 and is catalogued pending verification". The
-  pre-sweep statement (all 2021-2026 tic-detection papers use private
-  clinical video) still described the field accurately at its date.
-- A5 Stereotypies (clinical): REVISED 2026-09-04 (closing sweep). The
-  absence is REFUTED at the skeleton level: ASDPose (Dinstein lab, JAMA
-  Netw Open 2024; github.com/Dinstein-Lab/ASDMotion) distributes 7,352
-  manually annotated SMM segments from 241 children as OpenPose skeleton
-  time-series, freely downloadable (licence verification pending; see
-  datasets/pose/asdpose/datacard.md). The claim SURVIVES for raw video:
-  still nothing public beyond ethics-gated sets (SSBD/SSBD+, AV-ASD:
-  identifiable minors) and MMASD derivatives (licence unspecified).
-  Paper wording: "no open stereotypy VIDEO corpus; an annotated skeleton
-  corpus appeared in 2024 and is catalogued".
-- A6 Athetosis / A8 Ballismus: zero public movement recordings anywhere; only
-  the (private) CODY cohorts and feature tables from the cody-pipeline release.
-- A7 Chorea video/pose: no public HD video corpus (TRACK-HD/IMAGE-HD never
-  released; 2026 chorea-wearable study keeps data private). Wrist accelerometry
-  (hd_accel_jnet) and gait force (gaitndd) remain the only open signals.
-- B1 Rigidity, instrumented: no public dataset (MJFF refused); T8 internal
-  protocol stands.
-- D7 Functional movement disorders: NO public video or sensor dataset at all
-  (2025 MDS review of video-based models lists none). Only proxy: TIM-TREMOR's
-  functional-tremor arm (labels unverified; G0 re-admission decision pending).
+- **A2 Myoclonus, surface EMG at 1000 Hz or more**: absent. Published polymyography
+  stays in clinical archives; only figures of case reports exist.
+- **A3 Tics, video**: revised on 4 September 2026. Two deposits were found and
+  catalogued: MindTS-MMD (Mendeley 10.17632/kswgcms346.1, 60 children with Tourette
+  syndrome, more than 120 h of annotated sessions, stated CC BY 4.0 and de-identified)
+  and OSF 46vxm (data derived from video for tic detection). Their content and their
+  de-identification have not been verified.
+- **A5 Stereotypies**: revised on 4 September 2026. ASDPose (JAMA Netw Open 2024)
+  distributes 7,352 annotated segments from 241 children as skeletons. Raw video stays
+  absent, except sets under ethical restriction (SSBD, AV-ASD: identifiable minors) and
+  the MMASD derivatives, whose licence is not stated.
+- **A6 Athetosis and A8 Ballismus, as labelled recordings**: absent outside the
+  CODY cohorts.
+- **A7 Chorea, video or pose**: no public video corpus of Huntington disease. Wrist
+  accelerometry (`hd_accel_jnet`) and gait force (`gaitndd`) are the open signals.
+- **B1 Rigidity, measured with an instrument**: absent.
+- **B4 Akinesia, as a sign of its own**: absent.
+- **D7 Functional movement disorders**: revised on 5 September 2026. Two open deposits
+  exist without a stated licence (`osf_fmd_eeg`, `osf_fmd_kinematics`). TIM-TREMOR, which
+  had a functional tremor group, was withdrawn at its source (HTTP 410).
 
-## Comorbidity / systemic absences
+## Phenotypes
 
-- RBD polysomnography beyond CAP: zero open PSG with RSWA/atonia scoring
-  (Mayo, Montreal, Innsbruck cohorts private). D6 stays CAP-only until the
-  Beijing sleep-LFP application (121 patients, PSG+LFP, not public) succeeds.
-- Wilson disease (E2), thyroid tremor (E1), tardive dyskinesia (E6), catatonia
-  (E7): zero public movement datasets; only copyrighted teaching clips in
-  journals.
-- Diabetic neuropathy gait (E3/D4): nothing open today; Sacco-lab data never
-  deposited; DFN-DS (135 diabetic subjects, in-shoe pressure) announced as
-  "will be available": WATCH LIST. Chemo-induced neuropathy arm of
-  clinical_gait_signals_2025 is the current best neuropathic-gait source (ND
-  license flag).
+Searched one by one on 5 September 2026.
 
-## Imaging / genetics absences
+- **Blepharospasm**: no open EMG, video or blink recording of patients.
+- **Writer's cramp and focal hand dystonia**: no open handwriting, EMG or motion-capture
+  deposit; one set is available on request only.
+- **Eye movements, all movement disorders**: no open recording.
+- **Raw facial video** (hypomimia, tardive orofacial movements): absent, since faces
+  identify patients. One set of derived facial features is open.
+- **Levodopa-induced dyskinesia, wearable sensors**: nothing without an access
+  agreement; `cis_pd` and `real_pd` are available through Synapse.
+- **Wilson disease**: no open movement or speech signal; confirmed again on 14 December 2026.
+- **Progressive supranuclear palsy, multiple system atrophy, corticobasal degeneration**:
+  one open sensor deposit (`mobilityapp_atypical`, 20 PSP and 23 MSA); corticobasal
+  degeneration stays without any.
+- **Premanifest Huntington disease**: nothing open beyond wrist accelerometry; the
+  recordings of the large cohorts are available on application.
+- **Restless legs syndrome, actigraphy**: absent; scored polysomnography is open in
+  `cap_sleep` (10 patients) and on application elsewhere.
+- **Orthostatic tremor, palatal tremor, hemifacial spasm**: no deposit.
+- **Tardive dyskinesia and akathisia**: no deposited signal.
+- **Paediatric and rare genetic disorders**: no open signal for Sydenham chorea, SGCE
+  myoclonus-dystonia, PRRT2 attacks, NBIA/PKAN, hand stereotypies of Rett syndrome,
+  Angelman gait, ataxia-telangiectasia or generalized DYT1 dystonia.
 
-- Open DAT-SPECT: none outside PPMI (application-gated). No open neuromelanin
-  MRI PD set on OpenNeuro or Sci Data.
-- Open Huntington MRI: none (Enroll-HD imaging application-only). Essential
-  tremor and dystonia MRI on OpenNeuro: essentially absent beyond small DBS
-  case series.
-- Genotype-phenotype bulk: MDSGene has no export and a no-redistribution
-  license; the only redistributable substrate is HPO + ClinVar + PanelApp
-  (all queued).
+Two phenotypes proved better served than expected: cervical dystonia, with one open
+multimodal deposit after registration (`mrc_lfp_dystonia`), and spasmodic dysphonia, with an open set of
+voice recordings (`svd_spasmodic_dysphonia`).
 
-## Standing consequences
+Across EBRAINS, DABI, OpenNeuro, PhysioNet, Dryad, GIN and Synapse, searched one after
+the other, no signal was found for Huntington chorea or myoclonus, and Tourette signal
+in DABI only, under an access agreement.
 
-1. Internal production protocols (T8 rigidity, high-rate myoclonus, GMA
-   neonatal cohort, DBS archive) have NO public substitute: they stay on the
-   critical path (plan v2, phase 0/1).
-2. CODY is confirmed as a globally unique asset for A2/A3/A5/A6/A8.
-3. The resource paper can claim these absences with dated, documented searches.
+## Comorbidities
 
-## Phenotype-level absences (2026-09-05 deep-dive sweep)
+- **D6 REM sleep behaviour disorder**: no open polysomnography scored for REM sleep
+  without atonia, beyond the CAP database.
+- **E1 Endocrine** (thyroid tremor, hyperthyroidism, hypothyroidism, acromegaly): absent;
+  confirmed on 14 December 2026. The only cell without a catalogued dataset.
+- **E2 Metabolic**: revised on 14 December 2026. Inertial gait recordings in GLUT1
+  deficiency syndrome exist (Zenodo 10.5281/zenodo.13885693, restricted files).
+- **E3 Diabetes-related**: the absence stated in August 2026 was withdrawn on 14 December
+  2026. Two PhysioNet databases, a figshare record and two Mendeley records exist; three
+  of them predate the August search, which had missed them.
+- **E5 Dermatological**: first searched on 14 December 2026; one eligible dataset
+  (`psorcast_inclinic`). Nocturnal scratching, systemic sclerosis, epidermolysis bullosa
+  and burn contracture stay absent.
+- **E7 Psychiatric**: catatonia absent, confirmed on 14 December 2026. The cell is revised:
+  open actigraphy and restricted voice or video-feature corpora exist.
 
-Finer-grained than the A-cell absences above; each verified by a
-dedicated automated search pass against Zenodo/figshare/Mendeley/OSF/PhysioNet/
-OpenNeuro/IEEE DataPort + the papers' own availability statements:
-- BLEPHAROSPASM: no openly downloadable patient EMG/video/blink
-  dataset anywhere; the npj Digit Med 2025 paper (847+179 videos,
-  closed) itself states "No publicly available blepharospasm dataset
-  currently exists". Nearest open item: 5 healthy-control orbicularis
-  EMG sessions (Mendeley nm535v73jj).
-- WRITER'S CRAMP / focal hand dystonia: no open handwriting-
-  kinematics, sEMG, or mocap deposit; the Duke MovAlyzer set (21 WC)
-  is corresponding-author-request only.
-- OCULOMOTOR (all movement disorders): zero open eye-tracking
-  recordings - PD antisaccade, PSP vertical gaze, HD saccades all
-  live in papers or gated cohorts only.
-- RAW FACIAL VIDEO (hypomimia, tardive orofacial): structurally
-  absent (identifiable faces); the Harvard OpenFace-features CSV set
-  is the only open derivative.
-- UNGATED levodopa-induced-dyskinesia sensor data: none exists;
-  cis_pd/real_pd (Synapse-gated) are the only dyskinesia-labeled
-  sensor corpora found.
-Counterpoint the same sweep produced: cervical dystonia now HAS one
-open multimodal signal deposit (mrc_lfp_dystonia, CC BY-SA, login
-tier) - the A1 desert has one oasis.
-- WILSON'S DISEASE: no downloadable movement/speech signal anywhere
-  (tremor accelerometry, gait, handwriting, oculography all searched);
-  the Anhui 52-subject wearable-tremor and 110-subject speech corpora
-  exist in papers only. The E2 absence above is re-confirmed at
-  phenotype depth.
-- PSP/MSA/CBD: one open sensor deposit now exists (mobilityapp_atypical,
-  20 PSP + 23 MSA - catalogued 2026-09-05); CBD specifically remains at
-  zero signal datasets; atypical-parkinsonism OCULOMOTOR remains zero.
-- PREMANIFEST HD KINEMATICS: nothing open beyond the wrist accelerometry
-  we hold (hd_accel_jnet); TRACK-HD/PREDICT-HD/Enroll-HD raw Q-Motor and
-  eye traces are application-tier (enroll_hd_family).
-- RLS ACTIGRAPHY / patient SIT: no open dataset; PLM-scored PSG exists
-  open only in cap_sleep (10 patients), at scale only behind the NSRR
-  DAUA (nsrr_plm_psg).
-- ORTHOSTATIC TREMOR: zero deposited leg-sEMG/accelerometry (the
-  13-18 Hz signature lives only in papers and one case-report video);
-  PALATAL TREMOR and HEMIFACIAL SPASM likewise at zero deposits.
-  Counterpoint: SPASMODIC DYSPHONIA is now the best-served focal
-  dystonia - the Saarbruecken Voice Database SD subset (voice+EGG,
-  CC BY, catalogued svd_spasmodic_dysphonia) is fully open.
-- BROKEN AVAILABILITY STATEMENT sighting (case-11 family): the LSR
-  hemifacial-spasm CNN paper (PLOS ONE 2022) declares "all data on
-  GitHub"; the repo holds two notebooks and no EMG.
-- TARDIVE DYSKINESIA and AKATHISIA (E6 depth): both at zero deposited
-  signal; every AIMS-scored video corpus (TDtect, iRxReminder) is
-  proprietary, the classic akathisia actometry predates data sharing;
-  only scale-score IPD exists behind Vivli/NIMH-NDA DUAs. Open
-  adjacent context: OBF-Psychiatric and PSYKOSE actigraphy
-  (antipsychotic-exposed, unlabeled).
-- D7 FUNCTIONAL revised 2026-09-05: two genuine open deposits exist
-  (osf_fmd_eeg processed EEG; osf_fmd_kinematics limb velocity
-  traces, both licence-pending) - and TIM-TREMOR, the old functional-
-  tremor proxy, is now CONFIRMED WITHDRAWN at 4TU (HTTP 410): a
-  catalogued dataset died at the source between our July attempt and
-  today.
-- PEDIATRIC/GENETIC RARE (2026-09-05 paediatric pass): SYDENHAM CHOREA
-  is the cleanest absolute gap found (zero datasets, zero deposited
-  recordings, zero registries with video). Also at zero open signal:
-  SGCE myoclonus-dystonia, PRRT2 attack recordings, NBIA/PKAN, Rett
-  hand stereotypies, Angelman gait, ataxia-telangiectasia, DYT1
-  generalized dystonia. A NEW ACCESS-MODEL CLASS surfaced: the
-  FAMILY-MEDIATED REGISTRY (GNAO1.org, ADCY5.org, A-T RARE-X) where
-  patients/families control researcher access. CODY is independently
-  confirmed (arXiv 2602.00163) as covering ADCY5- and SGCE-type
-  phenotypes - the corpus's own deposit services two of these gaps.
-- CROSS-REPOSITORY VERDICT (2026-09-05 cross-repository pass, seven
-  repositories swept systematically): Huntington/chorea SIGNAL data is
-  absent from ALL of EBRAINS/DABI/OpenNeuro/PhysioNet/Dryad/GIN/
-  Synapse; myoclonus absent everywhere; Tourette signal exists in
-  EXACTLY ONE place on earth (DABI 1UH3NS119844, gated); invasive
-  movement-disorder ephys lives in DABI and Dryad, NOT in OpenNeuro/
-  EBRAINS/GIN.
+The report of the last search is `docs/HUNT_COMORBIDITY_2026-12-14.md`.
 
-## Comorbidity pass of 2026-12-14 (the last pass before the freeze of 2026-12-14)
+## Imaging and genetics
 
-Full report: docs/HUNT_COMORBIDITY_2026-12-14.md. Revisions of the absences above:
-- E1 endocrine: absence CONFIRMED (thyroid tremor, hyperthyroidism, hypothyroidism,
-  acromegaly).
-- E2 metabolic: Wilson disease absence CONFIRMED; REVISED for the cell: GLUT1
-  deficiency syndrome inertial gait (Zenodo 10.5281/zenodo.13885693, restricted files).
-- E3 diabetes-related: absence for diabetic neuropathy gait WITHDRAWN: PhysioNet
-  in-shoe pressure and balance databases of type 2 diabetes, the Sacco figshare
-  kinematics record and two Mendeley in-shoe stress records exist; three predate the
-  August search. DFN-DS still unreleased: WATCH LIST.
-- E5 dermatological: first searched; Psorcast In-Clinic Validation (Synapse
-  syn26840742) is eligible; nocturnal scratching, systemic sclerosis, epidermolysis
-  bullosa and burn contracture stay absent.
-- E7 psychiatric: catatonia absence CONFIRMED; REVISED for the cell: DEPRESJON,
-  PSYKOSE, HYPERAKTIV, OBF-Psychiatric, HRV-ACC (open actigraphy) and gated voice or
-  video-feature corpora.
-Catalogued on 2026-12-14 at the maintainer's decision (12 registry rows): glut1ds_gait (E2);
-cerebral_vasoreg_diabetes, cerebral_perfusion_diabetes, sacco_dn_gait_kinematics,
-manchester_plantar_stress, ieee_dpn_gait_ecg (E3); psorcast_inclinic (E5); hrv_acc_psychosis,
-diapason_ssd_actigraphy, androids_depression_corpus, modma_audio, bridge2ai_voice (E7).
-obf_psychiatric, already catalogued, gains E7; DEPRESJON, PSYKOSE and HYPERAKTIV are its sources
-and are not catalogued separately. Left out: Mendeley 9xjbd9xnph (same study as nxfswyw7zz, content
-and n not stated on the record), the Multimodal Depression Dataset (Zenodo 14052750, population not
-described), DAIC-WOZ (labelled by a depression questionnaire, not a diagnosis, as GLOBEM).
-Only E1 endocrine stays without a catalogued dataset.
+- **Dopamine transporter SPECT**: none open outside PPMI, which is on application.
+  No open neuromelanin MRI of Parkinson's disease on OpenNeuro.
+- **Huntington disease MRI**: none open; Enroll-HD imaging is on application.
+- **Essential tremor and dystonia MRI**: a few deposits on OpenNeuro.
+- **Genotype and phenotype tables**: MDSGene has no export and does not allow
+  redistribution; HPO, ClinVar and PanelApp can be reused.

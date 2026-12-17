@@ -1,12 +1,9 @@
 Corpus statistics
 =================
 
-Everything on this page is computed from the canonical manifests (the
-files ``datasets/_canonical_*_manifest*.csv`` that every ingestion
-maintains); nothing is estimated or copied from papers. Counting rule:
-one record = one canonical file entry (a trial, a night, a wear-block,
-depending on the family); hours = sum of n_frames / native rate.
-Regenerate with ``python site/gen_figures.py``.
+The numbers of this page are counted from the harmonized records, not copied from
+articles. A record is one recording: a trial, a night or a period of wear, depending on
+the kind of signal. The hours are the number of samples divided by the sampling rate.
 
 The harmonized corpus at a glance
 ---------------------------------
@@ -27,10 +24,9 @@ The harmonized corpus at a glance
 How to read these numbers
 -------------------------
 
-- **pose** is record-rich but hour-light: mocap and video-derived trials
-  are short (seconds to minutes) and there are many of them, across
-  27,000+ subjects (large-scale action corpora dominate the subject
-  count).
+- **pose** has many records and few hours: trials of motion capture or
+  video last from seconds to minutes. Most of the subjects come from
+  large datasets of everyday actions.
 - **imu** dominates the hours: wearable studies record days of free
   living per subject (weeks-long accelerometry in the ageing and
   Parkinson cohorts).
@@ -39,24 +35,18 @@ How to read these numbers
   record counts.
 - **force** is trial-shaped (a footstep pair per record), hence many
   records, few hours; **silhouette** is the smallest family today.
-- These figures cover the INGESTED harmonized corpus: |n_harmonized|
-  distinct datasets with measured records (a multimodal set counts in
-  each family it feeds, so the per-family dataset counts sum higher).
-  The full catalogue holds |n_catalogued|: the remainder splits into
-  pointer-tier sets used through their original access routes, aux
-  tables, and documented barriers; see :doc:`dataset_summary`.
+- These figures cover the |n_harmonized| harmonized datasets. A dataset
+  with several kinds of signal counts in each of them, so the counts per
+  family add up to more. The full catalogue holds |n_catalogued|
+  datasets; see :doc:`dataset_summary`.
 - **What is downloadable**: |n_served_records| of the |n_records| records
   (|n_served_datasets| datasets) are served from the |n_published_records|
   published MoveAtlas records; |n_recipe_records| (|n_recipe_datasets|
-  datasets, chiefly the large healthy 3D pose bases and the licence-held
-  clinical sets) are not redistributed and are
-  reproducible from the original host with ``moveatlas.fetch`` and
-  ``moveatlas.ingest`` where the origin allows.
-- Every number on this page is HUMAN data. The animal lane (|n_animal|
-  catalogued datasets: mouse, rat and macaque models) is deliberately
-  absent from every table here: animal entries map to symptom analogs
-  in free text on their own cards and never enter the human clinical
-  cells, so each matrix stays single-species.
+  datasets, mostly large collections of healthy 3D motion and clinical sets
+  whose licence forbids sharing) are not redistributed; obtain them from
+  their original host, see the :doc:`user_guide`.
+- Every number on this page is about human data. The |n_animal| animal
+  datasets (mouse, rat and macaque models) are not counted here.
 
 What a record looks like
 ------------------------
@@ -94,19 +84,17 @@ Record durations
    :width: 100%
    :class: only-dark
 
-Each family has its own shape and the histograms show it honestly: pose
-records live in the seconds range (trials); IMU is bimodal (short
-protocol trials against multi-hour free-living wear blocks); EMG and EEG
-mix short trials with whole-session and whole-night recordings; force
-records are sub-second footstep pairs.
+Pose records last a few seconds (trials). IMU records are either short
+trials or many hours of daily life. EMG and EEG mix short trials with
+whole sessions and whole nights. Most force records are pairs of
+footsteps of less than a second.
 
 Modalities by symptom
 ---------------------
 
-Which modality lanes carry data for each target symptom cell of the
-taxonomy (hyperkinetic A1-A8, hypokinetic B1-B5; every code is defined
-on the :doc:`taxonomy` page). A dataset counts in
-every cell and lane it covers, at any level: a cohort recruited for the
+The number of datasets for each clinical sign and each kind of data
+(hyperkinetic A1-A8, hypokinetic B1-B5; the :doc:`taxonomy` page defines
+the codes). A dataset counts in every cell it covers, at any level: a cohort recruited for the
 sign, or one where the sign only follows from the diagnosis or serves as
 context. The parenthesized number is the open-access subset. A count here
 therefore does not mean that the sign itself was recorded: no open dataset
@@ -120,8 +108,8 @@ level. Human datasets only; animal models never enter these cells.
 Modalities by healthy context and comorbidity
 ---------------------------------------------
 
-The same crossing for the age-conditioned normal axis (C) and the
-neurological and systemic comorbidity axes (D, E).
+The same table for normal movement by age (C) and for the neurological
+and systemic comorbidities (D, E).
 
 .. raw:: html
    :file: _generated/matrix_context.html
@@ -129,9 +117,8 @@ neurological and systemic comorbidity axes (D, E).
 Subjects with several modalities
 --------------------------------
 
-Datasets whose HARMONIZED records pair two or more families on the
-same subjects (matched by subject namespace inside each dataset).
-These are the subjects a multimodal model can actually align today.
+Datasets whose harmonized records hold two or more kinds of signal for
+the same subjects.
 
 .. raw:: html
    :file: _generated/multimodal_subjects.html
@@ -139,11 +126,9 @@ These are the subjects a multimodal model can actually align today.
 Interventions and state labels
 ------------------------------
 
-Datasets carrying an intervention axis (a drug, deep brain
-stimulation, or a treatment trial) with machine-usable state labels:
-the raw material for "what does a molecule or a stimulator do to the
-movement" questions. Curated in ``docs/interventions.csv`` with the
-evidence for each claim.
+Datasets that compare states: with and without a drug, with and without
+deep brain stimulation, or the arms of a treatment trial. The evidence
+for each is in ``docs/interventions.csv``.
 
 .. raw:: html
    :file: _generated/interventions.html
@@ -161,23 +146,18 @@ Taxonomy coverage
    :width: 100%
    :class: only-dark
 
-The rich cells (pose/video and wearable IMU among modalities,
-bradykinesia and normal adult movement among the clinical axes) and the
-sparse ones (tics, stereotypies, athetosis) are both visible at a
-glance. In the harmonized corpus, myoclonus, tics and ballismus are
+Bradykinesia and normal adult movement have the most datasets; tics,
+stereotypies and athetosis have the fewest. In the harmonized corpus, myoclonus, tics and ballismus are
 represented only by the CODY cohorts (Zenodo, CC BY 4.0).
 
 Signal usability (validity masks)
 ---------------------------------
 
-How much of each record is USABLE signal, measured through each
-family's own validity information: per-frame/per-joint validity masks
-(pose), detection masks (silhouette), sample-validity and channel
-masks (IMU), sensor masks (force), declared-bad channels and finite
-fractions (EEG), finite fractions (EMG, a family without masks by
-design). Datasets larger than the sampling cap are measured on a
-fixed-seed sample and say so in the Sampled column; regenerate
-exhaustively with ``python mask_statistics.py --cap 0``.
+The share of each record that is usable signal, from the masks stored
+with the data: valid joints in each frame (pose), detected frames
+(silhouette), valid samples and channels (IMU), sensors present (force),
+channels not declared bad (EEG), and values present (EMG). The largest
+datasets are measured on a random sample, as the Sampled column says.
 
 .. raw:: html
    :file: _generated/mask_stats.html
@@ -191,11 +171,10 @@ Demographics coverage
 Age and sex per harmonized dataset
 ----------------------------------
 
-What each source states about its participants, quoted from the source
-publication or the repository's own record (the reading date and the URL
-are kept with every quote); "not reported by source" is the source's gap,
-never filled in. A per-subject age and sex pyramid is possible only for
-the datasets that ship a per-subject table, which the last column names.
+What each source says about its participants, taken from the publication
+or the page of the dataset. "Not reported by source" means that the source
+does not say. The last column names the table of age and sex by subject,
+when the dataset has one.
 
 .. raw:: html
    :file: _generated/demographics_sources.html

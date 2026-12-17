@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """SenseFOG canonical pass 2 (Mendeley c9ckcvjxc7, CC BY 4.0; documentation
 repo github.com/PKlocke/SenseFOG-Documentation, CC BY 4.0). Three tasks,
-each refusing rather than guessing (house rule: better unknown than wrong).
+each refusing rather than guessing.
 
 Task A - FOG label arrays on the pass-1 EEG + EMG records
   Source: Matlab_scripts/A) Subject Files/sub-XX-datafile.m, the hand-set

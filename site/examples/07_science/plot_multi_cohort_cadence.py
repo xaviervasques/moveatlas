@@ -1,23 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Four cohorts, one measure: cadence across health, aging and disease
-===================================================================
+Walking cadence in four groups
+==============================
 
-One walking-rate measure computed on four cohorts from THREE datasets
-and two modalities: young and older healthy adults (NONAN, lower-back
-accelerometry), Parkinson patients and their controls (gaitpdb, insole
-forces). The point is methodological as much as clinical: MoveAtlas
-lets you line cohorts up in minutes, and the caveat at the end is part
-of the lesson.
+The same measure on four groups from three datasets and two kinds of signal:
+young and older healthy adults (NONAN, acceleration of the lower back),
+patients with Parkinson's disease and their controls (gaitpdb, force under
+the feet). The end of the page says what such a comparison can and cannot
+show.
+
+Download: 490 MB the first time, then read from your computer.
 """
-import os
-
 import matplotlib.pyplot as plt
 import numpy as np
 
 import moveatlas
 from moveatlas.datasets.gaitpdb import cohort_of
-from moveatlas.store import open_store
 
 N_NONAN = 10
 
@@ -47,10 +45,11 @@ cohorts = {}
 for code, label in (("nonan_gaitprint_young", "healthy young"),
                     ("nonan_gaitprint", "healthy older")):
     ds = moveatlas.dataset(code)
-    # names only: a subject's file is downloaded when it is read
-    shards = [p for p in open_store().list_dir(ds._reldir)
-              if p.endswith(".npz")][:N_NONAN]
-    subs = [f"{code}:{os.path.basename(p)[:-4]}" for p in shards]
+    # one file per subject, named after the subject: files() lists them
+    # without downloading anything
+    names = [f.rsplit("/", 1)[-1] for f in ds.files() if "/canonical/" in f]
+    subs = [f"{code}:{n[:-4]}" for n in names
+            if n.endswith(".npz")][:N_NONAN]
     recs, _ = ds.get_data(subjects=subs)
     vals = []
     for s in subs:
@@ -90,10 +89,9 @@ ax.set_title("Walking cadence across four cohorts (bar = median)",
 fig.tight_layout()
 
 # %%
-# THE CAVEAT, which is the meta-analysis lesson: these cohorts come from
-# different devices, protocols and walking instructions, so the
-# between-DATASET offsets are not a biological finding; only
-# within-dataset contrasts (parkinson vs its own controls) support
-# clinical claims, and cross-dataset evidence must be combined by
-# meta-analysis, never by pooling. MoveAtlas' evaluation layer exists
-# precisely to keep that honest.
+# The datasets differ in devices, protocols and instructions, so a
+# difference between datasets is not a biological result. Compare groups
+# within a dataset (Parkinson against its own controls), and combine several
+# datasets by meta-analysis, not by pooling them.
+
+plt.show()

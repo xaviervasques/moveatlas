@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "moveatlas"
 version = "0.1.0.dev0"
-description = "MoveAtlas: the open atlas of human movement data - one API over the movement-disorders corpus"
+description = "MoveAtlas: the open atlas of movement data, human and animal"
 readme = "moveatlas/README.md"
 license = { text = "BSD-3-Clause" }
 requires-python = ">=3.9"
@@ -39,7 +39,7 @@ Homepage = "https://github.com/xaviervasques/moveatlas"
 Documentation = "https://xaviervasques.github.io/moveatlas-site/"
 Source = "https://github.com/xaviervasques/moveatlas"
 Issues = "https://github.com/xaviervasques/moveatlas/issues"
-Changelog = "https://github.com/xaviervasques/moveatlas/blob/main/CHANGELOG.md"
+Changelog = "https://xaviervasques.github.io/moveatlas-site/whats_new.html"
 
 [project.scripts]
 moveatlas = "moveatlas.cli:main"

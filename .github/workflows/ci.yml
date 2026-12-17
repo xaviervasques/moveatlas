@@ -24,5 +24,3 @@ jobs:
           python -m pip install scikit-learn scipy pytest
       - name: Test
         run: python -m pytest -q
-      - name: Smoke release_lint
-        run: python release_lint.py --help || true

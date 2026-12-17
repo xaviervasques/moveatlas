@@ -1,4 +1,4 @@
-Ready-to-run science
-====================
+Small studies
+=============
 
-Descriptive studies across cohorts, pathologies, scales and vocabularies.
+Comparisons between groups, a clinical trial, and the clinical vocabulary.

@@ -1,62 +1,97 @@
 Getting started
 ===============
 
-MoveAtlas is a Python package over a catalogue of movement datasets. In
-three lines you have canonical records of a real dataset in memory; the
-rest of this page is what those lines did and where the data went.
+MoveAtlas is a Python package over a catalogue of movement datasets. This page installs
+it and loads a first dataset.
 
 Install
 -------
 
-MoveAtlas targets Python 3.9+ and depends on numpy and pandas only.
-Install the current version from the repository:
+Work in a separate environment, so that MoveAtlas does not change the packages of your
+other projects. MoveAtlas needs Python 3.9 or later.
 
-.. code-block:: bash
+.. tab-set::
 
-   pip install git+https://github.com/xaviervasques/moveatlas.git
+   .. tab-item:: conda or miniforge
 
-   # with scikit-learn and scipy, for the baselines
-   pip install 'moveatlas[bench] @ git+https://github.com/xaviervasques/moveatlas.git'
+      .. code-block:: bash
 
-Check the install and see the catalogue:
+         conda create -n moveatlas python=3.11
+         conda activate moveatlas
+         pip install git+https://github.com/xaviervasques/moveatlas.git
+         pip install matplotlib                    # for the figures
+
+   .. tab-item:: venv, macOS and Linux
+
+      .. code-block:: bash
+
+         python3 -m venv moveatlas-env
+         source moveatlas-env/bin/activate
+         pip install git+https://github.com/xaviervasques/moveatlas.git
+         pip install matplotlib                    # for the figures
+
+   .. tab-item:: venv, Windows
+
+      .. code-block:: powershell
+
+         python -m venv moveatlas-env
+         moveatlas-env\Scripts\Activate.ps1
+         pip install git+https://github.com/xaviervasques/moveatlas.git
+         pip install matplotlib                    # for the figures
+
+Activate the environment again each time you open a terminal. ``pip`` needs ``git`` to
+install from GitHub; without it, use
+``pip install https://github.com/xaviervasques/moveatlas/archive/refs/heads/main.zip``.
+For the examples of the :doc:`gallery <auto_examples/index>`, also run
+``pip install scikit-learn scipy``; a few of them need ``pyreadr`` or ``mne``.
+
+Check the installation:
 
 .. code-block:: bash
 
    moveatlas --version
-   moveatlas list                   # every dataset, one access case each
-   moveatlas info modys_video       # one dataset: licence, route, record, recipe
+   moveatlas list                   # every dataset, with its access case
+   moveatlas info modys_video       # one dataset: licence, record, access
 
-First dataset, three lines
---------------------------
+A first script
+--------------
 
-.. code-block:: python
+Copy this block into a file, for example ``test.py``, and run ``python test.py``:
 
-   import moveatlas
+.. literalinclude:: _static/guide/quickstart.py
+   :language: python
 
-   ds = moveatlas.dataset("modys_video")     # a hosted dataset (CC BY 4.0)
-   records, meta = ds.get_data()             # 94 records, downloaded once
+It prints the beginning of the catalogue, of the dataset and of one record, then opens a
+figure:
 
-What happened: the registry classified ``modys_video`` as **hosted**, so
-``get_data()`` fetched the dataset's published MoveAtlas record from
-Zenodo (2.8 MB), verified every byte against the record's sha256
-manifest, cached it under ``~/.moveatlas`` and opened the canonical
-container. The second call reads the cache.
+.. literalinclude:: _static/guide/quickstart.txt
+   :language: none
+   :class: ma-output
+   :caption: Output
 
-``records`` is a list of dicts, one per recording; ``meta`` is a
-``pandas.DataFrame`` with one row per record (dataset, subject, task,
-modality, frames, sampling rate). Every record is self-describing:
+.. image:: _static/guide/quickstart.png
+   :alt: One frame of the first record drawn as a skeleton
+   :class: only-light
 
-.. code-block:: python
+.. image:: _static/guide/quickstart_dark.png
+   :alt: One frame of the first record drawn as a skeleton
+   :class: only-dark
 
-   r = records[0]
-   r["subject_ns"], r["n_frames"]              # 'modys_video:...', 501
-   r["coords"].shape                           # (501, 15, 3): frames, joints, x/y/z (z is 0 in 2D)
-   r["modality"], r["dim"], r["scale"]         # '2d_pixel', 2, the pixel scale
-   r["joint_mask"], r["coord_mask"]            # what is present, per joint / sample
+.. note::
 
-Each canonical family has its own contract (pose, IMU, EMG, force,
-silhouette, EEG); :doc:`modalities` shows what the records look like and
-:doc:`user_guide` lists the fields.
+   A script shows only what you ask it to show: ``print(...)`` for a table, ``plt.show()``
+   for a figure. In a notebook, the value of the last line of a cell appears by itself.
+
+What happened
+-------------
+
+``modys_video`` is **hosted**: ``get_data()`` downloaded its record from Zenodo (2.8 MB),
+checked every file against its SHA-256 digest and kept it in a local cache, so that the
+second call needs no network. ``records`` holds one dictionary per recording and ``meta``
+one row per recording.
+
+The other kinds of signal (wearable sensors, EMG, force, silhouettes, EEG) load in the same
+way; :doc:`modalities` shows what they look like and :doc:`user_guide` lists the fields.
 
 Where the data lives
 --------------------
@@ -69,8 +104,6 @@ Everything the package downloads or builds goes to one directory, the
    moveatlas where                  # ~/.moveatlas/store by default
 
 - ``$MOVEATLAS_STORE`` moves it (a big disk, a shared mount);
-- ``$MOVEATLAS_REPO`` points the package at a clone of the repository
-  that already holds harmonized data (a developer's checkout);
 - ``$MOVEATLAS_CACHE`` moves the download cache of the hosted records.
 
 The store is laid out like the repository, ``datasets/<family>/<id>/``
@@ -109,9 +142,7 @@ says which case applies and the package enforces it; the
 Next
 ----
 
-- :doc:`user_guide`: the three walks, the record format, subject-level
-  splits, the evaluation paradigms.
-- :doc:`auto_examples/index`: executed examples, each downloadable as
-  ``.py`` and ``.ipynb``.
+- :doc:`user_guide`: the full tutorial, with the output of every step.
+- :doc:`auto_examples/index`: worked examples, each to copy or download.
 - :doc:`datasets/index`: every dataset's card, licence and access route.
 - :doc:`api`: the reference.

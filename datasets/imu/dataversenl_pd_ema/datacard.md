@@ -11,8 +11,8 @@
 
 ## Retrieval notes
 Found by the 2026-09-04 closing sweep. All licence/access/content
-statements are a catalogue-time reading - RE-VERIFY AT FETCH per
-house rule; for the two A3 (tic) candidates the ethics/
+statements are a catalogue-time reading - RE-VERIFY AT FETCH;
+for the two A3 (tic) candidates the ethics/
 de-identification check comes FIRST (video of minors: the SSBD
 precedent).
 

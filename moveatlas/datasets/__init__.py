@@ -3,11 +3,11 @@
 
 Dedicated adapters: nonan_gaitprint (hosted, CC BY), nonan_gaitprint_young
 (hosted, CC0), gait120 (hosted, CC BY, multimodal: EMG stream implemented),
-cody_3 (the program's own cohort), stroke_gait_vancriekinge and
+cody_3 (hosted, CC BY), stroke_gait_vancriekinge and
 physionet_gaitpdb. Every other catalogued id resolves to GenericDataset,
 which loads whatever its ingestion left under <path>/processed/ through
 the manifest-free loader (moveatlas.datasets.generic) and enforces the
-access case honestly (a barrier id raises with its documented route, a
+access case (a barrier id raises with its documented route, a
 recipe id nothing ingested names the script to run).
 """
 from moveatlas.datasets.base import BaseDataset, GenericDataset

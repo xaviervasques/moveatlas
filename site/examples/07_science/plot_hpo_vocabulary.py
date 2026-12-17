@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-The label vocabulary: HPO movement terms mapped to the taxonomy
-===============================================================
+Human Phenotype Ontology terms and clinical codes
+=================================================
 
-MoveAtlas anchors its labels to the Human Phenotype Ontology: every
-movement-abnormality term under HP:0100022, with its depth, parents and
-the taxonomy cells it maps to. The table is a file of the repository,
-read here from a clone or from GitHub.
+The clinical codes of MoveAtlas are linked to the Human Phenotype Ontology
+(HPO). This table lists every term under "Abnormality of movement"
+(HP:0100022), with its depth, its parents and the codes it maps to. It is a
+file of the repository, read here from a clone or from GitHub.
 """
 import re
 
@@ -39,8 +39,7 @@ plt.setp(ax.get_xticklabels(), rotation=0)
 fig.tight_layout()
 
 # %%
-# Terms already anchored to taxonomy cells (the 13 anchors verified at
-# ingestion), and how many descendants each cell inherits.
+# The terms linked to each clinical code of the taxonomy.
 
 cellcol = [c for c in hpo.columns if c.endswith("_cells")][0]
 anchored = hpo[hpo[cellcol].notna() & (hpo[cellcol] != "")]
@@ -58,3 +57,4 @@ plt.setp(ax.get_xticklabels(), rotation=0)
 fig.tight_layout()
 print(anchored[["hpo_id", "name", cellcol]].head(10).to_string(
     index=False))
+plt.show()

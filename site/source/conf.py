@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Sphinx configuration for the MoveAtlas documentation site.
 
-Stack deliberately mirrors MOABB's (pydata-sphinx-theme + sphinx-gallery
-+ sphinx-design). Built locally and served on GitHub Pages.
+pydata-sphinx-theme, sphinx-gallery and sphinx-design; built locally and
+served on GitHub Pages.
 """
 import os
 import sys
@@ -49,6 +49,8 @@ exclude_patterns = ["._*", "**/._*"]
 
 html_theme = "pydata_sphinx_theme"
 html_title = "MoveAtlas"
+# keep "--" as typed, so that a command can be copied from a page
+smartquotes = False
 html_theme_options = {
     "header_links_before_dropdown": 7,
     "icon_links": [],
@@ -323,7 +325,7 @@ def _gen_dataset_table():
     with open(os.path.join(out_dir, "dataset_table.html"), "w",
               encoding="utf-8") as f:
         f.write("\n".join(cells))
-    # per-family detail tables (the MOABB per-paradigm tables, transposed)
+    # per-family detail tables (one per signal family)
     fams = sorted({r["family"] for r in rows})
     for fam in fams:
         sub = [r for r in rows if r["family"] == fam]
@@ -440,7 +442,7 @@ def _gen_taxonomy():
                          f"<td>{hpo_cell(c)}</td></tr>")
         parts.append("</tbody></table>")
     parts += ["<h3>Modality codes "
-              f"<span class=\"ma-count-note\">{len(_tax.MODS_VALID)} lanes"
+              f"<span class=\"ma-count-note\">{len(_tax.MODS_VALID)} kinds of data"
               "</span></h3>",
               "<table class=\"table\"><thead><tr><th>Code</th><th>Modality</th>"
               "</tr></thead><tbody>"]
@@ -561,3 +563,32 @@ def _gen_taxonomy():
 
 
 _gen_taxonomy()
+
+
+# ---------------------------------------------------------------------
+# The gallery shows each example as a series of blocks. A reader who copies
+# one block into a file gets a NameError, so every example page starts with
+# its complete script.
+# ---------------------------------------------------------------------
+def _add_complete_script(app, docname, source):
+    name = docname.rsplit("/", 1)[-1]
+    if not (docname.startswith("auto_examples/") and name.startswith("plot_")):
+        return
+    text = source[0]
+    marker = ".. GENERATED FROM PYTHON SOURCE LINES"
+    at = text.index(marker)                 # right after the introduction
+    source[0] = text[:at] + f""".. dropdown:: The complete script, to copy in one go
+   :icon: code
+   :color: light
+
+   Save it as ``{name}.py`` and run ``python {name}.py``. The blocks below are the same
+   code step by step: run them in order.
+
+   .. literalinclude:: {name}.py
+      :language: python
+
+""" + text[at:]
+
+
+def setup(app):
+    app.connect("source-read", _add_complete_script)

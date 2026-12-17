@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-A second disease, the same recipe: Parkinson from ground-reaction forces
-========================================================================
+Parkinson from ground-reaction forces
+=====================================
 
-The cross-patient recipe generalizes across pathologies and modalities.
-Here: Parkinson vs control from insole vertical GRF (PhysioNet gaitpdb,
-93 patients / 72 controls), with the standardization step explicit in
-the pipeline, a confusion matrix on held-out patients, and a permutation
-test so chance cannot fool us.
+The same method on another disease and another signal: patients with
+Parkinson's disease against controls, from the vertical force under the feet
+(PhysioNet gaitpdb, 93 patients and 72 controls). With a confusion matrix on
+held-out patients and a permutation test.
+
+Download: 77 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -30,9 +31,8 @@ records = [r for r in records
 print(f"{len(records)} walking records")
 
 # %%
-# Windows and groups; then a pipeline where StandardScaler is explicit:
-# features are standardized on the TRAINING patients of each fold only,
-# never on the test patients (the pipeline guarantees it).
+# Windows and groups, then a pipeline with its StandardScaler: the features
+# are standardized on the training patients of each fold only.
 
 X, y, groups = FixedIntervalWindows(5.0, label_from="record").get_data(
     records)
@@ -60,8 +60,7 @@ for tr, te in cross_patient_folds(wmeta, n_splits=5):
 print(f"balanced accuracy: {np.mean(scores):.3f} +/- {np.std(scores):.3f}")
 
 # %%
-# The standardized report figure: a confusion matrix over all held-out
-# windows.
+# The confusion matrix over all held-out windows.
 
 fig, ax = plt.subplots(figsize=(4, 3.4))
 ConfusionMatrixDisplay.from_predictions(
@@ -71,9 +70,9 @@ ax.set_title("Held-out windows, all folds", fontsize=9)
 fig.tight_layout()
 
 # %%
-# Don't fool yourself: a label-permutation test. Shuffle the labels AT
-# THE SUBJECT LEVEL (a window permutation would leak), refit, and see
-# where the real score sits in the null distribution.
+# Is the score better than chance? Shuffle the labels between subjects (not
+# between windows, which would leak), train again, and see where the real
+# score sits among the shuffled ones.
 
 rng = np.random.default_rng(0)
 subjects = np.unique(groups)
@@ -91,3 +90,4 @@ for _ in range(10):                      # small for the docs build
 print(f"real {np.mean(scores):.3f} vs permuted "
       f"{np.mean(null):.3f} +/- {np.std(null):.3f} "
       f"(max over {len(null)} permutations: {max(null):.3f})")
+plt.show()

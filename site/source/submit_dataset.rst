@@ -1,41 +1,42 @@
 Submit a new dataset
 ====================
 
-MoveAtlas grows the way MOABB grew: the unit of contribution is one small
-adapter file, and a contributed dataset instantly gains a data card
-and a place in every applicable table.
+MoveAtlas grows with the datasets its users tell us about. One line is enough to start;
+the rest can be done together.
 
-The flow
---------
+Tell us about a dataset
+-----------------------
 
-1. **Signal the dataset** with an `issue on the repository
-   <https://github.com/xaviervasques/moveatlas/issues>`_ (one line: name, link, licence if known). We are open to any
-   suggestion.
-2. **Host the data openly.** If you own the data, deposit it on Zenodo,
-   Hugging Face or Kaggle first, under an explicit licence (CC0 or
-   CC BY 4.0 preferred). An openly hosted dataset enters the hosted tier
-   and becomes one-click; anything else enters as a recipe or a pointer.
-3. **Write the adapter**: subclass ``moveatlas.datasets.base.BaseDataset``,
-   declare the metadata (subjects, modalities, licence, citation, DOI,
-   taxonomy cells) and implement ``_load`` mapping your format to the
-   canonical contract of its family (``configs/canonical_*.yaml``).
-   The adapters in ``moveatlas/datasets/`` are the templates.
-4. **Open the pull request** with the adapter, the data card, and a
-   passing smoke test.
+`Open an issue <https://github.com/xaviervasques/moveatlas/issues>`_ with the name of the
+dataset, its link and, if you know it, its licence. We check it, catalogue it and give it
+its own page. Corrections to an existing page are just as welcome.
 
-Two MoveAtlas-specific gates, before any merge
-----------------------------------------------
+Add your own data
+-----------------
 
-- **Licence triage**: the licence evidence (verbatim source, URL, date
-  checked) lands on the data card. "Probably fine" is not a licence.
-- **The privacy gate**: no patient-identifiable imagery, ever, in
-  anything hosted or rendered. Derived series (keypoints, masks without
-  visible patients, tabular features) are the publishable forms.
+1. **Deposit the data openly.** Use Zenodo or another repository that gives a DOI, with an
+   explicit licence (CC0 or CC BY 4.0 if you can). An openly licensed dataset can be served
+   in one call; any other is catalogued with its access route.
+2. **Describe it.** Open an issue with the link, the number of subjects, the sensors, the
+   sampling rate and units, and the article to cite.
+3. **Write the adapter, if you wish to see it harmonized.** It is one small Python file: a
+   class derived from ``moveatlas.datasets.base.BaseDataset`` whose ``_load`` method turns
+   your format into the common one (``configs/canonical_*.yaml``). The files of
+   ``moveatlas/datasets/`` are good starting points.
+4. **Open a pull request** with the adapter, the data card and a test. Your contribution is
+   credited.
+
+What we check
+-------------
+
+- **The licence**: its exact terms, where they are written and the date we read them go on
+  the dataset page.
+- **Privacy**: no image in which a patient can be recognized is ever hosted or shown. Joint
+  positions, outlines and tables of features can be.
 
 What we never do
 ----------------
 
-We never mirror data whose licence forbids redistribution, never bypass
-an access control, and never host a retracted deposit. Datasets in those
-situations are documented as pointers or barriers, with their access
-route on the card.
+We do not redistribute data whose licence forbids it, go around an access control, or serve
+a dataset that its authors have withdrawn. These datasets are described with their access
+route.

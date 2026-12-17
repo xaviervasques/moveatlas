@@ -1,0 +1,5 @@
+fold 0: 150 subjects to train, 38 to test, 0 in both
+fold 1: 150 subjects to train, 38 to test, 0 in both
+fold 2: 150 subjects to train, 38 to test, 0 in both
+fold 3: 151 subjects to train, 37 to test, 0 in both
+fold 4: 151 subjects to train, 37 to test, 0 in both

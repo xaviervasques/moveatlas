@@ -2,10 +2,9 @@
 """Records as pandas DataFrames.
 
 `to_frame(record)` turns any canonical record into a tidy, time-indexed
-DataFrame with NAMED columns, so a researcher can `.head()`, `.describe()`,
-resample, merge and plot with the pandas they already know. The masks are
-honored the honest way: whatever a mask marks invalid becomes NaN in the
-frame, never a silent zero.
+DataFrame with named columns, so that you can `.head()`, `.describe()`,
+resample, merge and plot with the pandas they already know. Whatever
+a mask marks invalid becomes NaN in the frame, never zero.
 
 Column layout per family::
 

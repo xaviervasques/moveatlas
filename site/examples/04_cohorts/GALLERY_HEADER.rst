@@ -1,4 +1,4 @@
 Cohorts and subjects
 ====================
 
-Patients vs controls, single-subject deep dives, Table-1 numbers.
+Patients against controls, and one patient in detail.

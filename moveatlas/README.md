@@ -1,12 +1,9 @@
 # moveatlas
 
-MoveAtlas is the open atlas of human movement data: one Python API over
-the movement-disorders corpus: 196 catalogued datasets, of which 59 are
-harmonized into the canonical contracts of six signal families (pose, IMU,
-EMG, force, silhouette, EEG), with patient-level evaluation splits.
-
-The design deliberately follows MOABB (moabb.neurotechx.com), the
-reproducibility framework for BCI, credited here as the model.
+MoveAtlas is the open atlas of movement data, human and animal: one Python
+package to find, load and analyse recordings of normal and disordered movement. 196 catalogued datasets, of which 59 are
+harmonized into one format for six signal families (pose, IMU,
+EMG, force, silhouette, EEG), with splits by subject.
 
 Documentation, tutorials and worked examples:
 https://xaviervasques.github.io/moveatlas-site/

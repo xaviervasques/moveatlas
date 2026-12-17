@@ -11,10 +11,10 @@ A recipe is one of three things, and `moveatlas.recipe(id)` says which:
 
 - LIBRARY: both steps run in Python from this package (the transports in
   moveatlas.recipes.transports, the contract writers such as
-  moveatlas.recipes.imu). What a stranger can do from a pip install.
+  moveatlas.recipes.imu). A pip install is enough.
 - SCRIPT: the dataset was harmonized by a repository script that is not
   ported yet; fetch()/ingest() raise RecipeIsScript naming the exact
-  commands to run from a clone of the repository. Honest, not silent.
+  commands to run from a clone of the repository.
 - NONE: hosted datasets need no recipe (they download from their
   MoveAtlas record); barrier datasets have a documented route instead.
 

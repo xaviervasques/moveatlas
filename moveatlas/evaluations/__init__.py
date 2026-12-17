@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Evaluation splits. The house rule is absolute: splits are PATIENT-LEVEL,
-a subject never appears on both sides of a split (house rules; the
-clinical generalization axes are WithinVisit / CrossVisit / CrossPatient /
-CrossDataset, MOABB's Within/CrossSession/CrossSubject transposed)."""
+"""Evaluation splits, always by subject: a subject never appears on both
+sides of a split."""
 from moveatlas.evaluations.splits import cross_patient_folds
 from moveatlas.evaluations.evaluation import CrossPatientEvaluation
 

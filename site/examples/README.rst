@@ -1,10 +1,8 @@
 Examples
 ========
 
-Runnable examples over the MoveAtlas corpus, written as a researcher's
-toolkit: browse the catalogue by family, pathology or healthy cohort;
-load records correctly (masks, channel tables, native rates); run a
-complete cross-patient study with per-fold outputs and paired
-statistics; and start descriptive science (cohort tables, activity
-maps, lifespan comparisons) with one figure. Every page executes on the
-real corpus at build time and downloads as ``.py`` and ``.ipynb``.
+Worked examples on real data. Each page starts with its complete script, to copy in one
+go, and ends with links to download it as a ``.py`` file or a notebook. Most load hosted
+datasets and run on any computer; the first run downloads the data, whose size is
+given at the top of the page. They need
+``pip install matplotlib scikit-learn scipy``.

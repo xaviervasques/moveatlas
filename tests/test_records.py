@@ -253,7 +253,7 @@ def test_prefer_npz_leaves_other_paths_alone(tmp_path):
 
 
 # -------------------------------------------------------- numpy readability
-def test_a_stranger_can_read_it_with_numpy_alone(tmp_path):
+def test_numpy_alone_can_read_it(tmp_path):
     """The reason the format exists: no code executes on load."""
     p = str(tmp_path / "plain.npz")
     records.save(p, eeg_record())

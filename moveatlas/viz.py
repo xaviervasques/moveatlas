@@ -13,7 +13,6 @@ import numpy as np
 def _plt():
     # lazy on purpose: matplotlib is the 'examples' extra, not a core
     # dependency, and a bare `import moveatlas` must work without it
-    # (caught by launch_dryrun.py on a fresh venv, 2026-09-04)
     try:
         import matplotlib.pyplot as plt
     except ImportError as e:
@@ -27,9 +26,12 @@ SKELETON_EDGES = [(0, 1), (1, 2), (1, 3), (1, 4), (3, 5), (5, 7), (4, 6),
                   (12, 14)]
 
 
-def plot_skeleton(rec, frame=0, ax=None, color="#2a78d6", axes=(1, 2)):
+def plot_skeleton(rec, frame=0, ax=None, color="#2a78d6", axes=None):
     """Draw one frame of a canonical pose record; masked joints stay
-    absent (never invented)."""
+    absent (never invented). `axes` are the two coordinates to draw: by
+    default x and y for a record from video (2D), y and z for a 3D one."""
+    if axes is None:
+        axes = (0, 1) if rec.get("dim") == 2 else (1, 2)
     if ax is None:
         _, ax = _plt().subplots(figsize=(2.6, 3.2))
     pts = rec["coords"][frame][:, list(axes)]
@@ -38,7 +40,7 @@ def plot_skeleton(rec, frame=0, ax=None, color="#2a78d6", axes=(1, 2)):
         if val[a] and val[b]:
             ax.plot(pts[[a, b], 0], pts[[a, b], 1], "-", lw=2, color=color,
                     solid_capstyle="round")
-    ax.scatter(pts[val, 0], pts[val, 1], s=10, color="black", zorder=3)
+    ax.scatter(pts[val, 0], pts[val, 1], s=10, color="#eb6834", zorder=3)
     ax.set_aspect("equal")
     ax.axis("off")
     return ax

@@ -28,9 +28,9 @@ SHOTS = [
     ("home", "index.html", 0, 0, 1400, 1150),
     ("datasets", "dataset_summary.html", 120, 600, 920, 620),
     ("dataset_page", "datasets/modys_video.html", 350, 170, 800, 540),
-    ("examples", "auto_examples/index.html", 375, 440, 800, 540),
+    ("examples", "auto_examples/index.html", 375, 770, 800, 610),
     ("example_page", "auto_examples/02_first_look/plot_force_gait.html",
-     375, 950, 800, 540),
+     375, 975, 800, 610),
 ]
 
 

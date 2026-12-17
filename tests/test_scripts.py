@@ -41,7 +41,7 @@ def vc():
 
 @pytest.fixture(scope="module")
 def ms():
-    return _load_script("mask_statistics.py")
+    return _load_script("mask_statistics.py", "tools/registry")
 
 
 @pytest.fixture(scope="module")

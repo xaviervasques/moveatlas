@@ -41,7 +41,7 @@ Age and sex, drop DOB, and say so on the record. Sex IS available
 here for the demographics table.
 
 ## Retrieval notes
-Licence re-verified on the record page at fetch (house rule). Route:
+Licence re-verified on the record page at fetch. Route:
 per-file HTTPS from physionet.org/files/ with the record's own
 SHA256SUMS.txt as the hash source (the dynamic zip endpoint is not
 used - pads_mirror precedent). PhysioNet throttles: 4 workers with

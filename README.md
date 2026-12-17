@@ -34,12 +34,17 @@
 
 ## What is MoveAtlas?
 
-Data on human movement and movement disorders are scattered across dozens of
-repositories, in different formats and under different licences. MoveAtlas
-brings them into **one catalogue**, says **which ones you can obtain and how**,
-and serves the harmonized ones in **one format through one Python package**.
-It is for clinicians, researchers and engineers who look for data on tremor,
-dystonia, Parkinson's disease, gait, or normal movement.
+Recordings of human movement are scattered across dozens of repositories, in
+different formats and under different licences. MoveAtlas brings them into **one
+catalogue**, says **which ones you can obtain and how**, and serves the harmonized
+ones in **one format through one Python package**.
+
+It covers movement disorders, hypokinetic (Parkinson's disease, freezing of gait) and
+hyperkinetic (tremor, dystonia, chorea, tics), other neurological conditions such as
+stroke and ataxia, and **normal movement** at every age. With it you can find data, load
+them as pandas tables, plot and compare recordings, extract features, and train and test
+machine-learning models with splits that keep each person on one side. It is for
+clinicians, researchers, data scientists, engineers and students.
 
 - **196 datasets catalogued** (185 human, 11 animal), each with its own
   page: who was recorded, with which sensors, under which licence.
@@ -56,9 +61,9 @@ catalogue there without installing anything.
 |---|---|
 | Find a dataset by disease, sign, sensor, licence or access | [Datasets](https://xaviervasques.github.io/moveatlas-site/dataset_summary.html): a table of all 196 datasets to filter, sort and export |
 | Read about one dataset before using it | [Dataset pages](https://xaviervasques.github.io/moveatlas-site/datasets/index.html): subjects, licence, access, how to load it, references |
-| Load your first data | [Getting started](https://xaviervasques.github.io/moveatlas-site/getting_started.html): installation and a first dataset in three lines |
-| Follow a full tutorial | [User guide](https://xaviervasques.github.io/moveatlas-site/user_guide.html): one complete walk per access case, the record format, subject-level evaluation |
-| Start from working code | [Examples](https://xaviervasques.github.io/moveatlas-site/auto_examples/index.html): 29 worked examples with their figures, each to download as a notebook or a script |
+| Load your first data | [Getting started](https://xaviervasques.github.io/moveatlas-site/getting_started.html): installation and a first script |
+| Follow a full tutorial | [User guide](https://xaviervasques.github.io/moveatlas-site/user_guide.html): from installation to a first model, with the output and the figure of every step |
+| Start from working code | [Examples](https://xaviervasques.github.io/moveatlas-site/auto_examples/index.html): 29 worked examples with their figures, each to copy, or to download as a notebook or a script |
 | See what movement data look like | [Modalities](https://xaviervasques.github.io/moveatlas-site/modalities.html) and [Corpus statistics](https://xaviervasques.github.io/moveatlas-site/statistics.html) |
 | Know what is covered and what is missing | [Taxonomy](https://xaviervasques.github.io/moveatlas-site/taxonomy.html): the clinical signs, and those without open data |
 | Solve a problem | [Troubleshooting](https://xaviervasques.github.io/moveatlas-site/troubleshooting.html) and the [API reference](https://xaviervasques.github.io/moveatlas-site/api.html) |
@@ -76,28 +81,98 @@ A few pages of the site (click to open them):
 </tr>
 </table>
 
-## Quick start
+## Install
 
-Python 3.9 or later:
+Python 3.9 or later. A separate environment keeps your other projects unchanged. With
+conda or [miniforge](https://conda-forge.org/download/):
 
 ```bash
+conda create -n moveatlas python=3.11
+conda activate moveatlas
 pip install git+https://github.com/xaviervasques/moveatlas.git
+pip install matplotlib        # for the figures
 ```
+
+<details>
+<summary>Without conda</summary>
+
+```bash
+python -m venv moveatlas-env
+source moveatlas-env/bin/activate        # Windows: moveatlas-env\Scripts\activate
+pip install git+https://github.com/xaviervasques/moveatlas.git
+pip install matplotlib
+```
+
+</details>
+
+## A first script
+
+Copy this into a file, for example `test.py`, and run `python test.py`:
 
 ```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
 import moveatlas
 
-moveatlas.list_datasets()                  # the catalogue, with how to access each dataset
+# the catalogue, as a table
+catalogue = pd.DataFrame(moveatlas.list_datasets())
+print(catalogue[["id", "family", "access_case"]].head())
 
-ds = moveatlas.dataset("modys_video")      # video pose in dyskinetic cerebral palsy, 2.8 MB
-records, meta = ds.get_data()              # downloaded once, verified, kept in a local cache
-meta.head()                                # one row per record
-moveatlas.to_frame(records[0]).head()      # one record as a pandas DataFrame
+# one dataset: video pose in dyskinetic cerebral palsy, 2.8 MB
+records, meta = moveatlas.dataset("modys_video").get_data()
+print(len(records), "records")
+print(meta[["subject_ns", "modality", "n_frames"]].head())
+
+# one record as a table: the position of each joint, frame by frame
+table = moveatlas.to_frame(records[0])
+print(table.iloc[:5, :4].round(3))
+
+# one frame as a picture
+moveatlas.viz.plot_skeleton(records[0], frame=100)
+plt.show()
 ```
 
-Some datasets are large: the page of a dataset links to its Zenodo record, which
-gives the size. `get_data(subjects=[...])` loads a few subjects.
-[Getting started](https://xaviervasques.github.io/moveatlas-site/getting_started.html) explains each line.
+It prints:
+
+```text
+                   id   family access_case
+0           cdystonia  auxdata      hosted
+1       kaggle_spiral  auxdata      recipe
+2          nqmitcsxpd  auxdata      hosted
+3     tappy_keystroke  auxdata      hosted
+4  uci_parkinson_voix  auxdata      hosted
+94 records
+  subject_ns modality  n_frames
+0  modys:001     pose       501
+1  modys:002     pose       501
+2  modys:003     pose       501
+3  modys:004     pose       501
+4  modys:005     pose       501
+joint pelvis        neck       
+axis       x    y      x      y
+frame                          
+0        0.0 -0.0  0.386  0.906
+1        0.0 -0.0  0.379  0.899
+2        0.0 -0.0  0.374  0.897
+3        0.0 -0.0  0.371  0.904
+4        0.0 -0.0  0.369  0.909
+```
+
+and draws one frame of the first recording, a person with dyskinetic cerebral palsy
+described by joint positions only:
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="site/source/_static/guide/quickstart_dark.png">
+<img alt="One frame of the recording drawn as a skeleton" src="site/source/_static/guide/quickstart.png" width="180">
+</picture>
+
+A script shows only what you ask it to show, hence `print(...)` and `plt.show()`; a
+notebook shows the last line of a cell by itself. The [user guide](https://xaviervasques.github.io/moveatlas-site/user_guide.html)
+continues from here.
+
+Some datasets are large, up to several GB: the page of a dataset links to its Zenodo
+record, which gives the size. `get_data(subjects=[...])` loads a few subjects.
 
 On the command line: `moveatlas list`, `moveatlas info modys_video`,
 `moveatlas --help`.
@@ -112,14 +187,16 @@ Every dataset has one of three access cases:
 | `recipe` | you get it from its original source, and MoveAtlas harmonizes it on your machine where a pipeline exists | `moveatlas.recipe(id)` shows the steps |
 | `barrier` | access needs a human step, such as an application, or is not possible today | the dataset page gives the route |
 
-Barriers are documented, not hidden: see the
+Two documents list what could not be obtained: the
 [casebook](docs/ACCESS_BARRIERS_CASES.md) and the
 [phenotypes without open data](docs/hunt_confirmed_absences.md).
 
 ## Cite
 
 Please cite **the source paper of every dataset you use** (each dataset page gives
-its BibTeX) and the MoveAtlas corpus:
+its BibTeX), and MoveAtlas with the entries that apply.
+
+The harmonized data:
 
 ```bibtex
 @misc{moveatlas_corpus,
@@ -132,8 +209,29 @@ its BibTeX) and the MoveAtlas corpus:
 }
 ```
 
-To cite the software, see `CITATION.cff`. The reference of the data descriptor
-will be added here once it is published.
+The article, not published yet (this entry will be replaced by the final reference):
+
+```bibtex
+@unpublished{moveatlas_article,
+  author = {Vasques, Xavier and Oullier, Olivier and Cif, Laura},
+  title  = {A phenotype-indexed catalogue and harmonized corpus of normal
+            and disordered movement recordings},
+  year   = {2026},
+  note   = {Manuscript in preparation},
+}
+```
+
+The Python package (also in [CITATION.cff](CITATION.cff)):
+
+```bibtex
+@software{moveatlas,
+  author  = {Vasques, Xavier},
+  title   = {MoveAtlas: the open atlas of movement data, human and animal},
+  version = {0.1.0.dev0},
+  year    = {2026},
+  url     = {https://github.com/xaviervasques/moveatlas},
+}
+```
 
 ## Questions and contributions
 
@@ -154,9 +252,9 @@ catalogued with their access route.
 ```
 moveatlas/     the package: registry, record store, frames, splits, paradigms
 datasets/      one data card and one acquisition journal per dataset
-docs/          design documents, the generated indexes, the casebook
-configs/       the six canonical contracts, one YAML per family
-tools/         the pipeline: fetch, ingest, canonical, registry, release
+docs/          reference documents and tables (see docs/README.md)
+configs/       the format of each family of signal, one YAML per family
+tools/         the scripts that built the corpus, by step
 site/          the sources of the website
 tests/         the test suite, which runs without the corpus
 ```
@@ -168,15 +266,13 @@ with numpy alone and executes no code on load. Native sampling rates and units a
 preserved; where a source declares no unit, the record says `unknown` rather than
 guessing.
 
-**Checks.** `python -m pytest -q` runs the tests. Three gates at the root exit
-non-zero on a gap: `validate_canonical.py` (contract conformity), `release_lint.py`
-(privacy and licence) and `launch_dryrun.py` (a stranger's install path).
+**Checks.** `python -m pytest -q` runs the tests. `validate_canonical.py` checks that the
+records follow the format of their family; `tools/release/release_lint.py` checks the
+licence and the privacy rules of a release.
 
-**The pipeline.** `tools/` is the provenance record, not a runnable pipeline. Every
-script is the one that produced what this repository describes, but the scripts read
-and write `datasets/<family>/<id>/raw/` and `processed/`, which this tree does not
-carry, and they resolve the repository root from their own location. Read them as
-the method; to run one again, place it at the root of a tree that holds the corpus.
+**Scripts.** `tools/` holds the scripts that downloaded and harmonized the datasets, as a
+record of the method. They read and write `datasets/<family>/<id>/raw/` and `processed/`,
+which this repository does not carry.
 
 **The website** is built from `site/` and published in
 [moveatlas-site](https://github.com/xaviervasques/moveatlas-site).

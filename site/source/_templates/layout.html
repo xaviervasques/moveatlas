@@ -1,0 +1,4 @@
+{% extends "!layout.html" %}
+{%- block htmltitle %}
+<title>{% if pagename == root_doc %}MoveAtlas: the open atlas of movement data{% else %}{{ title|striptags|e }} | MoveAtlas{% endif %}</title>
+{%- endblock %}

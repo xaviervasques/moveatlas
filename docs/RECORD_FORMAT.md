@@ -1,20 +1,13 @@
 # The MoveAtlas record container: moveatlas-record/1
 
-Written 2026-09-08, the day the corpus left pickle. Reference
-implementation: moveatlas/records.py (save, load, load_any, equal).
-Migration tool: convert_records_to_npz.py (verified round trip, journal
-in _paris_logs/npz_conversion_<date>.csv).
+In use since 8 September 2026. Reference implementation: moveatlas/records.py (save, load, load_any, equal).
 
 ## Why
 
-Every canonical record used to be a Python pickle. pickle.load on a
-file a stranger downloaded is arbitrary code execution; a public
-corpus cannot ask its users to do that, and a Scientific Data referee
-from the computing side will say so. The replacement had to (1) hold
-the same content byte-for-byte after a round trip, (2) be readable
-without MoveAtlas (numpy alone), (3) keep the container granularity
-the ingestion produced, because the corpus volume has 1 MiB
-allocation units and 300,000 per-record files would multiply disk use.
+A record must open without running any code that a downloaded file could carry, which
+excludes Python pickles. The format therefore (1) holds exactly the same content after
+it is written and read again, (2) opens without MoveAtlas, with numpy alone, and (3) can
+hold one record or many in one file.
 
 ## Shape
 
@@ -46,13 +39,10 @@ become lists). A `_arrays` list of member paths is kept in each record
 dict for inspection. meta.json is written LAST so a truncated file is
 detectable (missing member).
 
-Determinism (2026-09-17): every member is stamped 1980-01-01 00:00, so
-the same records written twice give the same bytes, and a library recipe
-can be checked against the corpus by sha256. Containers written before
-that date carry wall-clock stamps and match by content only.
-records.save() also accepts any iterable of record dicts and writes
-them one at a time, so a builder can stream a container larger than
-memory (build_canonical_imu.py does so for weargait_pd).
+Two files written from the same records have the same bytes (since 17 September 2026:
+every member carries the same fixed date), so a rebuilt dataset can be compared with the
+published one by SHA-256. `records.save()` also accepts an iterable of records and writes
+them one at a time.
 
 Compression: deflate (zipfile.ZIP_DEFLATED); typical ratios observed
 on 2026-09-08: IMU 10x (daphnet 222 MB -> 22 MB), force 3x, pose and
@@ -75,31 +65,7 @@ access "meta.json" through it - read that member with zipfile).
     recs = records.load("canonical_imu.npz")   # list of dicts
     records.equal(a, b)                        # strict round-trip check
 
-records.load_any(path) also accepts a legacy .pkl (DeprecationWarning)
-and prefers the .npz sibling when it exists; LocalStore.path() and
-RemoteStore.path() resolve a .pkl relpath to its .npz sibling the same
-way, so adapters written before the migration keep working.
+## What the format refuses
 
-## Guarantees and refusals
-
-- Round trip: convert_records_to_npz.py writes the .npz, reads it back
-  and requires records.equal() against the pickle (dtype, shape,
-  values incl. NaN; metadata after JSON normalization) before the
-  pickle may be deleted (--delete-pkl); a mismatch keeps the pickle
-  and is journaled.
-- Object arrays are refused (TypeError) - none exist in the corpus.
-- Values that are neither ndarray nor JSON (sets, custom classes) are
-  refused; the contracts never used them.
-- release_lint.py no longer allowlists *.pkl: a pickle in a release
-  tree is a finding.
-
-## What still writes pickle (to migrate at their next run)
-
-build_canonical_silhouette.py, build_canonical*.py for pose
-(ntu/motionx/modys), the ingest_*.py that dump lists (ingest_remap_open.py
-writes .npz since 2026-09-29), and build_canonical_drummer.py.
-build_canonical_imu.py and build_canonical_force.py (since 2026-09-17),
-build_canonical_amass.py (since 2026-09-29) and build_canonical_eeg.py (and
-sensefog, which imports its write_record) already write .npz. Until each is
-switched, run convert_records_to_npz.py after an ingestion; the
-readers accept both.
+- Object arrays (TypeError).
+- Values that are neither an array nor JSON, such as sets or custom classes.

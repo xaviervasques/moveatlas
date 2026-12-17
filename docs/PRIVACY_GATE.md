@@ -1,65 +1,42 @@
-# The privacy gate: no byte leaves without passing it
+# Privacy and licence checks before a release
 
-Owner mandate 2026-08-28: before anything is published, a paranoid cleanup
-and audit pass. This document is that pass, made systematic. Rule zero:
-**a release that has not passed the gate does not ship, whatever the
-deadline.** The gate is enforced twice: by a human read of this checklist
-and by the automated linter (`release_lint.py`), and BOTH must pass.
+Nothing is published before it passes these checks. They are applied twice: by a person
+who reads this list, and by a script (`release_lint.py`). Both must pass.
 
-## 1. What may never appear in any public artifact
+## 1. What is never published
 
-- Raw video of any PATIENT, from any source (CODY 05_external_videos and
-  every patient capture; koa_pd_nm videos; any clinical video).
-- Any render where a patient remains visible, including segmentation
-  OVERLAYS and SIDEBYSIDE composites (`*_sam3_overlay.mp4`,
-  `*_sam3_sidebyside.mp4`).
-- Anything from a source whose licence does not allow redistribution
-  (every registry row whose redistribution column does not start with
-  "yes": 92 of the 169 catalogued datasets on 2026-09-17) or that is
-  ND-restricted (CARE-PD harmonized tensors).
-- Identifiers: names, dates of birth, addresses, faces, voices, hospital
-  ids. Subject ids in releases are our namespaced pseudonyms only.
-- Credentials or tokens of any kind, including in notebooks, logs and
-  git history of the export repo.
+- Video of a patient, from any source.
+- An image in which a patient remains visible, including segmentation overlays
+  (`*_sam3_overlay.mp4`, `*_sam3_sidebyside.mp4`).
+- Data from a source whose licence does not allow redistribution, or allows it only
+  without modification.
+- Identifiers: names, dates of birth, addresses, faces, voices, hospital numbers.
+  Subject identifiers in a release are MoveAtlas pseudonyms.
+- Credentials of any kind.
 
-## 2. What is allowed, by explicit rule
+## 2. What can be published
 
-- CODY: keypoints, per-frame labels, PURE segmentation masks
-  (`*_sam3_mask.mp4`) and timeseries (`*_sam3_timeseries.xlsx`);
-  CONTROL raw videos (and only controls).
-- Canonical records of the redistributable sources (77 on 2026-09-17,
-  54 of them served by a published record), each under the licence its
-  source states (moveatlas/data/zenodo_records.json lists the records),
-  with its citation attached.
-- All documentation, contracts, tools, manifests, checksums.
+- For CODY: keypoints, labels per frame, segmentation masks without any image
+  (`*_sam3_mask.mp4`) and time series (`*_sam3_timeseries.xlsx`); raw video of the
+  control participants only.
+- Harmonized records of the sources that allow redistribution, each under the licence of
+  its source and with its citation (`moveatlas/data/zenodo_records.json` lists them).
+- Documentation, contracts, scripts, manifests and checksums.
 
-## 3. The audit steps (run in order, record the outcome)
+## 3. The checks, in order
 
-1. **Inventory diff**: the release tree is built by ALLOWLIST (patterns in
-   release_lint.py), never by blocklist. Anything not matched is refused by
-   default. The linter prints every refused path; a human reads that list.
-2. **Suffix partition check (CODY)**: no file under a cody path unless it
-   matches the allowed suffixes; count masks == count timeseries per
-   subject as a cross-check.
-3. **Licence gate**: every dataset directory in the release must map to a
-   host_copy_ok_with_attribution row of license_matrix.csv. pointer_only
-   and private rows must have ZERO data files in the tree.
-4. **Content sampling**: open N random files per class and LOOK (a video
-   labeled mask that shows a face fails the whole gate); check video
-   streams of every shipped .mp4 (masks are binary/grayscale; a natural-
-   image histogram fails).
-5. **Metadata scrub**: strip EXIF/creation metadata from shipped media;
-   verify xlsx/csv column names carry no hospital identifiers.
-6. **Manifest + checksums**: the release ships a sha256 manifest of itself;
-   the gate re-verifies it after the scrub.
-7. **Second pair of eyes**: the maintainer signs off on the linter report
-   before any upload. The report is committed alongside the release tag.
+1. **Files.** A release is built from a list of allowed patterns. Any file that matches
+   none is refused, and a person reads the list of refused files.
+2. **CODY files.** Only the allowed suffixes; the number of masks equals the number of
+   time series for each subject.
+3. **Licence.** Every dataset in the release has a row of `docs/license_matrix.csv` that
+   allows redistribution. Other datasets have no data file in the release.
+4. **Content.** Files of each kind are opened and looked at. A mask that shows a face
+   fails the whole check.
+5. **Metadata.** Creation metadata is removed from media; column names carry no hospital
+   identifier.
+6. **Checksums.** The release ships a SHA-256 manifest, verified again at the end.
+7. **Sign-off.** The maintainer reads the report before any upload.
 
-## 4. Standing paranoia rules
-
-- The export/moveatlas_repo tree (site + docs) must contain NO data files at
-  all, ever; the linter runs on it too.
-- Nothing in _paris_logs/, Downloads/, or scratch dirs is ever part of a
-  release.
-- When in doubt about a single file: it stays out, and the doubt is
-  recorded in the datacard. Exclusion is reversible; a leak is not.
+When there is a doubt about a file, it stays out and the doubt is written on the data
+card: a file can be added later, but it cannot be taken back.

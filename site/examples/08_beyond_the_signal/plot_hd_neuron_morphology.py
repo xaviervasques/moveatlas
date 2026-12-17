@@ -1,19 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-The diseased striatum in single neurons: Q175 Huntington model vs control
-=========================================================================
+Neurons of the striatum in a mouse model of Huntington's disease
+================================================================
 
-The atlas's animal lane holds 7,567 striatal neuron reconstructions
-bulk-fetched from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke)
-contains a method-matched comparison: medium spiny neurons from
-control mice and from the Q175 Huntington's-disease knock-in model,
-reconstructed by the same lab. Chorea's cellular substrate, drawn from
-real morphology files. The link to the symptom is through the animal
-model: no movement was measured.
+The animal part of the catalogue includes 7,567 reconstructions of striatal
+neurons from NeuroMorpho.Org (CC BY 4.0). One archive (Luebke) compares medium
+spiny neurons of control mice and of the Q175 model of Huntington's disease,
+reconstructed by the same laboratory. No movement was measured.
 
-The reconstructions come from NeuroMorpho.Org, fetched with
-``tools/fetch/fetch_neuromorpho.py`` from a clone of the repository; the
-MoveAtlas record holds the table of conditions only.
+Fetch the reconstructions with ``tools/fetch/fetch_neuromorpho.py`` from a
+clone of the repository; the MoveAtlas record holds the table of conditions
+only.
 """
 import json
 import os
@@ -75,8 +72,8 @@ def dendritic_length(rows):
 
 
 # %%
-# Three real arbors per group (xy projection, micrometres). Same scale
-# everywhere; dots mark the soma.
+# Three neurons per group (xy projection, micrometres, same scale). Dots
+# mark the cell body.
 
 fig, axes = plt.subplots(2, 3, figsize=(8.5, 5.6))
 for row, (label, color) in enumerate([("Control", BLUE),
@@ -142,3 +139,4 @@ ax.spines[["top", "right"]].set_visible(False)
 ax.set_title("Per-neuron dendritic length, medians marked", loc="left",
              fontsize=10)
 fig.tight_layout()
+plt.show()

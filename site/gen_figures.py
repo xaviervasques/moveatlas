@@ -1,16 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Generate the site's REAL figures and corpus statistics.
+"""Generate the figures and the statistics of the site.
 
-Everything is computed from the canonical manifests and real records on
-disk; nothing is invented (owner rule, 2026-08-28). Styling follows the
-validated dataviz palette (categorical slots in fixed order, thin marks,
-recessive axes, direct labels, one hue per magnitude panel). Every
+Everything is computed from the canonical manifests and the records on
+disk. Every
 figure is emitted twice: a light variant (name.png) and a dark variant
 (name_dark.png), paired in the .rst sources with the pydata theme's
 only-light / only-dark classes.
 
 Outputs (site/source/_static/):
-  catalogue_glance{,_dark}.png       the FULL catalogue: 12 modality lanes
+  catalogue_glance{,_dark}.png       the full catalogue: 12 kinds of data
   corpus_overview{,_dark}.png        hours + records per harmonized family
   sample_pose{,_dark}.png            real gait skeleton strip
   sample_signals{,_dark}.png         real EMG + IMU snippets
@@ -43,8 +41,7 @@ os.makedirs(STATIC, exist_ok=True)
 os.makedirs(GEN, exist_ok=True)
 
 # ------------------------------------------------------------------ style
-# Validated reference palette (dataviz skill), both modes. The dark
-# column is the same hues stepped for the dark surface, not a new set.
+# One palette, in a light and a dark variant.
 THEMES = {
     "light": dict(
         suffix="",
@@ -277,10 +274,10 @@ def fig_catalogue_glance(T):
     axL.xaxis.grid(True, color=T["GRID"], lw=0.7, zorder=0)
     axL.set_axisbelow(True)
     axL.set_xlabel("datasets in the catalogue (a set counts in every "
-                   "lane it covers)")
+                   "kind it covers)")
     despine(axL, left=True)
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (S1, S2)]
-    leg = axL.legend(handles, ["harmonized family", "catalogued lane"],
+    leg = axL.legend(handles, ["harmonized", "catalogued only"],
                      fontsize=7.5, frameon=False, loc="lower right",
                      handlelength=1.1, handleheight=1.1)
     for txt in leg.get_texts():
@@ -309,8 +306,8 @@ def fig_catalogue_glance(T):
     axR.tick_params(axis="x", which="minor", bottom=False)
     despine(axR, left=True)
 
-    fig.suptitle(f"{len(REGISTRY)} datasets across 12 modality lanes; "
-                 "six families carry harmonized signal today",
+    fig.suptitle(f"{len(REGISTRY)} datasets across 12 kinds of data; "
+                 "six are harmonized",
                  fontsize=11, color=T["INK"], x=0.02, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     save(fig, "catalogue_glance", T)
@@ -594,10 +591,10 @@ def fig_taxonomy(T):
     S = T["S"]
     AXIS_META = [
         ("A", "Hyperkinetic", S[1]), ("B", "Hypokinetic", S[2]),
-        ("C", "Age-conditioned normal", S[3]),
+        ("C", "Normal movement", S[3]),
         ("D", "Neurological comorbidity", S[4]),
         ("E", "Systemic comorbidity", S[5]),
-        ("M", "Modality lanes", S[0]),
+        ("M", "Kinds of data", S[0]),
     ]
     MAXROWS = 12
     fig, axes = plt.subplots(2, 3, figsize=(9.6, 6.8))
@@ -676,18 +673,17 @@ def write_hero_stats(tot):
 
 
 FAMILY_BLURB = {
-    "pose": "3D mocap and video keypoints on one canonical 15-joint "
+    "pose": "3D motion capture and video keypoints on one 15-joint "
             "skeleton. Gait analysis, action recognition, clinical video.",
     "imu": "Wearable inertial sensing on a 14-location body grid; "
            "protocol trials and multi-day free living.",
-    "emg": "Surface electromyography with named muscles, never guessed. "
+    "emg": "Surface electromyography, each channel with its muscle. "
            "Locomotion, tremor and sleep protocols.",
-    "eeg": "Scalp EEG during movement and sleep; the invasive LFP/ECoG "
-           "lane joins this contract at its own pass.",
+    "eeg": "Scalp EEG during movement and sleep.",
     "force": "Ground-reaction forces from insoles and force plates; "
-             "footstep-level records at native rates.",
-    "silhouette": "Privacy-preserving 64-point body contours: the "
-                  "publishable face of clinical video.",
+             "original sampling rates.",
+    "silhouette": "Body contours of 64 points: the movement without the "
+                  "image of the person.",
 }
 
 
@@ -776,13 +772,12 @@ def write_synthesis_tables():
         used = [m for m in lanes if any((c, m) in cnt
                                         for c in cell_codes)]
         out = [f"<p class=\"ma-count-note\">{title}: datasets per cell "
-               "and modality lane; the parenthesized number is the "
-               "open-access subset (hosted or recipe). Computed from "
-               "the registry at build time.</p>",
+               "and kind of data; the parenthesized number is the "
+               "open-access subset (hosted or recipe).</p>",
                "<div style=\"overflow-x:auto\">",
                "<table class=\"table\"><thead><tr><th></th>"]
         out += [f"<th>{lane_label[m]}</th>" for m in used]
-        out.append("<th>any lane</th></tr></thead><tbody>")
+        out.append("<th>any kind</th></tr></thead><tbody>")
         for c in cell_codes:
             row_ids = [r["id"] for r in REGISTRY
                        if c in re.findall(r"[A-E]\d+",

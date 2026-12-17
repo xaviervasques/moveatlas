@@ -1,5 +1,4 @@
 The catalogue
 =============
 
-Browse the whole catalogue by family, pathology, healthy cohort and
-access case; the live count sits on the registry, never in this text.
+Search the catalogue by kind of signal, disease, healthy cohort and access case.

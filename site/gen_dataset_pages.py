@@ -119,9 +119,8 @@ _LICENSE_URLS = [
 
 def license_url(r):
     """A licence URL when the registry's prose names a known instrument.
-    The registry column is an evidence trail ("CC BY 4.0, SETTLED
-    2026-08-25 by the owner after ..."), which is not a licence for a
-    machine; emitting the prose as schema.org license was wrong."""
+    The registry column is an evidence trail ("CC BY 4.0, settled on
+    such a date after ..."), not a licence that a machine can read."""
     lic = (r.get("license") or "").lower()
     for token, url in _LICENSE_URLS:
         if token in lic:
@@ -232,11 +231,9 @@ def jsonld(r, cells):
 
 
 # ---------------------------------------------------------------- public rendering
-# The cards are working documents: their status prose records who decided
-# what, on which machine and in which session. A public page shows the
-# dataset, not the workflow (owner request, 2026-09-16): every displayed
-# string goes through _public(), the status row is normalised to a state and
-# a date, and the card body shows its factual lines only.
+# The cards also hold working notes. A page shows the dataset only: every
+# displayed string goes through _public(), the status row is normalised to a
+# state and a date, and the card body shows its factual lines.
 _INTERNAL_RE = re.compile(
     r"owner|session|\bGO\b|tower|DECIDED|Paris|handoff|casebook|"
     r"\bH\d+\b|ruling|internal|the paper|queue", re.I)

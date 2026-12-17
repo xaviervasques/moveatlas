@@ -1,5 +1,4 @@
-# LF policy travelling with the repo (docs/OPERATIONS.md s3, REVIEW_360 s6):
-# every text file is LF on every machine; only PowerShell launchers stay CRLF.
+# every text file is LF on every machine; only PowerShell scripts are CRLF
 * text=auto eol=lf
 *.ps1 text eol=crlf
 

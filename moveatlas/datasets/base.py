@@ -161,13 +161,12 @@ class GenericDataset(BaseDataset):
         if self.access_case == "recipe":
             return FileNotFoundError(
                 f"'{self.code}' is not ingested on this machine: run "
-                f"{recipe}. Access: {i['access']}. Status: {i['status']}. "
+                f"{recipe}. Access: {i['access']}. "
                 f"Card: {card}")
         # hosted, but the record holds no canonical container. Nineteen
         # of the 53 published records are like that (tables, archives,
         # documents, a non-canonical .npz): say what is there and how to
-        # read it, instead of sending a stranger to an ingestion script
-        # (finding of 2026-09-15, LAUNCH_PLAN 1.1)
+        # read it, instead of pointing to an ingestion script
         try:
             names = [os.path.basename(f) for f in self.files()
                      if not f.endswith("downloads.sha256")]
@@ -191,8 +190,8 @@ class GenericDataset(BaseDataset):
         if self.access_case == "barrier":
             raise AccessError(
                 f"'{self.code}' is a documented access barrier, not a "
-                f"download. Route on record: {i['access']}. Status: "
-                f"{i['status']}. Card: {i['path']}/datacard.md")
+                f"download. Route on record: {i['access']}. "
+                f"Card: {i['path']}/datacard.md")
         if self.access_case == "tool":
             raise AccessError(
                 f"'{self.code}' is software catalogued for reference, not a "

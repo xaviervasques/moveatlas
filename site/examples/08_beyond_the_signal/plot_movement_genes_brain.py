@@ -1,16 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-Where movement-disorder genes live in the brain
-===============================================
+Where movement-disorder genes are expressed in the brain
+========================================================
 
-The bio lane holds the Allen Human Brain Atlas microarray survey (six
-donors). Here one donor's 946 sampled brain sites answer a
-movement question: where are the canonical movement-disorder genes
-expressed? Every value is streamed from the raw Allen archive; the
-brain map at the bottom uses the donor's own MNI sample coordinates,
-so no MRI is needed to see anatomy.
+The Allen Human Brain Atlas measured gene expression in six donors. This
+example takes the 946 brain samples of one donor and shows where some genes
+of movement disorders are expressed, in a table of regions and on the MNI
+coordinates of the samples.
 
-The archive comes from its origin: ``moveatlas.recipe("allen_human_brain")``
+The data come from their original host: ``moveatlas.recipe("allen_human_brain")``
 and ``moveatlas.recipe("panelapp")`` give the steps.
 """
 import io
@@ -50,8 +48,8 @@ gene_expr = pd.DataFrame({g: np.mean(v, axis=0) for g, v in expr.items()})
 
 # %%
 # Mean expression by brain region (probes averaged per gene, samples
-# grouped by structure name, z-scored per gene so each row shows WHERE
-# a gene peaks rather than its absolute level).
+# grouped by structure name, z-scored per gene so that each row shows where
+# a gene peaks, not its absolute level).
 
 REGIONS = [
     ("substantia nigra", ["substantia nigra"]),
@@ -96,8 +94,8 @@ fig.tight_layout()
 
 # %%
 # TH (tyrosine hydroxylase, the dopamine-synthesis enzyme) drawn on the
-# donor's own MNI sample coordinates: the nigrostriatal system lights
-# up out of pure expression data. Each dot is a real microarray sample.
+# donor's own MNI sample coordinates. Each dot is one tissue sample; the
+# nigrostriatal system stands out.
 
 fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.9))
 th = gene_expr["TH"]
@@ -115,8 +113,7 @@ fig.suptitle("946 sampled sites colored by TH expression "
              "(sagittal and axial views)", fontsize=10, x=0.02, ha="left")
 
 # %%
-# The genetics lane closes the loop: how much of the signed-off
-# dystonia/chorea gene panel does this array actually measure?
+# How many genes of the dystonia and chorea panel does this array measure?
 
 panel = pd.read_csv(LocalStore().path(
     "datasets/bio/panelapp/raw/panel_540_dystonia_chorea_adult_onset.tsv"),
@@ -126,3 +123,4 @@ measured = genes540 & set(probes["gene_symbol"])
 print(f"panel 540 (dystonia/chorea, adult onset): {len(genes540)} genes, "
       f"{len(measured)} measured on the Allen array "
       f"({len(measured) / len(genes540):.0%})")
+plt.show()

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """ds.files() and ds.path(): every dataset exposes what it holds, and a
 hosted record that carries tables rather than canonical records says so
-instead of sending a stranger to an ingestion script (LAUNCH_PLAN 1.1).
+instead of pointing to an ingestion script.
 Corpus-free: a temporary local store stands in for the repository."""
 import os
 

@@ -7,7 +7,7 @@
 - Access: local only; raw video (100 GB) never leaves the machine (sovereignty)
 - Version / retrieval date: provided 2026-07-10
 - Status: processed (inventoried; canonical ingestion pending)
-- UPDATE 2026-09-02: the FLAGSHIP derived release SHIPPED. CODY Zenodo
+- UPDATE 2026-09-02: derived release published. CODY Zenodo
   deposit v1.0.0, published 2026-09-01 (Vasques, Cif, Demailly), concept
   DOI 10.5281/zenodo.22232609, version DOI 10.5281/zenodo.22232610,
   CC BY 4.0, open access, 15.4 GB, verified on the record page
@@ -17,7 +17,7 @@
   datasets_1_2_3_sam3_timeseries.zip (972.9 MB), datasets_1_2_3_results.zip
   (521.9 kB), MD5SUMS.txt, README.md. The deposit's dataset_0..3 numbering
   matches THIS card's internal numbering (dataset_0 = the 25 canonical
-  adults), NOT the repo ids cody_1..3. Per the 2026-08-28 ruling, raw
+  adults), NOT the repo ids cody_1..3. Raw
   videos and patient-visible renders stay in-house; the deposit carries
   only de-identified derived data.
 - UPDATE 2026-09-04: v1.1.0 published (version DOI
@@ -57,7 +57,7 @@
     ext_ds1/ds2/ds3 in `datasets/pose/_cody_registry.csv`. LEAKAGE TRAP.
   - Subject-level multi-rater diagnosis for the external cohorts:
     `dataset_inference.xlsx` (sheets dataset_1/2/3; raters ds1: LC,DD,MCJ,CH,TW;
-    ds2: LC,DD,GH,MCJ,JDOE; ds3: LC,DD). "JDOE" looks like a placeholder, confirm.
+    ds2: LC,DD,GH,MCJ and one not named; ds3: LC,DD).
     A duplicate copy exists at 05_external_videos/dataset_inference.xlsx (identical).
 
 ## Retrieval notes

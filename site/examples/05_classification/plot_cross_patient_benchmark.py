@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-A complete cross-patient study: windows, pipelines, scores, statistics
-======================================================================
+A complete study: windows, models, scores, statistics
+=====================================================
 
-The full research loop on one dataset, end to end: cut canonical records
-into fixed windows, run pipelines under a patient-level evaluation, look
-at the per-fold outputs, and test a pipeline comparison properly. Every
-step is a tool a study can reuse as-is.
+One dataset from beginning to end: cut the records into windows of fixed
+duration, train and test models with splits by subject, look at the score of
+each fold, and compare two models with a statistical test.
+
+Download: 234 MB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -34,7 +35,7 @@ summary = (res.groupby("pipeline")["score"]
 print(summary)
 
 # %%
-# Visualize the per-fold scores: distributions, not just means.
+# The score of every fold, not only the mean.
 
 names = list(pipes)
 fig, ax = plt.subplots(figsize=(7, 3.2))
@@ -52,10 +53,9 @@ ax.set_title("Stroke vs able-bodied, CrossPatient (5 folds)")
 fig.tight_layout()
 
 # %%
-# Compare two pipelines the right way: paired on the SAME folds, with a
-# nonparametric test. With only 5 folds the p-value is coarse; on a real
-# study, combine evidence across datasets (Stouffer) rather than adding
-# folds.
+# Compare two pipelines on the same folds, with a paired nonparametric
+# test. With only 5 folds the p-value is coarse; a real study would combine
+# the evidence of several datasets rather than add folds.
 
 a = res[res.pipeline == "StatFeatures + LDA"].sort_values("fold").score
 b = res[res.pipeline == "StatFeatures + LogReg"].sort_values("fold").score
@@ -64,8 +64,7 @@ print(f"LDA vs LogReg, paired Wilcoxon over folds: p = {p:.3f}")
 print(f"per-fold differences: {(b.to_numpy() - a.to_numpy()).round(3)}")
 
 # %%
-# The invariant that makes all of this trustworthy: no subject ever
-# appears on both sides of a fold. Verify it yourself:
+# No subject appears on both sides of a fold. To check it:
 
 records, meta = ds.get_data()
 X, y, groups = paradigm.get_data(records)
@@ -75,3 +74,4 @@ for k, (tr, te) in enumerate(cross_patient_folds(meta, n_splits=5)):
     s2 = set(meta.iloc[te].subject_ns)
     assert not s1 & s2
 print("all folds verified leak-free")
+plt.show()

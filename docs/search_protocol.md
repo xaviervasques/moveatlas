@@ -23,7 +23,7 @@ are therefore `unknown`. This document does two things:
    `Catalogue_donnees_mouvement_DBS-2.xlsx`), which repositories the existing datasets
    actually came from (verifiable from the `acces` and link fields).
 2. It PROPOSES a clean, reproducible search to be run once and dated, so the audit has
-   a defensible denominator. The owner confirms or amends the terms before the freeze.
+   a defensible denominator. The terms are fixed before the freeze.
 
 Do not present the reconstructed list as the historical search. It is the set of
 repositories the retained datasets came from, not proof of what was queried.
@@ -67,7 +67,7 @@ Exclusion criteria:
   inventory or the coverage counts; they may appear in the paper only as an example of
   what is not currently shareable.
 
-Proposed English search terms (to confirm with owner):
+Proposed English search terms:
 - hyperkinetic movement disorder dataset; dystonia video dataset; tremor accelerometer
   dataset; chorea wearable dataset; myoclonus motion dataset; tic disorder video;
   ataxia gait dataset; Parkinson gait IMU dataset; freezing of gait dataset;

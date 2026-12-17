@@ -3,27 +3,24 @@
 Force plates and insoles: the gait cycle in newtons
 ===================================================
 
-Vertical ground-reaction forces from the PhysioNet gait-in-Parkinson
-database (gaitpdb): 8 insole sensors plus the per-foot total at 100 Hz.
-The alternating left/right pattern IS the gait cycle; its timing
-irregularity is one of the oldest quantitative Parkinson markers.
-"""
-import os
+Vertical ground-reaction forces from the PhysioNet database on gait in
+Parkinson's disease: eight sensors in each insole and the total of each foot,
+at 100 Hz. The left and right feet alternate; the irregularity of this rhythm
+is one of the oldest quantitative markers of the disease.
 
+Download: 77 MB the first time, then read from your computer.
+"""
 import matplotlib.pyplot as plt
 import numpy as np
 
-from moveatlas.datasets.base import load_record
-from moveatlas.store import open_store
+import moveatlas
 
-store = open_store()
-recs = load_record(store.path(
-    "datasets/imu/physionet_gaitpdb/processed/canonical_force.pkl"))
+recs, meta = moveatlas.dataset("physionet_gaitpdb").get_data()
 print(f"{len(recs)} force records; first subject:",
       recs[0]["subject_ns"], recs[0]["force"].shape)
 
 # %%
-# Ten seconds of double-support walking, both feet's totals.
+# Ten seconds of walking, total force under each foot.
 
 rec = recs[0]
 fs = rec["fps"]
@@ -37,3 +34,4 @@ ax.set_ylabel("vertical GRF (N)")
 ax.legend(frameon=False)
 ax.set_title(f"{rec['subject_ns']} - alternating stance phases")
 fig.tight_layout()
+plt.show()

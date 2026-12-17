@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 """FixedIntervalWindows: the first concrete paradigm.
 
-A paradigm defines what a valid SAMPLE is, independently of any dataset
-(the MOABB transposition). This one cuts continuous canonical records
-into fixed-duration windows at each record's NATIVE rate (no resampling,
-per the contracts), and returns the (X, y, groups, meta) quadruple that
-evaluations consume. Windows inherit their record's subject_ns as group,
-so patient-level splits stay leak-free by construction.
+A paradigm defines what a valid sample is, independently of any dataset.
+This one cuts records into windows of a fixed duration at the original
+sampling rate of each record, and returns (X, y, groups), which evaluations
+use. The group of a window is the subject of its record, so that splits by
+subject keep each person on one side.
 
 Label sources are explicit, never guessed: `label_from="record"` reads
 rec["label"] (eval-only labels riding on the record, e.g. stroke vs

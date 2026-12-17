@@ -27,10 +27,10 @@ versioned muscle vocabulary keeps identity explicit and masks trivial.
   are different objects; some repositories ship envelopes. Mixing them silently would
   poison the stem. Every record declares its kind; envelope records never mix with raw
   in one batch without the stem being told.
-- **C-EMG-3, units honest, not uniform.** Canonical target mV, but a source without a
+- **C-EMG-3, units as documented, not uniform.** Canonical target mV, but a source without a
   documented unit keeps as-recorded values with `unit: unknown` and an audit flag. The
-  encoder normalizes per channel (robust stats, like IMU), so scale HONESTY beats scale
-  uniformity. No gravity-norm trick exists for EMG; there is no self-calibration to lean
+  encoder normalizes per channel (robust stats, like IMU), so a correct scale matters more than
+  a uniform one. No gravity-norm trick exists for EMG; there is no self-calibration to lean
   on, hence no guessing.
 - **C-EMG-4, native rate always.** The taxonomy sets EMG >= 1000 Hz as the capture bar
   for myoclonus; the contract stores whatever the source gives (500 Hz fog, 2 kHz semg)

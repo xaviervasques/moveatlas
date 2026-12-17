@@ -1,10 +1,9 @@
-# Access-barrier case studies for the resource paper
+# Access-barrier casebook
 
-Written 2026-08-25 at the maintainer's direction: rather than resolving every
-barrier before publication, the paper REPORTS them as findings. Each case
-below is documented with its evidence trail so the paper's barriers section
-can cite specifics, not anecdotes. Machine-readable companions:
-paper/table_barriers.csv, docs/license_matrix.csv, datasets/_access_log.csv.
+Thirteen cases met while the catalogue was assembled, in which a dataset described
+as available could not be obtained or used as described. Each case gives the
+evidence and the dates. The licence of every dataset is in
+`docs/license_matrix.csv`.
 
 ## Case 1: published but never deposited (beijing_sleep_lfp)
 
@@ -14,21 +13,11 @@ never deposited in any repository. Access = "upon reasonable request" to the
 authors, i.e. an email, a wait, and usually a data use agreement. This is the
 DOMINANT pattern for invasive electrophysiology: of the M7 (LFP/ECoG) sources
 identified, only two are openly downloadable (ds004998, oxford_dystonia_lfp)
-and both are small. Request drafted (docs/DRAFT_EMAILS_2026-08-23.md), not
-yet sent at write time.
+and both are small. No request was sent: the barrier is reported as it stands.
 
-Paper point: for whole classes of clinically decisive signal, the bottleneck
+Lesson: for whole classes of clinically decisive signal, the bottleneck
 is not discovery but the absence of any deposit; "available on request" is an
-access route whose latency and success rate are unmeasurable in advance (our
-access log records request dates prospectively).
-
-MAINTAINER DECISION 2026-08-25: the request will NOT be sent. The project reports
-the barrier as a finding instead of spending its calendar on author
-correspondence; the drafted letter stays in DRAFT_EMAILS_2026-08-23.md as an
-artifact of what the route would cost. Same ruling for the ds007526 scale
-question (case 3): the 277 records stay flagged AMPLITUDE IMPLAUSIBLE and
-excluded, and the paper reports declared-unit-vs-values disagreement as a
-reproducible hazard of open EEG deposits.
+access route whose latency and success rate cannot be known in advance.
 
 ## Case 2: data in hand, licence self-contradictory (care_pd)
 
@@ -38,8 +27,7 @@ while the README body grants "CC BY-NC 4.0" twice, including in the warranty
 clause. Both statements describe the same object and disagree on exactly the
 clause (NoDerivatives) that decides whether training and harmonized
 redistribution are permitted. Since 2026-08-22 the repo is additionally
-gated (HTTP 401 without a logged-in request), so the contradiction can only
-be checked from a HuggingFace account. Clarification email drafted.
+gated (HTTP 401 without a logged-in request), so the contradiction can only be checked from a HuggingFace account.
 
 A third licence object was checked 2026-08-25: the TaatiTeam/CARE-PD GitHub
 repository ships an MIT LICENSE.txt, which covers the CODE only ("the
@@ -50,28 +38,25 @@ only a written answer from the maintainers settles which governs the data.
 Timeline of the repo's visibility, each step observed first-hand: OPEN in
 July (we downloaded and ingested then), GATED on 2026-08-22 (HTTP 401 to
 anonymous requests), and by 2026-08-25 the old slug 404s even to a logged-in
-account. What LOOKED like a lockdown was a RELOCATION: the maintainer found the
-official NeurIPS 2025 site (neurips2025.care-pd.ca), which points at a new
+account. What looked like a lockdown was a relocation: the official NeurIPS 2025 site (neurips2025.care-pd.ca) points at a new
 public HuggingFace slug (vida-adl/CARE-PD, HTTP 200) and a UofT Borealis
 deposit (doi:10.5683/SP3/TWIKMK, DataCite-registered).
 
 RESOLUTION (2026-08-25): the official site states the licence unambiguously,
 CC BY-NC-ND 4.0, "may not be modified or redistributed in altered form". The
-two-year-old tag-vs-README ambiguity is settled in the tag's favour, without
-an email: the answer was published, just not where we were looking. Ruling
-applied: CARE-PD stays in the corpus for EVALUATION ONLY, its harmonized
-records are excluded from every public release. Paper lessons: (a) a dataset
+two-year-old tag-vs-README ambiguity is settled in the tag's favour, without an email: the answer was published elsewhere. CARE-PD is
+used for evaluation only and its harmonized records are excluded from every public
+release. Lessons: (a) a dataset
 that moves looks identical to a dataset that locks down, and only finding its
 new home tells them apart; (b) licence ambiguities sometimes resolve
 themselves in later releases, so re-checking upstream before writing the
 clarification email is worth five minutes.
 
-Related pattern, resolved this session and worth its own sentence in the
-paper: a Scientific Data ARTICLE licence (often CC BY-NC-ND) is routinely
+Related pattern: a Scientific Data ARTICLE licence (often CC BY-NC-ND) is routinely
 mistaken for the licence of the DATASET it describes; for cervical_motion and
 clinical_gait_2025 the figshare deposits are CC BY 4.0 while the articles are
 ND. Reading the article's rights footer as the data licence mislabels the
-data. Two of our own three "licence blockers" dissolved this way.
+data. Two of the three licence conflicts met in this catalogue were resolved this way.
 
 ## Case 3: data public, values contradict their declaration (ds007526)
 
@@ -80,12 +65,12 @@ ds007526 (PD walking EEG, OpenNeuro, CC0) is public, downloaded, ingested:
 amplitude under the dataset's own declared unit (channels.tsv says uV; mne
 applies the standard EEGLAB uV convention; stored p99 ~2.7e5). Per the corpus
 rule (never rescale on a guess) all 277 records carry an AMPLITUDE
-IMPLAUSIBLE flag and are unusable until the authors answer. Question drafted.
+IMPLAUSIBLE flag and are excluded from use.
 
-Paper point: open licences and tidy BIDS layouts do not guarantee usable
+Lesson: open licences and tidy BIDS layouts do not guarantee usable
 data; unit declarations must be checked against the values, and a corpus
-needs an explicit policy for the disagreements (ours: flag, never repair
-silently, ask the source).
+needs an explicit policy for the disagreements (here: flag, never repair
+silently).
 
 ## Case 4: open licence, closed format (gait120)
 
@@ -95,69 +80,58 @@ ProcessedData.mat serialize MATLAB 'table' class objects (MCOS), an opaque
 container scipy and every open .mat reader fail on. The licence permits
 everything; the container permits nothing. Ingestion of the EMG waits on a
 MATLAB/Octave export step or an MCOS parser; the OpenSim .mot joint angles
-in the same deposit are plain text and readable. Paper point: FAIR's
+in the same deposit are plain text and readable. Lesson: FAIR's
 "interoperable" is a property of the FILE FORMAT, not the licence, and a
 data descriptor can pass review with its primary signal locked in a
 single-vendor object.
 
-RESOLUTION POSTSCRIPT (2026-08-28): the lock fell to community reverse
-engineering, not to the vendor. The mat-io package (PyPI, MIT) decodes the
+RESOLUTION (2026-08-28): the format was opened by community reverse
+engineering, not by the vendor. The mat-io package (PyPI, MIT) decodes the
 MCOS 'table' objects that scipy cannot, and one pass of
 build_canonical_emg.py --only gait120 emitted 3,432 canonical EMG records
 (raw 2000 Hz, 12 named right-leg muscles, unit volts) with zero refusals.
-Two notes for the paper: (a) the barrier was real for as long as the format
+Two notes: (a) the barrier was real for as long as the format
 went unparsed outside MATLAB, and a corpus builder without a fresh
 third-party parser still hits it; (b) the 'Octave export' escape hatch this
 case originally proposed was itself a dead end: Octave does not deserialize
-MATLAB tables. The case stays in the paper as a resolved instance with a
-measurable cost. Same-day corollary: the "10/10 zips complete" belief fell
-too; the deposit really holds 12 zips (S001-S120) plus demographics and
+MATLAB tables. The case is kept as a resolved instance. The deposit
+also proved larger than first recorded: it holds 12 zips (S001-S120) plus demographics and
 anthropometrics, and completeness had to be re-established from the
 figshare API file list, not from the download journal.
 
-## Case 5: the transport arms race (figshare, resolved by changing CLIENT)
+## Case 5: open files that refuse scripted clients (figshare)
 
-Fully documented in working note 9, section 4 and worth a compressed paragraph in
-the paper: a VPN exit IP (403), a blacklisted self-identifying User-Agent
-token (202 with, 302 without, same IP same file), TLS-fingerprint
-discrimination (python/urllib permanently 202'd while curl passed, then curl
-too), rate-limiting that punished every automated cadence tried (per-file
-retries, round-robin sweeps, probe-then-burst), staging windows with 10 s
-presigned-URL expiry that killed queued browser downloads, and finally
-success: a REAL browser, one download in flight at a time, paced by
-watching the filesystem. 56 files, every one md5-verified. The general
-lesson: repository anti-bot defenses now discriminate on client identity at
-several protocol layers at once, and the only universally accepted client is
-the one a human uses.
+Fifty-six files under open licences were refused to scripted clients for several
+days: HTTP 403 to some network addresses, then HTTP 202 answers without content
+whatever the pace of the requests. They were downloaded in a standard browser, one
+at a time, and every file was verified against its published md5. No login or access
+agreement was involved. The lesson: a file can be public and openly licensed, and
+still not be retrievable by a program.
 
 RECURRENCE AND CLOSURE (rat7m, 2026-09-03/04): the same figshare 403
 hit the rat7m video files on 2026-09-03 (scripted clients refused,
 browser UA included, while the mocap article had served to the same
-client days earlier). Per the case-5 doctrine no retry storm was run;
-a single spaced probe ~14 h later returned HTTP 206 (normal S3
+client days earlier). No series of retries was run; a single request ~14 h later returned HTTP 206 (normal S3
 redirect) and the full 15.35 GB / 2028-file pull then completed with
-zero errors and a sha256 journal. Second data point for the paper:
-these blocks can be transient or rate-based, and one patient probe
-beats any automated persistence.
+zero errors and a sha256 journal. These blocks can be
+transient.
 
-## Adjacent phenomena observed the same week (one line each for the paper)
+## Related observations, August 2026
 
-- **Access metadata ages fast, in BOTH directions.** Two gates listed in our
-  July/August audit had silently disappeared by 2026-08-25: ninapro's
+- **Access metadata ages fast, in BOTH directions.** Two gates listed in July and August had silently disappeared by 2026-08-25: ninapro's
   registration wall (67 zips now serve directly) and MINI-RGBD's request
-  form. Conversely CARE-PD gained a 401 gate after we mirrored it.
+  form. Conversely CARE-PD gained a 401 gate after the first download.
 - **Repository-side throttling punishes bulk collection.** figshare answered
-  403-then-202 to every request for three days; root cause turned out to be
-  the collection machine's VPN exit IP, plus genuine per-file staging delays
-  on large archives. Retry storms make it worse; one spaced probe rides it out.
+  403, then 202, to every request for three days; large archives also have real
+  staging delays.
 - **Byte-identical duplicates hide under distinct names.** Two registry
   entries (fog_star_2026, clinical_gait_2025) turned out to be md5-identical
   to already-held deposits; without the checksum check each would have been
   double-counted, one with a phantom licence conflict.
-- **The same subjects can straddle releases.** ltmm's release holds 79
-  subject ids against the paper's 71 analysis cohort; seizeit2's BIDS release
-  carries 883 seizure annotations against the paper's 886. Release and paper
-  are different objects; counts must come from the data.
+- **A release and its article can differ.** The ltmm release holds 79
+  subject ids against 71 in the article's analysis; the seizeit2 BIDS release
+  carries 883 seizure annotations against 886 in its article. Counts must
+  come from the data.
 
 ## Case 6: the open-data deserts, quantified (2026-09-01 sweep)
 
@@ -174,10 +148,9 @@ two small gait sets (Enroll-HD and every wearable HD study are gated),
 and pharmacological-challenge kinematics (caffeine, alcohol: zero
 deposits; the one open alcohol-dystonia object is a ratings table).
 
-Paper point: scarcity is not anecdotal, it is enumerable. The
+Lesson: scarcity is not anecdotal, it is enumerable. The
 modality-by-symptom matrix makes the empty rows first-class results,
-and the private CODY cohorts are the only data in existence for three
-of the thirteen target cells.
+and the cells without open data can be named one by one.
 
 ## Case 7: published, benchmarked by a whole field, and licence-free
 (goodwin_smm)
@@ -190,9 +163,9 @@ bundled third-party MATLAB libraries, and the linked instruction
 document (archived at datasets/imu/goodwin_smm/
 instruction_doc_20260901.txt) asks for citation only. A decade of
 literature therefore rests on data nobody has the written right to
-redistribute. MoveAtlas holds it INTERNAL-ONLY (mmasd precedent).
+redistribute. MoveAtlas does not redistribute it.
 
-Bonus finding from the same acquisition, the declared-vs-measured
+The same acquisition showed the declared-vs-measured
 pattern of case 3 again but for calibration: the instruction document
 declares the MITes sensors span +/-2g over 0-512 counts, while the
 calm-window gravity method reads 64 counts/g on every file, i.e.
@@ -210,7 +183,7 @@ patient video. The signal exists only as rendered figures. It stays
 catalogued as case evidence, but the A2 cell's "open signal" count
 remains zero.
 
-Paper point: repository records inherit the vocabulary of signal
+Lesson: repository records inherit the vocabulary of signal
 ("EEG-EMG recording") for objects that are illustrations of signal;
 open-data audits must open the files.
 
@@ -228,7 +201,7 @@ morphology repository, the symptom-to-cell bridge exists ONLY through
 animal disease models; human patient morphology for any movement
 disorder is simply absent.
 
-Paper point: the cellular substrate of the taxonomy is reachable
+Lesson: the cellular substrate of the taxonomy is reachable
 today through model organisms (morphology), human single units
 (dystonia pallidal recordings, DBS surgeries) and human
 transcriptomics (SNpc atlases) - three different species/scale
@@ -246,16 +219,10 @@ compromises that the atlas documents rather than blends.
   nigra and subthalamic queries return 404 despite such neurons
   existing under other region spellings. Coverage claims made through
   an API are lower bounds.
-- **Two "discoveries" of an automated sweep were already ours.** WearGait-PD
-  and the figshare turning deposit surfaced as misses in an automated
-  sweep and were caught by id/DOI cross-checks in curation; automated
-  hunts need the same duplicate discipline as registries (see the
-  md5-identical pair above).
 
-## Case 10: the animal kingdom repeats the human asymmetry (2026-09-01)
+## Case 10: animal data repeat the human asymmetry (2026-09-01)
 
-A licence-verified sweep for ANIMAL movement/symptom data (maintainer
-directive: include it if it exists) found the same lopsidedness as the
+A licence-verified sweep for ANIMAL movement and symptom data found the same lopsidedness as the
 human corpus, in the same direction. The hypokinetic/parkinsonian pole
 is genuinely open: 6-OHDA and MitoPark mouse kinematic syllables
 (CC BY, raw), a ~700-mouse pharmacological sweep spanning
@@ -269,7 +236,7 @@ the consortium platform is registration-gated), no dyskinesia video.
 Veterinary movement data is proprietary end to end; fish and fly
 disease-model locomotion is published without deposits.
 
-Paper point: the scarcity gradient across the hyper/hypokinetic axis
+Lesson: the scarcity gradient across the hyper/hypokinetic axis
 is species-invariant. Whatever drives it (clinical rating culture,
 video-privacy burden, lab tooling defaults), it reproduces in animal
 research where privacy is not the explanation, which sharpens the
@@ -287,18 +254,16 @@ huWT.KO) are a LIST of 120 per-run spreadsheet FILENAMES
 ('3626_Run004.xlsx', ...), not the runs; the article text announces 90
 run files. Probing the CDN for mmc2 through mmc5 across xlsx/zip/docx
 finds nothing, and ScienceDirect serves a 403 challenge to automated
-readers, so the one unverified location is the publisher page rendered
-in a human browser (the maintainer's one-click check; the CDN normally IS
-what that page serves). Until the runs surface, the entry stays
-index-only on disk.
+readers, so the publisher page itself was
+not verified. The entry is catalogued as an index only.
 
-Paper point: this is the purest form of the barrier family. Open
+Lesson: this is the clearest form of this barrier. Open
 licence, zero technical protection, a data journal whose whole purpose
 is the data, a compliance sentence asserting presence, and the data
 object itself absent from every location the article points to. The
 barrier is editorial workflow, not policy.
 
-### Case 11 addendum: a false positive, dissolved by the browser check (sensefog, 2026-09-07)
+### Case 11 addendum: a false positive, corrected by opening the page (sensefog, 2026-09-07)
 
 The pattern needs its counter-example. sensefog (Mendeley
 10.17632/c9ckcvjxc7.1, STN Percept LFP + EMG + motion during real
@@ -313,25 +278,20 @@ sub-*/ses-*/{eeg,ieeg,motion}), and Mendeley's files endpoint lists
 ONE FOLDER LEVEL at a time - a root listing of a fully-foldered
 record is legitimately empty. The fetcher now walks the folder tree
 (fetch_mendeley.py), and the fetch landed the same day, every file
-verified against Mendeley's own per-file sha256. (Two transport
-notes for the bestiary: the record-level "Download All" zip lives on
+verified against Mendeley's own per-file sha256. (Two practical notes: the record-level "Download All" zip lives on
 an S3 bucket that answers 403 to every non-browser client - the
 per-file URLs are the scripted route; and one remote folder is
 literally named "SenseFOG-main " with a trailing space, an illegal
 directory name on Windows, which the fetcher must sanitize.)
 
-Method point: a case-11 verdict reached through an API alone is
-provisional until a human-shaped client has seen the page. The
-2026-09-05 protocol already said so ("one maintainer-browser check of the
-JS file tree to finish"); this addendum is that check's result, and
-it moved a dataset from write-off to in-hand in two hours.
+Lesson: a case-11 verdict reached through an API alone is
+provisional until someone has opened the page in a
+browser.
 
-## Case 12: our own deposit, audited like a stranger's (2026-09-03/04)
+## Case 12: our own deposit, checked like the others (2026-09-03/04)
 
-The mirror image of every case above: the provenance failure we found
-was OURS. CODY v1.0.0 (10.5281/zenodo.22232610), published 2026-09-01,
-was audited at arm's length two days later with the same tooling we
-point at other people's deposits (API metadata reads, range-reads of
+The provenance failure found here was our own. CODY v1.0.0 (10.5281/zenodo.22232610), published 2026-09-01,
+was checked two days later in the same way as every other deposit (API metadata reads, range-reads of
 zip central directories, cross-checks against the papers' PDFs). Four
 findings: (1) the deposit never named its extraction pipelines - the
 YOLOv8 COCO-17 keypoint time-series in dataset_0_labels_raw.zip were
@@ -339,31 +299,25 @@ described as "labels" only, and SAM 3 was not credited for the dense
 extraction; (2) the CODY-2 pediatric inference keypoints (12 subjects)
 were absent, so paper 2 was not reproducible from the record; (3) a
 models.zip was listed in the description AND carried an md5 in
-MD5SUMS.txt but was never uploaded - a phantom file in the record's
-own manifest; (4) paper 3's status was overstated ("submitted" vs "in
-preparation"). All corrected in v1.1.0 (10.5281/zenodo.22275553,
+MD5SUMS.txt but was never uploaded - a missing file in the record's own
+manifest; (4) the status of one article was overstated. All corrected in v1.1.0 (10.5281/zenodo.22275553,
 published 2026-09-04): archives renamed to carry study + pipeline
 (*_cody_1_2_yolo, *_cody_3_sam3), the pediatric keypoints deposited
 (dataset_2_timeseries_cody_2_yolo.zip, 48 MB), the models listing
-removed (maintainer ruling: models are not deposited), description
+removed (models are not deposited), description
 corrected; the six carried-over archives are byte-identical to
 v1.0.0 (md5-verified).
 
-Paper point: provenance decay is not an us-versus-them phenomenon.
-The same week we catalogued eleven external barrier patterns, our own
-two-day-old deposit failed a provenance audit on four counts. The
-difference is not who errs but who re-reads: deposits need the same
-adversarial audit their authors would apply to a stranger's data, and
-versioned repositories make the correction cheap (one new version DOI,
-same concept DOI, full file-level diff on record).
+Lesson: a deposit should be re-read after publication by the people who made it.
+Versioned repositories make the correction cheap: one new version DOI under the
+same concept DOI, with the file-level differences on record.
 
-## Case 13: withdrawn after publication, badges still green (piet_essential_tremor, 2026-09-07)
+## Case 13: withdrawn after publication, still marked public (piet_essential_tremor, 2026-09-07)
 
 PIET (10.57760/sciencedb.28935, ScienceDB, published 2025-11-24: 45
 essential-tremor patients, MP2RAGE structural + 5 rsfMRI runs each,
 589 files) was catalogued 2026-09-04 and page-verified PUBLIC/CC0 on
-2026-09-05, fetch queued behind the 000947 transfer. At fetch time two
-days later the landing page still displays the PUBLIC badge and the
+2026-09-05. Two days later the landing page still displays the PUBLIC badge and the
 CC0 logo, and DataCite still serves the record as cc0-1.0 (SPDX) with
 "30585040003 bytes / 589 files" - but the Data File Download section
 now carries a "Dataset Withdrawal Statement": the dataset "is not
@@ -382,16 +336,13 @@ ScienceDB login-walls its file-list API portal-wide: queryFileList
 answers "User Not Login" even to an anonymous browser session on a
 dataset that IS public (open-DBS, re-checked the same day: PUBLIC/CC0,
 V2, no withdrawal), so even open ScienceDB sets require an account
-before a single file name is visible - the anti-bot layer the closing
-sweep noted is really an authentication layer.
+before a single file name is visible - the obstacle is an authentication step.
 
-Paper point: version-of-record decay observed in real time, inside a
+Lesson: version-of-record decay observed in real time, inside a
 48-hour window between two verifications of the same page. A CC0
 declaration is irrevocable on copies already distributed (those 21,486
 file downloads are legally clean) but says nothing about the source
 staying open, and neither the repository's own badges nor DataCite
-noticed the closure. Any catalogue that verifies a licence once and
-caches the verdict will silently rot; the fetch-time re-verification
-rule - which corrected 4 of 8 sweep licence guesses on 2026-09-05 -
-caught a full withdrawal two days later. Verify at fetch, not at
-catalogue time, and record what the page said on which date.
+noticed the closure. A licence
+is therefore verified again when the data are fetched, and the date of each reading is
+recorded.

@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Amplitude distributions and when to log them
-============================================
+Distribution of the EMG amplitude
+=================================
 
-Raw sEMG amplitudes are heavy-tailed: histograms of the rectified signal
-look nothing like a Gaussian, and become tractable in log space. Seeing
-the distribution BEFORE modeling is the cheapest protection against
-mis-specified features.
+The amplitude of surface EMG is far from a normal distribution: most values
+are small and a few are very large. On a logarithmic scale it becomes easier
+to describe. Look at it before choosing features or a model.
+
+Download: 1.5 GB the first time, then read from your computer.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -37,9 +38,8 @@ fig.suptitle("Tibialis anterior rectified amplitude, walking",
 fig.tight_layout()
 
 # %%
-# All twelve muscles at once, as log-amplitude box plots: a compact
-# per-channel amplitude audit (and a sanity check that no channel sits
-# at an implausible gain).
+# All twelve muscles as box plots of the log amplitude. A channel with an
+# implausible gain would stand out.
 
 logamp = np.log10(np.abs(sig) + 1e-6)
 names = [c["muscle"] for c in walk[0]["channels"]]
@@ -51,3 +51,4 @@ ax.set_ylabel("log10 |mV|")
 ax.set_title("Per-muscle amplitude distributions, 5 subjects walking",
              loc="left", fontsize=9)
 fig.tight_layout()
+plt.show()
