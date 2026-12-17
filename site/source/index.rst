@@ -130,7 +130,8 @@ Quickstart
 
    moveatlas.list_datasets()                    # the catalogue + access cases
    ds = moveatlas.dataset("gait120")            # a hosted multimodal dataset
-   records, meta = ds.get_data(modality="emg")  # downloaded from its record, verified
+   records, meta = ds.get_data(                 # one subject, downloaded and verified
+       modality="emg", subjects=["gait120:S001"])
 
    moveatlas.fetch("fog_star")                  # a recipe: fetched at the origin,
    moveatlas.ingest("fog_star")                 # harmonized on your machine

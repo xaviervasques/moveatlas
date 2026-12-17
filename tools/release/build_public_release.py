@@ -48,6 +48,7 @@ Usage:
 """
 import argparse
 import csv
+import glob
 import hashlib
 import io
 import os
@@ -907,9 +908,13 @@ def corpus_numbers(out):
     try:
         import json
         with open(rec, encoding="utf-8") as f:
-            n["records_published"] = len(json.load(f))
+            table = json.load(f)
     except Exception:
-        n["records_published"] = 0
+        table = {}
+    n["records_published"] = len(table)
+    n["served"] = len({r["source"] for r in mrows} & set(table))
+    n["examples"] = len(glob.glob(os.path.join(
+        out, "site", "examples", "*", "plot_*.py")))
     return n
 
 
@@ -921,62 +926,174 @@ def glob_cards(out):
                 yield os.path.join(root, f)
 
 
-README = """# MoveAtlas
+SITE_URL = "https://xaviervasques.github.io/moveatlas-site"
+REPO_URL = "https://github.com/xaviervasques/moveatlas"
 
-An access-audited catalogue of movement-disorder and healthy-movement data,
-harmonized into six canonical signal families and served through one Python
-API. MoveAtlas answers a practical question: which movement data actually
-exist for a given phenotype and modality, which of it can a stranger obtain,
-and in what shape.
+# The same pages and pictures introduce the code repository and the site
+# repository. {img} is the folder of the screenshots in each of them
+# (site/gen_readme_screenshots.py writes the pictures).
+README_HEAD = """<div align="center">
 
-- **{catalogued} catalogued datasets** ({human} human, {animal} animal), one
-  data card each, licence verified at acquisition time with its date.
-- **{harmonized} of them harmonized** into pose, inertial, force, surface EMG,
-  EEG and silhouette records: **{records:,} records** measured exhaustively.
-- **Access is reported, not assumed**: every dataset carries one of three
-  access cases and the package enforces it at load time.
+<a href="{site}/">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="{static}/logo_dark.svg">
+<img alt="MoveAtlas" src="{static}/logo_light.svg" width="420">
+</picture>
+</a>
 
-## Install
+**The open atlas of movement data, human and animal**
+
+{badges}
+
+### [Open the MoveAtlas website]({site}/)
+
+[Getting started]({site}/getting_started.html) |
+[User guide]({site}/user_guide.html) |
+[Examples]({site}/auto_examples/index.html) |
+[Datasets]({site}/dataset_summary.html) |
+[API]({site}/api.html) |
+[Cite]({site}/cite.html)
+
+<a href="{site}/">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="{static}/readme/home_dark.png">
+<img alt="Home page of the MoveAtlas website: the catalogue and the harmonized corpus in numbers" src="{static}/readme/home.png" width="850">
+</picture>
+</a>
+
+</div>
+"""
+
+README_SITE = """| You want to | Open |
+|---|---|
+| Find a dataset by disease, sign, sensor, licence or access | [Datasets]({site}/dataset_summary.html): a table of all {catalogued} datasets to filter, sort and export |
+| Read about one dataset before using it | [Dataset pages]({site}/datasets/index.html): subjects, licence, access, how to load it, references |
+| Load your first data | [Getting started]({site}/getting_started.html): installation and a first dataset in three lines |
+| Follow a full tutorial | [User guide]({site}/user_guide.html): one complete walk per access case, the record format, subject-level evaluation |
+| Start from working code | [Examples]({site}/auto_examples/index.html): {examples} worked examples with their figures, each to download as a notebook or a script |
+| See what movement data look like | [Modalities]({site}/modalities.html) and [Corpus statistics]({site}/statistics.html) |
+| Know what is covered and what is missing | [Taxonomy]({site}/taxonomy.html): the clinical signs, and those without open data |
+| Solve a problem | [Troubleshooting]({site}/troubleshooting.html) and the [API reference]({site}/api.html) |
+
+A few pages of the site (click to open them):
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="{site}/dataset_summary.html"><picture><source media="(prefers-color-scheme: dark)" srcset="{static}/readme/datasets_dark.png"><img alt="The table of all datasets, with a filter box and an export button" src="{static}/readme/datasets.png"></picture></a><br><b>Find a dataset.</b> Filter the whole catalogue and export your selection.</td>
+<td width="50%" valign="top"><a href="{site}/datasets/modys_video.html"><picture><source media="(prefers-color-scheme: dark)" srcset="{static}/readme/dataset_page_dark.png"><img alt="The page of one dataset: key facts, licence, how to load it" src="{static}/readme/dataset_page.png"></picture></a><br><b>Read its page.</b> Key facts, licence, access and the code that loads it.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="{site}/auto_examples/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="{static}/readme/examples_dark.png"><img alt="The gallery of worked examples" src="{static}/readme/examples.png"></picture></a><br><b>Pick an example.</b> From a first plot to a cross-patient study.</td>
+<td width="50%" valign="top"><a href="{site}/auto_examples/02_first_look/plot_force_gait.html"><picture><source media="(prefers-color-scheme: dark)" srcset="{static}/readme/example_page_dark.png"><img alt="An example page: code, its figure and the download buttons" src="{static}/readme/example_page.png"></picture></a><br><b>Run it yourself.</b> Code, figure, and a notebook to download.</td>
+</tr>
+</table>
+"""
+
+README_BADGES = (
+    "[![Tests]({repo}/actions/workflows/ci.yml/badge.svg)]"
+    "({repo}/actions/workflows/ci.yml)\n"
+    "[![Website](https://img.shields.io/badge/website-online-2a78d6)]({site}/)\n"
+    "[![Corpus DOI](https://img.shields.io/badge/corpus-10.5281%2Fzenodo.22810707-1baf7a)]"
+    "(https://doi.org/10.5281/zenodo.22810707)\n"
+    "[![Code licence](https://img.shields.io/badge/code-BSD--3--Clause-eb6834)]"
+    "({repo}/blob/main/LICENSE)")
+
+README = README_HEAD + """
+## What is MoveAtlas?
+
+Data on human movement and movement disorders are scattered across dozens of
+repositories, in different formats and under different licences. MoveAtlas
+brings them into **one catalogue**, says **which ones you can obtain and how**,
+and serves the harmonized ones in **one format through one Python package**.
+It is for clinicians, researchers and engineers who look for data on tremor,
+dystonia, Parkinson's disease, gait, or normal movement.
+
+- **{catalogued} datasets catalogued** ({human} human, {animal} animal), each with its own
+  page: who was recorded, with which sensors, under which licence.
+- **{harmonized} of them harmonized** into six families: pose, inertial sensors,
+  force, surface EMG, EEG and silhouettes. Together, **{records:,} records**.
+- **{served} of these load in one call**, from {records_published} open Zenodo records.
+
+## The website: documentation, tutorials and examples
+
+Everything is explained on **[{site_short}]({site}/)**. You can browse the
+catalogue there without installing anything.
+
+""" + README_SITE + """
+## Quick start
+
+Python 3.9 or later:
 
 ```bash
-pip install moveatlas          # add [bench] for the baseline pipelines
+pip install git+https://github.com/xaviervasques/moveatlas.git
 ```
 
 ```python
 import moveatlas
 
-moveatlas.list_datasets()                   # the catalogue with access cases
-ds = moveatlas.dataset("nonan_gaitprint")   # a hosted CC-BY dataset
-records, meta = ds.get_data()               # canonical records + metadata
-moveatlas.to_frame(records[0]).head()       # a tidy, named, masked frame
+moveatlas.list_datasets()                  # the catalogue, with how to access each dataset
 
-moveatlas.fetch("fog_star")                 # a recipe: fetched at its origin, journaled
-moveatlas.ingest("fog_star")                # harmonized on your machine, same code as the corpus
-moveatlas.recipe("ninapro")                 # what a recipe needs before you run it
+ds = moveatlas.dataset("modys_video")      # video pose in dyskinetic cerebral palsy, 2.8 MB
+records, meta = ds.get_data()              # downloaded once, verified, kept in a local cache
+meta.head()                                # one row per record
+moveatlas.to_frame(records[0]).head()      # one record as a pandas DataFrame
 ```
 
-Hosted datasets download on demand from their Zenodo record into a local
-cache and are verified against the record's own sha256 manifest. Recipe
-datasets are fetched from their origin host and harmonized into the store
-(`~/.moveatlas/store`, or `$MOVEATLAS_STORE`). Nothing needs credentials.
-The same verbs exist on the command line: `moveatlas list | info <id> |
-fetch <id> | ingest <id> | where`. The site's *Getting started* and *User
-guide* walk one complete example per access case.
+Some datasets are large: the page of a dataset links to its Zenodo record, which
+gives the size. `get_data(subjects=[...])` loads a few subjects.
+[Getting started]({site}/getting_started.html) explains each line.
 
-## The three access cases
+On the command line: `moveatlas list`, `moveatlas info modys_video`,
+`moveatlas --help`.
 
-| case | what happens on `get_data()` |
-|---|---|
-| `hosted` | downloaded from the MoveAtlas record for that dataset, sha256-verified |
-| `recipe` | fetched from the original host by the documented ingestion recipe |
-| `barrier` | raises the documented access route; nothing is downloaded |
+## Can I get this dataset?
 
-A barrier is a result, not a failure: the access-barrier casebook
-(`docs/ACCESS_BARRIERS_CASES.md`) types thirteen ways open data turns out not
-to be obtainable, and the absences ledger (`docs/hunt_confirmed_absences.md`)
-records the phenotypes for which no open dataset exists at all.
+Every dataset has one of three access cases:
 
-## Layout
+| case | what it means | what you do |
+|---|---|---|
+| `hosted` | the licence allows sharing: MoveAtlas serves it | `moveatlas.dataset(id).get_data()` |
+| `recipe` | you get it from its original source, and MoveAtlas harmonizes it on your machine where a pipeline exists | `moveatlas.recipe(id)` shows the steps |
+| `barrier` | access needs a human step, such as an application, or is not possible today | the dataset page gives the route |
+
+Barriers are documented, not hidden: see the
+[casebook](docs/ACCESS_BARRIERS_CASES.md) and the
+[phenotypes without open data](docs/hunt_confirmed_absences.md).
+
+## Cite
+
+Please cite **the source paper of every dataset you use** (each dataset page gives
+its BibTeX) and the MoveAtlas corpus:
+
+```bibtex
+@misc{{moveatlas_corpus,
+  author    = {{Vasques, Xavier}},
+  title     = {{MoveAtlas harmonized corpus, release 2}},
+  version   = {{2.0}},
+  year      = {{2026}},
+  publisher = {{Zenodo}},
+  doi       = {{10.5281/zenodo.25151547}},
+}}
+```
+
+To cite the software, see `CITATION.cff`. The reference of the data descriptor
+will be added here once it is published.
+
+## Questions and contributions
+
+- A question, an error, a dataset to add:
+  [open an issue]({repo}/issues).
+- To contribute a dataset or a correction: [CONTRIBUTING.md](CONTRIBUTING.md) and
+  [Submit a dataset]({site}/submit_dataset.html).
+
+## Licences
+
+The code is BSD-3-Clause ([LICENSE](LICENSE)). Each dataset keeps the licence of its
+source. Datasets whose licence forbids redistribution are never deposited: they are
+catalogued with their access route.
+
+<details>
+<summary><b>For developers: repository layout, records and checks</b></summary>
 
 ```
 moveatlas/     the package: registry, record store, frames, splits, paradigms
@@ -984,51 +1101,54 @@ datasets/      one data card and one acquisition journal per dataset
 docs/          design documents, the generated indexes, the casebook
 configs/       the six canonical contracts, one YAML per family
 tools/         the pipeline: fetch, ingest, canonical, registry, release
-site/          the documentation site sources
-tests/         the corpus-free test suite
+site/          the sources of the website
+tests/         the test suite, which runs without the corpus
 ```
 
-The three gates live at the root and each exits non-zero on a gap:
-`validate_canonical.py` (contract conformity), `release_lint.py` (privacy and
-licence), `launch_dryrun.py` (a stranger's install path). Those run here.
+**Records.** A record is a self-describing container: a zip with the `.npz`
+extension holding one `.npy` member per array and a `meta.json` header, format
+`moveatlas-record/1` ([docs/RECORD_FORMAT.md](docs/RECORD_FORMAT.md)). It opens
+with numpy alone and executes no code on load. Native sampling rates and units are
+preserved; where a source declares no unit, the record says `unknown` rather than
+guessing.
 
-`tools/` is the provenance record, not a runnable pipeline. Every script is
-the one that actually produced what this repository describes, but they read
-and write `datasets/<family>/<id>/raw/` and `processed/`, which this tree
-deliberately does not carry - the data lives in its Zenodo records - and they
-resolve the repository root from their own location, which the grouping into
-`tools/<role>/` changes. Read them as the method; to re-run one, place it at
-the root of a tree that holds the corpus.
+**Checks.** `python -m pytest -q` runs the tests. Three gates at the root exit
+non-zero on a gap: `validate_canonical.py` (contract conformity), `release_lint.py`
+(privacy and licence) and `launch_dryrun.py` (a stranger's install path).
 
-## Records
+**The pipeline.** `tools/` is the provenance record, not a runnable pipeline. Every
+script is the one that produced what this repository describes, but the scripts read
+and write `datasets/<family>/<id>/raw/` and `processed/`, which this tree does not
+carry, and they resolve the repository root from their own location. Read them as
+the method; to run one again, place it at the root of a tree that holds the corpus.
 
-A record is a self-describing container: a zip with the `.npz` extension
-holding one `.npy` member per array and a `meta.json` header, format
-`moveatlas-record/1` (`docs/RECORD_FORMAT.md`). It opens with numpy alone and
-executes no code on load. Native sampling rates and units are preserved;
-where a source declares no unit, the record says `unknown` rather than
-guessing, and every refusal is a counted row in a per-dataset ingest audit.
+**The website** is built from `site/` and published in
+[moveatlas-site](https://github.com/xaviervasques/moveatlas-site).
 
-## Data, licences and citation
+</details>
+"""
 
-The harmonized records are deposited as one Zenodo record per dataset, each
-with its own DOI; the mapping ships with the package
-(`moveatlas/data/zenodo_records.json`). Each record is a derived work of its
-source: **cite the source dataset as well as MoveAtlas**. Every data card
-carries the source licence, its verification date and a BibTeX entry
-(`docs/citations.bib`).
+# README of the repository that serves the built pages (publish_site.py)
+SITE_README = README_HEAD + """
+## You are in the repository of the website
 
-Code is BSD-3-Clause (`LICENSE`). Data is licensed per dataset. Datasets whose
-licence forbids redistribution are never deposited; they are catalogued with
-their access route.
+This repository only holds the built web pages of MoveAtlas. Clicking a file here
+shows its code, not the page. **To read the site, open
+[{site_short}]({site}/).**
 
-Software citation: `CITATION.cff`. The reference of the data descriptor will
-be added here once it is published.
+MoveAtlas is an open catalogue of {catalogued} movement datasets, human and animal,
+with a Python package that loads the harmonized ones in one format. The website is
+its documentation: the catalogue to browse, tutorials, worked examples and the API
+reference.
 
-## Contributing
+## What you will find on the website
 
-Corrections to a data card, a licence reading or an access route are the most
-valuable contributions: see `CONTRIBUTING.md`.
+""" + README_SITE + """
+## Where is the code?
+
+The Python package, the data cards and the sources of this website are in
+**[xaviervasques/moveatlas]({repo})**. The pages here are generated from it: please
+report errors and propose changes [there]({repo}/issues), not in this repository.
 """
 
 CONTRIBUTING = """# Contributing to MoveAtlas
@@ -1078,11 +1198,19 @@ in its Zenodo records.
 """
 
 
+def readme_text(n, static, template=None):
+    """The README with its numbers; `static` is the folder of the pictures."""
+    links = {"site": SITE_URL, "repo": REPO_URL}
+    return (template or README).format(
+        static=static, badges=README_BADGES.format(**links),
+        site_short=SITE_URL.split("//", 1)[1], **links, **n)
+
+
 def write_readme(out):
     n = corpus_numbers(out)
     with io.open(os.path.join(out, "README.md"), "w", encoding="utf-8",
                  newline="\n") as f:
-        f.write(README.format(**n))
+        f.write(readme_text(n, "site/source/_static"))
     with io.open(os.path.join(out, "CONTRIBUTING.md"), "w", encoding="utf-8",
                  newline="\n") as f:
         f.write(CONTRIBUTING)

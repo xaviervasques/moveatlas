@@ -16,10 +16,10 @@ needs. This tree starts with a single authored commit.
 | datasets | 246 |
 | docs | 36 |
 | moveatlas | 31 |
-| site | 293 |
+| site | 304 |
 | tests | 19 |
 | tools | 68 |
-| **total** | **720** |
+| **total** | **731** |
 
 ## Deliberately excluded
 

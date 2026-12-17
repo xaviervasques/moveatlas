@@ -8,16 +8,18 @@ EMG, force, silhouette, EEG), with patient-level evaluation splits.
 The design deliberately follows MOABB (moabb.neurotechx.com), the
 reproducibility framework for BCI, credited here as the model.
 
-Install with `pip install moveatlas` (add `[bench]` for the scikit-learn
-baseline pipelines). Records are self-describing `.npz` containers with a
+Documentation, tutorials and worked examples:
+https://xaviervasques.github.io/moveatlas-site/
+
+Install with `pip install git+https://github.com/xaviervasques/moveatlas.git`. Records are self-describing `.npz` containers with a
 `meta.json` member; no pickle.
 
 ```python
 import moveatlas
 
 moveatlas.list_datasets()                  # the full catalogue with access cases
-ds = moveatlas.dataset("nonan_gaitprint")  # a hosted CC-BY dataset
-records, meta = ds.get_data()          # canonical records + metadata frame
+ds = moveatlas.dataset("modys_video")      # a hosted CC BY dataset, 2.8 MB
+records, meta = ds.get_data()              # canonical records + metadata frame
 ```
 
 Access cases surfaced by `get_data()`:
