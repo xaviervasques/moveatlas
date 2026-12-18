@@ -6,7 +6,9 @@ What changed for the users of MoveAtlas, most recent first.
 December 2026
 -------------
 
-**Version 0.1.1** (18 December 2026). The repository carries the analyses of the data descriptor:
+**Version 0.1.1** (18 December 2026), archived on Zenodo
+(`10.5281/zenodo.25395195 <https://doi.org/10.5281/zenodo.25395195>`__).
+The repository carries the analyses of the data descriptor:
 the scripts that compute its numbers, tables and figures, the tables of the freeze they read, and
 their results (``analysis/``, see its README). The package is unchanged.
 
