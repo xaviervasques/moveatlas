@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
@@ -45,13 +45,13 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
 
-    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/03_data_hygiene/plot_data_management';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -606,70 +606,66 @@ and keeps it. This example looks at the local side.</p>
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">The complete script, to copy in one go</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">Save it as <code class="docutils literal notranslate"><span class="pre">plot_data_management.py</span></code> and run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">plot_data_management.py</span></code>. The blocks below are the same
 code step by step: run them in order.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">"""</span>
-<span class="sd">Where the data are stored</span>
-<span class="sd">=========================</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span class="c1"># -*- coding: utf-8 -*-</span><span class="w">
+</span><span class="sd">&quot;&quot;&quot;
+Where the data are stored
+=========================
 
-<span class="sd">``get_data()`` looks in the local store first, then in the Zenodo record of</span>
-<span class="sd">the dataset. It downloads a file once, checks it against its SHA-256 digest</span>
-<span class="sd">and keeps it. This example looks at the local side.</span>
-<span class="sd">"""</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalStore</span>
-
-<span class="n">store</span> <span class="o">=</span> <span class="n">LocalStore</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"store root resolved:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">root</span><span class="p">))</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># ``MOVEATLAS_REPO`` overrides the root when the package is installed</span>
-<span class="c1"># outside the repository:</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"override via MOVEATLAS_REPO:"</span><span class="p">,</span>
-      <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"MOVEATLAS_REPO"</span><span class="p">,</span> <span class="s2">"(not set, auto-detected)"</span><span class="p">))</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># A record that is not there raises an error that says what to run; the</span>
-<span class="c1"># result is never silently empty.</span>
-
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">store</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"datasets/pose/nonexistent/processed/canonical.npz"</span><span class="p">)</span>
-<span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="c1"># the message names the local root, so show only its first sentence</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"FileNotFoundError:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" (root"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
-</pre></div>
+``get_data()`` looks in the local store first, then in the Zenodo record of
+the dataset. It downloads a file once, checks it against its SHA-256 digest
+and keeps it. This example looks at the local side.
+&quot;&quot;&quot;</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas</span><span class="nn">.</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="nn">store</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">LocalStore</span></a><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">LocalStore</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">store root resolved:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a><span class="o">.</span><span class="n">root</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># ``MOVEATLAS_REPO`` overrides the root when the package is installed</span><span class="w">
+</span><span class="c1"># outside the repository:</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">override via MOVEATLAS_REPO:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">MOVEATLAS_REPO</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">(not set, auto-detected)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># A record that is not there raises an error that says what to run; the</span><span class="w">
+</span><span class="c1"># result is never silently empty.</span><span class="w">
+</span><span class="w">
+</span><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">datasets/pose/nonexistent/processed/canonical.npz</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span><span class="w">
+</span>    <span class="c1"># the message names the local root, so show only its first sentence</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">FileNotFoundError:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2"> (root</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </div>
-</div>
-</details><div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalStore</span>
-
-<span class="n">store</span> <span class="o">=</span> <span class="n">LocalStore</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"store root resolved:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">root</span><span class="p">))</span>
-</pre></div>
-</div>
+</details><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">moveatlas</span><span class="nn">.</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="nn">store</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">LocalStore</span></a><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">LocalStore</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">store root resolved:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a><span class="o">.</span><span class="n">root</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>store root resolved: True
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">MOVEATLAS_REPO</span></code> overrides the root when the package is installed
 outside the repository:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"override via MOVEATLAS_REPO:"</span><span class="p">,</span>
-      <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"MOVEATLAS_REPO"</span><span class="p">,</span> <span class="s2">"(not set, auto-detected)"</span><span class="p">))</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">override via MOVEATLAS_REPO:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">MOVEATLAS_REPO</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">(not set, auto-detected)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>override via MOVEATLAS_REPO: (not set, auto-detected)
 </pre></div>
 </div>
 <p>A record that is not there raises an error that says what to run; the
 result is never silently empty.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="n">store</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"datasets/pose/nonexistent/processed/canonical.npz"</span><span class="p">)</span>
-<span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="c1"># the message names the local root, so show only its first sentence</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"FileNotFoundError:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" (root"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-moveatlas-store sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api.html#moveatlas.store.LocalStore" title="moveatlas.store.LocalStore"><span class="n">store</span></a><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">datasets/pose/nonexistent/processed/canonical.npz</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span><span class="w">
+</span>    <span class="c1"># the message names the local root, so show only its first sentence</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">FileNotFoundError:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2"> (root</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>FileNotFoundError: record not in the local store: datasets/pose/nonexistent/processed/canonical.npz
 </pre></div>
 </div>

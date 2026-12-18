@@ -27,7 +27,7 @@ data scientists and engineers who develop methods, teachers and students.
 .. raw:: html
 
    <div class="ma-chips">
-   <span class="ma-chip">v0.1.0</span>
+   <span class="ma-chip">v0.1.1</span>
    <span class="ma-chip">BSD-3-Clause</span>
    <a class="ma-chip" href="whats_new.html"><b>What's new</b></a>
    </div>

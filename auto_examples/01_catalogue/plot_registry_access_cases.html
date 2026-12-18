@@ -32,11 +32,11 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/moveatlas.css?v=15492a53" />
   
   <!-- So that users can add custom icons -->
@@ -45,13 +45,13 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
 
-    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=4ea706d9"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/01_catalogue/plot_registry_access_cases';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -606,149 +606,144 @@ searches, and what happens when a dataset cannot be downloaded.</p>
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">The complete script, to copy in one go</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">Save it as <code class="docutils literal notranslate"><span class="pre">plot_registry_access_cases.py</span></code> and run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">plot_registry_access_cases.py</span></code>. The blocks below are the same
 code step by step: run them in order.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">"""</span>
-<span class="sd">Explore the catalogue</span>
-<span class="sd">=====================</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span class="c1"># -*- coding: utf-8 -*-</span><span class="w">
+</span><span class="sd">&quot;&quot;&quot;
+Explore the catalogue
+=====================
 
-<span class="sd">The catalogue can be searched without downloading any data: by kind of</span>
-<span class="sd">signal, by access case, or by clinical code. This example shows these</span>
-<span class="sd">searches, and what happens when a dataset cannot be downloaded.</span>
-<span class="sd">"""</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">collections</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
-
-<span class="n">cat</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cat</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets"</span><span class="p">)</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># By access case: hosted downloads in one call; recipe fetches from the</span>
-<span class="c1"># original host; barrier raises its documented route.</span>
-
-<span class="n">counts</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"access_case"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">counts</span><span class="p">))</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># By modality family, crossed with access case.</span>
-
-<span class="n">fams</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s2">"family"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">})</span>
-<span class="n">cases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"hosted"</span><span class="p">,</span> <span class="s2">"recipe"</span><span class="p">,</span> <span class="s2">"barrier"</span><span class="p">]</span>
-<span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"access_case"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span>
-                                <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"family"</span><span class="p">]</span> <span class="o">==</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">}</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
-<span class="n">bottom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fams</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span>
-    <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">table</span><span class="p">[</span><span class="n">f</span><span class="p">][</span><span class="n">case</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">fams</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">case</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
-    <span class="n">bottom</span> <span class="o">+=</span> <span class="n">vals</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"datasets"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"The catalogue by family and access case"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xticklabels</span><span class="p">(),</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># Filter helpers: one family at a time.</span>
-
-<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"emg"</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">:</span><span class="s2">28s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'access_case'</span><span class="p">]</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'moveatlas_cells'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># Clinical slicing by taxonomy cell. Axes A (hyperkinetic), B</span>
-<span class="c1"># (hypokinetic), D (neurological comorbidities) and E (systemic</span>
-<span class="c1"># comorbidities) are pathology; axis C is the healthy lifespan; M axes are modalities.</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
-    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-E]\d+|M\d+"</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"moveatlas_cells"</span><span class="p">]))</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">datasets_in</span><span class="p">(</span><span class="n">cell</span><span class="p">):</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span> <span class="k">if</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)]</span>
-
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Parkinson/hypokinetic (B2):"</span><span class="p">,</span>
-      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">"B2"</span><span class="p">)][:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Tremor (A1):"</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">"A1"</span><span class="p">)][:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Healthy adults (C1):"</span><span class="p">,</span>
-      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">"C1"</span><span class="p">)][:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># Pathological vs healthy-only datasets, at a glance.</span>
-
-<span class="n">patho_axes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ABDE"</span><span class="p">)</span>
-<span class="n">patho</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span>
-         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">patho_axes</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">))]</span>
-<span class="n">healthy_only</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span>
-                <span class="k">if</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">and</span>
-                <span class="nb">all</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">"CM"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">))]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">patho</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets carry at least one pathology cell;"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">healthy_only</span><span class="p">)</span><span class="si">}</span><span class="s2"> are healthy/modality-only (the normal "</span>
-      <span class="s2">"references across the lifespan)"</span><span class="p">)</span>
-
-<span class="c1"># %%</span>
-<span class="c1"># A retracted dataset raises an error that carries its evidence.</span>
-
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"tim_tremor"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
-<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)[:</span><span class="mi">180</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
+The catalogue can be searched without downloading any data: by kind of
+signal, by access case, or by clinical code. This example shows these
+searches, and what happens when a dataset cannot be downloaded.
+&quot;&quot;&quot;</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">collections</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span><span class="w">
+</span><span class="w">
+</span><span class="n">cat</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cat</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># By access case: hosted downloads in one call; recipe fetches from the</span><span class="w">
+</span><span class="c1"># original host; barrier raises its documented route.</span><span class="w">
+</span><span class="w">
+</span><span class="n">counts</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">access_case</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># By modality family, crossed with access case.</span><span class="w">
+</span><span class="w">
+</span><span class="n">fams</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">family</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">cases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">hosted</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">recipe</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">barrier</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">access_case</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="w">
+</span>                                <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">family</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">}</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">bottom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fams</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span><span class="w">
+</span>    <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="n">f</span><span class="p">]</span><span class="p">[</span><span class="n">case</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">]</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">fams</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">case</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span><span class="w">
+</span>    <span class="n">bottom</span> <span class="o">+</span><span class="o">=</span> <span class="n">vals</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">datasets</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">The catalogue by family and access case</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xticklabels</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># Filter helpers: one family at a time.</span><span class="w">
+</span><span class="w">
+</span><span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">emg</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'</span><span class="s1">id</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">28s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'</span><span class="s1">access_case</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'</span><span class="s1">moveatlas_cells</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># Clinical slicing by taxonomy cell. Axes A (hyperkinetic), B</span><span class="w">
+</span><span class="c1"># (hypokinetic), D (neurological comorbidities) and E (systemic</span><span class="w">
+</span><span class="c1"># comorbidities) are pathology; axis C is the healthy lifespan; M axes are modalities.</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">[A-E]</span><span class="s2">\</span><span class="s2">d+|M</span><span class="s2">\</span><span class="s2">d+</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">moveatlas_cells</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">datasets_in</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span> <span class="k">if</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Parkinson/hypokinetic (B2):</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">B2</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Tremor (A1):</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">A1</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Healthy adults (C1):</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">C1</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># Pathological vs healthy-only datasets, at a glance.</span><span class="w">
+</span><span class="w">
+</span><span class="n">patho_axes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ABDE</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">patho</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="w">
+</span>         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">patho_axes</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">healthy_only</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="w">
+</span>                <span class="k">if</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">and</span><span class="w">
+</span>                <span class="nb">all</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">&quot;</span><span class="s2">CM</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">patho</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets carry at least one pathology cell;</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">healthy_only</span><span class="p">)</span><span class="si">}</span><span class="s2"> are healthy/modality-only (the normal </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="s2">&quot;</span><span class="s2">references across the lifespan)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># %%</span><span class="w">
+</span><span class="c1"># A retracted dataset raises an error that carries its evidence.</span><span class="w">
+</span><span class="w">
+</span><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">tim_tremor</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="mi">180</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </div>
-</div>
-</details><div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">collections</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span>
-
-<span class="n">cat</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cat</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets"</span><span class="p">)</span>
-</pre></div>
-</div>
+</details><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">collections</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">moveatlas</span><span class="w">
+</span><span class="w">
+</span><span class="n">cat</span> <span class="o">=</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cat</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>196 datasets
 </pre></div>
 </div>
 <p>By access case: hosted downloads in one call; recipe fetches from the
 original host; barrier raises its documented route.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">counts</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"access_case"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">counts</span><span class="p">))</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">counts</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">access_case</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'hosted': 68, 'recipe': 90, 'barrier': 38}
 </pre></div>
 </div>
 <p>By modality family, crossed with access case.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fams</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s2">"family"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">})</span>
-<span class="n">cases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"hosted"</span><span class="p">,</span> <span class="s2">"recipe"</span><span class="p">,</span> <span class="s2">"barrier"</span><span class="p">]</span>
-<span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"access_case"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span>
-                                <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"family"</span><span class="p">]</span> <span class="o">==</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">}</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
-<span class="n">bottom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fams</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span>
-    <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">table</span><span class="p">[</span><span class="n">f</span><span class="p">][</span><span class="n">case</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">fams</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">case</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
-    <span class="n">bottom</span> <span class="o">+=</span> <span class="n">vals</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"datasets"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"The catalogue by family and access case"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xticklabels</span><span class="p">(),</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fams</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">family</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">cases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">hosted</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">recipe</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">barrier</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">access_case</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="w">
+</span>                                <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">family</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">}</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">bottom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fams</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span><span class="w">
+</span>    <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="n">f</span><span class="p">]</span><span class="p">[</span><span class="n">case</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fams</span><span class="p">]</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">fams</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">case</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span><span class="w">
+</span>    <span class="n">bottom</span> <span class="o">+</span><span class="o">=</span> <span class="n">vals</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">datasets</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">The catalogue by family and access case</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xticklabels</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_registry_access_cases_001.png" srcset="../../_images/sphx_glr_plot_registry_access_cases_001.png" alt="The catalogue by family and access case" class = "sphx-glr-single-img"/><p>Filter helpers: one family at a time.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"emg"</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">:</span><span class="s2">28s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'access_case'</span><span class="p">]</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'moveatlas_cells'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">moveatlas</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">emg</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'</span><span class="s1">id</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">28s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'</span><span class="s1">access_case</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'</span><span class="s1">moveatlas_cells</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gait120                      hosted     C1; M1, M5
 ninapro                      recipe     C1; M5
 physionet_semg_walking       hosted     C1; M5
@@ -759,50 +754,47 @@ opensim_wrist_tremor         recipe     A1; B2 context; M2 M5
 <p>Clinical slicing by taxonomy cell. Axes A (hyperkinetic), B
 (hypokinetic), D (neurological comorbidities) and E (systemic
 comorbidities) are pathology; axis C is the healthy lifespan; M axes are modalities.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
-    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-E]\d+|M\d+"</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"moveatlas_cells"</span><span class="p">]))</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">datasets_in</span><span class="p">(</span><span class="n">cell</span><span class="p">):</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span> <span class="k">if</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)]</span>
-
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Parkinson/hypokinetic (B2):"</span><span class="p">,</span>
-      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">"B2"</span><span class="p">)][:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Tremor (A1):"</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">"A1"</span><span class="p">)][:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Healthy adults (C1):"</span><span class="p">,</span>
-      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">"C1"</span><span class="p">)][:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">[A-E]</span><span class="s2">\</span><span class="s2">d+|M</span><span class="s2">\</span><span class="s2">d+</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">moveatlas_cells</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">datasets_in</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span> <span class="k">if</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Parkinson/hypokinetic (B2):</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">B2</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Tremor (A1):</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">A1</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Healthy adults (C1):</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">datasets_in</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">C1</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">...</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Parkinson/hypokinetic (B2): ['kaggle_spiral', 'nqmitcsxpd', 'tappy_keystroke', 'uci_parkinson_voix', 'pd_meg_stn_lfp_ds004998', 'pd_walking_eeg_ds007526', 'pd_rest_eeg_ds004584', 'clinical_gait_multipatho'] ...
 Tremor (A1): ['kaggle_spiral', 'pd_meg_stn_lfp_ds004998', 'alameda_tremor', 'imu_inthewild_iprognosis', 'monipar', 'pads', 'tremordb', 'tim_tremor'] ...
 Healthy adults (C1): ['gait120', 'ninapro', 'physionet_semg_walking', 'cervical_motion_multiplanar', 'gaitndd', 'nhanes_accel', 'weargait_pd', 'sixmwt_lifespan'] ...
 </pre></div>
 </div>
 <p>Pathological vs healthy-only datasets, at a glance.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">patho_axes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ABDE"</span><span class="p">)</span>
-<span class="n">patho</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span>
-         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">patho_axes</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">))]</span>
-<span class="n">healthy_only</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span>
-                <span class="k">if</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">and</span>
-                <span class="nb">all</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">"CM"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">))]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">patho</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets carry at least one pathology cell;"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">healthy_only</span><span class="p">)</span><span class="si">}</span><span class="s2"> are healthy/modality-only (the normal "</span>
-      <span class="s2">"references across the lifespan)"</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">patho_axes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ABDE</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">patho</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="w">
+</span>         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">patho_axes</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">healthy_only</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cat</span><span class="w">
+</span>                <span class="k">if</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">and</span><span class="w">
+</span>                <span class="nb">all</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">&quot;</span><span class="s2">CM</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">patho</span><span class="p">)</span><span class="si">}</span><span class="s2"> datasets carry at least one pathology cell;</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">healthy_only</span><span class="p">)</span><span class="si">}</span><span class="s2"> are healthy/modality-only (the normal </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="s2">&quot;</span><span class="s2">references across the lifespan)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>136 datasets carry at least one pathology cell;
 52 are healthy/modality-only (the normal references across the lifespan)
 </pre></div>
 </div>
 <p>A retracted dataset raises an error that carries its evidence.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"tim_tremor"</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
-<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)[:</span><span class="mi">180</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <span class="n">moveatlas</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">tim_tremor</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="mi">180</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>AccessError: 'tim_tremor' is a documented access barrier, not a download. Route on record: none: REMOVED AT SOURCE. Card: datasets/pose/tim_tremor/datacard.md
 </pre></div>
 </div>

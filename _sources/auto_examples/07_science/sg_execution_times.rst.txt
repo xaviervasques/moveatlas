@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:09.128** total execution time for 5 files **from auto_examples\07_science**:
+**00:09.733** total execution time for 5 files **from auto_examples/07_science**:
 
 .. container::
 
@@ -33,17 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_07_science_plot_multi_cohort_cadence.py` (``plot_multi_cohort_cadence.py``)
-     - 00:05.084
+     - 00:04.981
      - 0.0
    * - :ref:`sphx_glr_auto_examples_07_science_plot_gait_aging_nonan.py` (``plot_gait_aging_nonan.py``)
-     - 00:03.491
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_07_science_plot_cody_dystonia.py` (``plot_cody_dystonia.py``)
-     - 00:00.552
+     - 00:03.576
      - 0.0
    * - :ref:`sphx_glr_auto_examples_07_science_plot_clinical_scales.py` (``plot_clinical_scales.py``)
-     - 00:00.000
+     - 00:00.525
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_science_plot_cody_dystonia.py` (``plot_cody_dystonia.py``)
+     - 00:00.477
      - 0.0
    * - :ref:`sphx_glr_auto_examples_07_science_plot_hpo_vocabulary.py` (``plot_hpo_vocabulary.py``)
-     - 00:00.000
+     - 00:00.173
      - 0.0

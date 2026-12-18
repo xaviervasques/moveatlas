@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:55.945** total execution time for 29 files **from all galleries**:
+**01:00.853** total execution time for 29 files **from all galleries**:
 
 .. container::
 
@@ -35,20 +35,20 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_pd_from_grf.py` (``../examples/05_classification/plot_pd_from_grf.py``)
      - 00:21.513
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_beyond_the_signal_plot_hd_neuron_morphology.py` (``../examples/08_beyond_the_signal/plot_hd_neuron_morphology.py``)
+     - 00:06.833
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_cross_patient_benchmark.py` (``../examples/05_classification/plot_cross_patient_benchmark.py``)
      - 00:06.473
      - 0.0
    * - :ref:`sphx_glr_auto_examples_07_science_plot_multi_cohort_cadence.py` (``../examples/07_science/plot_multi_cohort_cadence.py``)
-     - 00:04.361
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_08_beyond_the_signal_plot_hd_neuron_morphology.py` (``../examples/08_beyond_the_signal/plot_hd_neuron_morphology.py``)
-     - 00:03.710
+     - 00:04.981
      - 0.0
    * - :ref:`sphx_glr_auto_examples_08_beyond_the_signal_plot_movement_genes_brain.py` (``../examples/08_beyond_the_signal/plot_movement_genes_brain.py``)
-     - 00:03.094
+     - 00:04.476
      - 0.0
    * - :ref:`sphx_glr_auto_examples_07_science_plot_gait_aging_nonan.py` (``../examples/07_science/plot_gait_aging_nonan.py``)
-     - 00:03.070
+     - 00:03.576
      - 0.0
    * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_emg_task_heatmap.py` (``../examples/06_signal_analysis/plot_emg_task_heatmap.py``)
      - 00:01.715
@@ -56,11 +56,8 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_02_first_look_plot_dataframes.py` (``../examples/02_first_look/plot_dataframes.py``)
      - 00:01.553
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_eeg_spectrogram.py` (``../examples/06_signal_analysis/plot_eeg_spectrogram.py``)
-     - 00:01.404
-     - 0.0
    * - :ref:`sphx_glr_auto_examples_01_catalogue_plot_pathology_tour.py` (``../examples/01_catalogue/plot_pathology_tour.py``)
-     - 00:01.330
+     - 00:00.931
      - 0.0
    * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_gait_events_variability.py` (``../examples/06_signal_analysis/plot_gait_events_variability.py``)
      - 00:00.743
@@ -69,7 +66,7 @@ Computation times
      - 00:00.740
      - 0.0
    * - :ref:`sphx_glr_auto_examples_02_first_look_plot_force_gait.py` (``../examples/02_first_look/plot_force_gait.py``)
-     - 00:00.657
+     - 00:00.659
      - 0.0
    * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_emg_distributions.py` (``../examples/06_signal_analysis/plot_emg_distributions.py``)
      - 00:00.653
@@ -80,42 +77,45 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_04_cohorts_plot_single_subject.py` (``../examples/04_cohorts/plot_single_subject.py``)
      - 00:00.569
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_beyond_the_signal_plot_invasive_ecog_lfp.py` (``../examples/08_beyond_the_signal/plot_invasive_ecog_lfp.py``)
+     - 00:00.553
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_cv_visualization.py` (``../examples/05_classification/plot_cv_visualization.py``)
      - 00:00.544
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_signal_analysis_plot_eeg_spectrogram.py` (``../examples/06_signal_analysis/plot_eeg_spectrogram.py``)
+     - 00:00.527
      - 0.0
    * - :ref:`sphx_glr_auto_examples_07_science_plot_clinical_scales.py` (``../examples/07_science/plot_clinical_scales.py``)
      - 00:00.525
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_science_plot_cody_dystonia.py` (``../examples/07_science/plot_cody_dystonia.py``)
+     - 00:00.477
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_04_cohorts_plot_patients_vs_controls.py` (``../examples/04_cohorts/plot_patients_vs_controls.py``)
      - 00:00.466
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_07_science_plot_cody_dystonia.py` (``../examples/07_science/plot_cody_dystonia.py``)
-     - 00:00.408
-     - 0.0
    * - :ref:`sphx_glr_auto_examples_05_classification_plot_patient_level_splits.py` (``../examples/05_classification/plot_patient_level_splits.py``)
-     - 00:00.367
+     - 00:00.394
      - 0.0
    * - :ref:`sphx_glr_auto_examples_02_first_look_plot_silhouette_contours.py` (``../examples/02_first_look/plot_silhouette_contours.py``)
-     - 00:00.348
+     - 00:00.303
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_08_beyond_the_signal_plot_invasive_ecog_lfp.py` (``../examples/08_beyond_the_signal/plot_invasive_ecog_lfp.py``)
-     - 00:00.305
+   * - :ref:`sphx_glr_auto_examples_08_beyond_the_signal_plot_genetics_landscape.py` (``../examples/08_beyond_the_signal/plot_genetics_landscape.py``)
+     - 00:00.294
      - 0.0
    * - :ref:`sphx_glr_auto_examples_02_first_look_plot_getting_started.py` (``../examples/02_first_look/plot_getting_started.py``)
      - 00:00.291
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_08_beyond_the_signal_plot_genetics_landscape.py` (``../examples/08_beyond_the_signal/plot_genetics_landscape.py``)
-     - 00:00.169
-     - 0.0
    * - :ref:`sphx_glr_auto_examples_02_first_look_plot_eeg_channels.py` (``../examples/02_first_look/plot_eeg_channels.py``)
-     - 00:00.163
+     - 00:00.177
      - 0.0
    * - :ref:`sphx_glr_auto_examples_07_science_plot_hpo_vocabulary.py` (``../examples/07_science/plot_hpo_vocabulary.py``)
-     - 00:00.095
+     - 00:00.173
      - 0.0
    * - :ref:`sphx_glr_auto_examples_01_catalogue_plot_registry_access_cases.py` (``../examples/01_catalogue/plot_registry_access_cases.py``)
-     - 00:00.082
+     - 00:00.119
      - 0.0
    * - :ref:`sphx_glr_auto_examples_03_data_hygiene_plot_data_management.py` (``../examples/03_data_hygiene/plot_data_management.py``)
-     - 00:00.002
+     - 00:00.001
      - 0.0
