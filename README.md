@@ -227,7 +227,7 @@ The Python package (also in [CITATION.cff](CITATION.cff)):
 @software{moveatlas,
   author  = {Vasques, Xavier},
   title   = {MoveAtlas: the open atlas of movement data, human and animal},
-  version = {0.1.0.dev0},
+  version = {0.1.0},
   year    = {2026},
   url     = {https://github.com/xaviervasques/moveatlas},
 }

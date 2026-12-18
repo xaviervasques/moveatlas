@@ -18,6 +18,6 @@ from moveatlas.frames import to_frame
 from moveatlas.recipes import fetch, ingest, recipe, store_root
 from moveatlas import records, viz
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 __all__ = ["list_datasets", "dataset_info", "dataset", "to_frame",
            "fetch", "ingest", "recipe", "store_root", "viz", "__version__"]

@@ -14,8 +14,8 @@ authors:
   - family-names: Vasques
     given-names: Xavier
     orcid: "https://orcid.org/0009-0004-3752-5473"
-version: 0.1.0.dev0
-date-released: "2026-12-17"
+version: 0.1.0
+date-released: "2026-12-18"
 license: BSD-3-Clause
 repository-code: "https://github.com/xaviervasques/moveatlas"
 keywords:

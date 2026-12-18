@@ -44,7 +44,7 @@ Citation
    @software{moveatlas,
      author  = {Vasques, Xavier},
      title   = {MoveAtlas: the open atlas of movement data, human and animal},
-     version = {0.1.0.dev0},
+     version = {0.1.0},
      year    = {2026},
      url     = {https://github.com/xaviervasques/moveatlas},
    }
@@ -61,7 +61,7 @@ APA style:
    (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25151547
 
    Vasques, X. (2026). MoveAtlas: The open atlas of movement data,
-   human and animal (Version 0.1.0.dev0) [Computer software].
+   human and animal (Version 0.1.0) [Computer software].
    https://github.com/xaviervasques/moveatlas
 
 Published with MoveAtlas?

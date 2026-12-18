@@ -1,11 +1,12 @@
 Release notes
 =============
 
-What changed for the users of MoveAtlas, most recent first. The package is in development
-(version 0.1.0.dev0): names and functions may still change before version 0.1.0.
+What changed for the users of MoveAtlas, most recent first.
 
 December 2026
 -------------
+
+**Version 0.1.0** (18 December 2026), the first numbered release of the package, archived on Zenodo.
 
 **Data**
 
