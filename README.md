@@ -12,6 +12,7 @@
 [![Tests](https://github.com/xaviervasques/moveatlas/actions/workflows/ci.yml/badge.svg)](https://github.com/xaviervasques/moveatlas/actions/workflows/ci.yml)
 [![Website](https://img.shields.io/badge/website-online-2a78d6)](https://xaviervasques.github.io/moveatlas-site/)
 [![Corpus DOI](https://img.shields.io/badge/corpus-10.5281%2Fzenodo.22810707-1baf7a)](https://doi.org/10.5281/zenodo.22810707)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.25377270-1baf7a)](https://doi.org/10.5281/zenodo.25377270)
 [![Code licence](https://img.shields.io/badge/code-BSD--3--Clause-eb6834)](https://github.com/xaviervasques/moveatlas/blob/main/LICENSE)
 
 ### [Open the MoveAtlas website](https://xaviervasques.github.io/moveatlas-site/)
@@ -229,6 +230,8 @@ The Python package (also in [CITATION.cff](CITATION.cff)):
   title   = {MoveAtlas: the open atlas of movement data, human and animal},
   version = {0.1.0},
   year    = {2026},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25377271},
   url     = {https://github.com/xaviervasques/moveatlas},
 }
 ```

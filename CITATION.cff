@@ -17,6 +17,14 @@ authors:
 version: 0.1.0
 date-released: "2026-12-18"
 license: BSD-3-Clause
+doi: 10.5281/zenodo.25377271
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25377271
+    description: Version 0.1.0
+  - type: doi
+    value: 10.5281/zenodo.25377270
+    description: All versions, resolves to the latest one
 repository-code: "https://github.com/xaviervasques/moveatlas"
 keywords:
   - movement disorders
