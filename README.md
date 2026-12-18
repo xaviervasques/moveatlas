@@ -228,10 +228,10 @@ The Python package (also in [CITATION.cff](CITATION.cff)):
 @software{moveatlas,
   author  = {Vasques, Xavier},
   title   = {MoveAtlas: the open atlas of movement data, human and animal},
-  version = {0.1.0},
+  version = {0.1.1},
   year    = {2026},
   publisher = {Zenodo},
-  doi     = {10.5281/zenodo.25377271},
+  doi     = {10.5281/zenodo.25395195},
   url     = {https://github.com/xaviervasques/moveatlas},
 }
 ```
