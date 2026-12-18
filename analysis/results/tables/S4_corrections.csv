@@ -1,0 +1,37 @@
+Dataset,Registry string,String used for the index,Reason
+gaitndd,"A7 (HD), B2 (PD), C1 (controls), D3 (ALS is pyramidal, not ataxic; D2 dropped, adjudication of 1 September 2026); M3","A7 (HD), B2 (PD), C1 (controls), D3 (ALS is pyramidal, not ataxic; the ataxia code was dropped, adjudication of 1 September 2026); M3",the registry string records that D2 was removed at the adjudication of 1 September 2026; the code survives only inside the note
+piet_essential_tremor,A2 context; M5,A1 context; M8,essential tremor written A2; imaging written M5
+open_dbs_pd,B1-B4 context; M5,B1-B4 context; M8,imaging written M5
+shanghai_child_gait3d,C1; D,"C2 (typically developing children, 3-13 years); M1",typically developing children 3-13 years written C1 with a bare class letter
+aihub_pd_imaging,B1-B4 context; M5,B1-B4 context; M8,imaging written M5
+stil_orthosis_tremor,A2; M2,A1 (essential tremor); M2,essential tremor written A2
+haspa_spasticity,E context; M2 M3,D3 (spasticity); M2 M3,spastic patients written E context
+drummer_tremor_model,A2 context; C2; M2 M4,A1 context (physiological tremor); C1; M2 M5,"healthy adult drummers modelling physiological tremor: tremor written A2, adults written C2, EMG written M4"
+mindts_tourette,A3; M1 M8,A3; M1 M11,audio written M8
+mendeley_et_accel,A2; M2,A1 (essential tremor); M2,essential tremor written A2
+osf_tremor_amplitude,A2; B1 context; M2,A1; M2,tremor amplitude written A2; the B1 context entry has no rigidity measure
+dbsmatchmaker,A1 A4-A8 genetic context; M9,A1 A3-A8 genetic context; M9,superseded code book; genetic context only
+ukb_accelerometry,B1-B4 E; M2,B1-B4 context; C1 C3; M2,population cohort with parkinsonian cases; bare class letter E
+nordic_walking_pd,B2; M2 M3 M4,B2; M1 M3 M5,EMG written M4; motion capture written M2
+newhandpd,B1 B2; M8,B2 proxy (handwriting); M11,handwriting written M8; B1 not instrumented
+pahaw,B1 B2; M8,B2 proxy (handwriting); M11,handwriting written M8; B1 not instrumented
+uci_spiral_isenkul,B1 B2; M8,B2 proxy (spiral drawing); M11,spiral drawing written M8; B1 not instrumented
+opensim_wrist_tremor,A2 B1; M2 M4,A1; B2 context; M2 M5,pathological wrist tremor written A2; EMG written M4
+mrc_lfp_dystonia,A1; M2 M4 M7,A4 (cervical dystonia); M2 M5 M7,cervical dystonia written A1; EMG written M4
+dystonia_coalition,A1 all focal dystonias; M1,A4 (all focal dystonias); M1,focal dystonias written A1
+svd_spasmodic_dysphonia,A1 laryngeal; M8,A4 (laryngeal dystonia); M11,"spasmodic dysphonia is laryngeal dystonia, written A1; voice written M8"
+uncommonvoice,A1 laryngeal; M8,A4 (laryngeal dystonia); M11,spasmodic dysphonia written A1; voice written M8
+meei_voice_db,A1 laryngeal context; M8,A4 context (laryngeal disorders); M11,laryngeal disorders written A1; voice written M8
+osf_fmd_eeg,D7 functional; M5,D7 (functional); M6,EEG written M5
+osf_fmd_kinematics,D7 functional; M2 M4,D7 (functional); M2,kinematics written M2 M4
+mobile_gaitlab,D CP; C1; M1,D3 (cerebral palsy); C1; M1,cerebral palsy written as the class letter D; the taxonomy places cerebral palsy in D3
+leuven_cp_gait,D CP; M3,D3 (cerebral palsy); M1 M3,cerebral palsy written as the class letter D
+nbia_tircon,A1 genetic context; M9,A4 genetic context; M9,NBIA dystonia written A1
+dabi_movement_ephys,B1-B5 A1 A2 A3 pediatric; M7,B1-B5 A1 A3 A4 context (paediatric archive); M7,"archive of about twenty projects: dystonia written A1, tremor A2; kept as context"
+dryad_vim_et_intraop,A2; M7,A1 (essential tremor); M7,essential tremor written A2
+dryad_stn_kinematics,B1; M7 M4,B1-B2; M1 M7,"STN units during movement in PD: a parkinsonian cohort, not a rigidity measure"
+natmeg_pd,B1-B4; M5 M6 M4,B1-B4; M5 M6 M8,"EMG written M4, MEG written M5"
+openneuro_cd_ctbs_174,A1; M5,A4 (cervical dystonia); M8,cervical dystonia written A1; imaging written M5
+physionet_multimodal_gait,C1; M2 M3 M4 M6,C1; M2 M3 M5 M6,EMG written M4 (cells unchanged)
+psp_msa_vowels,B atypical speech-motor context; M8,"B2 proxy (synthesized sustained vowels of PD, MSA and PSP speakers); M11","voice written M8 and a bare class letter; synthesized vowels of parkinsonian speakers are a bradykinesia proxy, as for the other speech sets"
+dryad_irbd_smartphone,B prodromal; M2 M8,B1-B4 (PD); D6 prodromal (iRBD); C1 (controls); M2 M11,"voice written M8 and a bare class letter; the cohort is 334 PD, 104 iRBD and 84 controls"

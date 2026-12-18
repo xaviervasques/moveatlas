@@ -1,0 +1,31 @@
+Family,Dataset,Verdict,Rows,Rows screened,Median value,Unit
+Inertial,capture24,out_of_band,8,3941,1.3024,g
+Inertial,clinical_gait_multipatho,out_of_band,77,5419,1.6517,g
+Inertial,goodwin_smm,out_of_band,5,67,1.2652,g
+Inertial,pd_biostamprc21,out_of_band,2,7682,1.2616,g
+Inertial,weargait_pd,out_of_band,27,18834,1.3889,g
+Force,stroke_gait_vancriekinge,out_of_band,2,557,47441.1065,N
+EEG,pd_rest_eeg_ds004584,out_of_band,1,149,1481.9115,uV
+EEG,pd_walking_eeg_ds007526,out_of_band,93,277,383.816,uV
+EEG,physionet_multimodal_gait,out_of_band,26,176,464.3503,uV
+EEG,seizeit2,out_of_band,168,2850,525.3344,uV
+Surface EMG,physionet_semg_walking,out_of_band,2,31,8.4104,mV
+Surface EMG,seizeit2,out_of_band,10,2804,0.0,uV
+Surface EMG,stroke_gait_vancriekinge,out_of_band,509,559,14.8179,mV
+Pose,amass,no_valid_frames,2,17154,,ratio
+Pose,amass,out_of_band,175,17154,1.2376,ratio
+Pose,care_pd,no_valid_frames,9,8476,,ratio
+Pose,cmu_mocap,no_valid_frames,1,2128,,ratio
+Pose,cmu_mocap,out_of_band,259,2128,1.2297,ratio
+Pose,deepdance,out_of_band,36,539,1.2217,ratio
+Pose,gait120,out_of_band,60,6882,1.2055,ratio
+Pose,lencioni_gait_stairs,out_of_band,182,1613,1.2318,ratio
+Pose,modys_video,no_valid_frames,18,94,,ratio
+Pose,motion_x,out_of_band,42,25865,1.2656,ratio
+Pose,ntu_rgbd,out_of_band,17073,113945,0.4719,ratio
+Pose,push_recovery_perturbations,out_of_band,966,1260,1.2796,ratio
+Pose,remap_open,out_of_band,4,3901,0.4287,ratio
+Pose,shida_pd_gait,no_valid_frames,85,887,,ratio
+Pose,shida_pd_gait,out_of_band,9,887,1.2055,ratio
+Pose,stroke_gait_vancriekinge,no_valid_frames,2,737,,ratio
+Pose,umons_taichi,out_of_band,11,131,1.2346,ratio

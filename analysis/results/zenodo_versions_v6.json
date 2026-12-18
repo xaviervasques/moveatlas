@@ -1,0 +1,682 @@
+{
+ "alameda_tremor": {
+  "record": "22310374",
+  "doi": "10.5281/zenodo.22310374",
+  "conceptdoi": "10.5281/zenodo.22310373",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "alphasyn_catwalk": {
+  "record": "22313570",
+  "doi": "10.5281/zenodo.22313570",
+  "conceptdoi": "10.5281/zenodo.22313569",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "cap_sleep": {
+  "record": "22300225",
+  "doi": "10.5281/zenodo.22300225",
+  "conceptdoi": "10.5281/zenodo.22300224",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "capture24": {
+  "record": "22662984",
+  "doi": "10.5281/zenodo.22662984",
+  "conceptdoi": "10.5281/zenodo.22662983",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "cdystonia": {
+  "record": "22300081",
+  "doi": "10.5281/zenodo.22300081",
+  "conceptdoi": "10.5281/zenodo.22300080",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "cervical_motion_multiplanar": {
+  "record": "22310376",
+  "doi": "10.5281/zenodo.22310376",
+  "conceptdoi": "10.5281/zenodo.22310375",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "chop_gma_features": {
+  "record": "22313491",
+  "doi": "10.5281/zenodo.22313491",
+  "conceptdoi": "10.5281/zenodo.22313490",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "chorea_acanthocytosis_mri": {
+  "record": "22313543",
+  "doi": "10.5281/zenodo.22313543",
+  "conceptdoi": "10.5281/zenodo.22313542",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "clinical_gait_multipatho": {
+  "record": "22806989",
+  "doi": "10.5281/zenodo.22806989",
+  "conceptdoi": "10.5281/zenodo.22310386",
+  "version": null,
+  "publication_date": "2026-09-17",
+  "created": "2026-09-17",
+  "version_index": null,
+  "is_latest": null
+ },
+ "cody_1": {
+  "record": "22313505",
+  "doi": "10.5281/zenodo.22313505",
+  "conceptdoi": "10.5281/zenodo.22313504",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "cody_2": {
+  "record": "22313507",
+  "doi": "10.5281/zenodo.22313507",
+  "conceptdoi": "10.5281/zenodo.22313506",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "cody_3": {
+  "record": "22791880",
+  "doi": "10.5281/zenodo.22791880",
+  "conceptdoi": "10.5281/zenodo.22313508",
+  "version": null,
+  "publication_date": "2026-09-16",
+  "created": "2026-09-16",
+  "version_index": null,
+  "is_latest": null
+ },
+ "daphnet": {
+  "record": "22806975",
+  "doi": "10.5281/zenodo.22806975",
+  "conceptdoi": "10.5281/zenodo.22310476",
+  "version": null,
+  "publication_date": "2026-09-17",
+  "created": "2026-09-17",
+  "version_index": null,
+  "is_latest": null
+ },
+ "drummer_tremor_model": {
+  "record": "22358617",
+  "doi": "10.5281/zenodo.22358617",
+  "conceptdoi": "10.5281/zenodo.22358616",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "dystonia_alcohol_bfm": {
+  "record": "22313541",
+  "doi": "10.5281/zenodo.22313541",
+  "conceptdoi": "10.5281/zenodo.22313540",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "fog_star": {
+  "record": "22310487",
+  "doi": "10.5281/zenodo.22310487",
+  "conceptdoi": "10.5281/zenodo.22310486",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "fog_turning_filho": {
+  "record": "22790322",
+  "doi": "10.5281/zenodo.22790322",
+  "conceptdoi": "10.5281/zenodo.22790321",
+  "version": null,
+  "publication_date": "2026-09-16",
+  "created": "2026-09-16",
+  "version_index": null,
+  "is_latest": null
+ },
+ "gait120": {
+  "record": "22310188",
+  "doi": "10.5281/zenodo.22310188",
+  "conceptdoi": "10.5281/zenodo.22310187",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "gaitdb": {
+  "record": "22310489",
+  "doi": "10.5281/zenodo.22310489",
+  "conceptdoi": "10.5281/zenodo.22310488",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "gaitndd": {
+  "record": "22806862",
+  "doi": "10.5281/zenodo.22806862",
+  "conceptdoi": "10.5281/zenodo.22310490",
+  "version": null,
+  "publication_date": "2026-09-17",
+  "created": "2026-09-17",
+  "version_index": null,
+  "is_latest": null
+ },
+ "gaitrec": {
+  "record": "22313441",
+  "doi": "10.5281/zenodo.22313441",
+  "conceptdoi": "10.5281/zenodo.22313440",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "hd_accel_jnet": {
+  "record": "22806887",
+  "doi": "10.5281/zenodo.22806887",
+  "conceptdoi": "10.5281/zenodo.22310580",
+  "version": null,
+  "publication_date": "2026-09-17",
+  "created": "2026-09-17",
+  "version_index": null,
+  "is_latest": null
+ },
+ "hpo": {
+  "record": "22313503",
+  "doi": "10.5281/zenodo.22313503",
+  "conceptdoi": "10.5281/zenodo.22313502",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "ilg_ataxia_tables": {
+  "record": "22300223",
+  "doi": "10.5281/zenodo.22300223",
+  "conceptdoi": "10.5281/zenodo.22300222",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "imu_inthewild_iprognosis": {
+  "record": "22806890",
+  "doi": "10.5281/zenodo.22806890",
+  "conceptdoi": "10.5281/zenodo.22310590",
+  "version": null,
+  "publication_date": "2026-09-17",
+  "created": "2026-09-17",
+  "version_index": null,
+  "is_latest": null
+ },
+ "infant_pose_chambers": {
+  "record": "22313572",
+  "doi": "10.5281/zenodo.22313572",
+  "conceptdoi": "10.5281/zenodo.22313571",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "lance_adams_myoclonus": {
+  "record": "22313522",
+  "doi": "10.5281/zenodo.22313522",
+  "conceptdoi": "10.5281/zenodo.22313521",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "li_taati": {
+  "record": "24274984",
+  "doi": "10.5281/zenodo.24274984",
+  "conceptdoi": "10.5281/zenodo.22313474",
+  "version": null,
+  "publication_date": "2026-11-16",
+  "created": "2026-11-16",
+  "version_index": null,
+  "is_latest": null
+ },
+ "ltmm": {
+  "record": "22659396",
+  "doi": "10.5281/zenodo.22659396",
+  "conceptdoi": "10.5281/zenodo.22659395",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "modys_video": {
+  "record": "22313479",
+  "doi": "10.5281/zenodo.22313479",
+  "conceptdoi": "10.5281/zenodo.22313478",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "monipar": {
+  "record": "22806980",
+  "doi": "10.5281/zenodo.22806980",
+  "conceptdoi": "10.5281/zenodo.22310609",
+  "version": null,
+  "publication_date": "2026-09-17",
+  "created": "2026-09-17",
+  "version_index": null,
+  "is_latest": null
+ },
+ "multimodal_fog": {
+  "record": "22310616",
+  "doi": "10.5281/zenodo.22310616",
+  "conceptdoi": "10.5281/zenodo.22310615",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "neuromorpho_bg": {
+  "record": "22313520",
+  "doi": "10.5281/zenodo.22313520",
+  "conceptdoi": "10.5281/zenodo.22313519",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "nonan_gaitprint": {
+  "record": "22310799",
+  "doi": "10.5281/zenodo.22310799",
+  "conceptdoi": "10.5281/zenodo.22310798",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "nonan_gaitprint_young": {
+  "record": "22312827",
+  "doi": "10.5281/zenodo.22312827",
+  "conceptdoi": "10.5281/zenodo.22312826",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "nqmitcsxpd": {
+  "record": "22300189",
+  "doi": "10.5281/zenodo.22300189",
+  "conceptdoi": "10.5281/zenodo.22300188",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "pads": {
+  "record": "22310664",
+  "doi": "10.5281/zenodo.22310664",
+  "conceptdoi": "10.5281/zenodo.22310663",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "pallidal_units_dystonia": {
+  "record": "22313518",
+  "doi": "10.5281/zenodo.22313518",
+  "conceptdoi": "10.5281/zenodo.22313517",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "park_fingertap": {
+  "record": "22313481",
+  "doi": "10.5281/zenodo.22313481",
+  "conceptdoi": "10.5281/zenodo.22313480",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "pd_rest_eeg_ds004584": {
+  "record": "22308281",
+  "doi": "10.5281/zenodo.22308281",
+  "conceptdoi": "10.5281/zenodo.22308280",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "pd_rest_eeg_onoff_ds002778": {
+  "record": "22313545",
+  "doi": "10.5281/zenodo.22313545",
+  "conceptdoi": "10.5281/zenodo.22313544",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "pd_walking_eeg_ds007526": {
+  "record": "22307403",
+  "doi": "10.5281/zenodo.22307403",
+  "conceptdoi": "10.5281/zenodo.22307402",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "physionet_gaitpdb": {
+  "record": "22310689",
+  "doi": "10.5281/zenodo.22310689",
+  "conceptdoi": "10.5281/zenodo.22310688",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "physionet_multimodal_gait": {
+  "record": "22663176",
+  "doi": "10.5281/zenodo.22663176",
+  "conceptdoi": "10.5281/zenodo.22663175",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "physionet_semg_walking": {
+  "record": "22310311",
+  "doi": "10.5281/zenodo.22310311",
+  "conceptdoi": "10.5281/zenodo.22310310",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "remap_open": {
+  "record": "24274857",
+  "doi": "10.5281/zenodo.24274857",
+  "conceptdoi": "10.5281/zenodo.22313484",
+  "version": null,
+  "publication_date": "2026-11-16",
+  "created": "2026-11-16",
+  "version_index": null,
+  "is_latest": null
+ },
+ "sensefog": {
+  "record": "22663103",
+  "doi": "10.5281/zenodo.22663103",
+  "conceptdoi": "10.5281/zenodo.22663102",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "sixmwt_lifespan": {
+  "record": "22310797",
+  "doi": "10.5281/zenodo.22310797",
+  "conceptdoi": "10.5281/zenodo.22310796",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "stroke_gait_vancriekinge": {
+  "record": "22313489",
+  "doi": "10.5281/zenodo.22313489",
+  "conceptdoi": "10.5281/zenodo.22313488",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "tappy_keystroke": {
+  "record": "22300193",
+  "doi": "10.5281/zenodo.22300193",
+  "conceptdoi": "10.5281/zenodo.22300192",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "tremordb": {
+  "record": "22310736",
+  "doi": "10.5281/zenodo.22310736",
+  "conceptdoi": "10.5281/zenodo.22310735",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "uci_parkinson_voix": {
+  "record": "22300217",
+  "doi": "10.5281/zenodo.22300217",
+  "conceptdoi": "10.5281/zenodo.22300216",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "vidimu": {
+  "record": "22313495",
+  "doi": "10.5281/zenodo.22313495",
+  "conceptdoi": "10.5281/zenodo.22313494",
+  "version": null,
+  "publication_date": "2026-09-15",
+  "created": "2026-09-15",
+  "version_index": null,
+  "is_latest": null
+ },
+ "weargait_pd": {
+  "record": "24274992",
+  "doi": "10.5281/zenodo.24274992",
+  "conceptdoi": "10.5281/zenodo.22310737",
+  "version": null,
+  "publication_date": "2026-11-16",
+  "created": "2026-11-16",
+  "version_index": null,
+  "is_latest": null
+ },
+ "ceti_age_kinematics": {
+  "record": "25086650",
+  "doi": "10.5281/zenodo.25086650",
+  "conceptdoi": "10.5281/zenodo.25086649",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "cmu_mocap": {
+  "record": "25086758",
+  "doi": "10.5281/zenodo.25086758",
+  "conceptdoi": "10.5281/zenodo.25086757",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "deepdance": {
+  "record": "25086919",
+  "doi": "10.5281/zenodo.25086919",
+  "conceptdoi": "10.5281/zenodo.25086918",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "horst_gait_fullbody": {
+  "record": "25087174",
+  "doi": "10.5281/zenodo.25087174",
+  "conceptdoi": "10.5281/zenodo.25087173",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "lencioni_gait_stairs": {
+  "record": "25087243",
+  "doi": "10.5281/zenodo.25087243",
+  "conceptdoi": "10.5281/zenodo.25087242",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "moore_perturbed_gait": {
+  "record": "25087304",
+  "doi": "10.5281/zenodo.25087304",
+  "conceptdoi": "10.5281/zenodo.25087303",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "notredame_noncyclic": {
+  "record": "25087372",
+  "doi": "10.5281/zenodo.25087372",
+  "conceptdoi": "10.5281/zenodo.25087371",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "push_recovery_perturbations": {
+  "record": "25087387",
+  "doi": "10.5281/zenodo.25087387",
+  "conceptdoi": "10.5281/zenodo.25087386",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "schreiber_moissenet_gait": {
+  "record": "25087441",
+  "doi": "10.5281/zenodo.25087441",
+  "conceptdoi": "10.5281/zenodo.25087440",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "seizeit2": {
+  "record": "25093252",
+  "doi": "10.5281/zenodo.25093252",
+  "conceptdoi": "10.5281/zenodo.25093251",
+  "version": null,
+  "publication_date": "2026-12-13",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "shida_pd_gait": {
+  "record": "25087488",
+  "doi": "10.5281/zenodo.25087488",
+  "conceptdoi": "10.5281/zenodo.25087487",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "style100": {
+  "record": "25087514",
+  "doi": "10.5281/zenodo.25087514",
+  "conceptdoi": "10.5281/zenodo.25087513",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "umons_taichi": {
+  "record": "25087636",
+  "doi": "10.5281/zenodo.25087636",
+  "conceptdoi": "10.5281/zenodo.25087635",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ },
+ "vanderzee_walking": {
+  "record": "25087696",
+  "doi": "10.5281/zenodo.25087696",
+  "conceptdoi": "10.5281/zenodo.25087695",
+  "version": null,
+  "publication_date": "2026-12-11",
+  "created": "2026-12-13",
+  "version_index": null,
+  "is_latest": null
+ }
+}

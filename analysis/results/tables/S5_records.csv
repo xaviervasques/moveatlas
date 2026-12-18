@@ -1,0 +1,69 @@
+Dataset,Registry family,Title,Record DOI,Licence,Files,Size (GB),Content,Source identifier,Current version
+alameda_tremor,imu,ALAMEDA wrist tremor features,10.5281/zenodo.22310374,cc-by-4.0,1,0.006,source tables / archives / documents,10.5281/zenodo.10782573,2026-09-15
+alphasyn_catwalk,animal,Alpha-synuclein transgenic mouse CatWalk gait (Data in Brief),10.5281/zenodo.22313570,cc-by-4.0,1,0.0,source tables / archives / documents,https://pmc.ncbi.nlm.nih.gov/articles/PMC5988224/,2026-09-15
+cap_sleep,eeg,CAP Sleep Database (PhysioNet),10.5281/zenodo.22300225,odc-by-1.0,73,14.575,canonical records,10.13026/c2vc79,2026-09-15
+capture24,imu,Capture-24 (free-living wrist accel),10.5281/zenodo.22662984,cc-by-4.0,153,3.17,canonical records,10.5287/bodleian:ngx0jomp5,2026-09-15
+cdystonia,auxdata,"cdystonia (TWSTRS trial scores, hbiostat)",10.5281/zenodo.22300081,other-open,1,0.0,source tables / archives / documents,https://hbiostat.org/data/repo/cdystonia.html,2026-09-15
+cervical_motion_multiplanar,imu,"Multi-planar cervical motion (IMU + goniometer, Sci Data 2024)",10.5281/zenodo.22310376,cc-by-4.0,129,0.177,canonical records,10.1038/s41597-024-04351-4,2026-09-15
+ceti_age_kinematics,pose,CeTI-Age-Kinematics: full-body inertial motion of older and younger adults in daily tasks,10.5281/zenodo.25086650,cc-by-4.0,34,0.591,canonical records,https://doi.org/10.6084/m9.figshare.26983645.v2,2026-12-11
+chop_gma_features,pose,CHOP infant GMA pipeline release (feature tables + weights),10.5281/zenodo.22313491,cc0-1.0,11,0.002,source tables / archives / documents,10.17605/osf.io/bwgek,2026-09-15
+chorea_acanthocytosis_mri,bio,Chorea-acanthocytosis Swedish cohort imaging (Dryad),10.5281/zenodo.22313543,cc0-1.0,1,0.019,source tables / archives / documents,10.5061/dryad.7h44j0zr9,2026-09-15
+clinical_gait_multipatho,imu,"Clinical gait, multi-pathology 9-axis wearables",10.5281/zenodo.22806989,cc-by-4.0,1,0.44,canonical records,10.6084/m9.figshare.28806086,2026-09-17
+cmu_mocap,pose,CMU Graphics Lab Motion Capture Database (C3D),10.5281/zenodo.25086758,other-open,98,0.57,canonical records,http://mocap.cs.cmu.edu/,2026-12-11
+cody_1,pose,CODY-1 (in-house adult hyperkinetic cohort),10.5281/zenodo.22313505,cc-by-4.0,1,0.0,source tables / archives / documents,https://doi.org/10.5281/zenodo.22232609,2026-09-15
+cody_2,pose,CODY-2 (in-house pediatric inference split),10.5281/zenodo.22313507,cc-by-4.0,1,0.0,source tables / archives / documents,https://doi.org/10.5281/zenodo.22232609,2026-09-15
+cody_3,pose,CODY-3 (in-house canonical superset + SAM3),10.5281/zenodo.22791880,cc-by-4.0,3,0.275,canonical records,https://doi.org/10.5281/zenodo.22232609,2026-09-16
+daphnet,imu,Daphnet Freezing of Gait,10.5281/zenodo.22806975,cc-by-4.0,1,0.022,canonical records,10.24432/c56k78,2026-09-17
+deepdance,pose,DeepDance: motion capture of improvised dance (Qualisys TSV),10.5281/zenodo.25086919,cc-by-4.0,32,1.209,canonical records,https://doi.org/10.5281/zenodo.7950401,2026-12-11
+drummer_tremor_model,imu,Expert drummers replicate physiological tremor signatures (Recherche Data Gouv),10.5281/zenodo.22358617,etalab-2.0,132,0.157,canonical records,https://doi.org/10.57745/thhwp2,2026-09-15
+dystonia_alcohol_bfm,auxdata,Alcohol responsiveness in isolated dystonia (Dryad),10.5281/zenodo.22313541,cc0-1.0,1,0.0,source tables / archives / documents,10.5061/dryad.hj08j85,2026-09-15
+fog_star,imu,FoG-STAR (Zenodo 17838806),10.5281/zenodo.22310487,cc-by-4.0,1,0.03,canonical records,10.5281/zenodo.17838806,2026-09-15
+fog_turning_filho,pose,FoG turning-in-place (Filho 2022),10.5281/zenodo.22790322,cc-by-4.0,1,0.023,canonical records,10.6084/m9.figshare.14984667,2026-09-16
+gait120,emg,"Gait120 (mocap + sEMG, Sci Data 2025)",10.5281/zenodo.22310188,cc-by-4.0,4248,1.541,canonical records,10.1038/s41597-025-05391-0,2026-09-15
+gaitdb,imu,PhysioNet gait in aging and disease,10.5281/zenodo.22310489,odc-by-1.0,1,0.0,source tables / archives / documents,10.13026/c2c889,2026-09-15
+gaitndd,imu,PhysioNet gait in neurodegenerative disease,10.5281/zenodo.22806862,odc-by-1.0,1,0.037,canonical records,10.13026/c27g6c,2026-09-17
+gaitrec,imu,"GaitRec (bilateral GRF, 75k trials)",10.5281/zenodo.22313441,cc0-1.0,4591,0.726,canonical records,10.6084/m9.figshare.c.4788012,2026-09-15
+hd_accel_jnet,imu,Huntington wrist accelerometry (J-Net),10.5281/zenodo.22806887,cc-by-4.0,1,0.027,canonical records,10.5281/zenodo.14384260,2026-09-17
+horst_gait_fullbody,pose,"Horst et al.: overground walking, full-body kinematics and kinetics of healthy adults (C3D)",10.5281/zenodo.25087174,cc-by-4.0,59,0.049,canonical records,https://doi.org/10.17632/svx74xcrjr.3,2026-12-11
+hpo,ontology,Human Phenotype Ontology (movement pivot),10.5281/zenodo.22313503,other-open,4,0.043,source tables / archives / documents,https://hpo.jax.org/,2026-09-15
+ilg_ataxia_tables,auxdata,"Real-life gait in degenerative cerebellar ataxia (Ilg, aggregate tables)",10.5281/zenodo.22300223,cc0-1.0,9,0.0,source tables / archives / documents,10.5061/dryad.4tmpg4f62,2026-09-15
+imu_inthewild_iprognosis,imu,i-PROGNOSIS in-the-wild smartphone IMU,10.5281/zenodo.22806890,cc-by-4.0,1,0.085,canonical records,10.5281/zenodo.3519213,2026-09-17
+infant_pose_chambers,pose,Chambers infant pose estimates + normative video metadata,10.5281/zenodo.22313572,cc-by-4.0,2,0.008,canonical records,https://doi.org/10.6084/m9.figshare.8161430,2026-09-15
+lance_adams_myoclonus,eeg,Lance-Adams posthypoxic myoclonus EEG-EMG case (Zenodo 7620808),10.5281/zenodo.22313522,cc-by-4.0,4,0.001,source tables / archives / documents,10.5281/zenodo.7620808,2026-09-15
+lencioni_gait_stairs,pose,"Lencioni et al.: kinematic, kinetic and EMG data of walking variants and stairs",10.5281/zenodo.25087243,cc-by-4.0,52,0.045,canonical records,https://doi.org/10.6084/m9.figshare.c.4494755.v1,2026-12-11
+li_taati,pose,Parkinson's pose estimation dataset (Li/Taati),10.5281/zenodo.24274984,cc-by-4.0,10,0.033,canonical records,https://github.com/limi44/Parkinson-s-Pose-Estimation-Dataset,2026-11-16
+ltmm,imu,Long-Term Movement Monitoring (PhysioNet),10.5281/zenodo.22659396,odc-by-1.0,144,14.374,canonical records,10.13026/c2s59c,2026-09-15
+modys_video,pose,MODYS-video (dyskinetic cerebral palsy),10.5281/zenodo.22313479,cc-by-4.0,2,0.003,canonical records,10.5281/zenodo.5638470,2026-09-15
+monipar,imu,MoniPAR smartwatch PD,10.5281/zenodo.22806980,cc-by-4.0,1,0.008,canonical records,10.5281/zenodo.8104853,2026-09-17
+moore_perturbed_gait,pose,Moore et al.: treadmill gait and the effect of mechanical perturbations,10.5281/zenodo.25087304,cc0-1.0,16,0.414,canonical records,https://doi.org/10.5281/zenodo.13030,2026-12-11
+multimodal_fog,imu,"Multimodal FoG (EEG + EMG + IMU, Mendeley r8gmbtv7w2)",10.5281/zenodo.22310616,cc-by-4.0,118,1.751,canonical records,10.17632/r8gmbtv7w2.1,2026-09-15
+neuromorpho_bg,bio,NeuroMorpho.Org basal-ganglia neuron morphologies,10.5281/zenodo.22313520,cc-by-4.0,1,0.0,source tables / archives / documents,https://neuromorpho.org,2026-09-15
+nonan_gaitprint,imu,"NONAN GaitPrint (older adults, 16 IMU)",10.5281/zenodo.22310799,cc-by-4.0,83,21.398,canonical records,10.6084/m9.figshare.27815034,2026-09-15
+nonan_gaitprint_young,imu,NONAN GaitPrint young adults (16 IMU),10.5281/zenodo.22312827,cc0-1.0,71,18.53,canonical records,10.6084/m9.figshare.c.6415061,2026-09-15
+notredame_noncyclic,pose,Notre Dame: whole-body optical marker and ground reaction force data of non-cyclic activities,10.5281/zenodo.25087372,cc-by-4.0,12,0.132,canonical records,https://doi.org/10.7274/28689221.v1,2026-12-11
+nqmitcsxpd,auxdata,neuroQWERTY MIT-CSXPD (keystroke),10.5281/zenodo.22300189,odc-by-1.0,1,0.008,source tables / archives / documents,10.13026/c2859q,2026-09-15
+pads,imu,PADS: Parkinson's Disease Smartwatch dataset (PhysioNet),10.5281/zenodo.22310664,cc-by-nc-sa-4.0,3,0.325,canonical records,https://physionet.org/content/parkinsons-disease-smartwatch/1.0.0/,2026-09-15
+pallidal_units_dystonia,bio,Genetic dystonia pallidal single-unit features (Zenodo 13269430),10.5281/zenodo.22313518,cc-by-4.0,1,0.0,source tables / archives / documents,10.5281/zenodo.13269430,2026-09-15
+park_fingertap,pose,PARK finger tapping (ROC-HCI),10.5281/zenodo.22313481,mit,7,0.001,source tables / archives / documents,https://github.com/ROC-HCI/finger-tapping-severity,2026-09-15
+pd_rest_eeg_ds004584,eeg,"PD rest EEG, 149 subjects (OpenNeuro ds004584)",10.5281/zenodo.22308281,cc0-1.0,180,2.795,canonical records,10.18112/openneuro.ds004584.v1.0.0,2026-09-15
+pd_rest_eeg_onoff_ds002778,eeg,"UCSD resting-state EEG, PD ON and OFF medication (OpenNeuro ds002778)",10.5281/zenodo.22313545,cc0-1.0,93,0.478,canonical records,https://openneuro.org/datasets/ds002778,2026-09-15
+pd_walking_eeg_ds007526,eeg,PD-EEG rest + treadmill walking (OpenNeuro ds007526),10.5281/zenodo.22307403,cc0-1.0,555,3.923,canonical records,10.18112/openneuro.ds007526.v1.0.0,2026-09-15
+physionet_gaitpdb,imu,PhysioNet gaitpdb (Hausdorff),10.5281/zenodo.22310689,odc-by-1.0,1,0.077,canonical records,10.13026/c24h3n,2026-09-15
+physionet_multimodal_gait,eeg,PhysioNet multimodal gait: EEG+EMG+kinematics+GRF (healthy young adults),10.5281/zenodo.22663176,cc-by-4.0,864,0.677,canonical records,https://physionet.org/content/multimodal-gait-dataset/1.0.0/,2026-09-15
+physionet_semg_walking,emg,Long-term surface EMG during walking (PhysioNet semg 1.0.1),10.5281/zenodo.22310311,odc-by-1.0,32,0.348,canonical records,10.13026/grdj-qx06,2026-09-15
+push_recovery_perturbations,pose,Push recovery: full-body motion capture after external perturbations from five directions (C3D),10.5281/zenodo.25087387,cc-by-4.0,23,0.268,canonical records,https://doi.org/10.5281/zenodo.10512652,2026-12-11
+remap_open,pose,REMAP open subset (Bristol),10.5281/zenodo.24274857,cc-by-4.0,2,0.018,canonical records,10.5523/bris.21h9f9e30v9cl2fapjggz4q1x7,2026-11-16
+schreiber_moissenet_gait,pose,Schreiber and Moissenet: gait at five walking speeds in injury-free adults (C3D),10.5281/zenodo.25087441,cc-by-4.0,52,0.042,canonical records,https://doi.org/10.6084/m9.figshare.7734767.v8,2026-12-11
+seizeit2,eeg,"SeizeIT2 (focal epilepsy wearables, OpenNeuro ds005873)",10.5281/zenodo.25093252,cc0-1.0,8502,72.307,canonical records,10.18112/openneuro.ds005873.v1.1.0,2026-12-13
+sensefog,eeg,SenseFOG: STN sensing + EMG during gait and FOG (Mendeley),10.5281/zenodo.22663103,cc-by-4.0,181,1.342,canonical records,https://doi.org/10.17632/c9ckcvjxc7.1,2026-09-15
+shida_pd_gait,pose,"Shida et al.: overground walking full-body kinematics and kinetics in Parkinson's disease, ON and OFF medication (C3D)",10.5281/zenodo.25087488,cc-by-4.0,28,0.072,canonical records,https://doi.org/10.6084/m9.figshare.14896881.v4,2026-12-11
+sixmwt_lifespan,imu,6-minute walk test across the adult lifespan (single lower-back IMU),10.5281/zenodo.22310797,cc-by-4.0,2,0.039,canonical records,10.6084/m9.figshare.c.7954157,2026-09-15
+stroke_gait_vancriekinge,pose,Full-body mocap gait: 50 stroke + 138 able-bodied (Van Criekinge),10.5281/zenodo.22313489,cc0-1.0,1299,0.233,canonical records,10.6084/m9.figshare.c.6503791,2026-09-15
+style100,pose,"100STYLE: one actor, 100 locomotion styles (BVH)",10.5281/zenodo.25087514,cc-by-4.0,3,0.755,canonical records,https://zenodo.org/records/8127870,2026-12-11
+tappy_keystroke,auxdata,Tappy keystroke (PhysioNet),10.5281/zenodo.22300193,odc-by-1.0,2,0.089,source tables / archives / documents,10.13026/c2k08d,2026-09-15
+tremordb,imu,Effect of DBS on parkinsonian tremor (PhysioNet; laser Doppler velocity),10.5281/zenodo.22310736,odc-by-1.0,3,0.001,source tables / archives / documents,10.13026/c2d097,2026-09-15
+uci_parkinson_voix,auxdata,UCI Parkinson's voice,10.5281/zenodo.22300217,cc-by-4.0,1,0.0,source tables / archives / documents,10.24432/c59c74,2026-09-15
+umons_taichi,pose,UMONS-TAICHI: motion capture of Taijiquan gestures across expertise levels (C3D),10.5281/zenodo.25087636,cc-by-4.0,14,0.77,canonical records,https://zenodo.org/records/2784581,2026-12-11
+vanderzee_walking,pose,"Van der Zee et al.: healthy walking at 33 speed, step length and step width conditions (level 1 C3D)",10.5281/zenodo.25087696,cc0-1.0,12,0.309,canonical records,https://doi.org/10.6084/m9.figshare.c.5897423.v1,2026-12-11
+vidimu,socle,VIDIMU (daily activities: video pose + IMU),10.5281/zenodo.22313495,cc-by-4.0,3,0.123,canonical records,10.1038/s41597-023-02554-9,2026-09-15
+weargait_pd,imu,"WearGait-PD (FDA/CDRH, Synapse syn52540892)",10.5281/zenodo.24274992,cc-by-4.0,2,3.428,canonical records,10.7303/syn52540892,2026-11-16

@@ -1,0 +1,675 @@
+{
+ "frozen_numbers": "inputs/freeze_numbers.json",
+ "sources": {
+  "identifiers": "results/subjects.csv (bundle.py over the six manifests)",
+  "screens": "results/screen_<family>.csv.gz (screen.py, every record)"
+ },
+ "identifiers_total": 33077,
+ "identifiers_motion_x_clip_level": 25865,
+ "identifiers_excluding_motion_x": 7212,
+ "subjects_2plus_families": 692,
+ "subjects_3plus_families": 242,
+ "hours_by_family": {
+  "eeg": {
+   "total": 11995.7,
+   "top": "seizeit2",
+   "top_hours": 11626.2,
+   "fps_unknown": 0
+  },
+  "emg": {
+   "total": 11382.2,
+   "top": "seizeit2",
+   "top_hours": 11270.9,
+   "fps_unknown": 0
+  },
+  "force": {
+   "total": 55.3,
+   "top": "weargait_pd",
+   "top_hours": 21.5,
+   "fps_unknown": 0
+  },
+  "imu": {
+   "total": 16746.8,
+   "top": "pd_biostamprc21",
+   "top_hours": 7676.2,
+   "fps_unknown": 0
+  },
+  "pose": {
+   "total": 293.0,
+   "top": "ntu_rgbd",
+   "top_hours": 75.5,
+   "fps_unknown": 1503
+  },
+  "silhouette": {
+   "total": 5.3,
+   "top": "cody_3",
+   "top_hours": 4.6,
+   "fps_unknown": 0
+  }
+ },
+ "hours_total": 40478.0,
+ "phenotype_index": {
+  "human_indexed": 169,
+  "animal_or_model": 15,
+  "human_without_cell": 13,
+  "corrections": 36
+ },
+ "cells": {
+  "A1": {
+   "catalogued_primary": 16,
+   "catalogued_cohort": 0,
+   "catalogued_context": 5,
+   "harmonized_primary": 5,
+   "harmonized_programmes": 4,
+   "namespaced_subjects": 619,
+   "largest_programme": "pads",
+   "largest_share": 0.758
+  },
+  "A2": {
+   "catalogued_primary": 5,
+   "catalogued_cohort": 0,
+   "catalogued_context": 1,
+   "harmonized_primary": 2,
+   "harmonized_programmes": 1,
+   "namespaced_subjects": 59,
+   "largest_programme": "cody",
+   "largest_share": 1.0
+  },
+  "A3": {
+   "catalogued_primary": 5,
+   "catalogued_cohort": 0,
+   "catalogued_context": 2,
+   "harmonized_primary": 2,
+   "harmonized_programmes": 1,
+   "namespaced_subjects": 59,
+   "largest_programme": "cody",
+   "largest_share": 1.0
+  },
+  "A4": {
+   "catalogued_primary": 15,
+   "catalogued_cohort": 0,
+   "catalogued_context": 5,
+   "harmonized_primary": 4,
+   "harmonized_programmes": 3,
+   "namespaced_subjects": 411,
+   "largest_programme": "li_taati",
+   "largest_share": 0.628
+  },
+  "A5": {
+   "catalogued_primary": 6,
+   "catalogued_cohort": 0,
+   "catalogued_context": 2,
+   "harmonized_primary": 3,
+   "harmonized_programmes": 2,
+   "namespaced_subjects": 65,
+   "largest_programme": "cody",
+   "largest_share": 0.908
+  },
+  "A6": {
+   "catalogued_primary": 4,
+   "catalogued_cohort": 0,
+   "catalogued_context": 1,
+   "harmonized_primary": 3,
+   "harmonized_programmes": 2,
+   "namespaced_subjects": 153,
+   "largest_programme": "modys_video",
+   "largest_share": 0.614
+  },
+  "A7": {
+   "catalogued_primary": 11,
+   "catalogued_cohort": 0,
+   "catalogued_context": 2,
+   "harmonized_primary": 6,
+   "harmonized_programmes": 5,
+   "namespaced_subjects": 510,
+   "largest_programme": "li_taati",
+   "largest_share": 0.506
+  },
+  "A8": {
+   "catalogued_primary": 3,
+   "catalogued_cohort": 0,
+   "catalogued_context": 1,
+   "harmonized_primary": 2,
+   "harmonized_programmes": 1,
+   "namespaced_subjects": 59,
+   "largest_programme": "cody",
+   "largest_share": 1.0
+  },
+  "B1": {
+   "catalogued_primary": 0,
+   "catalogued_cohort": 16,
+   "catalogued_context": 6,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "B2": {
+   "catalogued_primary": 40,
+   "catalogued_cohort": 0,
+   "catalogued_context": 16,
+   "harmonized_primary": 16,
+   "harmonized_programmes": 16,
+   "namespaced_subjects": 2358,
+   "largest_programme": "pads",
+   "largest_share": 0.199
+  },
+  "B3": {
+   "catalogued_primary": 10,
+   "catalogued_cohort": 12,
+   "catalogued_context": 6,
+   "harmonized_primary": 8,
+   "harmonized_programmes": 8,
+   "namespaced_subjects": 1152,
+   "largest_programme": "care_pd",
+   "largest_share": 0.314
+  },
+  "B4": {
+   "catalogued_primary": 3,
+   "catalogued_cohort": 7,
+   "catalogued_context": 5,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "B5": {
+   "catalogued_primary": 9,
+   "catalogued_cohort": 1,
+   "catalogued_context": 2,
+   "harmonized_primary": 7,
+   "harmonized_programmes": 7,
+   "namespaced_subjects": 218,
+   "largest_programme": "kaggle_fog",
+   "largest_share": 0.463
+  },
+  "C1": {
+   "catalogued_primary": 47,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 28,
+   "harmonized_programmes": 28,
+   "namespaced_subjects": 27811,
+   "largest_programme": "motion_x",
+   "largest_share": 0.93
+  },
+  "C2": {
+   "catalogued_primary": 8,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 2,
+   "harmonized_programmes": 2,
+   "namespaced_subjects": 154,
+   "largest_programme": "infant_pose_chambers",
+   "largest_share": 0.675
+  },
+  "C3": {
+   "catalogued_primary": 14,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 6,
+   "harmonized_programmes": 6,
+   "namespaced_subjects": 398,
+   "largest_programme": "capture24",
+   "largest_share": 0.379
+  },
+  "D1": {
+   "catalogued_primary": 4,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 1,
+   "harmonized_programmes": 1,
+   "namespaced_subjects": 125,
+   "largest_programme": "seizeit2",
+   "largest_share": 1.0
+  },
+  "D2": {
+   "catalogued_primary": 2,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "D3": {
+   "catalogued_primary": 10,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 5,
+   "harmonized_programmes": 5,
+   "namespaced_subjects": 1075,
+   "largest_programme": "pads",
+   "largest_share": 0.436
+  },
+  "D4": {
+   "catalogued_primary": 4,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 1,
+   "harmonized_programmes": 1,
+   "namespaced_subjects": 260,
+   "largest_programme": "clinical_gait_multipatho",
+   "largest_share": 1.0
+  },
+  "D5": {
+   "catalogued_primary": 1,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "D6": {
+   "catalogued_primary": 2,
+   "catalogued_cohort": 0,
+   "catalogued_context": 1,
+   "harmonized_primary": 1,
+   "harmonized_programmes": 1,
+   "namespaced_subjects": 35,
+   "largest_programme": "cap_sleep",
+   "largest_share": 1.0
+  },
+  "D7": {
+   "catalogued_primary": 2,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "E1": {
+   "catalogued_primary": 0,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "E2": {
+   "catalogued_primary": 1,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "E3": {
+   "catalogued_primary": 5,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "E4": {
+   "catalogued_primary": 4,
+   "catalogued_cohort": 0,
+   "catalogued_context": 1,
+   "harmonized_primary": 3,
+   "harmonized_programmes": 3,
+   "namespaced_subjects": 2651,
+   "largest_programme": "gaitrec",
+   "largest_share": 0.866
+  },
+  "E5": {
+   "catalogued_primary": 1,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  },
+  "E6": {
+   "catalogued_primary": 2,
+   "catalogued_cohort": 0,
+   "catalogued_context": 2,
+   "harmonized_primary": 1,
+   "harmonized_programmes": 1,
+   "namespaced_subjects": 258,
+   "largest_programme": "li_taati",
+   "largest_share": 1.0
+  },
+  "E7": {
+   "catalogued_primary": 6,
+   "catalogued_cohort": 0,
+   "catalogued_context": 0,
+   "harmonized_primary": 0,
+   "harmonized_programmes": 0,
+   "namespaced_subjects": 0,
+   "largest_programme": NaN,
+   "largest_share": NaN
+  }
+ },
+ "cells_no_catalogued_dataset": [
+  "E1"
+ ],
+ "cells_no_harmonized_dataset": [
+  "B1",
+  "B4",
+  "D2",
+  "D5",
+  "D7",
+  "E1",
+  "E2",
+  "E3",
+  "E5",
+  "E7"
+ ],
+ "cells_single_programme": [
+  "A2",
+  "A3",
+  "A8",
+  "D1",
+  "D4",
+  "D6",
+  "E6"
+ ],
+ "cells_cody_only": [
+  "A2",
+  "A3",
+  "A8"
+ ],
+ "hpo": {
+  "terms": 197,
+  "term_cell_links": 71,
+  "cells_with_terms": 9
+ },
+ "screens": {
+  "imu": {
+   "rows": 59663,
+   "records": 33703,
+   "passed": 47723,
+   "outside": 119,
+   "not_banded": 11821,
+   "verdicts": {
+    "pass": 47723,
+    "not_banded": 11821,
+    "out_of_band": 119
+   },
+   "outside_by_dataset": {
+    "clinical_gait_multipatho": 77,
+    "weargait_pd": 27,
+    "capture24": 8,
+    "goodwin_smm": 5,
+    "pd_biostamprc21": 2
+   },
+   "rows_by_dataset": {
+    "capture24": 3941,
+    "clinical_gait_multipatho": 5419,
+    "daphnet": 51,
+    "fog_star": 401,
+    "fog_turning_filho": 106,
+    "goodwin_smm": 67,
+    "hd_accel_jnet": 35,
+    "imu_inthewild_iprognosis": 1017,
+    "kaggle_fog": 926,
+    "ltmm": 4963,
+    "monipar": 46,
+    "multimodal_fog": 148,
+    "nonan_gaitprint": 2157,
+    "nonan_gaitprint_young": 1860,
+    "pads": 10318,
+    "pd_biostamprc21": 7682,
+    "physionet_multimodal_gait": 1503,
+    "sensefog": 129,
+    "sixmwt_lifespan": 60,
+    "weargait_pd": 18834
+   },
+   "not_banded_by_dataset": {
+    "pads": 10318,
+    "physionet_multimodal_gait": 1503
+   },
+   "outside_records": 107,
+   "ms2_by_dataset": {},
+   "ms2_records": 0,
+   "banded_traces": 47842
+  },
+  "force": {
+   "rows": 78194,
+   "records": 78194,
+   "passed": 77955,
+   "outside": 2,
+   "not_banded": 237,
+   "verdicts": {
+    "pass": 77955,
+    "not_banded": 237,
+    "out_of_band": 2
+   },
+   "outside_by_dataset": {
+    "stroke_gait_vancriekinge": 2
+   },
+   "rows_by_dataset": {
+    "gaitndd": 64,
+    "gaitrec": 75732,
+    "physionet_gaitpdb": 306,
+    "physionet_multimodal_gait": 173,
+    "stroke_gait_vancriekinge": 557,
+    "weargait_pd": 1362
+   },
+   "not_banded_by_dataset": {
+    "gaitndd": 64,
+    "physionet_multimodal_gait": 173
+   }
+  },
+  "eeg": {
+   "rows": 3634,
+   "records": 3634,
+   "passed": 3346,
+   "outside": 288,
+   "not_banded": 0,
+   "verdicts": {
+    "pass": 3346,
+    "out_of_band": 288
+   },
+   "outside_by_dataset": {
+    "seizeit2": 168,
+    "pd_walking_eeg_ds007526": 93,
+    "physionet_multimodal_gait": 26,
+    "pd_rest_eeg_ds004584": 1
+   },
+   "rows_by_dataset": {
+    "cap_sleep": 35,
+    "multimodal_fog": 56,
+    "pd_rest_eeg_ds004584": 149,
+    "pd_rest_eeg_onoff_ds002778": 46,
+    "pd_walking_eeg_ds007526": 277,
+    "physionet_multimodal_gait": 176,
+    "seizeit2": 2850,
+    "sensefog": 45
+   },
+   "not_banded_by_dataset": {}
+  },
+  "emg": {
+   "rows": 8251,
+   "records": 8251,
+   "passed": 7462,
+   "outside": 521,
+   "not_banded": 268,
+   "verdicts": {
+    "pass": 7462,
+    "out_of_band": 521,
+    "not_banded": 268
+   },
+   "outside_by_dataset": {
+    "stroke_gait_vancriekinge": 509,
+    "seizeit2": 10,
+    "physionet_semg_walking": 2
+   },
+   "rows_by_dataset": {
+    "cap_sleep": 3,
+    "cervical_motion_multiplanar": 127,
+    "drummer_tremor_model": 131,
+    "gait120": 4125,
+    "multimodal_fog": 56,
+    "ninapro": 201,
+    "physionet_multimodal_gait": 169,
+    "physionet_semg_walking": 31,
+    "seizeit2": 2804,
+    "sensefog": 45,
+    "stroke_gait_vancriekinge": 559
+   },
+   "not_banded_by_dataset": {
+    "drummer_tremor_model": 131,
+    "multimodal_fog": 56,
+    "ninapro": 81
+   }
+  },
+  "pose": {
+   "rows": 190409,
+   "records": 190409,
+   "passed": 167356,
+   "outside": 18934,
+   "not_banded": 2906,
+   "verdicts": {
+    "pass": 167356,
+    "out_of_band": 18817,
+    "not_banded": 2906,
+    "joints_absent": 1213,
+    "no_valid_frames": 117
+   },
+   "outside_by_dataset": {
+    "ntu_rgbd": 17073,
+    "push_recovery_perturbations": 966,
+    "cmu_mocap": 260,
+    "lencioni_gait_stairs": 182,
+    "amass": 177,
+    "shida_pd_gait": 94,
+    "gait120": 60,
+    "motion_x": 42,
+    "deepdance": 36,
+    "modys_video": 18,
+    "umons_taichi": 11,
+    "care_pd": 9,
+    "remap_open": 4,
+    "stroke_gait_vancriekinge": 2
+   },
+   "rows_by_dataset": {
+    "amass": 17154,
+    "care_pd": 8476,
+    "ceti_age_kinematics": 1499,
+    "cmu_mocap": 2128,
+    "cody_1": 51,
+    "deepdance": 539,
+    "gait120": 6882,
+    "horst_gait_fullbody": 1142,
+    "infant_pose_chambers": 116,
+    "lencioni_gait_stairs": 1613,
+    "li_taati": 511,
+    "modys_video": 94,
+    "moore_perturbed_gait": 43,
+    "motion_x": 25865,
+    "notredame_noncyclic": 430,
+    "ntu_rgbd": 113945,
+    "push_recovery_perturbations": 1260,
+    "remap_open": 3901,
+    "schreiber_moissenet_gait": 1143,
+    "shida_pd_gait": 887,
+    "stroke_gait_vancriekinge": 737,
+    "style100": 810,
+    "umons_taichi": 131,
+    "vanderzee_walking": 329,
+    "vidimu": 723
+   },
+   "not_banded_by_dataset": {
+    "cody_1": 51,
+    "infant_pose_chambers": 116,
+    "li_taati": 511,
+    "modys_video": 76,
+    "remap_open": 2152
+   }
+  }
+ },
+ "registry_vs_namespaced": {
+  "numeric": 52,
+  "differ_25pct": 7,
+  "datasets": [
+   "amass",
+   "cap_sleep",
+   "cody_3",
+   "kaggle_fog",
+   "li_taati",
+   "modys_video",
+   "monipar"
+  ]
+ },
+ "access": {
+  "denominator": 196,
+  "by_channel": {
+   "application": {
+    "barrier": 33,
+    "pending": 25,
+    "success": 20,
+    "silent": 1,
+    "not_applicable": 1,
+    "blocked": 1
+   },
+   "open": {
+    "success": 88,
+    "pending": 9,
+    "blocked": 3,
+    "barrier": 1
+   },
+   "own_deposit": {
+    "success": 3
+   },
+   "registration": {
+    "success": 6,
+    "pending": 4,
+    "refused": 1
+   }
+  },
+  "by_case": {
+   "barrier": {
+    "barrier": 33,
+    "pending": 3,
+    "silent": 1,
+    "refused": 1
+   },
+   "hosted": {
+    "success": 68
+   },
+   "recipe": {
+    "success": 49,
+    "pending": 35,
+    "blocked": 4,
+    "not_applicable": 1,
+    "barrier": 1
+   }
+  },
+  "outcome_source": {
+   "access_log": 101,
+   "registry_status": 92,
+   "own_deposit": 3
+  }
+ },
+ "records_licences": {
+  "cc-by-4.0": 40,
+  "cc0-1.0": 13,
+  "odc-by-1.0": 9,
+  "other-open": 3,
+  "etalab-2.0": 1,
+  "cc-by-nc-sa-4.0": 1,
+  "mit": 1
+ },
+ "records_other_open": [
+  "cdystonia",
+  "cmu_mocap",
+  "hpo"
+ ]
+}

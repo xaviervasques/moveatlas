@@ -1,0 +1,3 @@
+dataset,container,record,subject_ns,task,fps,part,value,unit,verdict,note,family
+stroke_gait_vancriekinge,datasets/pose/stroke_gait_vancriekinge/processed/canonical_force.npz,r000425,stroke_gait:able_bodied:S091,gait_SUBJ91_3,1000.0,feet,94793.9140625,N,out_of_band,feet=1,force
+stroke_gait_vancriekinge,datasets/pose/stroke_gait_vancriekinge/processed/canonical_force.npz,r000462,stroke_gait:stroke:S008,gait_BWA5,1000.0,feet,88.29888153076172,N,out_of_band,feet=1,force

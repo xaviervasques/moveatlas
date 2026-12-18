@@ -1,0 +1,8 @@
+Family,Datasets,Records,Subject identifiers,"Native rate, Hz (min–max)",Hours,Largest contributor to hours,Arrays,Canonical unit,Refused audit rows
+Pose,25,"190,409","28,111",11–250,293,ntu_rgbd (76),"coords (T, 15, 3), depth zero for 2D; joint_mask (15); coord_mask (T, 15); valid_mask (T, 15); scale","normalized: root-centred, divided by pelvis to neck length",14
+Inertial,20,"33,703","1,695","31.25–1,000","16,747","pd_biostamprc21 (7,676)","signal (T, L, 9); location_ids (L); channel_mask (L, 9); acc_content","g, deg s⁻¹, µT",10
+Force,6,"78,194","2,943","100–1,000",55,weargait_pd (21),"force (T, 2, 9); sensor_mask (2, 9)",N,0
+Surface EMG,11,"8,251",622,"16.05–2,000","11,382","seizeit2 (11,271)","signal (T, C); channel table (kind, muscle, side, placement, resolved); unit; signal_kind","mV or µV as documented, else unknown",731
+EEG,8,"3,634",566,"100–1,000","11,996","seizeit2 (11,626)","signal (T, C); channels (site, reference); unit; bad_channels; aux streams","µV, per-channel site and reference",3
+Silhouette,2,226,130,25–50,5,cody_3 (5),"contour (T, 64, 2); scalars (T, 8); detect_mask (T); scale","centred, divided by median major axis",n/a
+All,59,"314,417","33,077",,"40,478",,,,

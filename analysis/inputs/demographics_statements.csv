@@ -1,0 +1,14 @@
+dataset,field,statement
+capture24,age,151 healthy adults (no age value in the statement quoted)
+capture24,sex,no value in the statement quoted
+gait120,sex,120 healthy adult males
+goodwin_smm,age,no value in the statement quoted
+horst_gait_fullbody,age,57 healthy adults (no age value in the statement quoted)
+infant_pose_chambers,age,infants: 94 in the evaluation set and 85 normative videos (no age value in the statement quoted)
+infant_pose_chambers,sex,no value in the statement quoted
+notredame_noncyclic,age,10 healthy adults (no age value in the statement quoted)
+physionet_multimodal_gait,sex,22 M / 37 F
+push_recovery_perturbations,sex,10 women and 11 men
+shida_pd_gait,sex,no value in the statement quoted
+sixmwt_lifespan,sex,no value in the statement quoted (the sex field could not be decoded)
+vanderzee_walking,age,10 healthy young adults (no age value in the statement quoted)

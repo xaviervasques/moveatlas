@@ -258,6 +258,7 @@ datasets/      one data card and one acquisition journal per dataset
 docs/          reference documents and tables (see docs/README.md)
 configs/       the format of each family of signal, one YAML per family
 tools/         the scripts that built the corpus, by step
+analysis/      the analyses of the data descriptor, with their results
 site/          the sources of the website
 tests/         the test suite, which runs without the corpus
 ```
@@ -275,7 +276,9 @@ licence and the privacy rules of a release.
 
 **Scripts.** `tools/` holds the scripts that downloaded and harmonized the datasets, as a
 record of the method. They read and write `datasets/<family>/<id>/raw/` and `processed/`,
-which this repository does not carry.
+which this repository does not carry. `analysis/` holds the scripts that compute the
+numbers, tables and figures of the data descriptor, the tables of the freeze they read and
+their results ([analysis/README.md](analysis/README.md)).
 
 **The website** is built from `site/` and published in
 [moveatlas-site](https://github.com/xaviervasques/moveatlas-site).

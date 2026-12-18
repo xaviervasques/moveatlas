@@ -1,0 +1,13 @@
+Code,Modality,What it records,Canonical family,Catalogued,Harmonized,Deposited in source form,Hosted,Recipe,Barrier
+M1,Pose and video,joint positions from video or motion capture,pose,54,27,3,26,21,7
+M2,Inertial (IMU),"body-worn accelerometers, gyroscopes, magnetometers",inertial,64,24,4,25,23,16
+M3,Plantar force,"insoles, force plates, pressure walkways",force,18,11,0,11,6,1
+M4,Silhouette,body contour from video segmentation,silhouette,4,2,0,1,2,1
+M5,Surface EMG,muscle electrical activity at the skin,EMG,19,11,1,11,7,1
+M6,EEG,scalp electroencephalography,EEG,20,8,1,9,6,5
+M7,LFP and ECoG,"intracranial field potentials, single units, intraoperative recordings",none (catalogued and indexed),14,1,1,2,11,1
+M8,Imaging,"MRI, functional MRI, other brain imaging",none (catalogued and indexed),12,0,1,1,6,5
+M9,Genetics,variant and gene-panel resources,none (catalogued and indexed),9,0,2,2,4,3
+M10,Histology and transcriptomics,"tissue, cell and expression resources",none (catalogued and indexed),6,0,1,1,5,0
+M11,Voice and writing,"voice, handwriting, drawing and keystroke dynamics",none (catalogued and indexed),16,0,3,3,9,4
+M12,Clinical scales,"clinical, trial and rating-scale tables",none (catalogued and indexed),7,1,3,4,1,2

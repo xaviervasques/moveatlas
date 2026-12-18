@@ -1,0 +1,332 @@
+{
+ "demographics": {
+  "datasets": 59,
+  "age_numeric": 40,
+  "age_descriptor_only": 6,
+  "age_not_reported": 13,
+  "sex_numeric": 31,
+  "sex_not_reported": 28,
+  "both_numeric": 29,
+  "not_counted_with_reason": {
+   "capture24": "the statement is a population description (healthy adults) and a processing note; no age or sex value",
+   "gait120": "all male (population statement)",
+   "goodwin_smm": "the statement is a namespace note; the source describes children and adults with autism without ages",
+   "horst_gait_fullbody": "population description only (healthy adults)",
+   "infant_pose_chambers": "population description only (infants); per-subject ages are evaluation attributes, not a statement",
+   "notredame_noncyclic": "population description only (healthy adults)",
+   "pd_walking_eeg_ds007526": "the statement is an inclusion criterion (40 to 90 years), not the age of the sample",
+   "sensefog": "the age statement is age at onset and disease duration; age at recording is not stated",
+   "shida_pd_gait": "the source table has a sex column but the statement gives no counts",
+   "sixmwt_lifespan": "sex is held in a field that could not be decoded; reported unknown",
+   "vanderzee_walking": "population description only (healthy young adults)"
+  }
+ },
+ "geometry": {
+  "records_3d": 187485,
+  "measured": 186209,
+  "not_measured": {
+   "joints_absent": 1177,
+   "no_valid_frames": 99
+  },
+  "pass": 147089,
+  "out_of_band": 39120,
+  "pass_pct": 79.0,
+  "cv_median": 0.0259,
+  "lr_median": 1.005,
+  "cv_over": 16056,
+  "lr_out": 26024,
+  "datasets": 20,
+  "per_dataset": {
+   "amass": {
+    "n": 17152,
+    "pass_pct": 100.0,
+    "cv_median": 0.0,
+    "lr_median": 1.003
+   },
+   "care_pd": {
+    "n": 8467,
+    "pass_pct": 100.0,
+    "cv_median": 0.0,
+    "lr_median": 0.9797
+   },
+   "ceti_age_kinematics": {
+    "n": 1499,
+    "pass_pct": 100.0,
+    "cv_median": 0.0,
+    "lr_median": 1.0
+   },
+   "cmu_mocap": {
+    "n": 2127,
+    "pass_pct": 90.6,
+    "cv_median": 0.039,
+    "lr_median": 0.9927
+   },
+   "deepdance": {
+    "n": 539,
+    "pass_pct": 87.9,
+    "cv_median": 0.0687,
+    "lr_median": 0.9932
+   },
+   "gait120": {
+    "n": 6882,
+    "pass_pct": 82.9,
+    "cv_median": 0.0381,
+    "lr_median": 0.9972
+   },
+   "lencioni_gait_stairs": {
+    "n": 1613,
+    "pass_pct": 98.4,
+    "cv_median": 0.0315,
+    "lr_median": 0.9924
+   },
+   "moore_perturbed_gait": {
+    "n": 43,
+    "pass_pct": 100.0,
+    "cv_median": 0.0173,
+    "lr_median": 1.0063
+   },
+   "motion_x": {
+    "n": 25865,
+    "pass_pct": 100.0,
+    "cv_median": 0.0,
+    "lr_median": 1.0475
+   },
+   "notredame_noncyclic": {
+    "n": 430,
+    "pass_pct": 85.3,
+    "cv_median": 0.0097,
+    "lr_median": 1.0086
+   },
+   "ntu_rgbd": {
+    "n": 113945,
+    "pass_pct": 67.3,
+    "cv_median": 0.0483,
+    "lr_median": 1.0004
+   },
+   "push_recovery_perturbations": {
+    "n": 1260,
+    "pass_pct": 99.9,
+    "cv_median": 0.0065,
+    "lr_median": 1.0041
+   },
+   "remap_open": {
+    "n": 1749,
+    "pass_pct": 89.1,
+    "cv_median": 0.0309,
+    "lr_median": 0.9994
+   },
+   "schreiber_moissenet_gait": {
+    "n": 1108,
+    "pass_pct": 99.9,
+    "cv_median": 0.0099,
+    "lr_median": 1.0058
+   },
+   "shida_pd_gait": {
+    "n": 802,
+    "pass_pct": 96.8,
+    "cv_median": 0.0094,
+    "lr_median": 1.0086
+   },
+   "stroke_gait_vancriekinge": {
+    "n": 735,
+    "pass_pct": 100.0,
+    "cv_median": 0.0097,
+    "lr_median": 0.9973
+   },
+   "style100": {
+    "n": 810,
+    "pass_pct": 100.0,
+    "cv_median": 0.0,
+    "lr_median": 1.0
+   },
+   "umons_taichi": {
+    "n": 131,
+    "pass_pct": 100.0,
+    "cv_median": 0.0181,
+    "lr_median": 0.9966
+   },
+   "vanderzee_walking": {
+    "n": 329,
+    "pass_pct": 99.7,
+    "cv_median": 0.0098,
+    "lr_median": 1.0063
+   },
+   "vidimu": {
+    "n": 723,
+    "pass_pct": 87.3,
+    "cv_median": 0.0232,
+    "lr_median": 1.0026
+   }
+  },
+  "bands": {
+   "cv_max": 0.1,
+   "lr": [
+    0.9,
+    1.1
+   ]
+  },
+  "fixed_length_sources": [
+   "amass",
+   "care_pd",
+   "ceti_age_kinematics",
+   "motion_x",
+   "style100"
+  ],
+  "fixed_length_n": 5,
+  "fixed_length_records": 53793,
+  "free": {
+   "records": 132416,
+   "datasets": 15,
+   "pass": 93296,
+   "pass_pct": 70.5,
+   "cv_median": 0.0446,
+   "lr_median": 1.0001
+  },
+  "free_without_ntu": {
+   "records": 18471,
+   "datasets": 14,
+   "pass_pct": 90.0,
+   "out_of_band": 1840
+  }
+ },
+ "time": {
+  "pairs": 4213,
+  "agree": 4101,
+  "agree_pct": 97.3,
+  "subjects": 454,
+  "datasets": [
+   "cap_sleep",
+   "cap_sleep_chin",
+   "multimodal_fog",
+   "physionet_multimodal_gait",
+   "seizeit2",
+   "seizeit2_emg",
+   "sensefog",
+   "stroke_gait_vancriekinge",
+   "weargait_pd"
+  ],
+  "abs_diff_median_s": 0.0,
+  "by_pair": {
+   "eeg-emg": {
+    "n": 278,
+    "agree": 273
+   },
+   "eeg-force": {
+    "n": 172,
+    "agree": 167
+   },
+   "eeg-imu": {
+    "n": 264,
+    "agree": 221
+   },
+   "emg-force": {
+    "n": 602,
+    "agree": 593
+   },
+   "emg-imu": {
+    "n": 259,
+    "agree": 216
+   },
+   "emg-pose": {
+    "n": 556,
+    "agree": 556
+   },
+   "force-imu": {
+    "n": 1526,
+    "agree": 1519
+   },
+   "force-pose": {
+    "n": 556,
+    "agree": 556
+   }
+  },
+  "by_source": {
+   "cap_sleep": {
+    "n": 3,
+    "agree": 3
+   },
+   "multimodal_fog": {
+    "n": 168,
+    "agree": 168
+   },
+   "physionet_multimodal_gait": {
+    "n": 999,
+    "agree": 965
+   },
+   "seizeit2": {
+    "n": 6,
+    "agree": 6
+   },
+   "sensefog": {
+    "n": 129,
+    "agree": 51
+   },
+   "stroke_gait_vancriekinge": {
+    "n": 1547,
+    "agree": 1547
+   },
+   "weargait_pd": {
+    "n": 1361,
+    "agree": 1361
+   }
+  },
+  "tolerance": {
+   "seconds": 1.0,
+   "relative": 0.02
+  },
+  "differ_by_source": {
+   "physionet_multimodal_gait": {
+    "n": 34,
+    "median_abs_diff_s": 4.9,
+    "min_s": 1.4,
+    "max_s": 14.3
+   },
+   "sensefog": {
+    "n": 78,
+    "median_abs_diff_s": 7.4,
+    "min_s": 4.9,
+    "max_s": 27.0
+   }
+  }
+ },
+ "release": {
+  "staged_datasets": 14,
+  "still_staged": 0,
+  "staged_records": 0,
+  "staged_per_dataset": {},
+  "staged_gb": 0.0,
+  "seizeit2_gb": 72.3,
+  "published_records": 68,
+  "published_gb": 168.9,
+  "records": 68,
+  "gb": 168.9,
+  "hosted": 68,
+  "recipe": 90,
+  "barrier": 38,
+  "served_datasets": 50,
+  "served_records": 139911,
+  "container_records": 49,
+  "source_form_and_pointer_records": 19,
+  "restricted_datasets": 9,
+  "restricted_records": 174506,
+  "licences": {
+   "cc-by-4.0": 40,
+   "cc0-1.0": 13,
+   "odc-by-1.0": 9,
+   "other-open": 3,
+   "etalab-2.0": 1,
+   "cc-by-nc-sa-4.0": 1,
+   "mit": 1
+  },
+  "lic": {
+   "cc_by_4_0": 40,
+   "cc0_1_0": 13,
+   "odc_by_1_0": 9,
+   "other_open": 3,
+   "etalab_2_0": 1,
+   "cc_by_nc_sa_4_0": 1,
+   "mit": 1
+  },
+  "check_unstaged_equals_staged": true
+ }
+}

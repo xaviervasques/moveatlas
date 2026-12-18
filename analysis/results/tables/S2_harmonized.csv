@@ -1,0 +1,60 @@
+Dataset,Families,Subjects stated by the registry,Namespaced identifiers,Records,Age statement (source),Sex statement (source),Source of statements,Age (classified),Sex (classified)
+amass,Pose,~344,503,17154,not reported by source,not reported by source,https://arxiv.org/abs/1904.03278,not reported,not reported
+cap_sleep,"Surface EMG, EEG",108,35,38,not reported by source,not reported by source,https://physionet.org/content/capslpdb/1.0.0/,not reported,not reported
+capture24,Inertial,151,151,3941,151 healthy adults (no age value in the statement quoted),no value in the statement quoted,,description only,not reported
+care_pd,Pose,362,362,8476,"70.0 +/- 8.7 years (overall, mean +/- SD)",56.9% male (overall),https://arxiv.org/html/2510.04312,value reported,value reported
+cervical_motion_multiplanar,Surface EMG,14,15,127,age 38 +/- 13 (range 22-63),six males and eight females,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11698851/fullTextXML,value reported,value reported
+ceti_age_kinematics,Pose,32,32,1499,19-28 y and 66-75 y,not reported by source,,value reported,not reported
+clinical_gait_multipatho,Inertial,not stated,260,1356,"per group, mean (SD): healthy 40 (20); hip OA 70 (13); knee OA 70 (14); ACL 37 (12); CVA 59 (9); PD 74 (11); CIPN 63 (11); RIL 60 (14)",per group M/F: healthy 41/32; hip OA 7/8; knee OA 7/11; ACL 7/4; CVA 37/12; PD 17/7; CIPN 10/9; RIL 28/23,https://pmc.ncbi.nlm.nih.gov/articles/PMC12546693/,value reported,value reported
+cmu_mocap,Pose,96,96,2128,not reported by source,not reported by source,,not reported,not reported
+cody_1,Pose,25,25,51,range 17-75 years (patients),12 females (patients),https://pmc.ncbi.nlm.nih.gov/articles/PMC13401409/,value reported,value reported
+cody_3,Silhouette,59,34,36,adults 17-75 y; paediatric 7.0-15.5 y; 22-89 y (evaluation cohort),not reported by source,https://zenodo.org/records/22232609,value reported,not reported
+daphnet,Inertial,10,10,17,not reported by source,not reported by source,https://archive.ics.uci.edu/dataset/245,not reported,not reported
+deepdance,Pose,30,30,539,not reported by source,not reported by source,,not reported,not reported
+drummer_tremor_model,Surface EMG,18,18,131,age 34 +/- 8 years,eighteen male drummers,https://www.biorxiv.org/content/10.1101/2025.06.18.660287v1.full,value reported,value reported
+fog_star,Inertial,22,22,106,70.9 +/- 9.3 years,"13 M, 9 F",https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12946194/fullTextXML,value reported,value reported
+fog_turning_filho,Inertial,35,35,106,ages varied from 44 to 84 years,16 females and 19 males,https://www.frontiersin.org/articles/10.3389/fnins.2022.832463/full,value reported,value reported
+gait120,"Pose, Surface EMG",120,120,11007,20-59 y (35.4 +/- 12.8),120 healthy adult males,,value reported,value reported
+gaitndd,Force,64,64,64,not reported by source,not reported by source,https://physionet.org/content/gaitndd/1.0.0/,not reported,not reported
+gaitrec,Force,"2,295",2295,75732,overall mean 41.5 +/- 12.1; HC 34.7 (13.9); hip 42.6 (12.8); knee 41.6 (12.0); ankle 41.6 (11.4); calcaneus 43.5 (10.4),"overall 1,740 m / 555 f; HC 104/107; hip 373/77; knee 426/199; ankle 498/129; calcaneus 339/43",https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7217853/fullTextXML,value reported,value reported
+goodwin_smm,Inertial,6,6,67,no value in the statement quoted,not reported by source,https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/fninf.2017.00009/full,description only,not reported
+hd_accel_jnet,Inertial,34,35,35,HD 56.7 +/- 11.2; HC 58.6 +/- 10.3 years,HD 44% women; HC 50% women,https://arxiv.org/html/2412.11286v1,value reported,value reported
+horst_gait_fullbody,Pose,57,57,1142,57 healthy adults (no age value in the statement quoted),not reported by source,,description only,not reported
+imu_inthewild_iprognosis,Inertial,45,45,1017,"HC 55.4 (11.7); PD 62.1 (7.3); total 60.0 (9.4) years, mean (SD)",not reported by source,https://arxiv.org/pdf/2005.04185,value reported,not reported
+infant_pose_chambers,Pose,94 + 85 meta,104,116,infants: 94 in the evaluation set and 85 normative videos (no age value in the statement quoted),no value in the statement quoted,,description only,not reported
+kaggle_fog,Inertial,136,101,926,tDCS 69.9 +/- 7.8 [51-94]; DeFOG 67.9 +/- 7.5 [51-86]; combined 69.0 +/- 7.7 [51-94],tDCS 19.7% F; DeFOG 31.6% F; combined 25.2% F,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11156937/fullTextXML,value reported,value reported
+koa_pd_nm,Silhouette,96,96,190,not reported by source,not reported by source,https://data.mendeley.com/datasets/44pfnysy89/1,not reported,not reported
+lencioni_gait_stairs,Pose,50,50,1613,6-72 y,not reported by source,,value reported,not reported
+li_taati,Pose,~135,258,511,median age 64 years,5 men,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6219082/fullTextXML,value reported,value reported
+ltmm,Inertial,79 distinct ids in the release,79,4963,mean age 78.36 +/- 4.71 years; range 65-87 years,not reported by source,https://physionet.org/content/ltmm/1.0.0/,value reported,not reported
+modys_video,Pose,34,94,94,mean age 14y2m (SD 4.0),26 were male,https://zenodo.org/api/records/5638470,value reported,value reported
+monipar,Inertial,28,46,46,remote 63.6 (+/-7.5); supervised 64.2 (+/-8.2); controls 64.0 (+/-5.4) years,remote 8/7; supervised 3/3; controls 3/4 (M/F),https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2023.1326640/full,value reported,value reported
+moore_perturbed_gait,Pose,15,14,43,19-32 y,not reported by source,,value reported,not reported
+motion_x,Pose,clip-indexed,25865,25865,not reported by source,not reported by source,https://arxiv.org/html/2307.00818,not reported,not reported
+multimodal_fog,"Inertial, Surface EMG, EEG",12,12,168,aged between 57 and 81 years (average 69.1); 69.1 +/- 7.9,6 males and 6 females,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9546845/fullTextXML,value reported,value reported
+ninapro,Surface EMG,per sub-database,67,201,DB1 28 +/- 3.4 years; DB2 29.9 +/- 3.9 years,"DB1 20 males, 7 females; DB2 28 males, 12 females",https://pmc.ncbi.nlm.nih.gov/articles/PMC4421935/,value reported,value reported
+nonan_gaitprint,Inertial,41,41,719,56+ years; 64.7 +/- 7.5 years,20 men and 21 women,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11759707/fullTextXML,value reported,value reported
+nonan_gaitprint_young,Inertial,35,35,620,24.6 +/- 2.7 years (19-35 years old),18 men and 17 women,https://pmc.ncbi.nlm.nih.gov/articles/PMC10698035/,value reported,value reported
+notredame_noncyclic,Pose,10,10,430,10 healthy adults (no age value in the statement quoted),not reported by source,,description only,not reported
+ntu_rgbd,Pose,106,106,113945,ages between 10 and 57,not reported by source,https://ar5iv.labs.arxiv.org/html/1905.04757,value reported,not reported
+pads,Inertial,469,469,10318,mean (SD): PD 65.4 (9.6); HC 62.9 (12.5); DD 62.4 (11.5),"n (male, female): PD 276 (195, 81); HC 79 (29, 50); DD 114 (57, 57)",https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10770131/fullTextXML,value reported,value reported
+pd_biostamprc21,Inertial,34,34,7682,PD 66.4 [11.3] years; controls 64.0 [9.9] years (mean [SD]),PD 41.2% women; controls 76.5% women,https://pmc.ncbi.nlm.nih.gov/articles/PMC8629990/,value reported,value reported
+pd_rest_eeg_ds004584,EEG,149,149,149,PD 68.53 +/- 8.06; controls 70.91 +/- 7.62 (mean +/- SD),PD 68 M 32 F; controls 26 M 23 F,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10764756/fullTextXML,value reported,value reported
+pd_rest_eeg_onoff_ds002778,EEG,~32,31,46,PD 63.2 +/- 8.2 years; controls 63.5 +/- 9.6 years,PD eight female of 15; controls nine female of 16,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6553574/fullTextXML,value reported,value reported
+pd_walking_eeg_ds007526,EEG,144,144,277,age 40-90 (PD inclusion criterion),not reported by source,https://raw.githubusercontent.com/OpenNeuroDatasets/ds007526/refs/heads/main/README.md,not reported,not reported
+physionet_gaitpdb,Force,165,165,306,PD mean age 66.3 years; controls mean age 66.3 years,PD 63% men; controls 55% men,https://physionet.org/content/gaitpdb/1.0.0/,value reported,value reported
+physionet_multimodal_gait,"Inertial, Force, Surface EMG, EEG",59,59,685,24 +/- 5 y,22 M / 37 F,,value reported,value reported
+physionet_semg_walking,Surface EMG,31,31,31,20 years < age < 30 years,not reported by source,https://physionet.org/content/semg/1.0.1/,value reported,not reported
+push_recovery_perturbations,Pose,21,21,1260,20-38 y,10 women and 11 men,,value reported,value reported
+remap_open,Pose,24,24,3901,PD mean age 61.25; controls mean age 59.25,"PD 7 males, 5 females; controls 3 males, 9 females",https://pmc.ncbi.nlm.nih.gov/articles/PMC10733419/,value reported,value reported
+schreiber_moissenet_gait,Pose,50,50,1143,19-67 y,not reported by source,,value reported,not reported
+seizeit2,"Surface EMG, EEG",125,125,5654,not reported by source,51 female (41%),https://arxiv.org/pdf/2502.01224,not reported,value reported
+sensefog,"Inertial, Surface EMG, EEG",11,12,133,age at onset 54.3 +/- 9.9 years; disease duration 12.8 +/- 5.4 years (age at recording not stated),six female of 12,https://academic.oup.com/brain/article/147/12/4056/7831184,not reported,value reported
+shida_pd_gait,Pose,26,26,887,44-81 y,no value in the statement quoted,,value reported,not reported
+sixmwt_lifespan,Inertial,60,60,60,"21-75 y, decade bins",no value in the statement quoted (the sex field could not be decoded),,value reported,not reported
+stroke_gait_vancriekinge,"Pose, Force, Surface EMG",188,188,1853,"able-bodied 51 (20), 21-86; stroke 64 (14), 19-85 (mean (SD), min-max)",able-bodied 65 m / 73 f; stroke 34 m / 16 f,https://www.nature.com/articles/s41597-023-02767-y/tables/1,value reported,value reported
+style100,Pose,1,1,810,not reported by source,not reported by source,,not reported,not reported
+umons_taichi,Pose,12,12,131,not reported by source,not reported by source,,not reported,not reported
+vanderzee_walking,Pose,10,10,329,10 healthy young adults (no age value in the statement quoted),not reported by source,,description only,not reported
+vidimu,Pose,53,53,723,age 25.0 +/- 5.4 years,"36 males, 18 females",https://www.nature.com/articles/s41597-023-02554-9,value reported,value reported
+weargait_pd,"Inertial, Force",185,185,2820,PD 67 +/- 8 years; controls 74 +/- 9 years,PD 35 F / 65 M; controls 48 F / 37 M,https://pmc.ncbi.nlm.nih.gov/articles/PMC13009270/,value reported,value reported

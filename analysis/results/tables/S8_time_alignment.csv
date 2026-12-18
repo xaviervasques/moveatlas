@@ -1,0 +1,19 @@
+Dataset,Families,Pairs,Within tolerance,Median |difference| (s),Maximum |difference| (s)
+cap_sleep / cap_sleep_chin,eeg - emg,3,3,0.0,0.0
+multimodal_fog,eeg - emg,56,56,0.0,0.0
+multimodal_fog,eeg - imu,56,56,0.0,0.0
+multimodal_fog,emg - imu,56,56,0.0,0.0
+physionet_multimodal_gait,eeg - emg,168,163,0.509,10.479
+physionet_multimodal_gait,eeg - force,172,167,0.133,9.333
+physionet_multimodal_gait,eeg - imu,166,162,0.183,11.25
+physionet_multimodal_gait,emg - force,167,158,0.376,10.345
+physionet_multimodal_gait,emg - imu,161,157,0.326,6.753
+physionet_multimodal_gait,force - imu,165,158,0.05,14.333
+seizeit2 / seizeit2_emg,eeg - emg,6,6,0.0,0.0
+sensefog,eeg - emg,45,45,0.0,0.0
+sensefog,eeg - imu,42,3,7.359,26.969
+sensefog,emg - imu,42,3,7.359,26.969
+stroke_gait_vancriekinge,emg - force,435,435,0.0,0.0
+stroke_gait_vancriekinge,emg - pose,556,556,0.0,0.0
+stroke_gait_vancriekinge,force - pose,556,556,0.0,0.0
+weargait_pd,force - imu,1361,1361,0.0,0.0

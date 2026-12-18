@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(__file__, "..", "..", "..")))
 project = "MoveAtlas"
 author = "MoveAtlas contributors"
 copyright = "2026, MoveAtlas contributors"
-release = "0.1.0"
+release = "0.1.1"
 
 extensions = [
     "sphinx.ext.autodoc",

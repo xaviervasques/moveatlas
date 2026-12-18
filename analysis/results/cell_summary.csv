@@ -1,0 +1,31 @@
+cell,name,cls,catalogued_primary,catalogued_cohort,catalogued_context,primary_hosted,primary_recipe,primary_barrier,harmonized_primary,harmonized_programmes,namespaced_subjects,largest_programme,largest_share,harmonized_datasets,hpo_anchors
+A1,Tremor,Hyperkinetic,16,0,5,8,6,2,5,4,619,pads,0.758,cody_1;cody_3;imu_inthewild_iprognosis;monipar;pads,HP:0001337
+A2,Myoclonus,Hyperkinetic,5,0,1,4,0,1,2,1,59,cody,1.0,cody_1;cody_3,HP:0001336
+A3,Tics,Hyperkinetic,5,0,2,3,2,0,2,1,59,cody,1.0,cody_1;cody_3,HP:0100033
+A4,Dystonia,Hyperkinetic,15,0,5,8,5,2,4,3,411,li_taati,0.628,cody_1;cody_3;li_taati;modys_video,HP:0001332
+A5,Stereotypies,Hyperkinetic,6,0,2,3,3,0,3,2,65,cody,0.908,cody_1;cody_3;goodwin_smm,HP:0000733
+A6,Athetosis,Hyperkinetic,4,0,1,4,0,0,3,2,153,modys_video,0.614,cody_1;cody_3;modys_video,HP:0002305
+A7,Chorea,Hyperkinetic,11,0,2,8,0,3,6,5,510,li_taati,0.506,cody_1;cody_3;gaitndd;hd_accel_jnet;li_taati;modys_video,HP:0002072
+A8,Ballismus,Hyperkinetic,3,0,1,3,0,0,2,1,59,cody,1.0,cody_1;cody_3,HP:0100248
+B1,Rigidity,Hypokinetic,0,16,6,0,0,0,0,0,0,,,,HP:0002063
+B2,Bradykinesia,Hypokinetic,40,0,16,15,15,10,16,16,2358,pads,0.199,care_pd;clinical_gait_multipatho;gaitndd;imu_inthewild_iprognosis;koa_pd_nm;li_taati;monipar;pads;pd_biostamprc21;pd_rest_eeg_ds004584;pd_rest_eeg_onoff_ds002778;pd_walking_eeg_ds007526;physionet_gaitpdb;remap_open;shida_pd_gait;weargait_pd,HP:0002067
+B3,Hypokinesia,Hypokinetic,10,12,6,6,4,0,8,8,1152,care_pd,0.314,care_pd;clinical_gait_multipatho;koa_pd_nm;pd_biostamprc21;physionet_gaitpdb;remap_open;shida_pd_gait;weargait_pd,HP:0002375
+B4,Akinesia,Hypokinetic,3,7,5,0,0,3,0,0,0,,,,HP:0002304
+B5,Freezing of gait,Hypokinetic,9,1,2,6,2,1,7,7,218,kaggle_fog,0.463,daphnet;fog_star;fog_turning_filho;kaggle_fog;multimodal_fog;sensefog;shida_pd_gait,HP:0031825
+C1,Normal adult movement,Age-conditioned normal,47,0,0,23,17,7,28,28,27811,motion_x,0.93,amass;capture24;cervical_motion_multiplanar;ceti_age_kinematics;cmu_mocap;deepdance;drummer_tremor_model;gait120;gaitndd;horst_gait_fullbody;koa_pd_nm;lencioni_gait_stairs;moore_perturbed_gait;motion_x;ninapro;nonan_gaitprint_young;notredame_noncyclic;ntu_rgbd;physionet_multimodal_gait;physionet_semg_walking;push_recovery_perturbations;schreiber_moissenet_gait;sixmwt_lifespan;style100;umons_taichi;vanderzee_walking;vidimu;weargait_pd,
+C2,Infant and child development,Age-conditioned normal,8,0,0,3,2,3,2,2,154,infant_pose_chambers,0.675,infant_pose_chambers;lencioni_gait_stairs,
+C3,Ageing,Age-conditioned normal,14,0,0,7,4,3,6,6,398,capture24,0.379,capture24;ceti_age_kinematics;ltmm;nonan_gaitprint;nonan_gaitprint_young;sixmwt_lifespan,
+D1,Epilepsy,Neurological comorbidity,4,0,0,1,0,3,1,1,125,seizeit2,1.0,seizeit2,
+D2,Ataxia,Neurological comorbidity,2,0,0,1,1,0,0,0,0,,,,
+D3,Pyramidal syndromes,Neurological comorbidity,10,0,0,5,4,1,5,5,1075,pads,0.436,clinical_gait_multipatho;gaitndd;modys_video;pads;stroke_gait_vancriekinge,
+D4,Neuropathies,Neurological comorbidity,4,0,0,1,2,1,1,1,260,clinical_gait_multipatho,1.0,clinical_gait_multipatho,
+D5,Neurodevelopmental disorders,Neurological comorbidity,1,0,0,0,1,0,0,0,0,,,,
+D6,Sleep disorders,Neurological comorbidity,2,0,1,1,0,1,1,1,35,cap_sleep,1.0,cap_sleep,
+D7,Functional movement disorders,Neurological comorbidity,2,0,0,0,2,0,0,0,0,,,,
+E1,Endocrine,Systemic comorbidity,0,0,0,0,0,0,0,0,0,,,,
+E2,Metabolic,Systemic comorbidity,1,0,0,0,0,1,0,0,0,,,,
+E3,Diabetes-related,Systemic comorbidity,5,0,0,0,4,1,0,0,0,,,,
+E4,Musculoskeletal,Systemic comorbidity,4,0,1,2,2,0,3,3,2651,gaitrec,0.866,clinical_gait_multipatho;gaitrec;koa_pd_nm,
+E5,Dermatological,Systemic comorbidity,1,0,0,0,1,0,0,0,0,,,,
+E6,Iatrogenic,Systemic comorbidity,2,0,2,1,1,0,1,1,258,li_taati,1.0,li_taati,
+E7,Psychiatric,Systemic comorbidity,6,0,0,0,4,2,0,0,0,,,,

@@ -1,0 +1,22 @@
+{
+ "pd_walking_eeg_ds007526": {
+  "records": 277,
+  "units": [
+   "uV"
+  ],
+  "p99_median": 54881.35886718756,
+  "p99_min": 5928.886782226561,
+  "p99_max": 318934.15625,
+  "p99_median_r3": 54900
+ },
+ "stroke_gait_vancriekinge": {
+  "records": 559,
+  "units": [
+   "mV"
+  ],
+  "p99_median": 260.110473632813,
+  "p99_min": 2.32696533203125,
+  "p99_max": 1250.0,
+  "p99_median_r3": 260
+ }
+}

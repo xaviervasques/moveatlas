@@ -1,0 +1,60 @@
+Dataset,References,Families,Index cells,Subject identifiers,Records,Access case,Licence
+amass,[@amass_paper_2019],Pose,C1,503,"17,154",recipe,non-commercial research
+cap_sleep,[@cap_sleep_data_2001],"Surface EMG, EEG",D6,35,38,hosted,ODC-By 1.0
+capture24,[@capture24_data_2021; @capture24_paper_2024],Inertial,"C1, C3",151,"3,941",hosted,CC BY 4.0
+care_pd,[@care_pd_data_2025; @care_pd_paper_2025],Pose,"B2, B3",362,"8,476",recipe,CC BY-NC-ND 4.0
+cervical_motion_multiplanar,[@cervical_motion_multiplanar_data_2025],Surface EMG,C1 (context A4),15,127,hosted,CC BY 4.0
+ceti_age_kinematics,[@ceti_age_kinematics_data_2025],Pose,"C1, C3",32,"1,499",hosted,CC BY 4.0
+clinical_gait_multipatho,[@clinical_gait_multipatho_data_2025; @clinical_gait_multipatho_paper_2025],Inertial,"B2, B3, D3, D4, E4",260,"1,356",hosted,CC BY 4.0
+cmu_mocap,[@cmu_mocap_data_web],Pose,C1,96,"2,128",hosted,CMU Graphics Lab Motion Capture Database terms
+cody_1,[@cody_zenodo_2026; @cody_1_paper_2026],Pose,"A1, A2, A3, A4, A5, A6, A7, A8",25,51,hosted,CC BY 4.0
+cody_3,[@cody_zenodo_2026],Silhouette,"A1, A2, A3, A4, A5, A6, A7, A8",34,36,hosted,CC BY 4.0
+daphnet,[@daphnet_data_2010],Inertial,B5,10,17,hosted,CC BY 4.0
+deepdance,[@deepdance_data_2023],Pose,C1,30,539,hosted,CC BY 4.0
+drummer_tremor_model,[@drummer_data_2025],Surface EMG,C1 (context A1),18,131,hosted,etalab 2.0
+fog_star,[@fog_star_data_2025; @fog_star_paper_2026],Inertial,B5,22,106,hosted,CC BY 4.0
+fog_turning_filho,[@fog_turning_filho_data_2022; @fog_turning_filho_paper_2022],Inertial,B5,35,106,hosted,CC BY 4.0
+gait120,[@gait120_data_2025],"Pose, Surface EMG",C1,120,"11,007",hosted,CC BY 4.0
+gaitndd,[@gaitndd_data_2000],Force,"A7, B2, C1, D3",64,64,hosted,ODC-By 1.0
+gaitrec,[@gaitrec_data_2020],Force,E4,"2,295","75,732",hosted,CC0 1.0
+goodwin_smm,[@goodwin_paper_2014],Inertial,A5,6,67,recipe,no data licence exists
+hd_accel_jnet,[@hd_accel_jnet_data_2024],Inertial,A7,35,35,hosted,CC BY 4.0
+horst_gait_fullbody,[@horst_gait_fullbody_data_2019],Pose,C1,57,"1,142",hosted,CC BY 4.0
+imu_inthewild_iprognosis,[@imu_inthewild_iprognosis_data_2019],Inertial,"A1, B2",45,"1,017",hosted,CC BY 4.0
+infant_pose_chambers,[@chambers_paper_2020],Pose,C2,104,116,hosted,CC BY 4.0
+kaggle_fog,[@kaggle_fog_paper_2024],Inertial,B5,101,926,recipe,Kaggle competition terms
+koa_pd_nm,[@koa_pd_nm_data_2020],Silhouette,"B2, B3, C1, E4",96,190,recipe,"research only, non-commercial"
+lencioni_gait_stairs,[@lencioni_gait_stairs_data_2019],Pose,"C1, C2",50,"1,613",hosted,CC BY 4.0
+li_taati,[@li_taati_paper_2018],Pose,"A4, A7, B2, E6",258,511,hosted,CC BY 4.0
+ltmm,[@ltmm_data_2016; @ltmm_paper_2013],Inertial,C3,79,"4,963",hosted,ODC-By 1.0
+modys_video,[@modys_video_data_2021],Pose,"A4, A6, A7, D3",94,94,hosted,CC BY 4.0
+monipar,[@monipar_data_2023],Inertial,"A1, B2",46,46,hosted,CC BY 4.0
+moore_perturbed_gait,[@moore_perturbed_gait_data_2014],Pose,C1,14,43,hosted,CC0 1.0
+motion_x,[@motion_x_paper_2023; @motion_xpp_paper_2025],Pose,C1,"25,865","25,865",recipe,non-commercial research
+multimodal_fog,[@multimodal_fog_data_2021],"Inertial, Surface EMG, EEG",B5,12,168,hosted,CC BY 4.0
+ninapro,[@ninapro_paper_2014],Surface EMG,C1,67,201,recipe,registration; per-database terms
+nonan_gaitprint,[@nonan_gaitprint_data_2025],Inertial,C3,41,719,hosted,CC BY 4.0
+nonan_gaitprint_young,[@nonan_gaitprint_young_data_2023],Inertial,"C1, C3",35,620,hosted,CC0 1.0
+notredame_noncyclic,[@notredame_noncyclic_data_2025],Pose,C1,10,430,hosted,CC BY 4.0
+ntu_rgbd,[@ntu_rgbd_paper_2020],Pose,C1,106,"113,945",recipe,academic research only
+pads,[@pads_data_2024; @pads_paper_2024],Inertial,"A1, B2, D3",469,"10,318",hosted,CC BY-NC-SA 4.0
+pd_biostamprc21,[@pd_biostamprc21_data_2020],Inertial,"B2, B3",34,"7,682",recipe,"IEEE DataPort open access, no explicit reuse licence shown on the page"
+pd_rest_eeg_ds004584,[@pd_rest_eeg_ds004584_data_2023],EEG,B2,149,149,hosted,CC0 1.0
+pd_rest_eeg_onoff_ds002778,[@rockhill_ds002778_data],EEG,B2,31,46,hosted,CC0 1.0
+pd_walking_eeg_ds007526,[@pd_walking_eeg_ds007526_data_2026],EEG,B2 (context B5),144,277,hosted,CC0 1.0
+physionet_gaitpdb,[@physionet_gaitpdb_data_2008],Force,"B2, B3",165,306,hosted,ODC-By 1.0
+physionet_multimodal_gait,[@katmah_multimodal_gait_data_2026],"Inertial, Force, Surface EMG, EEG",C1,59,685,hosted,CC BY 4.0
+physionet_semg_walking,[@physionet_semg_walking_data_2024; @physionet_semg_walking_paper_2021],Surface EMG,C1,31,31,hosted,ODC-By 1.0
+push_recovery_perturbations,[@push_recovery_perturbations_data_2024; @push_recovery_perturbations_paper_2023],Pose,C1,21,"1,260",hosted,CC BY 4.0
+remap_open,[@remap_open_data_2023; @remap_open_paper_2023],Pose,"B2, B3",24,"3,901",hosted,CC BY 4.0
+schreiber_moissenet_gait,[@schreiber_moissenet_gait_data_2020],Pose,C1,50,"1,143",hosted,CC BY 4.0
+seizeit2,[@seizeit2_data_2025; @seizeit2_paper_2025],"Surface EMG, EEG",D1 (context A2),125,"5,654",hosted,CC0 1.0
+sensefog,[@sensefog_data_2024; @sensefog_paper_2024],"Inertial, Surface EMG, EEG",B5,12,133,hosted,CC BY 4.0
+shida_pd_gait,[@shida_pd_gait_data_2022],Pose,"B2, B3, B5",26,887,hosted,CC BY 4.0
+sixmwt_lifespan,[@sixmwt_lifespan_data_2025],Inertial,"C1, C3",60,60,hosted,CC BY 4.0
+stroke_gait_vancriekinge,[@stroke_gait_vancriekinge_data_2023],"Pose, Force, Surface EMG",D3,188,"1,853",hosted,CC0 1.0
+style100,[@style100_data_web; @style100_paper_2022],Pose,C1,1,810,hosted,CC BY 4.0
+umons_taichi,[@umons_taichi_data_web; @umons_taichi_paper_2018],Pose,C1,12,131,hosted,CC BY 4.0
+vanderzee_walking,[@vanderzee_walking_data_2022],Pose,C1,10,329,hosted,CC0 1.0
+vidimu,[@vidimu_data_2023],Pose,C1,53,723,hosted,CC BY 4.0
+weargait_pd,[@weargait_pd_data_2024; @weargait_pd_paper_2026],"Inertial, Force","B2, B3, C1",185,"2,820",hosted,CC BY 4.0

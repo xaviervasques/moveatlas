@@ -14,10 +14,10 @@ authors:
   - family-names: Vasques
     given-names: Xavier
     orcid: "https://orcid.org/0009-0004-3752-5473"
-version: 0.1.0
+version: 0.1.1
 date-released: "2026-12-18"
 license: BSD-3-Clause
-doi: 10.5281/zenodo.25377271
+doi: 10.5281/zenodo.25377270
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25377271

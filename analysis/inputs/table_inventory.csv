@@ -1,0 +1,197 @@
+dataset_id,family,cells,n_subjects,n_subjects_raw,access_case,final_outcome,outcome_source,channel_class,channel_source,requires_dua,identifiable_media,n_log_events,redistribution
+cdystonia,auxdata,A4,109,109,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+kaggle_spiral,auxdata,A1;B2,unknown,"204 images, each stored twice (408 files; not per-subject)",recipe,success,access_log,open,access_log:direct_url,unknown,no,1,no
+nqmitcsxpd,auxdata,B2,unknown,~85 published; on-disk count TBD,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+tappy_keystroke,auxdata,B2,unknown,227 users,hosted,success,access_log,open,access_log:direct_url,unknown,no,2,yes
+uci_parkinson_voix,auxdata,B2,unknown,31 (195 recordings),hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+ilg_ataxia_tables,auxdata,D2,78,78,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+clinical_scales,auxdata,no_cell,unknown,n/a,recipe,pending,registry_status,open,access_log:direct_url,unknown,unknown,1,no
+cap_sleep,eeg,D6,108,108,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+seizeit2,eeg,D1;A2,125,125,hosted,success,access_log,application,access_log:email,unknown,unknown,1,yes
+tuh_eeg,eeg,D1;A2,unknown,very large,barrier,pending,registry_status,open,access_log:direct_url,unknown,unknown,1,no
+pd_meg_stn_lfp_ds004998,eeg,B1;B2;A1,20,20,recipe,success,access_log,application,access_log:email,unknown,unknown,1,yes
+pd_walking_eeg_ds007526,eeg,B2;B5,144,144,hosted,success,access_log,application,access_log:email,unknown,unknown,1,yes
+pd_rest_eeg_ds004584,eeg,B2,149,149,hosted,success,access_log,application,access_log:email,unknown,unknown,1,yes
+oxford_dystonia_lfp,eeg,A4,7,7,recipe,success,access_log,registration,access_log:google_form,unknown,unknown,1,yes
+beijing_sleep_lfp,eeg,D6,121,121,barrier,pending,registry_status,application,access_log:email,unknown,unknown,1,no
+gait120,emg,C1,120,120,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+ninapro,emg,C1,unknown,per sub-database,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,no
+physionet_semg_walking,emg,C1,31,31,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+alameda_tremor,imu,A1,11,11,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+cervical_motion_multiplanar,imu,A4;C1,14,14,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+clinical_gait_multipatho,imu,B2;B3;D3;D4;E4,unknown,unresolved from zip (needs extraction count),hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+daphnet,imu,B5,10,10,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+fog_star,imu,B5,22,22,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+gaitdb,imu,B2;B3;C3,15,15,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+gaitndd,imu,A7;B2;C1;D3,64,64,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+hd_accel_jnet,imu,A7,34,34,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+imu_inthewild_iprognosis,imu,A1;B2,45,45,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+kaggle_fog,imu,B5,136,136,recipe,success,access_log,open,access_log:direct_url,unknown,no,1,no
+ltmm,imu,C3,unknown,79 distinct ids in the release (42 CO + 37 FL; the paper's 71 is its analysis cohort),hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+monipar,imu,A1;B2,28,28,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+multimodal_fog,imu,B5,12,12,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+nhanes_accel,imu,C1;C3,unknown,thousands,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+pads,imu,A1;B2;D3,469,469,hosted,success,access_log,open,access_log:direct_url,no,no,2,yes
+pd_biostamprc21,imu,B2;B3,34,34,recipe,success,access_log,registration,access_log:ieee_dataport,unknown,no,1,no
+physionet_gaitpdb,imu,B2;B3,165,165,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+tremordb,imu,A1,unknown,15 (97 recordings),hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+weargait_pd,imu,B2;B3;C1,185,185,hosted,success,access_log,registration,access_log:synapse,no,no,2,yes
+sixmwt_lifespan,imu,C1;C3,60,60,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+nonan_gaitprint,imu,C3,unknown,41 (complete),hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+nonan_gaitprint_young,imu,C1;C3,35,35,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+gaitrec,imu,E4,2295,"2,295",hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+clinical_gait_signals_2025,imu,D3;D4;E6;E4,260,260,recipe,success,registry_status,open,access_log:direct_url,unknown,unknown,1,yes
+osdb,imu,D1,unknown,not stated,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+ataxie_kinect_dib,pose,D2,51,51,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+babypose,pose,C2,16,16,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+care_pd,pose,B2;B3,362,362,recipe,success,access_log,application,access_log:email,unknown,no,1,no:
+fog_turning_filho,pose,B5,35,35,hosted,success,access_log,open,access_log:direct_url,unknown,yes,1,yes
+gavd,pose,no_cell,unknown,~382 segments,recipe,success,access_log,open,access_log:direct_url,unknown,yes,1,yes
+hubu_fis_fingertap,pose,B2,unknown,not stated (234 videos),recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+koa_pd_nm,pose,B2;B3;C1;E4,96,96,recipe,success,access_log,open,access_log:direct_url,unknown,yes,1,no
+li_taati,pose,B2;A7;A4;E6,unknown,~135,hosted,success,access_log,open,access_log:direct_url,unknown,no,1,yes
+mini_rgbd,pose,C2,unknown,12 sequences,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,no
+modys_video,pose,A4;A6;A7;D3,34,34,hosted,success,access_log,open,access_log:direct_url,unknown,yes,1,yes
+park_fingertap,pose,B2,unknown,unknown,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+remap_open,pose,B2;B3,24,24,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+tim_tremor,pose,A1,55,55,barrier,silent,access_log,application,access_log:email,unknown,yes,1,no
+toronto_neuroface,pose,D3,36,36,barrier,barrier,registry_status,application,access_log:email,unknown,yes,1,no
+stroke_gait_vancriekinge,pose,D3,188,188,hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+chop_gma_features,pose,C2,1053,"1,053",hosted,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+mmasd,pose,A5;D5,32,32,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,no
+syrip,pose,C2,unknown,not stated,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+oulp_age,pose,C1;C2;C3,63846,"63,846",barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+s3_semiology,pose,D1,116,116,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+amass,socle,C1,unknown,~344,recipe,success,access_log,registration,access_log:google_form,yes,no,1,no
+capture24,imu,C1;C3,151,151,hosted,success,registry_status,open,access_log:direct_url,unknown,no,2,yes
+motion_x,socle,C1,unknown,clip-indexed,recipe,success,access_log,registration,access_log:google_form,yes,unknown,1,no
+ntu_rgbd,socle,C1,106,106,recipe,success,access_log,registration,access_log:google_form,yes,yes,1,no
+vidimu,socle,C1,53,53,hosted,success,access_log,open,access_log:direct_url,unknown,yes,1,yes
+kamath_snpc_geo,bio,no_cell,unknown,donors per GEO record,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+clinvar,bio,no_cell,unknown,n/a,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+ixi_mri,bio,C1;C3,unknown,~600,recipe,blocked,registry_status,open,access_log:direct_url,unknown,unknown,1,yes
+allen_human_brain,bio,no_cell,6,6,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,no
+panelapp,bio,no_cell,unknown,n/a,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,no
+cellxgene_pd_multiregion,bio,no_cell,100,100,recipe,pending,registry_status,open,access_log:direct_url,unknown,unknown,1,yes
+mdsgene,bio,no_cell,unknown,"23,830 (literature)",recipe,not_applicable,registry_status,application,access_log:email,unknown,unknown,1,no
+camcan,bio,C1;C3,unknown,~700,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+foxinsight,bio,B2,unknown,">50,000",barrier,pending,registry_status,application,access_log:email,unknown,unknown,1,no
+pdbp,bio,B1;B2;A1,unknown,"~4,298",barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+hpo,ontology,no_cell,unknown,n/a,hosted,success,access_log,application,access_log:email,unknown,unknown,1,yes
+cody_1,pose,A1;A2;A3;A4;A5;A6;A7;A8,25,25,hosted,success,own_deposit,own_deposit,registry,unknown,unknown,1,yes
+cody_2,pose,A1;A2;A3;A4;A5;A6;A7;A8,12,12,hosted,success,own_deposit,own_deposit,registry,unknown,unknown,1,yes
+cody_3,pose,A1;A2;A3;A4;A5;A6;A7;A8,59,59,hosted,success,own_deposit,own_deposit,registry,no,no,3,yes
+accel_fluctuations,imu,B4;B2,unknown,unknown,barrier,refused,access_log,registration,access_log:synapse,yes,no,2,no
+ssbd,pose,A5,unknown,75 videos,recipe,success,access_log,open,access_log:direct_url,no,no,1,no
+goodwin_smm,imu,A5,6,6,recipe,success,access_log,open,access_log:git_clone,unknown,no,1,no
+oxford_stn_onoff_dbs,eeg,B1;B2,unknown,~16,recipe,pending,registry_status,registration,access_log:portal_login,no,no,1,yes
+dystonia_mri_ds006395,bio,A4,91,91,recipe,success,access_log,open,access_log:s3_unsigned,no,no,1,yes
+pallidal_units_dystonia,bio,A4,unknown,unknown (per-unit CSV),hosted,success,access_log,open,access_log:zenodo_api,no,no,1,yes
+dandi_pd_macaque_units,bio,B1;B2,unknown,2 macaques,recipe,success,access_log,open,access_log:dandi_api,no,no,2,yes
+dandi_m1_mptp_units,bio,B1;B2,unknown,2 macaques,recipe,success,access_log,open,access_log:dandi_api,no,no,1,yes
+neuromorpho_bg,bio,A7;B1;B2;B3,unknown,region-filtered subset,hosted,success,access_log,open,access_log:direct_url,no,no,2,yes
+allen_cell_types,bio,no_cell,unknown,database,recipe,barrier,registry_status,open,access_log:direct_url,unknown,unknown,1,no
+dandi_patchseq_000020,bio,no_cell,unknown,"1,040 cells",recipe,success,access_log,open,access_log:dandi_api,no,no,2,yes
+lance_adams_myoclonus,eeg,A2,1,1,hosted,success,access_log,open,access_log:zenodo_api,no,yes,1,yes
+dystonia_alcohol_bfm,auxdata,A4,1258,1258,hosted,success,access_log,open,access_log:dryad_api,no,no,1,yes
+chorea_acanthocytosis_mri,bio,A7,unknown,cohort table,hosted,success,access_log,open,access_log:dryad_api,no,no,1,yes
+pd_rest_eeg_onoff_ds002778,eeg,B2,unknown,~32,hosted,success,access_log,open,access_log:s3_unsigned,no,no,1,yes
+chu_pd_moseq,animal,no_cell,unknown,cohort per model (see paper),recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+moseq_pharmacobehavior,animal,no_cell,unknown,~700,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+striatal_gait_6ohda,animal,no_cell,unknown,see record,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+nlb_mc_maze,animal,no_cell,unknown,1 (many sessions),recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,yes
+rat7m,animal,no_cell,unknown,several animals,recipe,success,access_log,open,access_log:figshare,no,no,2,yes
+calms21,animal,no_cell,unknown,many sessions,recipe,success,access_log,open,access_log:caltechdata,no,no,2,yes
+kumar_stride_gait,animal,no_cell,unknown,62 strains,recipe,success,access_log,open,access_log:direct_url,unknown,unknown,1,no
+alphasyn_catwalk,animal,no_cell,33,33,hosted,success,access_log,application,access_log:email,no,no,2,yes
+locomouse_ataxia,animal,no_cell,22,22,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,yes
+infant_pose_chambers,pose,C2,unknown,94 + 85 meta,hosted,success,access_log,open,access_log:figshare_api,no,no,1,yes
+asdpose,pose,A5,241,241,recipe,success,access_log,application,access_log:email,no,no,2,unknown
+piet_essential_tremor,bio,A1,45,45,recipe,blocked,access_log,open,access_log:scidb_browser,no,no,1,no
+open_dbs_pd,bio,B1;B2;B3;B4,14,14,recipe,pending,registry_status,open,access_log:scidb_browser,no,no,1,unknown
+shanghai_child_gait3d,pose,C2,431,431,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+aihub_path_gait,imu,B2;C1,500,500,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+aihub_pd_imaging,bio,B1;B2;B3;B4,3719,3719,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+pearl_pd,imu,B2;B3,unknown,,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+stil_orthosis_tremor,imu,A1,24,24,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+haspa_spasticity,auxdata,D3,unknown,,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+drummer_tremor_model,imu,A1;C1,18,18,hosted,success,access_log,application,access_log:email,unknown,unknown,1,yes
+mindts_tourette,video,A3,60,60,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+osf_tic_video_46vxm,pose,A3,unknown,,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+dataversenl_pd_ema,imu,B1;B2;B3;B4;B5,20,20,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+sensefog,eeg,B5,unknown,11 (12 in the paper; 11 with BrainVision EEG on disk),hosted,success,access_log,open,access_log:mendeley_api,no,no,1,yes
+mendeley_et_accel,imu,A1,unknown,,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+osf_tremor_amplitude,imu,A1,unknown,,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+dbsmatchmaker,auxdata,A1;A3;A4;A5;A6;A7;A8,unknown,158 cases,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,no
+mpower,imu,B1;B2;B3,unknown,3101 walk / 8003 tap / 5826 voice participants,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,no
+ppmi_sensors,imu,B1;B2;B3;B4,unknown,,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+ppp_radboud,imu,B1;B2;B3;B4,520,520,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+watch_pd,imu,B1;B2;B3,132,132,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+ukb_accelerometry,imu,B1;B2;B3;B4;C1;C3,unknown,~103000 total,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+rempark_staton,imu,B5,21,21,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+iceberg_icm,imu,B1;B2;B3;B4,unknown,~300,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+ncer_pd_gait,imu,B2,unknown,162 PD + 129 controls,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+opdc_discovery,imu,B1;B2;B3,unknown,,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+mass_sleep,eeg,no_cell,unknown,~200 nights,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+nordic_walking_pd,emg,B2,24,24,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+ankle_fog_4tu,imu,B5,unknown,,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+newhandpd,auxdata,B2,92,92,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+pahaw,auxdata,B2,75,75,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+uci_spiral_isenkul,auxdata,B2,77,77,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+cis_pd,imu,B1;B2;B3;B4;A7,16,16,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+real_pd,imu,B1;B2;B3;B4;A7,12,12,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+opensim_wrist_tremor,emg,A1;B2,5,5,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+mrc_lfp_dystonia,eeg,A4,unknown,7 patients / 12 hemispheres,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,share-alike
+dystonia_coalition,video,A4,unknown,>3000 participants,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+mobilityapp_atypical,imu,B1;B2;B3;B4,unknown,84 (20 PSP + 23 MSA + 41 PD),recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+psp_msa_vowels,auxdata,B2,unknown,,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+lancaster_prehd,eeg,A7,69,69,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+enroll_hd_family,auxdata,A7,unknown,>20000 (Enroll-HD PDS),barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+nsrr_plm_psg,eeg,no_cell,unknown,~2907+1026 (MrOS) + ~2570 PSG (WSC),barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+svd_spasmodic_dysphonia,auxdata,A4,unknown,see subset,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+uncommonvoice,auxdata,A4,unknown,57 (48 SD),barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+meei_voice_db,auxdata,A4,unknown,~700,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+osf_fmd_eeg,eeg,D7,37,37,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+osf_fmd_kinematics,imu,D7,unknown,,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+obf_psychiatric,imu,E7;E6,162,162,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+mobile_gaitlab,pose,D3;C1,1026,1026,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+leuven_cp_gait,pose,D3,356,356,recipe,success,access_log,application,access_log:email,unknown,unknown,1,yes
+nbia_tircon,auxdata,A4,unknown,700+,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+dabi_movement_ephys,eeg,B1;B2;B3;B4;B5;A1;A3;A4,unknown,,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,no
+dryad_vim_et_intraop,eeg,A1,unknown,,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+dryad_pd_5imu_adl,imu,B1;B2;B3,unknown,,recipe,blocked,registry_status,application,access_log:email,unknown,unknown,1,unknown
+dryad_stn_kinematics,eeg,B1;B2,unknown,,recipe,blocked,access_log,open,access_log:dryad_api,no,no,1,unknown
+dryad_irbd_smartphone,imu,B1;B2;B3;B4;D6;C1,unknown,,recipe,success,access_log,application,access_log:email,unknown,unknown,1,unknown
+natmeg_pd,eeg,B1;B2;B3;B4,unknown,,barrier,barrier,registry_status,application,access_log:email,unknown,unknown,1,no
+ebrains_rat_lfp_atlas,animal,no_cell,unknown,23 rats,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+openneuro_pd_rest_eeg_768,eeg,B1;B2;B3;B4,312,312,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+openneuro_cd_ctbs_174,bio,A4,13,13,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+physionet_multimodal_gait,eeg,C1,59,59,hosted,success,access_log,open,access_log:physionet_files,no,no,1,yes
+gin_pd_rat_dbs,animal,no_cell,unknown,,recipe,pending,registry_status,application,access_log:email,unknown,unknown,1,unknown
+cmu_mocap,pose,C1,96,96,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+ceti_age_kinematics,pose,C1;C3,32,32,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+lex3d,pose,C1,4,4,recipe,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+horst_gait_fullbody,pose,C1,57,57,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+schreiber_moissenet_gait,pose,C1,50,50,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+lencioni_gait_stairs,pose,C1;C2,50,50,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+push_recovery_perturbations,pose,C1,21,21,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+moore_perturbed_gait,pose,C1,15,15,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+shida_pd_gait,pose,B2;B3;B5,26,26,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+deepdance,pose,C1,30,30,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+umons_taichi,pose,C1,12,12,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+notredame_noncyclic,pose,C1,10,10,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+style100,pose,C1,1,1,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+sign_language_mocap_archive,pose,C1,1,1,recipe,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+vanderzee_walking,pose,C1,10,10,hosted,success,registry_status,open,registry_access_or_status_text,unknown,unknown,0,yes
+glut1ds_gait,imu,E2;C1,unknown,"64 (32 GLUT1DS, 32 matched healthy controls per the related trial NCT05887739)",barrier,barrier,registry_status,application,registry_access_or_status_text,unknown,unknown,0,no
+cerebral_vasoreg_diabetes,imu,E3;C3,unknown,"86 (37 type 2 diabetes, 49 controls; Pedar data for 26)",recipe,pending,registry_status,open,registry_access_or_status_text,unknown,unknown,0,unknown
+cerebral_perfusion_diabetes,imu,E3;C3,unknown,"140 (70 type 2 diabetes, 70 controls)",recipe,pending,registry_status,open,registry_access_or_status_text,unknown,unknown,0,unknown
+sacco_dn_gait_kinematics,pose,E3;D4;C1,unknown,"60 (47 diabetes: 18 without neuropathy, 7 mild, 22 moderate to severe; 13 controls; per the linked article)",recipe,pending,registry_status,open,registry_access_or_status_text,unknown,unknown,0,unknown
+manchester_plantar_stress,imu,E3;C1,unknown,"20 (10 diabetes, 10 healthy; per the linked Loughborough supplementary record)",recipe,pending,registry_status,open,registry_access_or_status_text,unknown,unknown,0,unknown
+ieee_dpn_gait_ecg,imu,E3;D4;C1,unknown,not stated on the page,barrier,barrier,registry_status,application,registry_access_or_status_text,unknown,unknown,0,no
+psorcast_inclinic,imu,E5;E4;C1,unknown,"104 (79 psoriatic arthritis, 16 psoriasis, 9 controls; per the article)",recipe,pending,registry_status,registration,registry_access_or_status_text,unknown,unknown,0,unknown
+hrv_acc_psychosis,imu,E7;C1,unknown,"60 (30 patients, 30 healthy)",recipe,pending,registry_status,open,registry_access_or_status_text,unknown,unknown,0,unknown
+diapason_ssd_actigraphy,imu,E7;E6;C1,unknown,not stated on the records (accelerometer subgroup of a 37-centre study),barrier,barrier,registry_status,application,registry_access_or_status_text,unknown,unknown,0,no
+androids_depression_corpus,auxdata,E7;C1,unknown,"about 118 speakers (reading task 112: 58 patients, 54 controls; interview task 116: 64 patients, 52 controls)",recipe,pending,registry_status,registration,registry_access_or_status_text,unknown,unknown,0,no
+modma_audio,auxdata,E7;C1,unknown,"52 in the speech set (23 MDD, 29 controls)",recipe,pending,registry_status,registration,registry_access_or_status_text,unknown,unknown,0,no
+bridge2ai_voice,auxdata,E7,unknown,"1,370 participants, all cohorts (48,226 recordings)",barrier,barrier,registry_status,application,registry_access_or_status_text,unknown,unknown,0,no

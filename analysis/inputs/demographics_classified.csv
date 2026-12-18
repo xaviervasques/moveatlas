@@ -1,0 +1,60 @@
+dataset,age,sex,reason
+amass,not_reported,not_reported,
+cap_sleep,not_reported,not_reported,
+capture24,descriptor_only,not_reported,"the statement is a population description (healthy adults) and a processing note; no age or sex value"
+care_pd,numeric,numeric,
+cervical_motion_multiplanar,numeric,numeric,
+ceti_age_kinematics,numeric,not_reported,
+clinical_gait_multipatho,numeric,numeric,
+cmu_mocap,not_reported,not_reported,
+cody_1,numeric,numeric,
+cody_3,numeric,not_reported,
+daphnet,not_reported,not_reported,
+deepdance,not_reported,not_reported,
+drummer_tremor_model,numeric,numeric,
+fog_star,numeric,numeric,
+fog_turning_filho,numeric,numeric,
+gait120,numeric,numeric,"all male (population statement)"
+gaitndd,not_reported,not_reported,
+gaitrec,numeric,numeric,
+goodwin_smm,descriptor_only,not_reported,"the statement is a namespace note; the source describes children and adults with autism without ages"
+hd_accel_jnet,numeric,numeric,
+horst_gait_fullbody,descriptor_only,not_reported,"population description only (healthy adults)"
+imu_inthewild_iprognosis,numeric,not_reported,
+infant_pose_chambers,descriptor_only,not_reported,"population description only (infants); per-subject ages are evaluation attributes, not a statement"
+kaggle_fog,numeric,numeric,
+koa_pd_nm,not_reported,not_reported,
+lencioni_gait_stairs,numeric,not_reported,
+li_taati,numeric,numeric,
+ltmm,numeric,not_reported,
+modys_video,numeric,numeric,
+monipar,numeric,numeric,
+moore_perturbed_gait,numeric,not_reported,
+motion_x,not_reported,not_reported,
+multimodal_fog,numeric,numeric,
+ninapro,numeric,numeric,
+nonan_gaitprint,numeric,numeric,
+nonan_gaitprint_young,numeric,numeric,
+notredame_noncyclic,descriptor_only,not_reported,"population description only (healthy adults)"
+ntu_rgbd,numeric,not_reported,
+pads,numeric,numeric,
+pd_biostamprc21,numeric,numeric,
+pd_rest_eeg_ds004584,numeric,numeric,
+pd_rest_eeg_onoff_ds002778,numeric,numeric,
+pd_walking_eeg_ds007526,not_reported,not_reported,"the statement is an inclusion criterion (40 to 90 years), not the age of the sample"
+physionet_gaitpdb,numeric,numeric,
+physionet_multimodal_gait,numeric,numeric,
+physionet_semg_walking,numeric,not_reported,
+push_recovery_perturbations,numeric,numeric,
+remap_open,numeric,numeric,
+schreiber_moissenet_gait,numeric,not_reported,
+seizeit2,not_reported,numeric,
+sensefog,not_reported,numeric,"the age statement is age at onset and disease duration; age at recording is not stated"
+shida_pd_gait,numeric,not_reported,"the source table has a sex column but the statement gives no counts"
+sixmwt_lifespan,numeric,not_reported,"sex is held in a field that could not be decoded; reported unknown"
+stroke_gait_vancriekinge,numeric,numeric,
+style100,not_reported,not_reported,
+umons_taichi,not_reported,not_reported,
+vanderzee_walking,descriptor_only,not_reported,"population description only (healthy young adults)"
+vidimu,numeric,numeric,
+weargait_pd,numeric,numeric,

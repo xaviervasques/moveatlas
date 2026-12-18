@@ -1,0 +1,1786 @@
+{
+ "alameda_tremor": {
+  "title": "MoveAtlas harmonized release: ALAMEDA wrist tremor features",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.10782573",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "alameda_tremor"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>ALAMEDA wrist tremor features</b> (dataset id: alameda_tremor, family: imu).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A1; M2 (derived). Subjects: 11.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;alameda_tremor&quot;).get_data()</pre>"
+ },
+ "alphasyn_catwalk": {
+  "title": "MoveAtlas harmonized release: CatWalk gait of alpha-synuclein transgenic mice",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5988224/",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "animal",
+   "harmonized",
+   "alphasyn_catwalk"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>CatWalk gait of alpha-synuclein transgenic mice</b> (dataset id: alphasyn_catwalk, family: animal).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC BY. Taxonomy cells: animal: synucleinopathy gait analog (parkinsonian lane). Subjects: 33.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;alphasyn_catwalk&quo"
+ },
+ "cap_sleep": {
+  "title": "MoveAtlas harmonized release: CAP Sleep Database",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c2vc79",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "cap_sleep"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>CAP Sleep Database</b> (dataset id: cap_sleep, family: eeg).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: D6 (RBD); M5 chin, M6. Subjects: 108.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;cap_sl"
+ },
+ "capture24": {
+  "title": "MoveAtlas harmonized release: Capture-24 free-living wrist accelerometry",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5287/bodleian:ngx0jomp5",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "capture24"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Capture-24 free-living wrist accelerometry</b> (dataset id: capture24, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: C1, C3; M2. Subjects: 151.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset("
+ },
+ "cdystonia": {
+  "title": "MoveAtlas harmonized release: Cervical dystonia TWSTRS trial scores",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "other-open",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://hbiostat.org/data/repo/cdystonia.html",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "auxdata",
+   "harmonized",
+   "cdystonia"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Cervical dystonia TWSTRS trial scores</b> (dataset id: cdystonia, family: auxdata).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: free. Taxonomy cells: A4; M12. Subjects: 109.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;cdystonia&quot;).get_data()</pre>"
+ },
+ "cervical_motion_multiplanar": {
+  "title": "MoveAtlas harmonized release: Multi-planar cervical motion recordings",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.1038/s41597-024-04351-4",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "cervical_motion_multiplanar"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Multi-planar cervical motion recordings</b> (dataset id: cervical_motion_multiplanar, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A4 normative, C1; M2. Subjects: 14.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, m"
+ },
+ "chop_gma_features": {
+  "title": "MoveAtlas harmonized release: Infant general movement assessment features",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.17605/osf.io/bwgek",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "chop_gma_features"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Infant general movement assessment features</b> (dataset id: chop_gma_features, family: pose).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC0 1.0. Taxonomy cells: C2; M1 (derived features). Subjects: 1,053.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;chop_gma_features&quot;).get_data()</pre>"
+ },
+ "chorea_acanthocytosis_mri": {
+  "title": "MoveAtlas harmonized release: Chorea-acanthocytosis cohort imaging data",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5061/dryad.7h44j0zr9",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "bio",
+   "harmonized",
+   "chorea_acanthocytosis_mri"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Chorea-acanthocytosis cohort imaging data</b> (dataset id: chorea_acanthocytosis_mri, family: bio).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: A7; M8.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;chorea_acanthocytosis_mri&quot;).get_data()</pre>"
+ },
+ "clinical_gait_multipatho": {
+  "title": "MoveAtlas harmonized release: Multi-pathology clinical gait wearable recordings",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.6084/m9.figshare.28806086",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "clinical_gait_multipatho"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Multi-pathology clinical gait wearable recordings</b> (dataset id: clinical_gait_multipatho, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B2, B3, D3, D4, E4; M2.</p><p>Known issues: magnetometer values are normalized to the local field, not in uT (declared in mag_uni"
+ },
+ "cody_1": {
+  "title": "MoveAtlas harmonized release: CODY adult hyperkinetic cohort",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://doi.org/10.5281/zenodo.22232609",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "cody_1"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>CODY adult hyperkinetic cohort</b> (dataset id: cody_1, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: derived data CC BY 4.0. Taxonomy cells: A1-A8 (all eight hyperkinetic cells incl. the publicly-empty A3 tics, A6 athetosis, A8 ballismus); M1. Subjects: 25.</p><p>Load it with the MoveAtlas pa"
+ },
+ "cody_2": {
+  "title": "MoveAtlas harmonized release: CODY paediatric evaluation cohort",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://doi.org/10.5281/zenodo.22232609",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "cody_2"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>CODY paediatric evaluation cohort</b> (dataset id: cody_2, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: derived data CC BY 4.0. Taxonomy cells: A1-A8 pediatric; M1. Subjects: 12.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatla"
+ },
+ "cody_3": {
+  "title": "MoveAtlas harmonized release: CODY keypoint and silhouette series",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://doi.org/10.5281/zenodo.22232609",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "cody_3"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>CODY keypoint and silhouette series</b> (dataset id: cody_3, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: derived data CC BY 4.0. Taxonomy cells: A1-A8; M1, M4. Subjects: 59.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.da"
+ },
+ "daphnet": {
+  "title": "MoveAtlas harmonized release: Daphnet Freezing of Gait dataset",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.24432/c56k78",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "daphnet"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Daphnet Freezing of Gait dataset</b> (dataset id: daphnet, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B5; M2. Subjects: 10.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;daphnet&quo"
+ },
+ "drummer_tremor_model": {
+  "title": "MoveAtlas harmonized release: Expert drummer tremor recordings",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "etalab-2.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://doi.org/10.57745/thhwp2",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "drummer_tremor_model"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>Source: doi:10.57745/THHWP2 (Recherche Data Gouv), licence etalab 2.0, attribution required; derived work under the same licence. Ingestion recipe: build_canonical_drummer.py - raw Voltage.EMG channels mapped to muscles via the deposit's own TAB1 electrode table, 2000 Hz native, stored as-recorded with unit unknown (the C3D header's V declaration contradicts the uV-scale values; MoveAtlas units policy: never rescale on a guess).</p><p>MoveAtlas harmonized release: <b>Expert drummer tremor recordings</b> (dataset id: drummer_tremor_model, family: imu).</p><p>This record holds the CANONICAL a"
+ },
+ "dystonia_alcohol_bfm": {
+  "title": "MoveAtlas harmonized release: Alcohol responsiveness in isolated dystonia",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5061/dryad.hj08j85",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "auxdata",
+   "harmonized",
+   "dystonia_alcohol_bfm"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Alcohol responsiveness in isolated dystonia</b> (dataset id: dystonia_alcohol_bfm, family: auxdata).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: A4; M12. Subjects: 1258.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;dystonia_alcohol_bfm&quot;).get_data()</pre>"
+ },
+ "fog_star": {
+  "title": "MoveAtlas harmonized release: FoG-STAR freezing of gait sensor data",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.17838806",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "fog_star"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>FoG-STAR freezing of gait sensor data</b> (dataset id: fog_star, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B5; M2. Subjects: 22.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;fog_s"
+ },
+ "fog_turning_filho": {
+  "title": "MoveAtlas harmonized release: Turning-in-place freezing of gait recordings",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.6084/m9.figshare.14984667",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "fog_turning_filho"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Turning-in-place freezing of gait recordings</b> (dataset id: fog_turning_filho, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B5; M1, M2 (source video and IMU; MoveAtlas holds the IMU only). Subjects: 35.</p><p>Known issues: the records declare the sensor location l"
+ },
+ "gait120": {
+  "title": "MoveAtlas harmonized release: Gait120 motion capture and surface EMG",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.1038/s41597-025-05391-0",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "emg",
+   "harmonized",
+   "gait120"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Gait120 motion capture and surface EMG</b> (dataset id: gait120, family: emg).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: C1; M1, M5. Subjects: 120.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;"
+ },
+ "gaitdb": {
+  "title": "MoveAtlas harmonized release: Gait in Aging and Disease Database",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c2c889",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "gaitdb"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Gait in Aging and Disease Database</b> (dataset id: gaitdb, family: imu).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: B2, B3, C3; M2 (derived). Subjects: 15.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;gaitdb&quot;).get_data()</pre>"
+ },
+ "gaitndd": {
+  "title": "MoveAtlas harmonized release: Gait in Neurodegenerative Disease Database",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c27g6c",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "gaitndd"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Gait in Neurodegenerative Disease Database</b> (dataset id: gaitndd, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: A7 (HD), B2 (PD), C1 (controls), D3 (ALS is pyramidal, not ataxic; the ataxia code was dropped, owner ruling 2026-09-01); M3. Subjects: 64.</p><p>Known "
+ },
+ "gaitrec": {
+  "title": "MoveAtlas harmonized release: GaitRec ground reaction forces",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.6084/m9.figshare.c.4788012",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "gaitrec"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>GaitRec ground reaction forces</b> (dataset id: gaitrec, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: E4; M3. Subjects: 2,295.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;gaitrec&quot;).g"
+ },
+ "hd_accel_jnet": {
+  "title": "MoveAtlas harmonized release: Huntington's disease wrist accelerometry",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.14384260",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "hd_accel_jnet"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Huntington's disease wrist accelerometry</b> (dataset id: hd_accel_jnet, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A7; M2. Subjects: 34.</p><p>Known issues: the CSV files carry no time column; the 100 Hz rate comes from the deposit's description and is stored in r"
+ },
+ "hpo": {
+  "title": "MoveAtlas harmonized release: Human Phenotype Ontology, release 2025-01-16",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "other-open",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://hpo.jax.org/",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "ontology",
+   "harmonized",
+   "hpo"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Human Phenotype Ontology, release 2025-01-16</b> (dataset id: hpo, family: ontology).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: HPO free-use with attribution. Taxonomy cells: semantic pivot for stage C; M9, M12.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;hpo&quot;).get_data()</pre>"
+ },
+ "ilg_ataxia_tables": {
+  "title": "MoveAtlas harmonized release: Real-life gait in degenerative cerebellar ataxia",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5061/dryad.4tmpg4f62",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "auxdata",
+   "harmonized",
+   "ilg_ataxia_tables"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Real-life gait in degenerative cerebellar ataxia</b> (dataset id: ilg_ataxia_tables, family: auxdata).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: D2; M2 (derived). Subjects: 78.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;ilg_ataxia_tables&quot;).get_data()</pre>"
+ },
+ "imu_inthewild_iprognosis": {
+  "title": "MoveAtlas harmonized release: i-PROGNOSIS in-the-wild smartphone accelerometry",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.3519213",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "imu_inthewild_iprognosis"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>i-PROGNOSIS in-the-wild smartphone accelerometry</b> (dataset id: imu_inthewild_iprognosis, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A1, B2; M2. Subjects: 45.</p><p>Known issues: phones sample irregularly (99 to 1000 Hz across devices); fps is each session's medi"
+ },
+ "infant_pose_chambers": {
+  "title": "MoveAtlas harmonized release: Infant pose estimates and normative video metadata",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://doi.org/10.6084/m9.figshare.8161430",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "infant_pose_chambers"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Infant pose estimates and normative video metadata</b> (dataset id: infant_pose_chambers, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: C2; M1. Subjects: 94 + 85 meta.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, "
+ },
+ "lance_adams_myoclonus": {
+  "title": "MoveAtlas harmonized release: Lance-Adams syndrome EEG and EMG case",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.7620808",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "lance_adams_myoclonus"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Lance-Adams syndrome EEG and EMG case</b> (dataset id: lance_adams_myoclonus, family: eeg).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A2; M5 (leg EMG), M6 (EEG). Subjects: 1.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;lance_adams_myoclonus&quot;).get_data()</pre>"
+ },
+ "li_taati": {
+  "title": "MoveAtlas harmonized release: Parkinson's disease pose estimation dataset",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://github.com/limi44/Parkinson-s-Pose-Estimation-Dataset",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "li_taati"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Parkinson's disease pose estimation dataset</b> (dataset id: li_taati, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B2 + L-DOPA dyskinesia (A7/A4 + E6); M1.</p><p>Known issues: the exports carry no time field and no file of the deposit states a frame rate; the data "
+ },
+ "ltmm": {
+  "title": "MoveAtlas harmonized release: Long-Term Movement Monitoring Database",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c2s59c",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "ltmm"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Long-Term Movement Monitoring Database</b> (dataset id: ltmm, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: C3; M2. Subjects: 79 distinct ids in the release (42 CO + 37 FL; the paper's 71 is its analysis cohort).</p><p>Load it with the MoveAtlas package:</p><pre>pip "
+ },
+ "modys_video": {
+  "title": "MoveAtlas harmonized release: MODYS dyskinetic cerebral palsy video data",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.5638470",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "modys_video"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>MODYS dyskinetic cerebral palsy video data</b> (dataset id: modys_video, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A4, A6, A7, D3 (pediatric dyskinetic CP is choreoathetosis; DIS scores athetosis explicitly; D3 covers the spastic component); M1. Subjects: 34.</p>"
+ },
+ "monipar": {
+  "title": "MoveAtlas harmonized release: MoniPAR smartwatch recordings in Parkinson's disease",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.8104853",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "monipar"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>MoniPAR smartwatch recordings in Parkinson's disease</b> (dataset id: monipar, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A1, B2; M2. Subjects: 28.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.d"
+ },
+ "moveatlas_corpus": {
+  "title": "MoveAtlas harmonized corpus, release 1",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": "1.0",
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.22310373",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313569",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22300224",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22662983",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22300080",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310375",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313490",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313542",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310386",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313504",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313506",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313508",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310476",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22358616",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313540",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310486",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22790321",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310187",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310488",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310490",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313440",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310580",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313502",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22300222",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310590",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313571",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313521",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313474",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22659395",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313478",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310609",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310615",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313519",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310798",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22312826",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22300188",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310663",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313517",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313480",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22308280",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313544",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22307402",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310688",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22663175",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310310",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313484",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22663102",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310796",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313488",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22300192",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310735",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22300216",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22313494",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.5281/zenodo.22310737",
+    "relation": "hasPart",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "https://xaviervasques.github.io/moveatlas-site/",
+    "relation": "isDocumentedBy",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "harmonized corpus",
+   "wearable sensors",
+   "pose estimation",
+   "EEG",
+   "EMG"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p><b>MoveAtlas harmonized corpus</b>: the release of the MoveAtlas resource, a phenotype-indexed catalogue of open recordings of movement and its disorders. This record stands for the 54 dataset records of the release and links to each of them (HasPart, through their concept DOIs, which always resolve to the latest version).</p><p>It holds one file, zenodo_corpus_index.csv: for every dataset record, its title, record DOI, concept DOI, licence and the identifier of its source dataset. Each dataset record is a derived work of its source, published under the licence that source states; the sourc"
+ },
+ "multimodal_fog": {
+  "title": "MoveAtlas harmonized release: Multimodal freezing of gait recordings",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.17632/r8gmbtv7w2.1",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "multimodal_fog"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Multimodal freezing of gait recordings</b> (dataset id: multimodal_fog, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B5; M2, M5, M6. Subjects: 12.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.data"
+ },
+ "neuromorpho_bg": {
+  "title": "MoveAtlas harmonized release: Basal ganglia neuron morphologies from NeuroMorpho.Org",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://neuromorpho.org",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "bio",
+   "harmonized",
+   "neuromorpho_bg"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Basal ganglia neuron morphologies from NeuroMorpho.Org</b> (dataset id: neuromorpho_bg, family: bio).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A7 (HD models), B1-B3 (PD models), M10 (cellular morphology).</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n"
+ },
+ "nonan_gaitprint": {
+  "title": "MoveAtlas harmonized release: NONAN GaitPrint, older adults",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.6084/m9.figshare.27815034",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "nonan_gaitprint"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>NONAN GaitPrint, older adults</b> (dataset id: nonan_gaitprint, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: C3; M2. Subjects: 41 (complete).</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&"
+ },
+ "nonan_gaitprint_young": {
+  "title": "MoveAtlas harmonized release: NONAN GaitPrint, young adults",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.6084/m9.figshare.c.6415061",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "nonan_gaitprint_young"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>NONAN GaitPrint, young adults</b> (dataset id: nonan_gaitprint_young, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: C1, C3 (young end of the age axis); M2. Subjects: 35.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta "
+ },
+ "nqmitcsxpd": {
+  "title": "MoveAtlas harmonized release: neuroQWERTY MIT-CSXPD keystroke data",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c2859q",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "auxdata",
+   "harmonized",
+   "nqmitcsxpd"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>neuroQWERTY MIT-CSXPD keystroke data</b> (dataset id: nqmitcsxpd, family: auxdata).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: B2 proxy; M11.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;nqmitcsxpd&quot;).get_data()</pre>"
+ },
+ "pads": {
+  "title": "MoveAtlas harmonized release: Parkinson's Disease Smartwatch dataset (PADS)",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://physionet.org/content/parkinsons-disease-smartwatch/1.0.0/",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "pads"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Parkinson's Disease Smartwatch dataset (PADS)</b> (dataset id: pads, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY-NC-SA 4.0. Taxonomy cells: A1, B2, D3 (differential cohorts: ET, atypical parkinsonism, MS; D3 is the nearest cell for the MS arm, owner ruling 2026-09-01); M2. Subjects: 469"
+ },
+ "pallidal_units_dystonia": {
+  "title": "MoveAtlas harmonized release: Pallidal single-unit features in genetic dystonia",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.13269430",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "bio",
+   "harmonized",
+   "pallidal_units_dystonia"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Pallidal single-unit features in genetic dystonia</b> (dataset id: pallidal_units_dystonia, family: bio).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: A4; M7 (microelectrode single units), M9-adjacent (per-patient gene labels).</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;pall"
+ },
+ "park_fingertap": {
+  "title": "MoveAtlas harmonized release: PARK finger-tapping features",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "mit",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://github.com/ROC-HCI/finger-tapping-severity",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "park_fingertap"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>PARK finger-tapping features</b> (dataset id: park_fingertap, family: pose).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: MIT. Taxonomy cells: B2; M1 (features).</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;park_fingertap&quot;).get_data()</pre>"
+ },
+ "pd_rest_eeg_ds004584": {
+  "title": "MoveAtlas harmonized release: Resting-state EEG in Parkinson's disease (OpenNeuro ds004584)",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.18112/openneuro.ds004584.v1.0.0",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "pd_rest_eeg_ds004584"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Resting-state EEG in Parkinson's disease (OpenNeuro ds004584)</b> (dataset id: pd_rest_eeg_ds004584, family: eeg).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: B2; M6. Subjects: 149.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta "
+ },
+ "pd_rest_eeg_onoff_ds002778": {
+  "title": "MoveAtlas harmonized release: UC San Diego resting-state EEG in Parkinson's disease (OpenNeuro ds002778)",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://openneuro.org/datasets/ds002778",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "pd_rest_eeg_onoff_ds002778"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>UC San Diego resting-state EEG in Parkinson's disease (OpenNeuro ds002778)</b> (dataset id: pd_rest_eeg_onoff_ds002778, family: eeg).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: B2; M6.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, m"
+ },
+ "pd_walking_eeg_ds007526": {
+  "title": "MoveAtlas harmonized release: Rest and treadmill-walking EEG in Parkinson's disease (OpenNeuro ds007526)",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.18112/openneuro.ds007526.v1.0.0",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "pd_walking_eeg_ds007526"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Rest and treadmill-walking EEG in Parkinson's disease (OpenNeuro ds007526)</b> (dataset id: pd_walking_eeg_ds007526, family: eeg).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: B2, B5-adjacent; M6. Subjects: 144.</p><p>Known issues: the stored amplitudes are about 1000 times larger than "
+ },
+ "physionet_gaitpdb": {
+  "title": "MoveAtlas harmonized release: Gait in Parkinson's Disease Database",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c24h3n",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "physionet_gaitpdb"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Gait in Parkinson's Disease Database</b> (dataset id: physionet_gaitpdb, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: B2, B3; M3. Subjects: 165.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.datas"
+ },
+ "physionet_multimodal_gait": {
+  "title": "MoveAtlas harmonized release: Multimodal gait dataset of healthy young adults",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://physionet.org/content/multimodal-gait-dataset/1.0.0/",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "physionet_multimodal_gait"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>Source: doi:10.13026/r0ea-7161 (PhysioNet, Katmah et al. 2026, \"A multimodal gait dataset of brain activity, muscle activity, kinematics and ground forces in young adults\", v1.0.0), licence Creative Commons Attribution 4.0 International, attribution required; derived work under the same licence. Ingestion recipe: build_canonical_physionet_multimodal_gait.py (2026-09-08) - four canonical families from the raw release: scalp EEG (DSI-24, 300 Hz, microvolts as exported, reference Pz kept as recorded, the authors' linked-ears re-reference documented but not applied; one file refused for a corru"
+ },
+ "physionet_semg_walking": {
+  "title": "MoveAtlas harmonized release: Long-term surface EMG during walking",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/grdj-qx06",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "emg",
+   "harmonized",
+   "physionet_semg_walking"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Long-term surface EMG during walking</b> (dataset id: physionet_semg_walking, family: emg).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: C1; M5. Subjects: 31.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.datas"
+ },
+ "remap_open": {
+  "title": "MoveAtlas harmonized release: REMAP open dataset",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.5523/bris.21h9f9e30v9cl2fapjggz4q1x7",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "remap_open"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>REMAP open dataset</b> (dataset id: remap_open, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B2, B3; M1. Subjects: 24.</p><p>Known issues: the turning CSVs carry no time column and the sit-to-stand time column is generated as frame / 30, not from a clock; the source"
+ },
+ "seizeit2": {
+  "title": "MoveAtlas harmonized: SeizeIT2 (focal epilepsy wearables, OpenNeuro ds005873)",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.18112/openneuro.ds005873.v1.1.0",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "seizeit2"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release of <b>SeizeIT2 (focal epilepsy wearables, OpenNeuro ds005873)</b> (dataset id: seizeit2, family: eeg).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: D1; A2 proxy; M2, M5, M6. Subjects: 125.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, met"
+ },
+ "sensefog": {
+  "title": "MoveAtlas harmonized release: SenseFOG subthalamic and EMG recordings during gait",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "https://doi.org/10.17632/c9ckcvjxc7.1",
+    "relation": "isDerivedFrom",
+    "scheme": "url"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "eeg",
+   "harmonized",
+   "sensefog"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>Source: doi:10.17632/c9ckcvjxc7.1 (Mendeley Data, Klocke, Loeffler and Weiss 2024), licence CC BY 4.0, attribution required; derived work under the same licence. Ingestion recipe: build_canonical_sensefog.py (pass 1) - the BrainVision scalp EEG (48 10-10 sites, 1000 Hz, microvolts explicit in the header at 0.1 uV resolution) and the leg EMG channels riding in the same files (tibialis anterior and gastrocnemius, bilateral, two electrodes per muscle kept with an electrode suffix) on 11 subjects across sitting, standing, walking, walking with voluntary stops and dual-task walking. Honesty note"
+ },
+ "sixmwt_lifespan": {
+  "title": "MoveAtlas harmonized release: Six-minute walk tests across the adult lifespan",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.6084/m9.figshare.c.7954157",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "sixmwt_lifespan"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Six-minute walk tests across the adult lifespan</b> (dataset id: sixmwt_lifespan, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: C1, C3 (explicit age conditioning); M2. Subjects: 60.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveat"
+ },
+ "stroke_gait_vancriekinge": {
+  "title": "MoveAtlas harmonized release: Full-body gait of stroke survivors and able-bodied adults",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc0-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.6084/m9.figshare.c.6503791",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "pose",
+   "harmonized",
+   "stroke_gait_vancriekinge"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Full-body gait of stroke survivors and able-bodied adults</b> (dataset id: stroke_gait_vancriekinge, family: pose).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC0. Taxonomy cells: D3; M1, M3, M5 (pathological EMG). Subjects: 188.</p><p>Known issues: 555 of 559 EMG records carry an amplitude flag: the decl"
+ },
+ "tappy_keystroke": {
+  "title": "MoveAtlas harmonized release: Tappy keystroke dataset",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c2k08d",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "auxdata",
+   "harmonized",
+   "tappy_keystroke"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Tappy keystroke dataset</b> (dataset id: tappy_keystroke, family: auxdata).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: B2 proxy; M11. Subjects: 227 users.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;tappy_keystroke&quot;).get_data()</pre>"
+ },
+ "tremordb": {
+  "title": "MoveAtlas harmonized release: Deep brain stimulation and parkinsonian tremor",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "odc-by-1.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.13026/c2d097",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "tremordb"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>Deep brain stimulation and parkinsonian tremor</b> (dataset id: tremordb, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: ODC-By 1.0. Taxonomy cells: A1; M2-adjacent (velocity aux). Subjects: 15 (97 recordings).</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport movea"
+ },
+ "uci_parkinson_voix": {
+  "title": "MoveAtlas harmonized release: UCI Parkinson's voice dataset",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.24432/c59c74",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "auxdata",
+   "harmonized",
+   "uci_parkinson_voix"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>UCI Parkinson's voice dataset</b> (dataset id: uci_parkinson_voix, family: auxdata).</p><p>This record holds the source table(s) MoveAtlas serves AS-IS for this auxiliary entry, redistributed unmodified under the source licence. The source below must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B2 proxy (hypokinetic dysarthria); M11. Subjects: 31 (195 recordings).</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatlas.dataset(&quot;uci_parkinson_voix&quot;).get_d"
+ },
+ "vidimu": {
+  "title": "MoveAtlas harmonized release: VIDIMU daily-activity video and inertial data",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.1038/s41597-023-02554-9",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "socle",
+   "harmonized",
+   "vidimu"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>VIDIMU daily-activity video and inertial data</b> (dataset id: vidimu, family: socle).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: C1; M1, M2 (paired). Subjects: 53.</p><p>Load it with the MoveAtlas package:</p><pre>pip install moveatlas\n\nimport moveatlas\nrecords, meta = moveatla"
+ },
+ "weargait_pd": {
+  "title": "MoveAtlas harmonized release: WearGait-PD wearable gait data",
+  "creators": [
+   {
+    "name": "Vasques, Xavier"
+   }
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": null,
+  "version": null,
+  "related_identifiers": [
+   {
+    "identifier": "10.7303/syn52540892",
+    "relation": "isDerivedFrom",
+    "scheme": "doi"
+   }
+  ],
+  "keywords": [
+   "MoveAtlas",
+   "movement disorders",
+   "imu",
+   "harmonized",
+   "weargait_pd"
+  ],
+  "upload_type": "dataset",
+  "description_head": "<p>MoveAtlas harmonized release: <b>WearGait-PD wearable gait data</b> (dataset id: weargait_pd, family: imu).</p><p>This record holds the CANONICAL artifacts produced by the MoveAtlas ingestion (contracts in configs/canonical_*.yaml): harmonized tensors, manifests and audits. It is a derived work; the original data remains at the source below, which must be cited alongside this record.</p><p>Source licence: CC BY 4.0. Taxonomy cells: B2, B3, C1 (age-matched controls); M2, M3. Subjects: 185.</p><p>Known issues: the source exports gyroscope rates in rad/s and magnetometer values normalized to t"
+ }
+}

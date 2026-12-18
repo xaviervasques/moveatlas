@@ -1,0 +1,21 @@
+Dataset,Skeleton,3D records measured,"Thigh-length CV, median","Left/right thigh ratio, median",Records within both bands (%)
+amass,fixed segment lengths,17152,0.0,1.003,100.0
+care_pd,fixed segment lengths,8467,0.0,0.9797,100.0
+ceti_age_kinematics,fixed segment lengths,1499,0.0,1.0,100.0
+cmu_mocap,measured joint centres,2127,0.039,0.9927,90.6
+deepdance,measured joint centres,539,0.0687,0.9932,87.9
+gait120,measured joint centres,6882,0.0381,0.9972,82.9
+lencioni_gait_stairs,measured joint centres,1613,0.0315,0.9924,98.4
+moore_perturbed_gait,measured joint centres,43,0.0173,1.0063,100.0
+motion_x,fixed segment lengths,25865,0.0,1.0475,100.0
+notredame_noncyclic,measured joint centres,430,0.0097,1.0086,85.3
+ntu_rgbd,measured joint centres,113945,0.0483,1.0004,67.3
+push_recovery_perturbations,measured joint centres,1260,0.0065,1.0041,99.9
+remap_open,measured joint centres,1749,0.0309,0.9994,89.1
+schreiber_moissenet_gait,measured joint centres,1108,0.0099,1.0058,99.9
+shida_pd_gait,measured joint centres,802,0.0094,1.0086,96.8
+stroke_gait_vancriekinge,measured joint centres,735,0.0097,0.9973,100.0
+style100,fixed segment lengths,810,0.0,1.0,100.0
+umons_taichi,measured joint centres,131,0.0181,0.9966,100.0
+vanderzee_walking,measured joint centres,329,0.0098,1.0063,99.7
+vidimu,measured joint centres,723,0.0232,1.0026,87.3
