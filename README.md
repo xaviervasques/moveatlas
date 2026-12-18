@@ -12,6 +12,7 @@
 [![Tests](https://github.com/xaviervasques/moveatlas/actions/workflows/ci.yml/badge.svg)](https://github.com/xaviervasques/moveatlas/actions/workflows/ci.yml)
 [![Website](https://img.shields.io/badge/website-online-2a78d6)](https://xaviervasques.github.io/moveatlas-site/)
 [![Corpus DOI](https://img.shields.io/badge/corpus-10.5281%2Fzenodo.22810707-1baf7a)](https://doi.org/10.5281/zenodo.22810707)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.25377270-1baf7a)](https://doi.org/10.5281/zenodo.25377270)
 [![Code licence](https://img.shields.io/badge/code-BSD--3--Clause-eb6834)](https://github.com/xaviervasques/moveatlas/blob/main/LICENSE)
 
 ### [Open the MoveAtlas website](https://xaviervasques.github.io/moveatlas-site/)

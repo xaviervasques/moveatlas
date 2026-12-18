@@ -38,6 +38,11 @@ Citation
    }
 
 4. **Cite the MoveAtlas software** when you use the Python package:
+   version 0.1.0
+   (`10.5281/zenodo.25377271 <https://doi.org/10.5281/zenodo.25377271>`__);
+   the concept DOI
+   (`10.5281/zenodo.25377270 <https://doi.org/10.5281/zenodo.25377270>`__)
+   always resolves to the latest version:
 
 .. code-block:: bibtex
 
@@ -46,6 +51,8 @@ Citation
      title   = {MoveAtlas: the open atlas of movement data, human and animal},
      version = {0.1.0},
      year    = {2026},
+     publisher = {Zenodo},
+     doi     = {10.5281/zenodo.25377271},
      url     = {https://github.com/xaviervasques/moveatlas},
    }
 
@@ -61,8 +68,8 @@ APA style:
    (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25151547
 
    Vasques, X. (2026). MoveAtlas: The open atlas of movement data,
-   human and animal (Version 0.1.0) [Computer software].
-   https://github.com/xaviervasques/moveatlas
+   human and animal (Version 0.1.0) [Computer software]. Zenodo.
+   https://doi.org/10.5281/zenodo.25377271
 
 Published with MoveAtlas?
 -------------------------
